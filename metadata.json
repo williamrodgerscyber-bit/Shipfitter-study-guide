@@ -1,0 +1,8 @@
+{
+  "name": "Remix Shipfitter Trainer",
+  "description": "Offline mobile-first shop math trainer for entry-level shipfitters and welders with 18 randomized drill topics, SVG tape and weld symbol visuals, spaced repetition, formula cheat sheet, and personal notes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
