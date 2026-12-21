@@ -1,0 +1,272 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1b2b"><meta name="apple-mobile-web-app-capable" content="yes"><title>Shipfitter Trainer: Career Mode</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><style>*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1b2b;color:#e8eef6}
+#app{max-width:640px;margin:0 auto;padding:12px 14px 60px}h1{font-size:22px;margin:10px 0 4px}.sub{color:#9fb2c8;font-size:14px}
+.top{display:flex;gap:12px;align-items:center;font-size:14px;background:#17283f;padding:8px 12px;border-radius:12px;flex-wrap:wrap}.top b{color:#ffcf4a}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+.world,.lvl{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#1c3150;border-radius:14px;padding:14px;margin:8px 0}
+.world .ic{font-size:30px}.lvl span:first-child{width:30px;height:30px;border-radius:50%;background:#2c4a73;display:grid;place-items:center;font-weight:700}
+.lvl span:nth-child(2){flex:1}.lvl .st{color:#ffcf4a;letter-spacing:2px}.boss{background:#4a2140}.locked{opacity:.45}
+.back{background:#24395a;padding:8px 12px;border-radius:10px}.ghost{background:transparent;border:1px solid #3b557a;padding:10px 14px;border-radius:10px;margin-top:8px}
+.bar{display:flex;gap:10px;align-items:center}.prog{flex:1;height:10px;background:#24395a;border-radius:6px;overflow:hidden}.prog i{display:block;height:100%;background:#4ad295}
+.cnt{color:#9fb2c8;font-size:13px;margin:8px 0 0}.q{font-size:18px;margin:10px 0;background:#17283f;padding:14px;border-radius:12px}
+.opts{display:grid;gap:10px}.opt{background:#1c3150;padding:14px;border-radius:12px;text-align:left;font-size:17px;border:2px solid transparent}
+.opt.right{border-color:#4ad295;background:#14402f}.opt.wrong{border-color:#ff6b6b;background:#4a1d24}
+.fbk{margin-top:12px;padding:12px 14px;border-radius:12px}.fbk.g{background:#14402f}.fbk.r{background:#4a1d24}.fbk ol{margin:6px 0;padding-left:20px}.trap{color:#ffcf4a;margin:6px 0 0}
+.go{display:block;width:100%;background:#4ad295;color:#06240f;font-weight:700;padding:14px;border-radius:12px;margin-top:12px;font-size:17px}.go:disabled{opacity:.4}
+.fig{background:#fff;border-radius:10px;padding:6px;overflow-x:auto}.fig svg{max-width:100%;height:auto}
+.simw{background:#f4efe2;border-radius:10px;overflow-x:auto}#sim{width:100%;min-width:520px;display:block;touch-action:manipulation}
+.gr{stroke:#cfc6b0;stroke-width:1}.fr{stroke:#1d4f91;stroke-width:3}.cl{stroke:#c0392b;stroke-width:2.5;stroke-dasharray:10 5}
+.lb{fill:#222;font-size:13px;text-anchor:middle;font-weight:600}.pt{fill:#1d4f91}.ans{fill:none;stroke:#2bb673;stroke-width:4}
+.end{text-align:center;padding-top:20px}.big{font-size:54px;color:#ffcf4a}.foot{text-align:center}
+</style></head><body><div id="app"></div>
+<script>// ===== Shipfitter Trainer: Career Mode engine (made-up practice numbers only) =====
+const R = (a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick = a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;}
+// t = sixteenths of an inch
+function frac16(t){t=Math.round(t);const neg=t<0;t=Math.abs(t);const w=Math.floor(t/16),r=t%16;let s='';if(r){const g=gcd(r,16);s=(r/g)+'/'+(16/g);}const out=w&&s?w+' '+s:(w?String(w):(s||'0'));return (neg?'-':'')+out;}
+const inch=t=>frac16(t)+'"';
+function ftin(t){t=Math.round(t);const neg=t<0;t=Math.abs(t);const ft=Math.floor(t/192),r=t%192;return (neg?'-':'')+ft+"' "+frac16(r)+'"';}
+const r16=x=>Math.round(x*16);
+function mc(correct,distr,fb){const set=[correct];for(const d of distr){if(d!==undefined&&d!==null&&!set.includes(String(d)))set.push(String(d));if(set.length===4)break;}let i=1;while(set.length<4&&i<60){const f=String(fb(i++));if(!set.includes(f))set.push(f);}const opts=shuffle(set);return{opts,ci:opts.indexOf(correct)};}
+const fmt=n=>Number.isInteger(n)?n.toLocaleString('en-US'):n.toLocaleString('en-US',{maximumFractionDigits:2});
+
+// ---------- SVG helpers ----------
+function deckSvg(o){// o:{f0,S,nF,hw,mark:{f,aft,t},show,interactive}
+  const W=o.nF*o.S,H=o.hw*2,m=18,fs=Math.max(7,o.S*0.28);
+  let s=`<svg class="deck" viewBox="${-m-6} ${-m} ${W+2*m+12} ${H+2*m+4}" xmlns="http://www.w3.org/2000/svg" ${o.interactive?'data-sim="1"':''}>`;
+  s+=`<rect x="0" y="0" width="${W}" height="${H}" fill="#eef3f7" stroke="#2b4257" stroke-width="1"/>`;
+  for(let x=0;x<=W;x+=6)s+=`<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="#d3dde6" stroke-width="0.4"/>`;
+  for(let y=0;y<=H;y+=6)s+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#d3dde6" stroke-width="0.4"/>`;
+  for(let i=0;i<=o.nF;i++){const x=i*o.S;s+=`<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="#2b4257" stroke-width="1.2"/><text x="${x}" y="${-5}" font-size="${fs}" text-anchor="middle" fill="#2b4257">Fr ${o.f0+i}</text>`;}
+  s+=`<line x1="0" y1="${o.hw}" x2="${W}" y2="${o.hw}" stroke="#b03a2e" stroke-width="1" stroke-dasharray="6 3"/><text x="${W+3}" y="${o.hw+3}" font-size="${fs*0.9}" fill="#b03a2e">CL</text>`;
+  s+=`<text x="${-3}" y="${H/2}" font-size="${fs}" text-anchor="end" fill="#555">◀</text><text x="${-m-4}" y="${H+fs+8}" font-size="${fs*0.85}" fill="#555">BOW ◀ (fwd)</text><text x="${W}" y="${H+fs+8}" font-size="${fs*0.85}" text-anchor="end" fill="#555">(aft) ▶ STERN</text>`;
+  s+=`<text x="${W/2}" y="${fs*0.9}" font-size="${fs*0.85}" text-anchor="middle" fill="#1d6fa5" opacity=".8">STBD side</text><text x="${W/2}" y="${H-3}" font-size="${fs*0.85}" text-anchor="middle" fill="#1d6fa5" opacity=".8">PORT side</text>`;
+  if(o.mark){const x=(o.mark.f-o.f0)*o.S+o.mark.aft,y=o.hw+o.mark.t;s+=`<circle cx="${x}" cy="${y}" r="${Math.max(3,o.S*0.12)}" fill="#e67e22" stroke="#7a3d00" stroke-width="1"/>`;}
+  s+=`<g class="simlayer"></g></svg>`;return s;}
+function chainSvg(segs,overall,unknown){// segs: label strings, widths numbers
+  const tot=segs.reduce((a,s)=>a+s.w,0),W=300,sc=W/tot;let x=10,s=`<svg viewBox="0 0 320 90" class="chain" xmlns="http://www.w3.org/2000/svg">`;
+  s+=`<line x1="10" y1="25" x2="${10+W}" y2="25" stroke="#2b4257"/><line x1="10" y1="18" x2="10" y2="68" stroke="#2b4257"/><line x1="${10+W}" y1="18" x2="${10+W}" y2="68" stroke="#2b4257"/><text x="${10+W/2}" y="18" font-size="11" text-anchor="middle">${overall}</text>`;
+  s+=`<rect x="10" y="62" width="${W}" height="16" fill="#dfe8ef" stroke="#2b4257"/>`;
+  segs.forEach((g,i)=>{const w=g.w*sc;s+=`<line x1="${x}" y1="48" x2="${x+w}" y2="48" stroke="#2b4257"/><line x1="${x+w}" y1="40" x2="${x+w}" y2="78" stroke="#2b4257"/><text x="${x+w/2}" y="44" font-size="10" text-anchor="middle" fill="${i===unknown?'#b03a2e':'#111'}">${i===unknown?'?':g.label}</text>`;x+=w;});
+  return s+`</svg>`;}
+function tapeSvg(start,pos16){// shows start..start+2 inches, pointer at pos16 (sixteenths from start)
+  let s=`<svg viewBox="0 0 340 90" class="tape" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="20" width="320" height="50" fill="#f4d03f" stroke="#7d6608"/>`;
+  for(let i=0;i<=32;i++){const x=10+i*10,h=i%16===0?34:i%8===0?26:i%4===0?20:i%2===0?14:9;s+=`<line x1="${x}" y1="20" x2="${x}" y2="${20+h}" stroke="#222" stroke-width="${i%16===0?1.6:0.8}"/>`;if(i%16===0)s+=`<text x="${x+3}" y="66" font-size="13" font-weight="bold">${start+i/16}</text>`;}
+  const px=10+pos16*10;s+=`<polygon points="${px-6},6 ${px+6},6 ${px},18" fill="#b03a2e"/><line x1="${px}" y1="18" x2="${px}" y2="70" stroke="#b03a2e" stroke-width="1"/></svg>`;return s;}
+
+// ---------- generators ----------
+const G={};
+// WORLD 1: SHOP MATH
+G.decFrac=()=>{const n=pick([1,3,5,7,9,11,13,15,2,6,10,14,4,12,8]),w=R(0,6),t=w*16+n,dec=(t/16).toFixed(4);
+  const c=inch(t);const m=mc(c,[inch(t+1),inch(t-1),inch(w*16+Math.min(15,n+2)),inch(t+16)],i=>inch(t+i+1));
+  return{q:`Change <b>${dec}"</b> to a fraction (nearest 1/16).`,...m,steps:[`Whole inches stay: ${w}.`,`Decimal part × 16: ${(n/16).toFixed(4)} × 16 = ${n}.`,`So ${n}/16, reduced → ${inch(t)}.`],trap:'Multiply only the decimal part by 16, then reduce the fraction.'};};
+G.fracDec=()=>{const n=R(1,15),w=R(0,8),t=w*16+n,c=(t/16).toFixed(4)+'"';
+  const m=mc(c,[((t+1)/16).toFixed(4)+'"',((t-1)/16).toFixed(4)+'"',(w+n/10).toFixed(4)+'"',((w*16+n)/8).toFixed(4)+'"'],i=>((t+i*2)/16).toFixed(4)+'"');
+  return{q:`Change <b>${inch(t)}</b> to a decimal.`,...m,steps:[`Top ÷ bottom: ${frac16(n)} = ${(n/16).toFixed(4)}.`,`Add the whole inches: ${w} + ${(n/16).toFixed(4)} = ${c}.`],trap:'Divide the top number by the bottom number, never the other way.'};};
+G.addIn=()=>{const a=R(17,140),b=R(17,140),c3=R(0,1)?R(17,90):0,t=a+b+c3,parts=[a,b,c3].filter(Boolean);
+  const m=mc(inch(t),[inch(t+1),inch(t-1),inch(t+2),inch(t+16)],i=>inch(t+i+2));
+  return{q:`Add: ${parts.map(inch).join(' + ')}`,...m,steps:[`Change every fraction to 16ths: ${parts.map(p=>Math.floor(p/16)+' '+(p%16)+'/16').join(' + ')}.`,`Add whole inches and 16ths separately, carry every 16/16 as 1 inch.`,`Total = ${inch(t)}.`],trap:'Get a common bottom number (16ths) before adding fractions.'};};
+G.ftIn=()=>{let a=R(2,20)*192+R(0,11)*16+R(0,15),b=R(1,12)*192+R(0,11)*16+R(0,15);const sub=R(0,1);if(sub&&b>a)[a,b]=[b,a];if(sub&&a-b<192)a+=192*R(1,3);const t=sub?a-b:a+b;
+  const noCarry=sub?t-192+192:t;const wrong=sub?t+16*12-16:t-12*16+16;
+  const m=mc(ftin(t),[t+16,t-1,wrong,t+192].filter(x=>x>0).map(ftin),i=>ftin(t+i*3));
+  return{q:`${sub?'Subtract':'Add'}: <b>${ftin(a)}</b> ${sub?'−':'+'} <b>${ftin(b)}</b>`,...m,steps:[`Line up feet, inches and 16ths.`,sub?`Borrow when needed: 1 ft = 12 in, 1 in = 16/16.`:`Carry when needed: 12 in = 1 ft, 16/16 = 1 in.`,`Answer: ${ftin(t)}.`],trap:sub?'When you borrow a foot, you get 12 inches, not 10.':'Inches roll over at 12, not 10.'};};
+G.tenths=()=>{const ft=R(1,30),hund=R(1,99),dec=ft+hund/100,inF=hund/100*12,t=ft*192+r16(inF);
+  const m=mc(ftin(t),[ftin(ft*192+r16(hund/10)),ftin(t+1),ftin(ft*192+Math.round(hund/100*16)*1),ftin(t-2)],i=>ftin(t+i*4));
+  return{q:`A chart gives <b>${dec.toFixed(2)} ft</b>. What is that in feet and inches (nearest 1/16)?`,...m,steps:[`Feet stay: ${ft}'.`,`Decimal feet × 12 = inches: 0.${String(hund).padStart(2,'0')} × 12 = ${inF.toFixed(3)}".`,`Inch decimal × 16 → nearest 16th: ${(inF%1).toFixed(3)} × 16 ≈ ${Math.round((inF%1)*16)} → ${ftin(t)}.`],trap:'0.5 ft is 6 inches, not 5. Decimal feet must be multiplied by 12.'};};
+G.chain=()=>{const n=R(3,5),segs=[];for(let i=0;i<n;i++)segs.push(R(4,30)*16+pick([0,4,8,12,2,6]));const tot=segs.reduce((a,b)=>a+b,0),u=R(0,n-1);
+  const sv=chainSvg(segs.map(s=>({w:s,label:inch(s)})),'Overall '+inch(tot),u);const c=inch(segs[u]);
+  const m=mc(c,[inch(segs[u]+16),inch(segs[u]-4),inch(tot-segs[u]),inch(segs[u]+2)],i=>inch(segs[u]+i*8));
+  return{q:`Find the missing dimension <b style="color:#b03a2e">?</b> in the chain.`,svg:sv,...m,steps:[`Add the known pieces: ${segs.filter((_,i)=>i!==u).map(inch).join(' + ')} = ${inch(tot-segs[u])}.`,`Overall − known = missing: ${inch(tot)} − ${inch(tot-segs[u])} = ${c}.`],trap:'Never measure the drawing. Use the written numbers only.'};};
+G.tol=()=>{const nom=R(10,90)*16+pick([0,4,8,12]),tl=pick([1,2,4]),hi=R(0,1);const c=inch(hi?nom+tl:nom-tl);
+  const m=mc(c,[inch(hi?nom-tl:nom+tl),inch(nom),inch(hi?nom+tl*2:nom-tl*2)],i=>inch(nom+i*3));
+  return{q:`A part is <b>${inch(nom)} ± ${frac16(tl)}"</b>. What is the <b>${hi?'largest':'smallest'}</b> acceptable size?`,...m,steps:[`± means you may go that much over or under.`,`${hi?'Largest = nominal + tolerance':'Smallest = nominal − tolerance'}: ${inch(nom)} ${hi?'+':'−'} ${frac16(tl)}" = ${c}.`],trap:'Read which limit the question asks for: largest or smallest.'};};
+G.tape=()=>{const start=R(1,40),pos=R(1,31);const t=start*16+pos;const m=mc(inch(t),[inch(t+1),inch(t-1),inch(start*16+(pos%16)*1+16),inch(t+2)],i=>inch(t+i*3));
+  return{q:`Read the tape at the red arrow.`,svg:tapeSvg(start,pos),...m,steps:[`Last whole inch before the arrow: ${Math.floor(t/16)}.`,`Count the small marks past it (each = 1/16): ${t%16}/16.`,`Reduce: ${inch(t)}.`],trap:'Longer marks are bigger fractions: 1/2 > 1/4 > 1/8 > 1/16.'};};
+
+// WORLD 2: WHERE IS IT? (lines of the ship, reference system)
+G.dirFace=()=>{const v=R(0,3);let q,c,st;
+  if(v===0){const fwd=R(0,1),hand=pick(['left','right']);q=`You stand on deck facing <b>${fwd?'forward (toward the bow)':'aft (toward the stern)'}</b>. Your <b>${hand}</b> hand points to which side?`;c=(fwd===1)===(hand==='left')?'Port':'Starboard';st=[`Port is the ship's left when looking forward.`,fwd?`Facing forward, your ${hand} is the ship's ${hand}.`:`Facing aft, you are turned around, so your ${hand} is the ship's ${hand==='left'?'right':'left'}.`,`Answer: ${c}.`];
+    return{q,...mc(c,['Port','Starboard','Forward','Aft'],()=>'Inboard'),steps:st,trap:'Port and starboard never change with the way you face. Always picture looking forward.'};}
+  if(v===1){const a=R(5,80),b=a+R(1,30)*(R(0,1)?1:-1);c=b>a?'Aft':'Forward';q=`In this trainer, frame numbers go up as you go aft. Frame ${b} is ___ of frame ${a}.`;
+    return{q,...mc(c,['Forward','Aft','Port','Above'],()=>'Inboard'),steps:[`Bigger frame number = farther aft (in this trainer's practice ship).`,`${b} ${b>a?'>':'<'} ${a}, so Fr ${b} is ${c.toLowerCase()} of Fr ${a}.`],trap:'Always check the drawing for which way frame numbers run.'};}
+  if(v===2){const toward=pick(['toward the centerline','away from the centerline']);c=toward.includes('toward')?'Inboard':'Outboard';q=`A mark moves <b>${toward}</b>. That direction is called:`;
+    return{q,...mc(c,['Inboard','Outboard','Aft','Above'],()=>'Port'),steps:[`Inboard = toward the centerline. Outboard = toward the side shell.`],trap:'Inboard/outboard is about the centerline, not port or starboard.'};}
+  const up=R(0,1);c=up?'Above':'Below';q=`A dimension is measured <b>${up?'up from':'down from'}</b> the tank top. The mark is ___ the tank top.`;
+  return{q,...mc(c,['Above','Below','Forward','Inboard'],()=>'Aft'),steps:[`Read reference, then direction, then the number.`,`${up?'Up':'Down'} from the reference = ${c.toLowerCase()} it.`],trap:'Reference first, direction second, number last.'};};
+function rndMark(){const S=pick([24,30,36]),f0=R(10,70),nF=4,hw=48;const fi=R(0,nF-1),aft=R(1,S/6-1)*6,t=R(-7,7)*6;return{S,f0,nF,hw,mark:{f:f0+fi,aft,t}};}
+const sideTxt=t=>t===0?'on CL':`${Math.abs(t)}" ${t>0?'PORT':'STBD'} of CL`;
+G.locate=()=>{let o=rndMark();if(o.mark.t===0)o.mark.t=12;const {f,aft,t}=o.mark;const c=`${aft}" AFT of Fr ${f}, ${sideTxt(t)}`;
+  const m=mc(c,[`${aft}" FWD of Fr ${f}, ${sideTxt(t)}`,`${aft}" AFT of Fr ${f}, ${sideTxt(-t)}`,`${aft}" AFT of Fr ${f+1}, ${sideTxt(t)}`,`${o.S-aft}" AFT of Fr ${f}, ${sideTxt(t)}`],i=>`${aft+6*i}" AFT of Fr ${f}, ${sideTxt(t)}`);
+  return{q:`Grid squares are 6". Frame spacing is ${o.S}". Where is the orange mark?`,svg:deckSvg(o),...m,steps:[`Find the frame just forward of the mark: Fr ${f}.`,`Count 6" squares aft from it: ${aft/6} × 6 = ${aft}" AFT.`,`Count squares from CL: ${Math.abs(t)/6} × 6 = ${Math.abs(t)}", ${t>0?'port (bottom of this picture)':'starboard (top of this picture)'}.`],trap:'Bow is on the left here. Port is the bottom edge because the ship faces left.'};};
+G.frameDist=()=>{const S=pick([24,30,36]),a=R(5,60),b=a+R(2,12),x=R(0,S-1),y=R(0,S-1),dx=pick(['AFT','FWD']),dy=pick(['AFT','FWD']);
+  const p1=a*S+(dx==='AFT'?x:-x),p2=b*S+(dy==='AFT'?y:-y),d=Math.abs(p2-p1)*16;
+  const m=mc(ftin(d),[ftin(Math.abs((b-a)*S+x+y)*16),ftin(Math.abs((b-a)*S-x-y)*16),ftin(Math.abs((b-a)*S)*16),ftin(d+16*S)],i=>ftin(d+i*16));
+  return{q:`Frame spacing is <b>${S}"</b> (practice ship). Mark A: ${x}" ${dx} of Fr ${a}. Mark B: ${y}" ${dy} of Fr ${b}. How far apart are the marks?`,...m,steps:[`Put both on one reference: inches aft of Fr 0.`,`A = ${a} × ${S} ${dx==='AFT'?'+':'−'} ${x} = ${p1}". B = ${b} × ${S} ${dy==='AFT'?'+':'−'} ${y} = ${p2}".`,`Distance = ${Math.abs(p2-p1)}" = ${ftin(d)}.`],trap:'Change both marks to the same reference before subtracting. FWD subtracts, AFT adds.'};};
+G.viewSide=()=>{const look=pick(['FWD','AFT']),lr=pick(['left','right']);const c=(look==='FWD')===(lr==='left')?'Port':'Starboard';
+  return{q:`A section view is labeled <b>LOOKING ${look}</b>. A bracket is on the <b>${lr}</b> side of the view. Which side of the ship is it on?`,...mc(c,['Port','Starboard'],i=>['Centerline','Can\'t tell'][i-1]),steps:[`LOOKING FWD: left of view = port. LOOKING AFT: you're turned around, left of view = starboard.`,`${look}, ${lr} → ${c}.`],trap:'Check the view label before calling a side.'};};
+G.height=()=>{const deck=R(8,40)*192+R(0,11)*16+pick([0,8,4,12]),dn=R(1,6)*192+R(0,11)*16+pick([0,8,4]);const h=deck-dn;
+  return{q:`Deck is <b>${ftin(deck)}</b> above baseline (BL). A pipe hanger is <b>${ftin(dn)}</b> below that deck. How high above BL is the hanger?`,...mc(ftin(h),[ftin(deck+dn),ftin(h+16),ftin(h-192+16*12-16)],i=>ftin(h+i*8)),steps:[`One reference: baseline.`,`Below the deck means subtract: ${ftin(deck)} − ${ftin(dn)} = ${ftin(h)}.`],trap:'Above adds, below subtracts, from the same reference.'};};
+
+// WORLD 3: WELDS & STRAPS
+G.weldCount=()=>{const w=pick([2,3,4]),p=w+pick([2,3,4,5,6]),n=R(4,14),L=w+(n-1)*p;
+  return{q:`Intermittent fillet, length-pitch <b>${w}-${p}</b>, along a <b>${L}"</b> run. Practice rule: count = (run − weld length) ÷ pitch + 1. How many welds?`,...mc(String(n),[String(n-1),String(Math.floor(L/p)+1===n?n+1:Math.floor(L/p)),String(Math.round(L/w))],i=>String(n+i+1)),steps:[`Run − weld length: ${L} − ${w} = ${L-w}.`,`÷ pitch: ${L-w} ÷ ${p} = ${n-1}.`,`+ 1 for the first weld: ${n}.`],trap:'Pitch is center to center. Always check the end condition your drawing or procedure gives.'};};
+G.weldTotal=()=>{const w=pick([2,3,4,6]),n=R(3,15),t=n*w;
+  return{q:`You have <b>${n}</b> welds, each <b>${w}"</b> long. Total inches of weld?`,...mc(t+'"',[(t+w)+'"',(n+w)+'"',(t-w)+'"'],i=>(t+i*2)+'"'),steps:[`Total = count × length = ${n} × ${w} = ${t}".`],trap:'Pitch is spacing. It is not part of the weld length.'};};
+G.pitch=()=>{const w=pick([2,3,4]),p=w+R(2,8),n=R(4,12),L=w+(n-1)*p;
+  return{q:`Run is <b>${L}"</b>, ${n} welds each ${w}" long, evenly spaced with first and last welds at the ends. What is the pitch?`,...mc(p+'"',[(p+1)+'"',(Math.round(L/n*10)/10)+'"',(p-w)+'"'],i=>(p+i+1)+'"'),steps:[`Spaces between ${n} welds = ${n-1}.`,`(Run − one weld) ÷ spaces: (${L} − ${w}) ÷ ${n-1} = ${p}".`],trap:`${n} welds have ${n-1} spaces between them.`};};
+G.backing=()=>{const T=pick([4,6,8,10,12,16,20,24,32]);const S=T/2;
+  return{q:`Plate thickness T = <b>${inch(T)}</b>. Using the book rule S = ½T, what backing strap size S?`,...mc(inch(S),[inch(T),inch(T*2),inch(S+2)],i=>inch(S+i)),steps:[`S = ½ × T.`,`½ × ${inch(T)} = ${inch(S)}.`],trap:'Find T first, with its units. Then halve it.'};};
+G.throat=()=>{const leg=pick([3,4,5,6,8,10]),th=Math.round(leg/16*0.707*1000)/1000;
+  return{q:`Equal-leg fillet with <b>${inch(leg)}</b> legs. Throat ≈ 0.707 × leg. Throat to 3 decimals?`,...mc(th.toFixed(3)+'"',[(leg/16).toFixed(3)+'"',(leg/16*1.414).toFixed(3)+'"',(leg/16/2).toFixed(3)+'"'],i=>(th+i*0.01).toFixed(3)+'"'),steps:[`Leg as decimal: ${(leg/16).toFixed(4)}".`,`× 0.707 = ${th.toFixed(3)}".`],trap:'Throat is smaller than the leg on an equal-leg fillet.'};};
+
+// WORLD 4: HEAT
+G.heatIn=()=>{const A=R(10,30)*10,V=R(20,32),S=R(6,20);const H=Math.round(A*V*60/S);
+  return{q:`Practice weld: <b>${A} A</b>, <b>${V} V</b>, travel <b>${S} in/min</b>. Heat input = A × V × 60 ÷ travel speed. Joules per inch?`,...mc(fmt(H)+' J/in',[fmt(Math.round(A*V/S))+' J/in',fmt(Math.round(A*V*S/60))+' J/in',fmt(Math.round(A*V*60))+' J/in'],i=>fmt(H+i*500)+' J/in'),steps:[`A × V = ${A*V}.`,`× 60 = ${A*V*60}.`,`÷ ${S} = ${fmt(H)} J/in.`],trap:'The 60 changes minutes to seconds. Divide by travel speed last.'};};
+G.heatChange=()=>{const A1=R(12,25)*10,S1=R(8,14),k=pick([1.2,1.25,1.5,0.8,0.75]),A2=Math.round(A1*k),S2=Math.round(S1*A2/A1*100)/100,up=A2>A1;
+  const wrong=[Math.round(S1*A1/A2*100)/100,S1,Math.round((S1+(up?2:-2))*100)/100].filter(x=>x>0&&x!==S2);
+  return{q:`Same volts. You ${up?'raise':'lower'} amps from <b>${A1}</b> to <b>${A2}</b>. To keep the same heat input, travel speed goes from ${S1} in/min to?`,...mc(fmt(S2)+' in/min',wrong.map(x=>fmt(x)+' in/min'),i=>fmt(Math.round((S2+i*1.5)*100)/100)+' in/min'),steps:[`Heat input goes up with amps and down with travel speed.`,`New speed = old × (new amps ÷ old amps) = ${S1} × ${A2}/${A1} = ${fmt(S2)} in/min.`],trap:up?'More amps → travel faster to keep heat the same.':'Fewer amps → travel slower to keep heat the same.'};};
+G.fc=()=>{const toF=R(0,1);if(toF){const C=R(2,30)*5,F=C*9/5+32;return{q:`Change <b>${C}°C</b> to °F. (F = C × 9/5 + 32)`,...mc(F+'°F',[(C*5/9+32).toFixed(0)+'°F',(C*9/5)+'°F',(F+32)+'°F'],i=>(F+i*5)+'°F'),steps:[`${C} × 9 ÷ 5 = ${C*9/5}.`,`+ 32 = ${F}°F.`],trap:'Multiply first, then add 32.'};}
+  const F=R(8,80)*9/9*5+32-((R(8,80)*5)%9),C0=R(2,40)*5,Fv=C0*9/5+32;return{q:`Change <b>${Fv}°F</b> to °C. (C = (F − 32) × 5/9)`,...mc(C0+'°C',[Math.round(Fv*5/9)+'°C',Math.round((Fv-32)*9/5)+'°C',(Fv-32)+'°C'],i=>(C0+i*5)+'°C'),steps:[`${Fv} − 32 = ${Fv-32}.`,`× 5 ÷ 9 = ${C0}°C.`],trap:'Subtract 32 first, then × 5/9.'};};
+G.tempil=()=>{const sticks=[100,125,150,175,200,225,250,300,350,400];const min=pick(sticks.slice(1,8));
+  return{q:`Practice job: minimum preheat <b>${min}°F</b> (made-up value). A temperature-indicating stick melts when the surface reaches its rating. Which stick proves you reached the minimum?`,...mc(min+'°F stick',[sticks[sticks.indexOf(min)-1]+'°F stick',sticks[sticks.indexOf(min)+1]+'°F stick',sticks[sticks.indexOf(min)+2]+'°F stick'],i=>'100°F stick'),steps:[`Use the stick rated at the minimum.`,`If the ${min}°F stick melts, the surface is at least ${min}°F.`],trap:'A lower stick melting only proves the lower temperature.'};};
+G.heatBand=()=>{const each=pick([3,4,6]),gap=pick([0,1,2]),L=R(12,60);const w=2*each+gap;
+  return{q:`Practice rule: heat <b>${each}"</b> on each side of the joint. Joint opening ${gap}", joint ${L}" long. How wide is the heated band?`,...mc(w+'"',[each+gap+'"',2*each+'"',(2*each+2*gap)+'"'],i=>(w+i*2)+'"'),steps:[`Both sides: 2 × ${each} = ${2*each}".`,`Add the opening: ${2*each} + ${gap} = ${w}".`],trap:'"Each side" means double it.'};};
+
+// WORLD 5: FRAMES, CHARTS & OFFSETS
+function offsetChart(){const frs=[R(10,40)];frs.push(frs[0]+R(1,3));frs.push(frs[1]+R(1,3));const wls=[2,4,6];const v={};
+  frs.forEach((f,i)=>wls.forEach((w,j)=>{v[f+'-'+w]=(60+i*R(4,10)+j*R(6,14))*16+pick([0,4,8,12]);}));
+  let h=`<table class="chart"><tr><th>Half-breadth</th>${frs.map(f=>`<th>Fr ${f}</th>`).join('')}</tr>`;wls.slice().reverse().forEach(w=>{h+=`<tr><th>WL ${w}</th>${frs.map(f=>`<td>${inch(v[f+'-'+w])}</td>`).join('')}</tr>`;});
+  return{frs,wls,v,html:h+`</table><div class="small">Made-up practice chart. Half-breadth = CL to shell.</div>`};}
+G.chartHB=()=>{const c=offsetChart(),f=pick(c.frs),w=pick(c.wls),val=c.v[f+'-'+w];
+  return{q:`Using the chart, what is the half-breadth at <b>Fr ${f}, WL ${w}</b>?`,table:c.html,...mc(inch(val),c.frs.flatMap(ff=>c.wls.map(ww=>inch(c.v[ff+'-'+ww]))),i=>inch(val+i)),steps:[`Find the column Fr ${f}.`,`Go to row WL ${w}.`,`Read: ${inch(val)}.`],trap:'Row and column: check both labels before reading.'};};
+G.chartFull=()=>{const c=offsetChart(),f=pick(c.frs),w=pick(c.wls),val=c.v[f+'-'+w];
+  return{q:`From the chart, what is the <b>full breadth</b> (port shell to stbd shell) at Fr ${f}, WL ${w}?`,table:c.html,...mc(ftin(val*2),[ftin(val),ftin(val*2+16),ftin(val+192)],i=>ftin(val*2+i*8)),steps:[`Half-breadth = ${inch(val)}.`,`Full = 2 × half = ${inch(val*2)} = ${ftin(val*2)}.`],trap:'A half-breadth chart gives one side only. Double it for full breadth.'};};
+G.frameSp=()=>{const S=pick([24,30,36,21]),a=R(5,60),b=a+R(2,15),n=b-a,d=n*S*16;
+  return{q:`Frame spacing <b>${S}"</b>. How far is it from Fr ${a} to Fr ${b}?`,...mc(ftin(d),[ftin((n+1)*S*16),ftin((n-1)*S*16),ftin(n*S*16+16*6)],i=>ftin(d+i*S*16+16)),steps:[`Frame spaces = ${b} − ${a} = ${n}.`,`${n} × ${S}" = ${n*S}" = ${ftin(d)}.`],trap:`From Fr ${a} to Fr ${b} is ${n} spaces, not ${n+1}.`};};
+G.interp=()=>{const a=R(60,120)*16,b=a+R(2,20)*16+pick([0,8]),f=R(10,50),half=(a+b)/2;
+  return{q:`Practice chart: half-breadth is ${inch(a)} at Fr ${f} and ${inch(b)} at Fr ${f+2}. Assuming a straight line, what is it at Fr ${f+1}?`,...mc(inch(half),[inch(a),inch(b),inch(b-a)],i=>inch(half+i*4)),steps:[`Halfway between frames → halfway between values.`,`(${inch(a)} + ${inch(b)}) ÷ 2 = ${inch(half)}.`],trap:'A real hull curves, so only use this when the job says straight-line is OK.'};};
+
+// WORLD 6: LAYOUT GEOMETRY
+G.tri345=()=>{const k=pick([1,2,3,4,5,6,8]),unit=pick(['ft','in']);const legs=[3*k,4*k];
+  return{q:`Squaring a line with 3-4-5. One leg is <b>${legs[0]} ${unit}</b>, the other <b>${legs[1]} ${unit}</b>. What should the diagonal read for a square corner?`,...mc(5*k+' '+unit,[7*k+' '+unit,(5*k+1)+' '+unit,6*k+' '+unit],i=>(5*k+i+1)+' '+unit),steps:[`${legs[0]} is 3 × ${k}, ${legs[1]} is 4 × ${k}.`,`So the diagonal is 5 × ${k} = ${5*k} ${unit}.`],trap:'If the diagonal is long, the corner is open; if short, it is closed.'};};
+G.pyth=()=>{const a=R(24,120),b=R(24,120),c=Math.sqrt(a*a+b*b),t=r16(c);
+  return{q:`Legs <b>${a}"</b> and <b>${b}"</b>. Diagonal to the nearest 1/16? (c = √(a² + b²))`,...mc(inch(t),[inch((a+b)*16),inch(t+1),inch(t-2)],i=>inch(t+i*3)),steps:[`a² + b² = ${a*a} + ${b*b} = ${a*a+b*b}.`,`√${a*a+b*b} = ${c.toFixed(4)}".`,`× 16 for the fraction → ${inch(t)}.`],trap:'Square, add, then square root. Never just add the legs.'};};
+G.radius=()=>{const D=R(8,96)*8;const Rr=D/2;
+  return{q:`A pipe penetration is <b>${inch(D)}</b> in diameter. What radius do you set on the trammel?`,...mc(inch(Rr),[inch(D),inch(D*2),inch(Rr+8)],i=>inch(Rr+i*4)),steps:[`Radius = diameter ÷ 2.`,`${inch(D)} ÷ 2 = ${inch(Rr)}.`],trap:'Trammel/compass is set to the radius, not the diameter.'};};
+G.equalDiv=()=>{const marks=R(4,10),sp=R(4,24)*16+pick([0,8,4]),L=sp*(marks-1);
+  return{q:`Lay out <b>${marks} marks</b> evenly on a <b>${inch(L)}</b> line, with a mark on each end. Spacing?`,...mc(inch(sp),[inch(Math.round(L/marks)),inch(sp+16),inch(Math.round(L/(marks+1)))],i=>inch(sp+i*4)),steps:[`${marks} marks with both ends = ${marks-1} spaces.`,`${inch(L)} ÷ ${marks-1} = ${inch(sp)}.`],trap:'Divide by spaces, not by marks.'};};
+G.d45=()=>{const off=R(6,48),tr=r16(off*1.4142);
+  return{q:`A 45° jog with an offset of <b>${off}"</b>. Travel length (offset × 1.414), nearest 1/16?`,...mc(inch(tr),[inch(off*16),inch(r16(off*0.707)),inch(off*32)],i=>inch(tr+i*2)),steps:[`At 45°, travel = offset × 1.414.`,`${off} × 1.414 = ${(off*1.4142).toFixed(3)}" → ${inch(tr)}.`],trap:'Travel is always longer than the offset.'};};
+G.square=()=>{const d1=R(80,200)*16+pick([0,4,8]),diff=pick([0,0,2,4,6,8]),d2=d1+diff*(R(0,1)?1:-1);
+  const c=diff===0?'Square':`Out by ${frac16(diff)}"`;return{q:`Checking a rectangle: diagonal 1 = <b>${inch(d1)}</b>, diagonal 2 = <b>${inch(d2)}</b>. Result?`,...mc(c,['Square',`Out by ${frac16(diff+2)}"`,`Out by ${frac16(diff*2||4)}"`,`Out by ${frac16(Math.max(1,diff-1))}"`],i=>`Out by ${i}"`),steps:[`Equal diagonals = square.`,`Difference = ${frac16(Math.abs(d1-d2))}".`],trap:'Compare the two diagonals. Sides alone can\'t prove square.'};};
+G.level=()=>{const run=pick([24,48,72,96]),hi=pick([1,2,3,4,6]);const perFt=hi/(run/12);const t16=Math.round(perFt*16*100)/100;
+  return{q:`A ${run}" long bar is level at one end and <b>${frac16(hi)}"</b> high at the other. How much is it out per foot?`,...mc((Math.round(perFt*16*1000)/1000)/16*1? (perFt).toFixed(4)+'"':'0',[(hi/16).toFixed(4)+'"',(hi/run).toFixed(4)+'"',((hi/16)*(run/12)).toFixed(4)+'"'],i=>((perFt/16)*(i+2)).toFixed(4)+'"'),steps:[`Out = ${frac16(hi)}" = ${(hi/16).toFixed(4)}".`,`Feet of run = ${run} ÷ 12 = ${run/12}.`,`Per foot = ${(hi/16).toFixed(4)} ÷ ${run/12} = ${(perFt/16).toFixed(4)}".`].map(s=>s),trap:'Divide by feet, not inches, for "per foot".',fix:'level'};};
+
+// WORLD 7: BLUEPRINT & SPOT-AND-DOT (practice drawings)
+G.bpChain=()=>{const n=R(3,4),segs=[];for(let i=0;i<n;i++)segs.push(R(1,4)*192+R(0,11)*16+pick([0,8]));const tot=segs.reduce((a,b)=>a+b,0),u=R(0,n-1);
+  return{q:`Practice drawing (plan view). Find the missing dimension <b style="color:#b03a2e">?</b>.`,svg:chainSvg(segs.map(s=>({w:s,label:ftin(s).replace(/ /g,'')})),'OA '+ftin(tot),u),...mc(ftin(segs[u]),[ftin(segs[u]+192),ftin(segs[u]-16),ftin(tot-segs[u])],i=>ftin(segs[u]+i*16)),steps:[`Known pieces: ${segs.filter((_,i)=>i!==u).map(ftin).join(' + ')} = ${ftin(tot-segs[u])}.`,`Overall − known = ${ftin(segs[u])}.`],trap:'Never scale the print. Use only written dimensions.'};};
+G.bpRead=()=>{const o=rndMark(),{f,aft,t}=o.mark;const ref=pick(['FR','CL']);
+  const callout=`FR ${f} + ${aft}" AFT, ${sideTxt(t)}`;const q=ref==='FR'?`The callout says <b>${callout}</b>. What is the first thing you read?`:`For <b>${callout}</b>, what is the transverse reference?`;
+  const c=ref==='FR'?`The reference: Fr ${f}`:'Centerline (CL)';
+  return{q,...mc(c,ref==='FR'?[`The dimension: ${aft}"`,`The direction: AFT`,`The side: ${t>=0?'port':'stbd'}`]:[`Fr ${f}`,'Baseline','Side shell'],i=>'Tank top'),steps:[`Order: reference → direction → dimension.`,ref==='FR'?`Fr ${f} is the reference for the fore-and-aft position.`:`Port/stbd distances are measured from CL.`],trap:'Reference, direction, dimension, always in that order.'};};
+G.sim=()=>{const o=rndMark();return{sim:o,q:`<b>Layout simulator.</b> Tap the plate to mark: <b>${o.mark.aft}" AFT of Fr ${o.mark.f}, ${sideTxt(o.mark.t)}</b>. Grid = 6". Frame spacing ${o.S}".`,steps:[`Start at Fr ${o.mark.f} (reference).`,`Go AFT (toward the stern, right) ${o.mark.aft}" = ${o.mark.aft/6} squares.`,o.mark.t===0?'Stay on CL.':`Go ${o.mark.t>0?'PORT (down here)':'STBD (up here)'} ${Math.abs(o.mark.t)}" = ${Math.abs(o.mark.t)/6} squares from CL.`],trap:'Port is the bottom edge here because the bow faces left.'};};
+G.simTwo=()=>{const o=rndMark();const S=o.S;const fwdFrame=o.mark.f+1,fwdDist=S-o.mark.aft;return{sim:o,q:`<b>Layout simulator.</b> The callout uses the next frame: <b>${fwdDist}" FWD of Fr ${fwdFrame}, ${sideTxt(o.mark.t)}</b>. Tap that spot.`,steps:[`Reference Fr ${fwdFrame}.`,`FWD = toward the bow (left) ${fwdDist}" = ${fwdDist/6} squares.`,o.mark.t===0?'On CL.':`${o.mark.t>0?'Port (down)':'Stbd (up)'} ${Math.abs(o.mark.t)}" from CL.`],trap:'Same spot can be called from either frame. Read the reference named on the drawing.'};};
+
+G.whereTwo=()=>{const S=pick([24,30,36]),f=R(10,70);const a=R(1,S/6-1)*6;let b=R(1,S/6-1)*6;if(b===a)b=a===6?12:6;const bFwd=S-b;
+  const d=Math.abs(b-a);const fa=a<b?'A is farther FWD':'B is farther FWD';
+  return{q:`Practice print, frame spacing <b>${S}"</b>. Mark A: <b>${a}" AFT of Fr ${f}</b>. Mark B: <b>${bFwd}" FWD of Fr ${f+1}</b>. How far apart are A and B (fore-and-aft)?`,...mc(d+'"',[(a+bFwd)+'"',Math.abs(bFwd-a)+'"',(S-d)+'"'],i=>(d+6*i)+'"'),steps:[`Put both on one reference: Fr ${f}.`,`B = ${S} − ${bFwd} = ${b}" AFT of Fr ${f}.`,`Distance = |${b} − ${a}| = ${d}". (${fa}.)`],trap:'Different references. Convert to one frame before subtracting.'};};
+G.acrossCL=()=>{const p=R(1,7)*6,s2=R(1,7)*6;const same=R(0,2)===0;const tA=p,tB=same?(s2===p?p+6:s2):-s2;const d=Math.abs(tA-tB);
+  return{q:`Mark A is <b>${sideTxt(tA)}</b>. Mark B is <b>${sideTxt(tB)}</b>. How far apart are they athwartships?`,...mc(d+'"',[(Math.abs(tA)+Math.abs(tB))+'"',Math.abs(Math.abs(tA)-Math.abs(tB))+'"',(d+12)+'"'],i=>(d+6*i)+'"'),steps:[same?'Same side of CL: subtract.':'Opposite sides of CL: add.',`${same?`|${Math.abs(tA)} − ${Math.abs(tB)}|`:`${Math.abs(tA)} + ${Math.abs(tB)}`} = ${d}".`],trap:'Check which side each mark is on before you add or subtract.'};};
+G.whichFrame=()=>{const S=pick([24,30,36]),f=R(10,70),x=R(1,3)*S+R(1,S/6-1)*6;const n=Math.floor(x/S),r=x-n*S;
+  return{q:`Practice print, frame spacing <b>${S}"</b>. A mark is <b>${x}" AFT of Fr ${f}</b>. Restate it from the nearest frame FWD of the mark.`,...mc(`${r}" AFT of Fr ${f+n}`,[`${r}" AFT of Fr ${f+n+1}`,`${S-r}" AFT of Fr ${f+n}`,`${r}" FWD of Fr ${f+n}`],i=>`${r+6*i}" AFT of Fr ${f+n}`),steps:[`${x} ÷ ${S} = ${n} full spaces, remainder ${r}".`,`Fr ${f} + ${n} = Fr ${f+n}.`,`So ${r}" AFT of Fr ${f+n}.`],trap:'Count whole frame spaces first, then the leftover inches.'};};
+
+// ---------- worlds (book order) ----------
+const WORLDS=[
+ {id:'w1',name:'Shop Math',ch:'Ch 1',icon:'📏',levels:[
+  {name:'Decimals ↔ fractions',g:['decFrac','fracDec']},{name:'Reading the tape',g:['tape']},{name:'Adding inches',g:['addIn']},
+  {name:'Feet & inches',g:['ftIn']},{name:'Tenths of a foot',g:['tenths']},{name:'Dimension chains',g:['chain']},{name:'Tolerance',g:['tol']}]},
+ {id:'w2',name:'Where Is It?',ch:'Ch 2 lines & references',icon:'🧭',levels:[
+  {name:'Port, stbd, fwd, aft',g:['dirFace']},{name:'Locate the mark',g:['locate']},{name:'Views: looking fwd/aft',g:['viewSide']},
+  {name:'Frame-to-frame distance',g:['frameDist']},{name:'Above/below baseline',g:['height']},{name:'Where + math: two marks',g:['whereTwo']},{name:'Across centerline',g:['acrossCL']},{name:'Nearest frame',g:['whichFrame']},{name:'Simulator: first spot',g:['sim']}]},
+ {id:'w3',name:'Welds & Straps',ch:'Ch 2 weld symbols',icon:'🔥',levels:[
+  {name:'Weld count',g:['weldCount']},{name:'Pitch',g:['pitch']},{name:'Total weld',g:['weldTotal']},{name:'Backing strap ½T',g:['backing']},{name:'Fillet throat',g:['throat']}]},
+ {id:'w4',name:'Heat',ch:'Ch 5 & 7',icon:'🌡️',levels:[
+  {name:'°F ↔ °C',g:['fc']},{name:'Temp sticks',g:['tempil']},{name:'Heated band',g:['heatBand']},{name:'Heat input',g:['heatIn']},{name:'Changing amps/speed',g:['heatChange']}]},
+ {id:'w5',name:'Frames & Charts',ch:'Ch 10',icon:'📊',levels:[
+  {name:'Frame spaces',g:['frameSp']},{name:'Read the chart',g:['chartHB']},{name:'Full breadth',g:['chartFull']},{name:'Between frames',g:['interp']}]},
+ {id:'w6',name:'Layout Geometry',ch:'Ch 11',icon:'📐',levels:[
+  {name:'3-4-5 squaring',g:['tri345']},{name:'Diagonals',g:['pyth']},{name:'Radius',g:['radius']},{name:'Equal divisions',g:['equalDiv']},
+  {name:'45° travel',g:['d45']},{name:'Square check',g:['square']},{name:'Level & plumb',g:['level']}]},
+ {id:'w7',name:'Blueprint & Spot Layout',ch:'Ch 12',icon:'🗺️',levels:[
+  {name:'Read the callout',g:['bpRead']},{name:'Print dimension chains',g:['bpChain']},{name:'Simulator: mark the spot',g:['sim']},{name:'Simulator: other frame',g:['simTwo']}]},
+];
+WORLDS.forEach(w=>{w.levels.push({name:'BOSS: mixed review',boss:true,g:[...new Set(w.levels.flatMap(l=>l.g))]});});
+WORLDS.push({id:'w8',name:'Final Exam',ch:'Whole book',icon:'🏆',levels:[{name:'FINAL BOSS',boss:true,g:[...new Set(WORLDS.flatMap(w=>w.levels.flatMap(l=>l.g)))]}]});
+if(typeof module!=='undefined')module.exports={G,WORLDS,frac16,ftin};
+</script><script>(function(){
+const $=s=>document.querySelector(s),app=$('#app');
+const KEY='sft-career-v1';let st;try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){st={}}
+st.xp=st.xp||0;st.stars=st.stars||{};st.best=st.best||0;st.days=st.days||[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+const lk=(w,i)=>w.id+':'+i;
+function worldDone(w){return w.levels.every((l,i)=>(st.stars[lk(w,i)]||0)>0)}
+function worldOpen(wi){return wi===0||worldDone(WORLDS[wi-1])}
+function levelOpen(w,i,wi){return worldOpen(wi)&&(i===0||(st.stars[lk(w,i-1)]||0)>0)}
+const rank=()=>{const x=st.xp;return x<300?'Helper':x<1000?'Apprentice':x<2500?'Fitter 3rd':x<5000?'Fitter 2nd':'Fitter 1st'};
+function top(){const today=new Date().toDateString();const d=st.days.includes(today)?'🔥 '+st.days.length+' day'+(st.days.length>1?'s':''):'';
+ return `<div class="top"><b>${rank()}</b><span>⭐ ${Object.values(st.stars).reduce((a,b)=>a+b,0)}</span><span>XP ${st.xp}</span><span>${d}</span></div>`}
+function map(){let h=top()+'<h1>Shipfitter Trainer</h1><p class="sub">Worlds follow your book order. Pass a level (8 of 10) to unlock the next. Practice numbers are made up.</p>';
+ WORLDS.forEach((w,wi)=>{const open=worldOpen(wi);const got=w.levels.reduce((a,l,i)=>a+(st.stars[lk(w,i)]||0),0);
+  h+=`<button class="world ${open?'':'locked'}" data-w="${wi}" ${open?'':'disabled'}><span class="ic">${open?w.icon:'🔒'}</span><span><b>${w.name}</b><br><small>${w.ch} · ⭐ ${got}/${w.levels.length*3}</small></span></button>`});
+ h+=`<p class="foot"><button class="ghost" id="reset">Reset progress</button></p><p class="sub">Study aid only. Not work instructions. Always use your current drawings and technique sheets.</p>`;
+ app.innerHTML=h;app.querySelectorAll('.world').forEach(b=>b.onclick=()=>world(+b.dataset.w));
+ $('#reset').onclick=()=>{if(confirm('Erase all progress?')){st={xp:0,stars:{},best:0,days:[]};save();map()}}}
+function world(wi){const w=WORLDS[wi];let h=top()+`<button class="back">‹ Map</button><h1>${w.icon} ${w.name}</h1>`;
+ w.levels.forEach((l,i)=>{const o=levelOpen(w,i,wi),s=st.stars[lk(w,i)]||0;
+  h+=`<button class="lvl ${l.boss?'boss':''} ${o?'':'locked'}" data-i="${i}" ${o?'':'disabled'}><span>${o?(l.boss?'👹':i+1):'🔒'}</span><span>${l.name}</span><span class="st">${'★'.repeat(s)}${'☆'.repeat(3-s)}</span></button>`});
+ app.innerHTML=h;app.querySelector('.back').onclick=map;app.querySelectorAll('.lvl').forEach(b=>b.onclick=()=>play(wi,+b.dataset.i))}
+let run;
+function play(wi,li){const w=WORLDS[wi],l=w.levels[li];run={wi,li,w,l,n:l.boss?15:10,k:0,ok:0,streak:0};next()}
+function gen(){const g=pick(run.l.g);for(let t=0;t<20;t++){try{return G[g]()}catch(e){}}return G.decFrac()}
+function next(){if(run.k>=run.n)return done();const p=gen();run.p=p;run.k++;
+ let h=`<div class="bar"><button class="back">✕</button><div class="prog"><i style="width:${(run.k-1)/run.n*100}%"></i></div><span>${run.streak>=3?'🔥'+run.streak:''}</span></div><p class="cnt">${run.l.name} · ${run.k}/${run.n}</p><div class="q">${p.q}</div>`;
+ if(p.svg)h+=`<div class="fig">${p.svg}</div>`;
+ if(p.sim)h+=simSvg(p.sim)+`<p class="sub">Tap a grid point. Tap again to move it, then Check.</p><button class="go" id="chk" disabled>Check</button>`;
+ else h+='<div class="opts">'+p.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')+'</div>';
+ h+='<div id="fb"></div>';app.innerHTML=h;app.querySelector('.back').onclick=()=>{if(confirm('Quit this level?'))world(run.wi)};
+ if(p.sim)simWire(p.sim);else app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.i===p.ci,b))}
+function answer(ok,btn){const p=run.p;app.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(i===p.ci)b.classList.add('right')});if(btn&&!ok)btn.classList.add('wrong');
+ if(ok){run.ok++;run.streak++;st.xp+=10+(run.streak>=3?5:0);st.best=Math.max(st.best,run.streak)}else run.streak=0;save();
+ $('#fb').innerHTML=`<div class="fbk ${ok?'g':'r'}"><b>${ok?'Correct!':'Not quite.'}</b><ol>${p.steps.map(s=>'<li>'+s+'</li>').join('')}</ol>${p.trap?`<p class="trap">⚠ Trap: ${p.trap}</p>`:''}</div><button class="go" id="nx">Next ›</button>`;
+ $('#nx').onclick=next;$('#nx').scrollIntoView({behavior:'smooth',block:'end'})}
+function done(){const pct=run.ok/run.n,need=Math.ceil(run.n*0.8);const s=pct===1?3:pct>=0.9?2:run.ok>=need?1:0;const k=lk(run.w,run.li);const was=st.stars[k]||0;
+ if(s>was)st.stars[k]=s;if(s>0)st.xp+=run.l.boss?100:30;const today=new Date().toDateString();if(!st.days.includes(today))st.days.push(today);save();
+ const nextOpen=s>0;app.innerHTML=top()+`<div class="end"><div class="big">${s?'★'.repeat(s)+'☆'.repeat(3-s):'💪'}</div><h1>${s?(run.l.boss?'Boss beaten!':'Level passed!'):'Keep going'}</h1><p>${run.ok} of ${run.n} right. ${s?'':`Need ${need} to pass.`}</p>
+ <button class="go" id="again">${s?'Play again':'Try again'}</button><button class="ghost" id="tw">Back to ${run.w.name}</button></div>`;
+ $('#again').onclick=()=>play(run.wi,run.li);$('#tw').onclick=()=>world(run.wi)}
+// ---- simulator ----
+const SC=4;
+function simSvg(o){const W=(o.nF)*o.S,H=2*o.hw,pad=28;let g='';
+ for(let x=0;x<=W;x+=6)g+=`<line x1="${pad+x*SC}" y1="${pad}" x2="${pad+x*SC}" y2="${pad+H*SC}" class="gr"/>`;
+ for(let y=0;y<=H;y+=6)g+=`<line x1="${pad}" y1="${pad+y*SC}" x2="${pad+W*SC}" y2="${pad+y*SC}" class="gr"/>`;
+ for(let i=0;i<=o.nF;i++){const x=pad+i*o.S*SC;g+=`<line x1="${x}" y1="${pad-6}" x2="${x}" y2="${pad+H*SC+6}" class="fr"/><text x="${x}" y="${pad-10}" class="lb">Fr ${o.f0+i}</text>`}
+ g+=`<line x1="${pad}" y1="${pad+o.hw*SC}" x2="${pad+W*SC}" y2="${pad+o.hw*SC}" class="cl"/><text x="${pad+W*SC+4}" y="${pad+o.hw*SC+4}" class="lb" text-anchor="start">CL</text>`;
+ g+=`<text x="${pad}" y="${pad+H*SC+22}" class="lb" text-anchor="start">◀ FWD (bow)</text><text x="${pad+W*SC}" y="${pad+H*SC+22}" class="lb" text-anchor="end">AFT ▶</text>`;
+ g+=`<text x="${pad+W*SC/2}" y="${pad-16}" class="lb">STBD</text><text x="${pad+W*SC/2}" y="${pad+H*SC+22}" class="lb">PORT</text>`;
+ return `<div class="simw"><svg id="sim" viewBox="0 0 ${W*SC+2*pad+20} ${H*SC+2*pad+4}">${g}<circle id="pt" r="7" class="pt" style="display:none"/><circle id="ans" r="9" class="ans" style="display:none"/></svg></div>`}
+function simWire(o){const svg=$('#sim'),pad=28;let sel=null;
+ svg.addEventListener('click',e=>{if($('#chk').disabled===null)return;const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;
+  const x=(e.clientX-r.left)*vb.width/r.width,y=(e.clientY-r.top)*vb.height/r.height;
+  let ix=Math.round((x-pad)/SC/6)*6,iy=Math.round((y-pad)/SC/6)*6;ix=Math.max(0,Math.min(o.nF*o.S,ix));iy=Math.max(0,Math.min(2*o.hw,iy));
+  if(run.p.locked)return;sel={x:ix,y:iy};const c=$('#pt');c.setAttribute('cx',pad+ix*SC);c.setAttribute('cy',pad+iy*SC);c.style.display='';$('#chk').disabled=false});
+ $('#chk').onclick=()=>{if(!sel)return;run.p.locked=true;$('#chk').style.display='none';const m=o.mark;const tx=(m.f-o.f0)*o.S+m.aft,ty=o.hw+m.t;
+  const a=$('#ans');a.setAttribute('cx',pad+tx*SC);a.setAttribute('cy',pad+ty*SC);a.style.display='';const ok=sel.x===tx&&sel.y===ty;
+  if(!ok){const dx=(sel.x-tx),dy=(sel.y-ty);run.p.steps=run.p.steps.concat([`Your mark was ${Math.abs(dx)}" ${dx>0?'too far AFT':dx<0?'too far FWD':'right fore-and-aft'} and ${Math.abs(dy)}" ${dy>0?'too far PORT':dy<0?'too far STBD':'right athwartships'}.`])}
+  answer(ok,null)}}
+map();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script></body></html>
