@@ -230,7 +230,7 @@ function world(wi){const w=WORLDS[wi];let h=top()+`<button class="back">‹ Map<
  app.innerHTML=h;app.querySelector('.back').onclick=map;app.querySelectorAll('.lvl').forEach(b=>b.onclick=()=>play(wi,+b.dataset.i))}
 let run;
 function play(wi,li){const w=WORLDS[wi],l=w.levels[li];run={wi,li,w,l,n:l.boss?15:10,k:0,ok:0,streak:0};next()}
-function gen(){const g=pick(run.l.g);for(let t=0;t<20;t++){try{return G[g]()}catch(e){}}return G.decFrac()}
+function gen(){run.seen=run.seen||new Set();let last;for(let t=0;t<40;t++){try{const p=G[pick(run.l.g)]();last=p;const key=p.q+(p.sim?JSON.stringify(p.sim.mark):'');if(!run.seen.has(key)){run.seen.add(key);return p}}catch(e){}}return last||G.decFrac()}
 function next(){if(run.k>=run.n)return done();const p=gen();run.p=p;run.k++;
  let h=`<div class="bar"><button class="back">✕</button><div class="prog"><i style="width:${(run.k-1)/run.n*100}%"></i></div><span>${run.streak>=3?'🔥'+run.streak:''}</span></div><p class="cnt">${run.l.name} · ${run.k}/${run.n}</p><div class="q">${p.q}</div>`;
  if(p.svg)h+=`<div class="fig">${p.svg}</div>`;
