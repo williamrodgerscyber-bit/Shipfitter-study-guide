@@ -19,6 +19,25 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .gr{stroke:#cfc6b0;stroke-width:1}.fr{stroke:#1d4f91;stroke-width:3}.cl{stroke:#c0392b;stroke-width:2.5;stroke-dasharray:10 5}
 .lb{fill:#222;font-size:13px;text-anchor:middle;font-weight:600}.pt{fill:#1d4f91}.ans{fill:none;stroke:#2bb673;stroke-width:4}
 .end{text-align:center;padding-top:20px}.big{font-size:54px;color:#ffcf4a}.foot{text-align:center}
+/* ---- teaching flow (Learn / With help / On your own) ---- */
+html,body{overflow-x:hidden}#app{overflow-wrap:anywhere;word-break:normal}
+.q b,.opt{overflow-wrap:anywhere}.opt{min-height:52px}.back,.ghost{min-height:48px}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#24395a;font-size:13px;font-weight:600}
+.pill.help{background:#2c5a8a;color:#fff}.pill.own{background:#4ad295;color:#06240f}
+.bar .pill{flex:1;text-align:center;font-size:15px}.sm{margin-top:0;padding:10px 14px;font-size:15px}
+.tools{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.tools .ghost{flex:1}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.tab{min-height:44px;padding:8px 14px}.tab.on{background:#ffcf4a;color:#1a1300}
+.learn{background:#17283f;border-radius:12px;padding:14px;margin:10px 0}.learn h2{font-size:20px;margin:0 0 6px;color:#ffcf4a}
+.learn h3{font-size:16px;margin:14px 0 4px}.what{font-size:17px;margin:4px 0}
+ol.recipe,ol.steps{margin:6px 0;padding-left:24px}ol.recipe li,ol.steps li{margin:6px 0;line-height:1.5}
+ol.ex{list-style:none;padding-left:0}ol.ex li{background:#1c3150;border-left:4px solid #4ad295;padding:8px 10px;border-radius:8px}
+.hid{display:none}
+.helpbox,.recipe-box .mh{background:#1d2e45;border-radius:10px;padding:10px 12px;font-size:15px;margin:8px 0}
+.recipe-box{background:#16304d;border:1px solid #2c4a73;border-radius:12px;padding:12px;margin:10px 0;font-size:15px}
+.walk{background:#17283f;border-radius:12px;padding:12px;margin:10px 0}.walk ol:empty{display:none}
+.slip{background:#3a2a10;color:#ffe08a;border-radius:8px;padding:8px 10px;margin:8px 0}
+.end .ghost{display:block;width:100%}
+@media (max-width:420px){#app{padding:10px 10px 60px}.q{font-size:17px}.learn,.recipe-box,.walk{padding:12px 10px}}
 </style></head><body><div id="app"></div>
 <script>// ===== Shipfitter Trainer: Career Mode engine (made-up practice numbers only) =====
 const R = (a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -57,134 +76,299 @@ function tapeSvg(start,pos16){// shows start..start+2 inches, pointer at pos16 (
   for(let i=0;i<=32;i++){const x=10+i*10,h=i%16===0?34:i%8===0?26:i%4===0?20:i%2===0?14:9;s+=`<line x1="${x}" y1="20" x2="${x}" y2="${20+h}" stroke="#222" stroke-width="${i%16===0?1.6:0.8}"/>`;if(i%16===0)s+=`<text x="${x+3}" y="66" font-size="13" font-weight="bold">${start+i/16}</text>`;}
   const px=10+pos16*10;s+=`<polygon points="${px-6},6 ${px+6},6 ${px},18" fill="#b03a2e"/><line x1="${px}" y1="18" x2="${px}" y2="70" stroke="#b03a2e" stroke-width="1"/></svg>`;return s;}
 
-// ---------- generators ----------
 const G={};
-// WORLD 1: SHOP MATH
-G.decFrac=()=>{const n=pick([1,3,5,7,9,11,13,15,2,6,10,14,4,12,8]),w=R(0,6),t=w*16+n,dec=(t/16).toFixed(4);
-  const c=inch(t);const m=mc(c,[inch(t+1),inch(t-1),inch(w*16+Math.min(15,n+2)),inch(t+16)],i=>inch(t+i+1));
-  return{q:`Change <b>${dec}"</b> to a fraction (nearest 1/16).`,...m,steps:[`Whole inches stay: ${w}.`,`Decimal part × 16: ${(n/16).toFixed(4)} × 16 = ${n}.`,`So ${n}/16, reduced → ${inch(t)}.`],trap:'Multiply only the decimal part by 16, then reduce the fraction.'};};
-G.fracDec=()=>{const n=R(1,15),w=R(0,8),t=w*16+n,c=(t/16).toFixed(4)+'"';
-  const m=mc(c,[((t+1)/16).toFixed(4)+'"',((t-1)/16).toFixed(4)+'"',(w+n/10).toFixed(4)+'"',((w*16+n)/8).toFixed(4)+'"'],i=>((t+i*2)/16).toFixed(4)+'"');
-  return{q:`Change <b>${inch(t)}</b> to a decimal.`,...m,steps:[`Top ÷ bottom: ${frac16(n)} = ${(n/16).toFixed(4)}.`,`Add the whole inches: ${w} + ${(n/16).toFixed(4)} = ${c}.`],trap:'Divide the top number by the bottom number, never the other way.'};};
-G.addIn=()=>{const a=R(17,140),b=R(17,140),c3=R(0,1)?R(17,90):0,t=a+b+c3,parts=[a,b,c3].filter(Boolean);
-  const m=mc(inch(t),[inch(t+1),inch(t-1),inch(t+2),inch(t+16)],i=>inch(t+i+2));
-  return{q:`Add: ${parts.map(inch).join(' + ')}`,...m,steps:[`Change every fraction to 16ths: ${parts.map(p=>Math.floor(p/16)+' '+(p%16)+'/16').join(' + ')}.`,`Add whole inches and 16ths separately, carry every 16/16 as 1 inch.`,`Total = ${inch(t)}.`],trap:'Get a common bottom number (16ths) before adding fractions.'};};
+// ---------- teaching helpers ----------
+// mw: like mc, but also remembers which step a wrong option usually comes from (p.why[option] = text)
+function mw(correct,pairs,fb){const m=mc(correct,pairs.map(p=>p[0]),fb);const why={};pairs.forEach(p=>{if(p[0]!=null&&String(p[0])!==String(correct)&&p[1]&&!(String(p[0]) in why))why[String(p[0])]=p[1];});m.why=why;return m;}
+const nf=x=>String(+(+x).toFixed(4));
+// reduce n/d by halving top and bottom while both are even. Returns {n,d,txt}
+function halve(n,d){if(n===0)return{n:0,d,txt:'0/'+d+' means no fraction'};const ch=[n+'/'+d];while(n%2===0&&d%2===0){n/=2;d/=2;ch.push(n+'/'+d);}
+  return{n,d,txt:ch.length>1?ch.join(' → ')+' (halve top and bottom while both are even)':n+'/'+d+' (top is odd, it cannot be reduced)'};}
+function ftParts(t){return{f:Math.floor(t/192),i:Math.floor((t%192)/16),s:t%16};}
+// add or subtract two feet-inch values (in 16ths), every carry/borrow shown
+function ftinSteps(a,b,sub){const A=ftParts(a),B=ftParts(b),st=[],t=sub?a-b:a+b;
+  st.push(`Write both in columns (feet | inches | 16ths): ${A.f} | ${A.i} | ${A.s}/16 ${sub?'minus':'plus'} ${B.f} | ${B.i} | ${B.s}/16.`);
+  let s,i,f;
+  if(!sub){s=A.s+B.s;let c1=0;
+    if(s>=16){c1=1;st.push(`16ths: ${A.s} + ${B.s} = ${s}/16. That is 16 or more, so take 16 away: ${s} − 16 = ${s-16}/16, and carry 1 inch.`);s-=16;}
+    else st.push(`16ths: ${A.s} + ${B.s} = ${s}/16. Less than 16, nothing to carry.`);
+    i=A.i+B.i+c1;let c2=0;const it=`${A.i} + ${B.i}${c1?' + 1 (carried)':''}`;
+    if(i>=12){c2=1;st.push(`Inches: ${it} = ${i}. That is 12 or more, so take 12 away: ${i} − 12 = ${i-12} in, and carry 1 foot.`);i-=12;}
+    else st.push(`Inches: ${it} = ${i}. Less than 12, nothing to carry.`);
+    f=A.f+B.f+c2;st.push(`Feet: ${A.f} + ${B.f}${c2?' + 1 (carried)':''} = ${f}.`);}
+  else{let as=A.s,ai=A.i,af=A.f;
+    if(as<B.s){if(ai===0){st.push(`16ths: ${as} is smaller than ${B.s} and there are 0 inches to borrow from. Borrow 1 foot first: ${af} ft becomes ${af-1} ft and 0 in becomes 12 in.`);af-=1;ai=12;}
+      st.push(`16ths: ${as} is smaller than ${B.s}, so borrow 1 inch: ${ai} in becomes ${ai-1} in, and ${as}/16 becomes ${as} + 16 = ${as+16}/16.`);ai-=1;as+=16;}
+    s=as-B.s;st.push(`16ths: ${as} − ${B.s} = ${s}/16.`);
+    if(ai<B.i){st.push(`Inches: ${ai} is smaller than ${B.i}, so borrow 1 foot: ${af} ft becomes ${af-1} ft, and ${ai} in becomes ${ai} + 12 = ${ai+12} in.`);af-=1;ai+=12;}
+    i=ai-B.i;st.push(`Inches: ${ai} − ${B.i} = ${i}.`);f=af-B.f;st.push(`Feet: ${af} − ${B.f} = ${f}.`);}
+  const h=halve(s,16);st.push(`Reduce the 16ths: ${h.txt}. Answer: ${ftin(t)}.`);return st;}
+// add a list of inch values (in 16ths), every carry shown
+function inchAddSteps(parts){const st=[],t=parts.reduce((a,b)=>a+b,0);
+  st.push(`Write each one as whole inches + 16ths: ${parts.map(p=>Math.floor(p/16)+' and '+(p%16)+'/16').join(';  ')}.`);
+  const ss=parts.map(p=>p%16),S=ss.reduce((a,b)=>a+b,0),k=Math.floor(S/16);
+  st.push(`Add the 16ths: ${ss.join(' + ')} = ${S}/16.`);
+  if(k)st.push(`${S}/16 is 16 or more. Every 16/16 is 1 whole inch: ${S} ÷ 16 = ${k} inch${k>1?'es':''} to carry, ${S-16*k}/16 left over.`);
+  else st.push(`${S}/16 is less than 16/16, so nothing to carry.`);
+  const ws=parts.map(p=>Math.floor(p/16)),W=ws.reduce((a,b)=>a+b,0)+k;
+  st.push(`Add the whole inches${k?' plus the carry':''}: ${ws.join(' + ')}${k?' + '+k:''} = ${W}.`);
+  const h=halve(S-16*k,16);st.push(`Reduce the 16ths: ${h.txt}. Answer: ${inch(t)}.`);return st;}
+function inchSubSteps(a,b){const st=[];let aw=Math.floor(a/16),as=a%16;const bw=Math.floor(b/16),bs=b%16;
+  st.push(`Write both as whole inches + 16ths: ${aw} and ${as}/16, minus ${bw} and ${bs}/16.`);
+  if(as<bs){st.push(`${as}/16 is smaller than ${bs}/16, so borrow 1 inch: ${aw} becomes ${aw-1}, and ${as}/16 becomes ${as} + 16 = ${as+16}/16.`);aw-=1;as+=16;}
+  st.push(`Subtract the 16ths: ${as} − ${bs} = ${as-bs}/16.`);st.push(`Subtract the whole inches: ${aw} − ${bw} = ${aw-bw}.`);
+  const h=halve(as-bs,16);st.push(`Reduce the 16ths: ${h.txt}. Answer: ${inch(a-b)}.`);return st;}
+// decimal inches -> nearest 16th, shown
+function dec16Steps(x,label){const w=Math.floor(x),d=x-w,raw=d*16,r=Math.round(raw),t=r16(x),st=[];
+  st.push(`Keep the whole inches: ${w}.`);
+  st.push(`Take ONLY the decimal part: ${d.toFixed(4)}. Multiply by 16: ${d.toFixed(4)} × 16 = ${raw.toFixed(2)}.`);
+  st.push(`Round to the nearest whole number: ${raw.toFixed(2)} → ${r}. That is ${r}/16.${r===16?' 16/16 is a whole inch, so add 1 inch.':''}`);
+  const h=halve(r%16,16);st.push(`Reduce: ${h.txt}. ${label||'Answer'}: ${inch(t)}.`);return st;}
+
+// ===== WORLD 0: MATH TOOLBOX (tiny numbers, the bare basics) =====
+G.mtOrder=()=>{const v=R(0,4);let q,c,st,d;
+  if(v===0){const a=R(2,9),b=R(2,6),cc=R(2,6),p=b*cc;c=a+p;q=`${a} + ${b} × ${cc}`;
+    st=[`Look for ( ) first. There are none.`,`Next do × and ÷, left to right: ${b} × ${cc} = ${p}.`,`Last do + and −, left to right: ${a} + ${p} = ${c}.`,`Answer: ${c}.`];
+    d=[[(a+b)*cc,'Step 2: you added first. × comes before +.'],[a+b+cc,'Step 2: the × sign was treated like +.'],[a*b+cc,'Step 2: you multiplied the wrong pair. × goes with the numbers on each side of it.']];}
+  else if(v===1){const a=R(2,8),b=R(2,8),cc=R(2,5),s=a+b;c=s*cc;q=`(${a} + ${b}) × ${cc}`;
+    st=[`Look for ( ) first. Inside: ${a} + ${b} = ${s}.`,`Next do × and ÷: ${s} × ${cc} = ${c}.`,`Nothing left to add or subtract.`,`Answer: ${c}.`];
+    d=[[a+b*cc,'Step 1: you skipped the ( ). Inside the ( ) always goes first.'],[a+b+cc,'Step 2: you added instead of multiplying.'],[a*cc+b,'Step 1: only the ( ) part gets done first, then × the whole thing.']];}
+  else if(v===2){const b=R(2,5),cc=R(2,5),p=b*cc,a=p+R(3,20);c=a-p;q=`${a} − ${b} × ${cc}`;
+    st=[`Look for ( ) first. There are none.`,`Next do × and ÷: ${b} × ${cc} = ${p}.`,`Last do + and −: ${a} − ${p} = ${c}.`,`Answer: ${c}.`];
+    d=[[(a-b)*cc,'Step 2: you subtracted first. × comes before −.'],[a-b-cc,'Step 2: the × sign was treated like −.'],[c+1,'Step 3: check your subtraction.']];}
+  else if(v===3){const b=R(2,6),k=R(2,8),a=b*k,cc=R(2,9);c=cc+k;q=`${cc} + ${a} ÷ ${b}`;
+    st=[`Look for ( ) first. There are none.`,`Next do × and ÷: ${a} ÷ ${b} = ${k}.`,`Last do + and −: ${cc} + ${k} = ${c}.`,`Answer: ${c}.`];
+    d=[[cc+a,'Step 2: you forgot to divide.'],[(cc+a)%b===0?(cc+a)/b:k,'Step 2: you added first. ÷ comes before +.'],[cc*k,'Step 3: you multiplied instead of adding.']];}
+  else{const a=R(3,6),b=R(3,6),cc=R(2,4),dd=R(1,a*b/cc|0),p1=a*b,p2=cc*dd;c=p1-p2;q=`${a} × ${b} − ${cc} × ${dd}`;
+    st=[`Look for ( ) first. There are none.`,`Next do × and ÷, left to right: ${a} × ${b} = ${p1}, then ${cc} × ${dd} = ${p2}.`,`Last do + and −: ${p1} − ${p2} = ${c}.`,`Answer: ${c}.`];
+    d=[[(p1-cc)*dd,'Step 2: you subtracted before doing the second ×.'],[p1-cc-dd,'Step 2: the second × was treated like −.'],[c+cc,'Step 2: check the second ×.']];}
+  const m=mw(String(c),d.map(x=>[String(x[0]),x[1]]),i=>String(c+i+1));
+  return{q:`Work it out in the right order: <b>${q}</b>`,...m,steps:st,trap:'Do ( ) first, then × and ÷, then + and −. Never just go left to right through everything.'};};
+G.mtAdd=()=>{let a,b;do{a=R(12,489);b=R(12,489);}while(((a%10)+(b%10))<10);const c=a+b;
+  const da=String(a).split('').reverse().map(Number),db=String(b).split('').reverse().map(Number),n=Math.max(da.length,db.length),names=['ones','tens','hundreds','thousands'];
+  const st=[`Stack them, lined up on the right: ${a} on top, ${b} under it.`];let carry=0,noC=0,mul=1;
+  for(let i=0;i<n;i++){const x=da[i]||0,y=db[i]||0,s=x+y+carry;noC+=((x+y)%10)*mul;mul*=10;
+    st.push(`${names[i]}: ${x} + ${y}${carry?' + 1 (carried)':''} = ${s}.${s>=10?` That is 10 or more: write ${s-10}, carry 1 to the ${names[i+1]}.`:` Write ${s}.`}`);carry=s>=10?1:0;}
+  if(carry)st.push(`Carry left over: write 1 in front.`);st.push(`Answer: ${c}.`);
+  const m=mw(String(c),[[String(noC),'You forgot to carry the 1.'],[String(c+10),'You carried 1 when you did not need to.'],[String(c-10),'You dropped a carry.'],[String(c+1),'Check the ones column.']],i=>String(c+i*2+2));
+  return{q:`Add: <b>${a} + ${b}</b>`,...m,steps:st,trap:'When a column adds to 10 or more, write only the last digit and carry 1 to the next column.'};};
+G.mtSub=()=>{let a,b;const dig=()=>R(1,9);do{a=dig()*100+dig()*10+dig();b=R(11,a-10);}while((a%10)>=(b%10));const c=a-b;
+  const ad=String(a).split('').reverse().map(Number),bd=String(b).split('').reverse().map(Number),names=['ones','tens','hundreds'];
+  const st=[`Stack them, lined up on the right: ${a} on top, ${b} under it.`];let flip=0,mul=1;const dd=ad.slice();
+  for(let i=0;i<ad.length;i++){const y=bd[i]||0;flip+=Math.abs(ad[i]-y)*mul;mul*=10;
+    if(dd[i]<y){st.push(`${names[i]}: ${dd[i]} is smaller than ${y}. Borrow 1 from the ${names[i+1]}: ${dd[i+1]} becomes ${dd[i+1]-1}, and ${dd[i]} becomes ${dd[i]+10}. Then ${dd[i]+10} − ${y} = ${dd[i]+10-y}.`);dd[i+1]-=1;}
+    else st.push(`${names[i]}: ${dd[i]} − ${y} = ${dd[i]-y}.`);}
+  st.push(`Answer: ${c}.`);
+  const m=mw(String(c),[[String(flip),'You took the small digit from the big one instead of borrowing.'],[String(c+10),'You borrowed but did not take 1 away from the next column.'],[String(c-10),'You took away an extra 1 when borrowing.'],[String(c+1),'Check the ones column.']],i=>String(c+i*2+2));
+  return{q:`Subtract: <b>${a} − ${b}</b>`,...m,steps:st,trap:'Top digit too small? Borrow 1 from the next column (it goes down by 1, yours goes up by 10). Never flip the digits.'};};
+G.mtMult=()=>{const a=R(2,9),b=R(2,9),c=a*b;const ups=[];for(let i=1;i<=b;i++)ups.push(a*i);
+  const st=[`${a} × ${b} means: add ${a}, ${b} times.`,`Count up by ${a}: ${ups.join(', ')}.`,`That is ${b} counts, and you landed on ${c}.`,`Answer: ${c}.`];
+  const m=mw(String(c),[[String(a+b),'You added the two numbers instead of multiplying.'],[String(c+a),'Step 2: you counted one group too many.'],[String(c-a),'Step 2: you counted one group too few.']],i=>String(c+i+1));
+  return{q:`Multiply: <b>${a} × ${b}</b>`,...m,steps:st,trap:'× is repeated adding. Count the groups so you stop at the right one.'};};
+G.mtDiv=()=>{const d=R(2,9),qq=R(2,9),r=R(0,d-1),n=d*qq+r,c=`${qq} R ${r}`;const ups=[];for(let i=1;i<=qq;i++)ups.push(d*i);
+  const st=[`${n} ÷ ${d} asks: how many groups of ${d} fit in ${n}?`,`Count up by ${d}: ${ups.join(', ')}. The next one, ${d*(qq+1)}, is more than ${n}, so stop.`,`You counted ${qq} groups. ${qq} × ${d} = ${qq*d}.`,`Left over: ${n} − ${qq*d} = ${r}. That is the remainder (R).`,`Answer: ${c}.`];
+  const m=mw(c,[[`${qq-1} R ${r+d}`,'Step 2: the leftover is ${d} or more, so one more group fits.'.replace('${d}',d)],[`${qq+1} R ${r}`,'Step 2: you counted one group too many.'],[`${qq} R ${(r+1)%d}`,'Step 4: check the leftover subtraction.']],i=>`${qq+i+1} R ${(r+i)%d}`);
+  return{q:`Divide: <b>${n} ÷ ${d}</b> (answer with a remainder, like 3 R 1)`,...m,steps:st,trap:'The remainder must always be smaller than the number you divide by.'};};
+const DEC16=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];
+G.mtDec16=()=>{const n=pick(DEC16),x=n/16,a=x*10,b=x*6;
+  const st=[`× 16 is the same as × 10 plus × 6.`,`× 10 moves the point one place right: ${nf(x)} × 10 = ${nf(a)}.`,`× 6: ${nf(x)} × 6 = ${nf(b)}.`,`Add them: ${nf(a)} + ${nf(b)} = ${n}. On a phone just type ${nf(x)} × 16 =.`,`Answer: ${n} (that means ${n}/16).`];
+  const m=mw(String(n),[[nf(a),'Step 3: you only did × 10, not × 16.'],[String(n+1),'Step 4: check the adding.'],[nf(x*12),'You multiplied by 12. Inches to 16ths is × 16.']],i=>String(n+i+1));
+  return{q:`Multiply: <b>${nf(x)} × 16</b> = ?`,...m,steps:st,trap:'Decimal of an inch × 16 gives 16ths. × 12 is only for feet to inches.'};};
+G.mtDec12=()=>{const x=pick([0.25,0.5,0.75,0.1,0.2,0.3,0.4,0.6,0.8,0.9,1.5,2.5]),a=x*10,b=x*2,c=nf(x*12);
+  const st=[`Feet × 12 = inches. × 12 is the same as × 10 plus × 2.`,`× 10 moves the point one place right: ${nf(x)} × 10 = ${nf(a)}.`,`× 2 (double it): ${nf(x)} × 2 = ${nf(b)}.`,`Add them: ${nf(a)} + ${nf(b)} = ${c}.`,`Answer: ${c} inches.`];
+  const m=mw(c,[[nf(a),'Step 3: you only did × 10, not × 12.'],[nf(x*16),'You multiplied by 16. Feet to inches is × 12.'],[nf(x*12+1),'Step 4: check the adding.']],i=>nf(x*12+i+1));
+  return{q:`<b>${nf(x)} ft</b> × 12 = how many inches?`,...m,steps:st,trap:'There are 12 inches in a foot, not 10. 0.5 ft is 6 inches, not 5.'};};
+G.mtFrac=()=>{const d=pick([2,4,8,16]),n=R(1,d-1),v=R(0,1);
+  if(v===0){const c=`${n}/${d}`;const st=[`The bottom number says how many equal parts the inch is cut into: ${d}.`,`The top number says how many of those parts you have: ${n}.`,`Top over bottom: ${n}/${d}.`,`Answer: ${c}.`];
+    const m=mw(c,[[`${d}/${n}`,'You flipped it. The parts you HAVE go on top.'],[`${n}/${d*2}`,'Step 1: the bottom is how many parts the inch is cut into.'],[`${Math.min(n+1,d+1)}/${d}`,'Step 2: count the parts you have again.']],i=>`${i}/${d*2+i}`);
+    return{q:`An inch is cut into <b>${d}</b> equal parts. You have <b>${n}</b> of them. What fraction is that?`,...m,steps:st,trap:'Top = parts you have. Bottom = parts in the whole inch.'};}
+  const c=`${d} equal parts`;const st=[`In ${n}/${d}, the bottom number is ${d}.`,`The bottom tells how many equal parts one whole inch is cut into.`,`Answer: ${c}.`];
+  const m=mw(c,[[`${n} equal parts`,'That is the top number. The top is how many parts you have.'],[`${n+d} equal parts`,'Do not add top and bottom.'],[`${d*2} equal parts`,'The bottom number tells you directly.']],i=>`${d+i*3} equal parts`);
+  return{q:`In the fraction <b>${n}/${d}</b>, how many equal parts is the inch cut into?`,...m,steps:st,trap:'Bottom = how many parts in the whole. Top = how many you have.'};};
+G.mtTo16=()=>{const b=pick([2,4,8]),a=pick([1,3,5,7].filter(x=>x<b)),k=16/b,c=`${a*k}/16`;
+  const st=[`How many times does ${b} go into 16? 16 ÷ ${b} = ${k}.`,`Multiply the top by ${k}: ${a} × ${k} = ${a*k}.`,`Multiply the bottom by ${k}: ${b} × ${k} = 16.`,`Answer: ${c}.`];
+  const m=mw(c,[[`${a}/16`,'Step 2: you must multiply the top too, not just the bottom.'],[`${k}/16`,'Step 2: multiply the TOP by '+k+'.'],[`${a+k}/16`,'Step 2: multiply, do not add.']],i=>`${a*k+i*2}/16`);
+  return{q:`Change <b>${a}/${b}</b> to 16ths.`,...m,steps:st,trap:'Whatever you do to the bottom, do the same to the top.'};};
+G.mtReduce=()=>{const n=pick([2,4,6,8,10,12,14]),h=halve(n,16),c=`${h.n}/${h.d}`;const st=[];let x=n,y=16;
+  while(x%2===0&&y%2===0){st.push(`${x} and ${y} are both even. Halve both: ${x} ÷ 2 = ${x/2}, ${y} ÷ 2 = ${y/2}. Now ${x/2}/${y/2}.`);x/=2;y/=2;}
+  st.push(`${x} is odd, so stop. Answer: ${c}.`);
+  const m=mw(c,[[`${n/2}/16`,'You halved the top but not the bottom.'],[`${n/2}/8`,'Step 2: keep halving while BOTH are even.'],[`${n}/8`,'You halved the bottom but not the top.']].filter(p=>p[0]!==c),i=>['1/2','1/4','3/4','1/8','3/8','5/8','7/8','1/16','3/16'].filter(f=>f!==c)[i]);
+  return{q:`Reduce <b>${n}/16</b> as far as it goes.`,...m,steps:st,trap:'Halve the top AND the bottom together. Stop when the top is odd.'};};
+G.mtAddFrac=()=>{const a=R(1,13),b=R(1,13),s=a+b,c=frac16(s);const st=[`The bottoms are the same (16), so add ONLY the tops: ${a} + ${b} = ${s}.`,`The bottom stays 16: ${s}/16.`];
+  if(s>=16)st.push(`${s}/16 is 16 or more. 16/16 = 1 whole: ${s} − 16 = ${s-16}, so 1 and ${s-16}/16.`);
+  const h=halve(s%16,16);st.push(`Reduce: ${h.txt}. Answer: ${c}.`);
+  const m=mw(c,[[`${s}/32`,'Step 2: the bottom stays 16. Never add the bottoms.'],[frac16(s+1),'Step 1: check the adding.'],[frac16(s-1),'Step 1: check the adding.']],i=>frac16(s+i*2+2));
+  return{q:`Add: <b>${a}/16 + ${b}/16</b>`,...m,steps:st,trap:'Same bottom? Add the tops, keep the bottom. Then reduce.'};};
+
+// ===== WORLD 1: SHOP MATH =====
+G.decFrac=()=>{const n=pick([1,3,5,7,9,11,13,15,2,6,10,14,4,12,8]),w=R(0,6),t=w*16+n,dec=(t/16).toFixed(4),c=inch(t),d=(n/16).toFixed(4),h=halve(n,16);
+  const st=[`Keep the whole inches (the number before the point): ${w}.`,`Take ONLY the decimal part: ${d}.`,`Multiply it by 16: ${d} × 16 = ${n}. That is ${n}/16.`,`Reduce: ${h.txt}.`,`Put it together: ${w} and ${h.n}/${h.d}. Answer: ${c}.`];
+  const m=mw(c,[[inch(t+1),'Step 3: the × 16 came out one too high.'],[inch(t-1),'Step 3: the × 16 came out one too low.'],[inch(w*16+Math.min(15,n+2)),'Step 3: redo the × 16.'],[inch(t+16),'Step 1: keep the whole inches the same.']],i=>inch(t+i+1));
+  return{q:`Change <b>${dec}"</b> to a fraction (nearest 1/16).`,...m,steps:st,trap:'Multiply only the decimal part by 16, then reduce the fraction.'};};
+G.fracDec=()=>{const n=R(1,15),w=R(0,8),t=w*16+n,dv=(n/16).toFixed(4),c=(t/16).toFixed(4)+'"',h=halve(n,16);
+  const st=[`Keep the whole inches: ${w}.`,`The fraction is ${h.n}/${h.d}. Divide top by bottom: ${h.n} ÷ ${h.d} = ${dv}.`,`Add the whole inches: ${w} + ${dv} = ${(t/16).toFixed(4)}. Answer: ${c}.`];
+  const m=mw(c,[[((t+1)/16).toFixed(4)+'"','Step 2: you used one 16th too many.'],[((t-1)/16).toFixed(4)+'"','Step 2: you used one 16th too few.'],[(w+n/10).toFixed(4)+'"','Step 2: a fraction is not just "point top number". Divide top ÷ bottom.'],[((w*16+n)/8).toFixed(4)+'"','Step 2: divide by the real bottom number.']],i=>((t+i*2)/16).toFixed(4)+'"');
+  return{q:`Change <b>${inch(t)}</b> to a decimal.`,...m,steps:st,trap:'Divide the top number by the bottom number, never the other way.'};};
+G.addIn=()=>{const a=R(17,140),b=R(17,140),c3=R(0,1)?R(17,90):0,t=a+b+c3,parts=[a,b,c3].filter(Boolean),carry=Math.floor(parts.reduce((s,p)=>s+p%16,0)/16);
+  const m=mw(inch(t),[[inch(t+1),'Step 2: the 16ths add up one too high.'],[inch(t-1),'Step 2: the 16ths add up one too low.'],carry?[inch(t-16),'Step 3: you forgot to carry 16/16 as 1 inch.']:[inch(t+2),'Step 2: redo the 16ths.'],[inch(t+16),'Step 4: one inch too many. Check the carry.']],i=>inch(t+i+2));
+  return{q:`Add: ${parts.map(inch).join(' + ')}`,...m,steps:inchAddSteps(parts),trap:'Change fractions to 16ths before adding. Every 16/16 is 1 more inch.'};};
 G.ftIn=()=>{let a=R(2,20)*192+R(0,11)*16+R(0,15),b=R(1,12)*192+R(0,11)*16+R(0,15);const sub=R(0,1);if(sub&&b>a)[a,b]=[b,a];if(sub&&a-b<192)a+=192*R(1,3);const t=sub?a-b:a+b;
-  const noCarry=sub?t-192+192:t;const wrong=sub?t+16*12-16:t-12*16+16;
-  const m=mc(ftin(t),[t+16,t-1,wrong,t+192].filter(x=>x>0).map(ftin),i=>ftin(t+i*3));
-  return{q:`${sub?'Subtract':'Add'}: <b>${ftin(a)}</b> ${sub?'−':'+'} <b>${ftin(b)}</b>`,...m,steps:[`Line up feet, inches and 16ths.`,sub?`Borrow when needed: 1 ft = 12 in, 1 in = 16/16.`:`Carry when needed: 12 in = 1 ft, 16/16 = 1 in.`,`Answer: ${ftin(t)}.`],trap:sub?'When you borrow a foot, you get 12 inches, not 10.':'Inches roll over at 12, not 10.'};};
-G.tenths=()=>{const ft=R(1,30),hund=R(1,99),dec=ft+hund/100,inF=hund/100*12,t=ft*192+r16(inF);
-  const m=mc(ftin(t),[ftin(ft*192+r16(hund/10)),ftin(t+1),ftin(ft*192+Math.round(hund/100*16)*1),ftin(t-2)],i=>ftin(t+i*4));
-  return{q:`A chart gives <b>${dec.toFixed(2)} ft</b>. What is that in feet and inches (nearest 1/16)?`,...m,steps:[`Feet stay: ${ft}'.`,`Decimal feet × 12 = inches: 0.${String(hund).padStart(2,'0')} × 12 = ${inF.toFixed(3)}".`,`Inch decimal × 16 → nearest 16th: ${(inF%1).toFixed(3)} × 16 ≈ ${Math.round((inF%1)*16)} → ${ftin(t)}.`],trap:'0.5 ft is 6 inches, not 5. Decimal feet must be multiplied by 12.'};};
-G.chain=()=>{const n=R(3,5),segs=[];for(let i=0;i<n;i++)segs.push(R(4,30)*16+pick([0,4,8,12,2,6]));const tot=segs.reduce((a,b)=>a+b,0),u=R(0,n-1);
+  const d=sub?[[ftin(t+192),'You borrowed a foot but did not take it away from the feet.'],[ftin(t-32),'When you borrow a foot you get 12 inches, not 10.'],[ftin(t+16),'You borrowed an inch but did not take it away from the inches.'],[ftin(t-1),'Check the 16ths.']]
+    :[[ftin(t-192),'You forgot to carry 12 inches as 1 foot.'],[ftin(t+16),'You carried an extra inch.'],[ftin(t+32),'Inches roll over at 12, not 10.'],[ftin(t+1),'Check the 16ths.']];
+  const m=mw(ftin(t),d.filter(x=>!x[0].startsWith('-')),i=>ftin(t+i*3));
+  return{q:`${sub?'Subtract':'Add'}: <b>${ftin(a)}</b> ${sub?'−':'+'} <b>${ftin(b)}</b>`,...m,steps:ftinSteps(a,b,sub),trap:sub?'When you borrow a foot, you get 12 inches, not 10.':'Inches roll over at 12, not 10.'};};
+G.tenths=()=>{const ft=R(1,30),hund=R(1,99),dec=ft+hund/100,dp=hund/100,inF=dp*12,I=Math.floor(inF),x=inF-I,raw=x*16,r=Math.round(raw),t=ft*192+r16(inF),h=halve(r%16,16);
+  const st=[`Keep the whole feet: ${ft}.`,`Take ONLY the decimal part: ${dp.toFixed(2)}. Multiply by 12 to get inches: ${dp.toFixed(2)} × 12 = ${inF.toFixed(2)}.`,`Whole inches: ${I}. Leftover decimal: ${x.toFixed(2)}.`,`Leftover × 16: ${x.toFixed(2)} × 16 = ${raw.toFixed(2)}. Round: ${r}/16.${r===16?' 16/16 = 1 more inch.':''}`,`Reduce: ${h.txt}. Answer: ${ftin(t)}.`];
+  const m=mw(ftin(t),[[ftin(ft*192+r16(hund/10)),'Step 2: decimal feet must be × 12, not read as inches.'],[ftin(t+1),'Step 4: rounding is off by one 16th.'],[ftin(ft*192+Math.round(dp*16)*16),'Step 2: you multiplied by 16. Feet to inches is × 12.'],[ftin(t-2),'Step 4: redo the × 16.']],i=>ftin(t+i*4));
+  return{q:`A chart gives <b>${dec.toFixed(2)} ft</b>. What is that in feet and inches (nearest 1/16)?`,...m,steps:st,trap:'0.5 ft is 6 inches, not 5. Decimal feet must be multiplied by 12.'};};
+G.chain=()=>{const n=R(3,5),segs=[];for(let i=0;i<n;i++)segs.push(R(4,30)*16+pick([0,4,8,12,2,6]));const tot=segs.reduce((a,b)=>a+b,0),u=R(0,n-1),known=segs.filter((_,i)=>i!==u),K=tot-segs[u];
   const sv=chainSvg(segs.map(s=>({w:s,label:inch(s)})),'Overall '+inch(tot),u);const c=inch(segs[u]);
-  const m=mc(c,[inch(segs[u]+16),inch(segs[u]-4),inch(tot-segs[u]),inch(segs[u]+2)],i=>inch(segs[u]+i*8));
-  return{q:`Find the missing dimension <b style="color:#b03a2e">?</b> in the chain.`,svg:sv,...m,steps:[`Add the known pieces: ${segs.filter((_,i)=>i!==u).map(inch).join(' + ')} = ${inch(tot-segs[u])}.`,`Overall − known = missing: ${inch(tot)} − ${inch(tot-segs[u])} = ${c}.`],trap:'Never measure the drawing. Use the written numbers only.'};};
-G.tol=()=>{const nom=R(10,90)*16+pick([0,4,8,12]),tl=pick([1,2,4]),hi=R(0,1);const c=inch(hi?nom+tl:nom-tl);
-  const m=mc(c,[inch(hi?nom-tl:nom+tl),inch(nom),inch(hi?nom+tl*2:nom-tl*2)],i=>inch(nom+i*3));
-  return{q:`A part is <b>${inch(nom)} ± ${frac16(tl)}"</b>. What is the <b>${hi?'largest':'smallest'}</b> acceptable size?`,...m,steps:[`± means you may go that much over or under.`,`${hi?'Largest = nominal + tolerance':'Smallest = nominal − tolerance'}: ${inch(nom)} ${hi?'+':'−'} ${frac16(tl)}" = ${c}.`],trap:'Read which limit the question asks for: largest or smallest.'};};
-G.tape=()=>{const start=R(1,40),pos=R(1,31);const t=start*16+pos;const m=mc(inch(t),[inch(t+1),inch(t-1),inch(start*16+(pos%16)*1+16),inch(t+2)],i=>inch(t+i*3));
-  return{q:`Read the tape at the red arrow.`,svg:tapeSvg(start,pos),...m,steps:[`Last whole inch before the arrow: ${Math.floor(t/16)}.`,`Count the small marks past it (each = 1/16): ${t%16}/16.`,`Reduce: ${inch(t)}.`],trap:'Longer marks are bigger fractions: 1/2 > 1/4 > 1/8 > 1/16.'};};
+  const st=[`Add the known pieces: ${known.map(inch).join(' + ')} = ${inch(K)}. (Add 16ths first, carry every 16/16.)`,...inchSubSteps(tot,K).map(s=>s.startsWith('Write both')?`Missing = overall − known. `+s:s)];
+  const m=mw(c,[[inch(segs[u]+16),'Subtraction step: check the whole inches.'],[inch(segs[u]-4),'Subtraction step: check the 16ths.'],[inch(K),'Step 1 only gives the known total. You still have to subtract it from the overall.'],[inch(segs[u]+2),'Check the 16ths.']],i=>inch(segs[u]+i*8));
+  return{q:`Find the missing dimension <b style="color:#b03a2e">?</b> in the chain.`,svg:sv,...m,steps:st,trap:'Never measure the drawing. Use the written numbers only.'};};
+G.tol=()=>{const nom=R(10,90)*16+pick([0,4,8,12]),tl=pick([1,2,4]),hi=R(0,1),v=hi?nom+tl:nom-tl,c=inch(v);
+  const st=[`Target size: ${inch(nom)}. Tolerance: ${frac16(tl)}" = ${tl}/16. ± means it may be that much over OR under.`,`The question wants the ${hi?'largest, so ADD the tolerance':'smallest, so SUBTRACT the tolerance'}.`,...(hi?inchAddSteps([nom,tl]):inchSubSteps(nom,tl))];
+  const m=mw(c,[[inch(hi?nom-tl:nom+tl),'Step 3: you went the wrong way. Largest adds, smallest subtracts.'],[inch(nom),'Step 3: you forgot to apply the tolerance.'],[inch(hi?nom+tl*2:nom-tl*2),'Step 3: use the tolerance once, not twice.']],i=>inch(nom+i*3));
+  return{q:`A part is <b>${inch(nom)} ± ${frac16(tl)}"</b>. What is the <b>${hi?'largest':'smallest'}</b> acceptable size?`,...m,steps:st,trap:'Read which limit the question asks for: largest or smallest.'};};
+G.tape=()=>{const start=R(1,40),pos=R(1,31),t=start*16+pos,W=Math.floor(t/16),r=t%16,h=halve(r,16);
+  const st=[`Find the last numbered inch at or left of the arrow: ${W}.`,r?`Count the small marks from ${W} to the arrow. Each one is 1/16: ${r} marks = ${r}/16.`:`The arrow sits right on the ${W} mark: 0/16.`,`Reduce: ${h.txt}.`,`Answer: ${inch(t)}.`];
+  const m=mw(inch(t),[[inch(t+1),'Step 2: you counted one mark too many.'],[inch(t-1),'Step 2: you counted one mark too few.'],[inch(start*16+(pos%16)+16),'Step 1: use the LAST numbered inch before the arrow.'],[inch(t+2),'Step 2: count the small marks again.']],i=>inch(t+i*3));
+  return{q:`Read the tape at the red arrow.`,svg:tapeSvg(start,pos),...m,steps:st,trap:'Longer marks are bigger fractions: 1/2 > 1/4 > 1/8 > 1/16.'};};
 
 // WORLD 2: WHERE IS IT? (lines of the ship, reference system)
 G.dirFace=()=>{const v=R(0,3);let q,c,st;
-  if(v===0){const fwd=R(0,1),hand=pick(['left','right']);q=`You stand on deck facing <b>${fwd?'forward (toward the bow)':'aft (toward the stern)'}</b>. Your <b>${hand}</b> hand points to which side?`;c=(fwd===1)===(hand==='left')?'Port':'Starboard';st=[`Port is the ship's left when looking forward.`,fwd?`Facing forward, your ${hand} is the ship's ${hand}.`:`Facing aft, you are turned around, so your ${hand} is the ship's ${hand==='left'?'right':'left'}.`,`Answer: ${c}.`];
-    return{q,...mc(c,['Port','Starboard','Forward','Aft'],()=>'Inboard'),steps:st,trap:'Port and starboard never change with the way you face. Always picture looking forward.'};}
+  if(v===0){const fwd=R(0,1),hand=pick(['left','right']);q=`You stand on deck facing <b>${fwd?'forward (toward the bow)':'aft (toward the stern)'}</b>. Your <b>${hand}</b> hand points to which side?`;c=(fwd===1)===(hand==='left')?'Port':'Starboard';
+    st=[`Picture standing on deck looking FORWARD. Port is your left, starboard is your right.`,fwd?`You ARE facing forward, so your hands match: your ${hand} = the ship's ${hand}.`:`You are facing AFT, so you are turned around. Your ${hand} is the ship's ${hand==='left'?'right':'left'}.`,`The ship's ${(c==='Port')?'left':'right'} = ${c}. Answer: ${c}.`];
+    const m=mw(c,[[c==='Port'?'Starboard':'Port','Step 2: you forgot to flip left/right when facing aft.'],['Forward','Forward/aft is a direction along the ship, not a side.'],['Aft','Forward/aft is a direction along the ship, not a side.']],()=>'Inboard');
+    return{q,...m,steps:st,trap:'Port and starboard never change with the way you face. Always picture looking forward.'};}
   if(v===1){const a=R(5,80),b=a+R(1,30)*(R(0,1)?1:-1);c=b>a?'Aft':'Forward';q=`In this trainer, frame numbers go up as you go aft. Frame ${b} is ___ of frame ${a}.`;
-    return{q,...mc(c,['Forward','Aft','Port','Above'],()=>'Inboard'),steps:[`Bigger frame number = farther aft (in this trainer's practice ship).`,`${b} ${b>a?'>':'<'} ${a}, so Fr ${b} is ${c.toLowerCase()} of Fr ${a}.`],trap:'Always check the drawing for which way frame numbers run.'};}
+    const m=mw(c,[[c==='Aft'?'Forward':'Aft','Step 2: bigger number = farther AFT here.'],['Port','Port is a side, not a fore-and-aft direction.'],['Above','Above is up/down, not fore-and-aft.']],()=>'Inboard');
+    return{q,...m,steps:[`Rule for this practice ship: bigger frame number = farther aft.`,`Compare the numbers: ${b} ${b>a?'is bigger than':'is smaller than'} ${a}.`,`So Fr ${b} is ${c.toLowerCase()} of Fr ${a}. Answer: ${c}.`],trap:'Always check the drawing for which way frame numbers run.'};}
   if(v===2){const toward=pick(['toward the centerline','away from the centerline']);c=toward.includes('toward')?'Inboard':'Outboard';q=`A mark moves <b>${toward}</b>. That direction is called:`;
-    return{q,...mc(c,['Inboard','Outboard','Aft','Above'],()=>'Port'),steps:[`Inboard = toward the centerline. Outboard = toward the side shell.`],trap:'Inboard/outboard is about the centerline, not port or starboard.'};}
+    return{q,...mw(c,[[c==='Inboard'?'Outboard':'Inboard','Step 1: inboard = toward CL, outboard = toward the side shell.'],['Aft','Aft is toward the stern.'],['Above','Above is up.']],()=>'Port'),steps:[`Inboard = toward the centerline (CL). Outboard = away from CL, toward the side shell.`,`The mark moves ${toward}. Answer: ${c}.`],trap:'Inboard/outboard is about the centerline, not port or starboard.'};}
   const up=R(0,1);c=up?'Above':'Below';q=`A dimension is measured <b>${up?'up from':'down from'}</b> the tank top. The mark is ___ the tank top.`;
-  return{q,...mc(c,['Above','Below','Forward','Inboard'],()=>'Aft'),steps:[`Read reference, then direction, then the number.`,`${up?'Up':'Down'} from the reference = ${c.toLowerCase()} it.`],trap:'Reference first, direction second, number last.'};};
+  return{q,...mw(c,[[up?'Below':'Above','Step 2: read the direction word again.'],['Forward','Forward is along the ship, not up/down.'],['Inboard','Inboard is toward CL, not up/down.']],()=>'Aft'),steps:[`Read the reference first: the tank top.`,`Read the direction: ${up?'up':'down'}.`,`${up?'Up':'Down'} from the reference = ${c.toLowerCase()} it. Answer: ${c}.`],trap:'Reference first, direction second, number last.'};};
 function rndMark(){const S=pick([24,30,36]),f0=R(10,70),nF=4,hw=48;const fi=R(0,nF-1),aft=R(1,S/6-1)*6,t=R(-7,7)*6;return{S,f0,nF,hw,mark:{f:f0+fi,aft,t}};}
 const sideTxt=t=>t===0?'on CL':`${Math.abs(t)}" ${t>0?'PORT':'STBD'} of CL`;
 G.locate=()=>{let o=rndMark();if(o.mark.t===0)o.mark.t=12;const {f,aft,t}=o.mark;const c=`${aft}" AFT of Fr ${f}, ${sideTxt(t)}`;
-  const m=mc(c,[`${aft}" FWD of Fr ${f}, ${sideTxt(t)}`,`${aft}" AFT of Fr ${f}, ${sideTxt(-t)}`,`${aft}" AFT of Fr ${f+1}, ${sideTxt(t)}`,`${o.S-aft}" AFT of Fr ${f}, ${sideTxt(t)}`],i=>`${aft+6*i}" AFT of Fr ${f}, ${sideTxt(t)}`);
-  return{q:`Grid squares are 6". Frame spacing is ${o.S}". Where is the orange mark?`,svg:deckSvg(o),...m,steps:[`Find the frame just forward of the mark: Fr ${f}.`,`Count 6" squares aft from it: ${aft/6} × 6 = ${aft}" AFT.`,`Count squares from CL: ${Math.abs(t)/6} × 6 = ${Math.abs(t)}", ${t>0?'port (bottom of this picture)':'starboard (top of this picture)'}.`],trap:'Bow is on the left here. Port is the bottom edge because the ship faces left.'};};
+  const m=mw(c,[[`${aft}" FWD of Fr ${f}, ${sideTxt(t)}`,'Step 2: the mark is to the RIGHT of the frame line = AFT here.'],[`${aft}" AFT of Fr ${f}, ${sideTxt(-t)}`,'Step 3: port is the BOTTOM edge in this picture.'],[`${aft}" AFT of Fr ${f+1}, ${sideTxt(t)}`,'Step 1: use the frame just FORWARD (left) of the mark.'],[`${o.S-aft}" AFT of Fr ${f}, ${sideTxt(t)}`,'Step 2: count squares from the frame line, not from the next frame.']],i=>`${aft+6*i}" AFT of Fr ${f}, ${sideTxt(t)}`);
+  return{q:`Grid squares are 6". Frame spacing is ${o.S}". Where is the orange mark?`,svg:deckSvg(o),...m,steps:[`Find the frame line just forward (left) of the mark: Fr ${f}.`,`Count the 6" squares from that frame to the mark: ${aft/6} squares × 6 = ${aft}". The mark is to the right, so AFT.`,`Count the squares from CL to the mark: ${Math.abs(t)/6} squares × 6 = ${Math.abs(t)}". It is ${t>0?'below CL = PORT':'above CL = STBD'} in this picture.`,`Put it together (reference, direction, distance): Answer: ${c}.`],trap:'Bow is on the left here. Port is the bottom edge because the ship faces left.'};};
 G.frameDist=()=>{const S=pick([24,30,36]),a=R(5,60),b=a+R(2,12),x=R(0,S-1),y=R(0,S-1),dx=pick(['AFT','FWD']),dy=pick(['AFT','FWD']);
-  const p1=a*S+(dx==='AFT'?x:-x),p2=b*S+(dy==='AFT'?y:-y),d=Math.abs(p2-p1)*16;
-  const m=mc(ftin(d),[ftin(Math.abs((b-a)*S+x+y)*16),ftin(Math.abs((b-a)*S-x-y)*16),ftin(Math.abs((b-a)*S)*16),ftin(d+16*S)],i=>ftin(d+i*16));
-  return{q:`Frame spacing is <b>${S}"</b> (practice ship). Mark A: ${x}" ${dx} of Fr ${a}. Mark B: ${y}" ${dy} of Fr ${b}. How far apart are the marks?`,...m,steps:[`Put both on one reference: inches aft of Fr 0.`,`A = ${a} × ${S} ${dx==='AFT'?'+':'−'} ${x} = ${p1}". B = ${b} × ${S} ${dy==='AFT'?'+':'−'} ${y} = ${p2}".`,`Distance = ${Math.abs(p2-p1)}" = ${ftin(d)}.`],trap:'Change both marks to the same reference before subtracting. FWD subtracts, AFT adds.'};};
+  const p1=a*S+(dx==='AFT'?x:-x),p2=b*S+(dy==='AFT'?y:-y),D=Math.abs(p2-p1),d=D*16;
+  const m=mw(ftin(d),[[ftin(Math.abs((b-a)*S+x+y)*16),'Step 2/3: FWD subtracts, AFT adds. Check each sign.'],[ftin(Math.abs((b-a)*S-x-y)*16),'Step 2/3: FWD subtracts, AFT adds. Check each sign.'],[ftin(Math.abs((b-a)*S)*16),'You forgot the extra inches from each frame.'],[ftin(d+16*S),'You added one extra frame space.']],i=>ftin(d+i*16));
+  return{q:`Frame spacing is <b>${S}"</b> (practice ship). Mark A: ${x}" ${dx} of Fr ${a}. Mark B: ${y}" ${dy} of Fr ${b}. How far apart are the marks?`,...m,steps:[`Put both marks on one reference: inches aft of Fr 0. Frame number × spacing gets you to the frame.`,`Mark A: ${a} × ${S} = ${a*S}. It is ${dx}, so ${dx==='AFT'?'add':'subtract'} ${x}: ${a*S} ${dx==='AFT'?'+':'−'} ${x} = ${p1}".`,`Mark B: ${b} × ${S} = ${b*S}. It is ${dy}, so ${dy==='AFT'?'add':'subtract'} ${y}: ${b*S} ${dy==='AFT'?'+':'−'} ${y} = ${p2}".`,`Subtract the smaller from the bigger: ${Math.max(p1,p2)} − ${Math.min(p1,p2)} = ${D}".`,`Change to feet: ${D} ÷ 12 = ${Math.floor(D/12)} feet, ${D%12}" left over. Answer: ${ftin(d)}.`],trap:'Change both marks to the same reference before subtracting. FWD subtracts, AFT adds.'};};
 G.viewSide=()=>{const look=pick(['FWD','AFT']),lr=pick(['left','right']);const c=(look==='FWD')===(lr==='left')?'Port':'Starboard';
-  return{q:`A section view is labeled <b>LOOKING ${look}</b>. A bracket is on the <b>${lr}</b> side of the view. Which side of the ship is it on?`,...mc(c,['Port','Starboard'],i=>['Centerline','Can\'t tell'][i-1]),steps:[`LOOKING FWD: left of view = port. LOOKING AFT: you're turned around, left of view = starboard.`,`${look}, ${lr} → ${c}.`],trap:'Check the view label before calling a side.'};};
+  return{q:`A section view is labeled <b>LOOKING ${look}</b>. A bracket is on the <b>${lr}</b> side of the view. Which side of the ship is it on?`,...mw(c,[[c==='Port'?'Starboard':'Port',look==='AFT'?'Step 2: LOOKING AFT flips left and right.':'Step 2: LOOKING FWD, left of view = port.']],i=>['Centerline','Can\'t tell'][i-1]),steps:[`Read the view label: LOOKING ${look}.`,look==='FWD'?`LOOKING FWD you face the bow like normal: left of view = port, right = starboard.`:`LOOKING AFT you are turned around: left of view = starboard, right = port.`,`The bracket is on the ${lr} of the view. Answer: ${c}.`],trap:'Check the view label before calling a side.'};};
 G.height=()=>{const deck=R(8,40)*192+R(0,11)*16+pick([0,8,4,12]),dn=R(1,6)*192+R(0,11)*16+pick([0,8,4]);const h=deck-dn;
-  return{q:`Deck is <b>${ftin(deck)}</b> above baseline (BL). A pipe hanger is <b>${ftin(dn)}</b> below that deck. How high above BL is the hanger?`,...mc(ftin(h),[ftin(deck+dn),ftin(h+16),ftin(h-192+16*12-16)],i=>ftin(h+i*8)),steps:[`One reference: baseline.`,`Below the deck means subtract: ${ftin(deck)} − ${ftin(dn)} = ${ftin(h)}.`],trap:'Above adds, below subtracts, from the same reference.'};};
-
-// WORLD 3: WELDS & STRAPS
+  return{q:`Deck is <b>${ftin(deck)}</b> above baseline (BL). A pipe hanger is <b>${ftin(dn)}</b> below that deck. How high above BL is the hanger?`,...mw(ftin(h),[[ftin(deck+dn),'"Below" means SUBTRACT. You added.'],[ftin(h+16),'Check the inches column (borrowing).'],[ftin(h-16),'Check the inches column (borrowing).']],i=>ftin(h+i*8)),steps:[`One reference: baseline. The hanger is BELOW the deck, so subtract.`,...ftinSteps(deck,dn,true)],trap:'Above adds, below subtracts, from the same reference.'};};
+G.whereTwo=()=>{const S=pick([24,30,36]),f=R(10,70);const a=R(1,S/6-1)*6;let b=R(1,S/6-1)*6;if(b===a)b=a===6?12:6;const bFwd=S-b;
+  const d=Math.abs(b-a);
+  return{q:`Practice print, frame spacing <b>${S}"</b>. Mark A: <b>${a}" AFT of Fr ${f}</b>. Mark B: <b>${bFwd}" FWD of Fr ${f+1}</b>. How far apart are A and B (fore-and-aft)?`,...mw(d+'"',[[(a+bFwd)+'"','Step 2: change B to Fr '+f+' first. Do not just add.'],[Math.abs(bFwd-a)+'"','Step 2: B was measured from a different frame. Convert it first.'],[(S-d)+'"','Step 3: subtract the two "AFT of Fr '+f+'" numbers.']],i=>(d+6*i)+'"'),steps:[`Pick one reference: Fr ${f}. Mark A is already ${a}" AFT of it.`,`Mark B: Fr ${f+1} is ${S}" aft of Fr ${f}. B is ${bFwd}" forward of that, so ${S} − ${bFwd} = ${b}" AFT of Fr ${f}.`,`Subtract the smaller from the bigger: ${Math.max(a,b)} − ${Math.min(a,b)} = ${d}". Answer: ${d}".`],trap:'Different references. Convert to one frame before subtracting.'};};
+G.acrossCL=()=>{const p=R(1,7)*6,s2=R(1,7)*6;const same=R(0,2)===0;const tA=p,tB=same?(s2===p?p+6:s2):-s2;const d=Math.abs(tA-tB),A=Math.abs(tA),B=Math.abs(tB);
+  return{q:`Mark A is <b>${sideTxt(tA)}</b>. Mark B is <b>${sideTxt(tB)}</b>. How far apart are they athwartships?`,...mw(d+'"',[[(A+B)+'"','Step 1: same side of CL means SUBTRACT.'],[Math.abs(A-B)+'"','Step 1: opposite sides of CL means ADD.'],[(d+12)+'"']],i=>(d+6*i)+'"'),steps:[same?`Both marks are on the SAME side of CL (both port). So subtract.`:`The marks are on OPPOSITE sides of CL (one port, one stbd). So add.`,same?`${Math.max(A,B)} − ${Math.min(A,B)} = ${d}".`:`${A} + ${B} = ${d}".`,`Answer: ${d}".`],trap:'Check which side each mark is on before you add or subtract.'};};
+G.whichFrame=()=>{const S=pick([24,30,36]),f=R(10,70),x=R(1,3)*S+R(1,S/6-1)*6;const n=Math.floor(x/S),r=x-n*S;const c=`${r}" AFT of Fr ${f+n}`;
+  return{q:`Practice print, frame spacing <b>${S}"</b>. A mark is <b>${x}" AFT of Fr ${f}</b>. Restate it from the nearest frame FWD of the mark.`,...mw(c,[[`${r}" AFT of Fr ${f+n+1}`,'Step 3: you added one frame too many.'],[`${S-r}" AFT of Fr ${f+n}`,'Step 2: the leftover is the remainder, not spacing minus it.'],[`${r}" FWD of Fr ${f+n}`,'The mark is aft of that frame, not forward.']],i=>`${r+6*i}" AFT of Fr ${f+n}`),steps:[`How many whole frame spaces fit in ${x}"? Count by ${S}: ${Array.from({length:n},(_,i)=>(i+1)*S).join(', ')}. That is ${n} spaces (${n} × ${S} = ${n*S}).`,`Leftover inches: ${x} − ${n*S} = ${r}".`,`Move the reference ${n} frames aft: Fr ${f} + ${n} = Fr ${f+n}.`,`Answer: ${c}.`],trap:'Count whole frame spaces first, then the leftover inches.'};};
+// ===== WORLD 3: WELDS & STRAPS =====
+const relabel=(st,lab)=>st.map(s=>s.replace('Answer:',lab));
 G.weldCount=()=>{const w=pick([2,3,4]),p=w+pick([2,3,4,5,6]),n=R(4,14),L=w+(n-1)*p;
-  return{q:`Intermittent fillet, length-pitch <b>${w}-${p}</b>, along a <b>${L}"</b> run. Practice rule: count = (run − weld length) ÷ pitch + 1. How many welds?`,...mc(String(n),[String(n-1),String(Math.floor(L/p)+1===n?n+1:Math.floor(L/p)),String(Math.round(L/w))],i=>String(n+i+1)),steps:[`Run − weld length: ${L} − ${w} = ${L-w}.`,`÷ pitch: ${L-w} ÷ ${p} = ${n-1}.`,`+ 1 for the first weld: ${n}.`],trap:'Pitch is center to center. Always check the end condition your drawing or procedure gives.'};};
+  return{q:`Intermittent fillet, length-pitch <b>${w}-${p}</b>, along a <b>${L}"</b> run. Practice rule: count = (run − weld length) ÷ pitch + 1. How many welds?`,...mw(String(n),[[String(n-1),'Step 3: you forgot to add 1 for the first weld.'],[String(Math.floor(L/p)),'Step 1: subtract one weld length BEFORE you divide.'],[String(Math.round(L/w)),'Step 2: divide by the PITCH, not the weld length.']],i=>String(n+i+1)),
+  steps:[`Inside the ( ) first: run − weld length = ${L} − ${w} = ${L-w}.`,`Divide by the pitch: ${L-w} ÷ ${p} = ${n-1}. That is the number of spaces.`,`Add 1 for the first weld: ${n-1} + 1 = ${n}.`,`Answer: ${n} welds.`],trap:'Pitch is center to center. Always check the end condition your drawing or procedure gives.'};};
 G.weldTotal=()=>{const w=pick([2,3,4,6]),n=R(3,15),t=n*w;
-  return{q:`You have <b>${n}</b> welds, each <b>${w}"</b> long. Total inches of weld?`,...mc(t+'"',[(t+w)+'"',(n+w)+'"',(t-w)+'"'],i=>(t+i*2)+'"'),steps:[`Total = count × length = ${n} × ${w} = ${t}".`],trap:'Pitch is spacing. It is not part of the weld length.'};};
+  return{q:`You have <b>${n}</b> welds, each <b>${w}"</b> long. Total inches of weld?`,...mw(t+'"',[[(t+w)+'"','Step 2: you counted one weld too many.'],[(n+w)+'"','Step 2: multiply (×), do not add (+).'],[(t-w)+'"','Step 2: you counted one weld too few.']],i=>(t+i*2)+'"'),
+  steps:[`Total weld = number of welds × length of one weld.`,`${n} × ${w} = ${t}. (Same as adding ${w} a total of ${n} times.)`,`Answer: ${t}".`],trap:'Pitch is spacing. It is not part of the weld length.'};};
 G.pitch=()=>{const w=pick([2,3,4]),p=w+R(2,8),n=R(4,12),L=w+(n-1)*p;
-  return{q:`Run is <b>${L}"</b>, ${n} welds each ${w}" long, evenly spaced with first and last welds at the ends. What is the pitch?`,...mc(p+'"',[(p+1)+'"',(Math.round(L/n*10)/10)+'"',(p-w)+'"'],i=>(p+i+1)+'"'),steps:[`Spaces between ${n} welds = ${n-1}.`,`(Run − one weld) ÷ spaces: (${L} − ${w}) ÷ ${n-1} = ${p}".`],trap:`${n} welds have ${n-1} spaces between them.`};};
+  return{q:`Run is <b>${L}"</b>, ${n} welds each ${w}" long, evenly spaced with first and last welds at the ends. What is the pitch?`,...mw(p+'"',[[(p+1)+'"','Check your division.'],[(Math.round(L/n*10)/10)+'"','Steps 1 and 2: subtract one weld, then divide by SPACES (welds − 1), not by welds.'],[(p-w)+'"','Pitch is center to center. Do not subtract the weld length again.']],i=>(p+i+1)+'"'),
+  steps:[`Count the spaces: ${n} welds − 1 = ${n-1} spaces.`,`Inside the ( ) first: run − one weld = ${L} − ${w} = ${L-w}.`,`Divide by the spaces: ${L-w} ÷ ${n-1} = ${p}.`,`Answer: ${p}".`],trap:`${n} welds have ${n-1} spaces between them.`};};
 G.backing=()=>{const T=pick([4,6,8,10,12,16,20,24,32]);const S=T/2;
-  return{q:`Plate thickness T = <b>${inch(T)}</b>. Using the book rule S = ½T, what backing strap size S?`,...mc(inch(S),[inch(T),inch(T*2),inch(S+2)],i=>inch(S+i)),steps:[`S = ½ × T.`,`½ × ${inch(T)} = ${inch(S)}.`],trap:'Find T first, with its units. Then halve it.'};};
-G.throat=()=>{const leg=pick([3,4,5,6,8,10]),th=Math.round(leg/16*0.707*1000)/1000;
-  return{q:`Equal-leg fillet with <b>${inch(leg)}</b> legs. Throat ≈ 0.707 × leg. Throat to 3 decimals?`,...mc(th.toFixed(3)+'"',[(leg/16).toFixed(3)+'"',(leg/16*1.414).toFixed(3)+'"',(leg/16/2).toFixed(3)+'"'],i=>(th+i*0.01).toFixed(3)+'"'),steps:[`Leg as decimal: ${(leg/16).toFixed(4)}".`,`× 0.707 = ${th.toFixed(3)}".`],trap:'Throat is smaller than the leg on an equal-leg fillet.'};};
+  return{q:`Plate thickness T = <b>${inch(T)}</b>. Using the book rule S = ½T, what backing strap size S?`,...mw(inch(S),[[inch(T),'Step 2: you did not halve T.'],[inch(T*2),'Step 2: half means ÷ 2, not × 2.'],[inch(S+2),'Step 2: check the halving of the 16ths.']],i=>inch(S+i)),
+  steps:[`Write T in 16ths: ${inch(T)} = ${T}/16".`,`Half of it: ${T} ÷ 2 = ${S}, so S = ${S}/16".`,`Reduce: ${halve(S%16,16).txt}${S>=16?` (${S}/16 = ${Math.floor(S/16)} whole inch${S>=32?'es':''}${S%16?' and '+(S%16)+'/16':''})`:''}.`,`Answer: ${inch(S)}.`],trap:'Find T first, with its units. Then halve it.'};};
+G.throat=()=>{const leg=pick([3,4,5,6,8,10]),raw=leg/16*0.707,th=Math.round(raw*1000)/1000;
+  return{q:`Equal-leg fillet with <b>${inch(leg)}</b> legs. Throat ≈ 0.707 × leg. Throat to 3 decimals?`,...mw(th.toFixed(3)+'"',[[(leg/16).toFixed(3)+'"','Step 2: you forgot to multiply by 0.707.'],[(leg/16*1.414).toFixed(3)+'"','Step 2: throat uses 0.707, not 1.414.'],[(leg/16/2).toFixed(3)+'"','Step 2: × 0.707, not ÷ 2.']],i=>(th+i*0.01).toFixed(3)+'"'),
+  steps:[`Change the leg to a decimal: ${leg} ÷ 16 = ${(leg/16).toFixed(4)}".`,`Multiply: ${(leg/16).toFixed(4)} × 0.707 = ${raw.toFixed(4)}.`,`Round to 3 places (look at the 4th digit: 5 or more rounds up): ${th.toFixed(3)}.`,`Answer: ${th.toFixed(3)}".`],trap:'Throat is smaller than the leg on an equal-leg fillet.'};};
 
-// WORLD 4: HEAT
+// ===== WORLD 4: HEAT =====
 G.heatIn=()=>{const A=R(10,30)*10,V=R(20,32),S=R(6,20);const H=Math.round(A*V*60/S);
-  return{q:`Practice weld: <b>${A} A</b>, <b>${V} V</b>, travel <b>${S} in/min</b>. Heat input = A × V × 60 ÷ travel speed. Joules per inch?`,...mc(fmt(H)+' J/in',[fmt(Math.round(A*V/S))+' J/in',fmt(Math.round(A*V*S/60))+' J/in',fmt(Math.round(A*V*60))+' J/in'],i=>fmt(H+i*500)+' J/in'),steps:[`A × V = ${A*V}.`,`× 60 = ${A*V*60}.`,`÷ ${S} = ${fmt(H)} J/in.`],trap:'The 60 changes minutes to seconds. Divide by travel speed last.'};};
+  return{q:`Practice weld: <b>${A} A</b>, <b>${V} V</b>, travel <b>${S} in/min</b>. Heat input = A × V × 60 ÷ travel speed. Joules per inch?`,...mw(fmt(H)+' J/in',[[fmt(Math.round(A*V/S))+' J/in','Step 2: you skipped × 60.'],[fmt(Math.round(A*V*S/60))+' J/in','Steps 2 and 3: multiply by 60 and DIVIDE by speed, not the other way.'],[fmt(Math.round(A*V*60))+' J/in','Step 3: you forgot to divide by travel speed.']],i=>fmt(H+i*500)+' J/in'),
+  steps:[`Amps × volts: ${A} × ${V} = ${fmt(A*V)}.`,`× 60: ${fmt(A*V)} × 60 = ${fmt(A*V*60)}.`,`÷ travel speed: ${fmt(A*V*60)} ÷ ${S} = ${(A*V*60/S).toFixed(1)}. Round to a whole number: ${fmt(H)}.`,`Answer: ${fmt(H)} J/in`],trap:'The 60 changes minutes to seconds. Divide by travel speed last.'};};
 G.heatChange=()=>{const A1=R(12,25)*10,S1=R(8,14),k=pick([1.2,1.25,1.5,0.8,0.75]),A2=Math.round(A1*k),S2=Math.round(S1*A2/A1*100)/100,up=A2>A1;
-  const wrong=[Math.round(S1*A1/A2*100)/100,S1,Math.round((S1+(up?2:-2))*100)/100].filter(x=>x>0&&x!==S2);
-  return{q:`Same volts. You ${up?'raise':'lower'} amps from <b>${A1}</b> to <b>${A2}</b>. To keep the same heat input, travel speed goes from ${S1} in/min to?`,...mc(fmt(S2)+' in/min',wrong.map(x=>fmt(x)+' in/min'),i=>fmt(Math.round((S2+i*1.5)*100)/100)+' in/min'),steps:[`Heat input goes up with amps and down with travel speed.`,`New speed = old × (new amps ÷ old amps) = ${S1} × ${A2}/${A1} = ${fmt(S2)} in/min.`],trap:up?'More amps → travel faster to keep heat the same.':'Fewer amps → travel slower to keep heat the same.'};};
-G.fc=()=>{const toF=R(0,1);if(toF){const C=R(2,30)*5,F=C*9/5+32;return{q:`Change <b>${C}°C</b> to °F. (F = C × 9/5 + 32)`,...mc(F+'°F',[(C*5/9+32).toFixed(0)+'°F',(C*9/5)+'°F',(F+32)+'°F'],i=>(F+i*5)+'°F'),steps:[`${C} × 9 ÷ 5 = ${C*9/5}.`,`+ 32 = ${F}°F.`],trap:'Multiply first, then add 32.'};}
-  const F=R(8,80)*9/9*5+32-((R(8,80)*5)%9),C0=R(2,40)*5,Fv=C0*9/5+32;return{q:`Change <b>${Fv}°F</b> to °C. (C = (F − 32) × 5/9)`,...mc(C0+'°C',[Math.round(Fv*5/9)+'°C',Math.round((Fv-32)*9/5)+'°C',(Fv-32)+'°C'],i=>(C0+i*5)+'°C'),steps:[`${Fv} − 32 = ${Fv-32}.`,`× 5 ÷ 9 = ${C0}°C.`],trap:'Subtract 32 first, then × 5/9.'};};
-G.tempil=()=>{const sticks=[100,125,150,175,200,225,250,300,350,400];const min=pick(sticks.slice(1,8));
-  return{q:`Practice job: minimum preheat <b>${min}°F</b> (made-up value). A temperature-indicating stick melts when the surface reaches its rating. Which stick proves you reached the minimum?`,...mc(min+'°F stick',[sticks[sticks.indexOf(min)-1]+'°F stick',sticks[sticks.indexOf(min)+1]+'°F stick',sticks[sticks.indexOf(min)+2]+'°F stick'],i=>'100°F stick'),steps:[`Use the stick rated at the minimum.`,`If the ${min}°F stick melts, the surface is at least ${min}°F.`],trap:'A lower stick melting only proves the lower temperature.'};};
+  return{q:`Same volts. You ${up?'raise':'lower'} amps from <b>${A1}</b> to <b>${A2}</b>. To keep the same heat input, travel speed goes from ${S1} in/min to?`,...mw(fmt(S2)+' in/min',[[fmt(Math.round(S1*A1/A2*100)/100)+' in/min','Step 2: it is NEW amps on top: old speed × new amps ÷ old amps.'],[fmt(S1)+' in/min','Speed must change when amps change.'],[fmt(Math.round((S1+(up?2:-2))*100)/100)+' in/min','Do the math. Do not guess a round number.']],i=>fmt(Math.round((S2+i*1.5)*100)/100)+' in/min'),
+  steps:[`Rule: more amps → go faster; fewer amps → go slower. New speed = old speed × new amps ÷ old amps.`,`Multiply first: ${S1} × ${A2} = ${S1*A2}.`,`Then divide: ${S1*A2} ÷ ${A1} = ${fmt(S2)} (rounded to 2 places).`,`Answer: ${fmt(S2)} in/min`],trap:up?'More amps → travel faster to keep heat the same.':'Fewer amps → travel slower to keep heat the same.'};};
+G.fc=()=>{if(R(0,1)){const C=R(2,30)*5,F=C*9/5+32;return{q:`Change <b>${C}°C</b> to °F. (F = C × 9/5 + 32)`,...mw(F+'°F',[[(C*5/9+32).toFixed(0)+'°F','Step 1: going TO °F you use 9/5 (× 9 ÷ 5), not 5/9.'],[(C*9/5)+'°F','Step 3: you forgot to add 32.'],[(F+32)+'°F','Step 3: add 32 only once.']],i=>(F+i*5)+'°F'),
+  steps:[`× 9 first: ${C} × 9 = ${C*9}.`,`÷ 5: ${C*9} ÷ 5 = ${C*9/5}.`,`+ 32 last: ${C*9/5} + 32 = ${F}.`,`Answer: ${F}°F`],trap:'Multiply first, then add 32.'};}
+  const C0=R(2,40)*5,Fv=C0*9/5+32;return{q:`Change <b>${Fv}°F</b> to °C. (C = (F − 32) × 5/9)`,...mw(C0+'°C',[[Math.round(Fv*5/9)+'°C','Step 1: subtract 32 FIRST (it is in the parentheses).'],[Math.round((Fv-32)*9/5)+'°C','Step 2: going TO °C you use 5/9, not 9/5.'],[(Fv-32)+'°C','Steps 2 and 3: you stopped after subtracting 32.']],i=>(C0+i*5)+'°C'),
+  steps:[`Parentheses first: ${Fv} − 32 = ${Fv-32}.`,`× 5: ${Fv-32} × 5 = ${(Fv-32)*5}.`,`÷ 9: ${(Fv-32)*5} ÷ 9 = ${C0}.`,`Answer: ${C0}°C`],trap:'Subtract 32 first, then × 5/9.'};};
+G.tempil=()=>{const sticks=[100,125,150,175,200,225,250,300,350,400];const min=pick(sticks.slice(1,8)),k=sticks.indexOf(min);
+  return{q:`Practice job: minimum preheat <b>${min}°F</b> (made-up value). A temperature-indicating stick melts when the surface reaches its rating. Which stick proves you reached the minimum?`,...mw(min+'°F stick',[[sticks[k-1]+'°F stick','A lower stick melts sooner, so it only proves the lower temperature.'],[sticks[k+1]+'°F stick','A higher stick is not needed for the minimum. It may not melt even when you are hot enough.'],[sticks[k+2]+'°F stick','Too high. Use the stick rated AT the minimum.']],i=>'100°F stick'),
+  steps:[`Read the minimum: ${min}°F.`,`Pick the stick rated at that same number.`,`If the ${min}°F stick melts, the surface is at least ${min}°F.`,`Answer: ${min}°F stick`],trap:'A lower stick melting only proves the lower temperature.'};};
 G.heatBand=()=>{const each=pick([3,4,6]),gap=pick([0,1,2]),L=R(12,60);const w=2*each+gap;
-  return{q:`Practice rule: heat <b>${each}"</b> on each side of the joint. Joint opening ${gap}", joint ${L}" long. How wide is the heated band?`,...mc(w+'"',[each+gap+'"',2*each+'"',(2*each+2*gap)+'"'],i=>(w+i*2)+'"'),steps:[`Both sides: 2 × ${each} = ${2*each}".`,`Add the opening: ${2*each} + ${gap} = ${w}".`],trap:'"Each side" means double it.'};};
+  return{q:`Practice rule: heat <b>${each}"</b> on each side of the joint. Joint opening ${gap}", joint ${L}" long. How wide is the heated band?`,...mw(w+'"',[[each+gap+'"','Step 1: "each side" means two sides. Double it.'],[2*each+'"','Step 2: add the joint opening too.'],[(2*each+2*gap)+'"','Step 2: there is only one opening. Add it once.']],i=>(w+i*2)+'"'),
+  steps:[`Both sides: 2 × ${each} = ${2*each}.`,`Add the opening once: ${2*each} + ${gap} = ${w}.`,`(The joint length, ${L}", does not change the width.)`,`Answer: ${w}".`],trap:'"Each side" means double it.'};};
 
-// WORLD 5: FRAMES, CHARTS & OFFSETS
+// ===== WORLD 5: FRAMES, CHARTS & OFFSETS =====
 function offsetChart(){const frs=[R(10,40)];frs.push(frs[0]+R(1,3));frs.push(frs[1]+R(1,3));const wls=[2,4,6];const v={};
   frs.forEach((f,i)=>wls.forEach((w,j)=>{v[f+'-'+w]=(60+i*R(4,10)+j*R(6,14))*16+pick([0,4,8,12]);}));
   let h=`<table class="chart"><tr><th>Half-breadth</th>${frs.map(f=>`<th>Fr ${f}</th>`).join('')}</tr>`;wls.slice().reverse().forEach(w=>{h+=`<tr><th>WL ${w}</th>${frs.map(f=>`<td>${inch(v[f+'-'+w])}</td>`).join('')}</tr>`;});
   return{frs,wls,v,html:h+`</table><div class="small">Made-up practice chart. Half-breadth = CL to shell.</div>`};}
+function toFtSteps(t){const W=Math.floor(t/16),s=t%16,f=Math.floor(W/12),r=W-12*f;return[`Change inches to feet: ${W} ÷ 12 = ${f} remainder ${r}. That is ${f} ft ${r} in${s?' (keep the '+frac16(s)+')':''}.`,`Answer: ${ftin(t)}.`];}
 G.chartHB=()=>{const c=offsetChart(),f=pick(c.frs),w=pick(c.wls),val=c.v[f+'-'+w];
-  return{q:`Using the chart, what is the half-breadth at <b>Fr ${f}, WL ${w}</b>?`,table:c.html,...mc(inch(val),c.frs.flatMap(ff=>c.wls.map(ww=>inch(c.v[ff+'-'+ww]))),i=>inch(val+i)),steps:[`Find the column Fr ${f}.`,`Go to row WL ${w}.`,`Read: ${inch(val)}.`],trap:'Row and column: check both labels before reading.'};};
+  const pairs=[];c.frs.forEach(ff=>c.wls.forEach(ww=>pairs.push([inch(c.v[ff+'-'+ww]),ff!==f&&ww!==w?'Steps 1 and 2: wrong row AND wrong column.':ff!==f?`Step 1: that is the Fr ${ff} column. Find Fr ${f}.`:`Step 2: that is the WL ${ww} row. Find WL ${w}.`])));
+  return{q:`Using the chart, what is the half-breadth at <b>Fr ${f}, WL ${w}</b>?`,table:c.html,...mw(inch(val),shuffle(pairs),i=>inch(val+i)),
+  steps:[`Find the column with Fr ${f} at the top.`,`Find the row with WL ${w} on the left.`,`Put a finger where that row and column meet.`,`Answer: ${inch(val)}.`],trap:'Row and column: check both labels before reading.'};};
 G.chartFull=()=>{const c=offsetChart(),f=pick(c.frs),w=pick(c.wls),val=c.v[f+'-'+w];
-  return{q:`From the chart, what is the <b>full breadth</b> (port shell to stbd shell) at Fr ${f}, WL ${w}?`,table:c.html,...mc(ftin(val*2),[ftin(val),ftin(val*2+16),ftin(val+192)],i=>ftin(val*2+i*8)),steps:[`Half-breadth = ${inch(val)}.`,`Full = 2 × half = ${inch(val*2)} = ${ftin(val*2)}.`],trap:'A half-breadth chart gives one side only. Double it for full breadth.'};};
+  return{q:`From the chart, what is the <b>full breadth</b> (port shell to stbd shell) at Fr ${f}, WL ${w}?`,table:c.html,...mw(ftin(val*2),[[ftin(val),'Step 2: half-breadth is one side. Double it.'],[ftin(val*2+16),'Step 2: check the carry when adding the 16ths.'],[ftin(val+192),'Step 2: double it. Do not just add 1 foot.']],i=>ftin(val*2+i*8)),
+  steps:[`Read the chart at Fr ${f}, WL ${w}: half-breadth = ${inch(val)}.`,`Double it (add it to itself):`,...relabel(inchAddSteps([val,val]),'In inches:'),...toFtSteps(val*2)],trap:'A half-breadth chart gives one side only. Double it for full breadth.'};};
 G.frameSp=()=>{const S=pick([24,30,36,21]),a=R(5,60),b=a+R(2,15),n=b-a,d=n*S*16;
-  return{q:`Frame spacing <b>${S}"</b>. How far is it from Fr ${a} to Fr ${b}?`,...mc(ftin(d),[ftin((n+1)*S*16),ftin((n-1)*S*16),ftin(n*S*16+16*6)],i=>ftin(d+i*S*16+16)),steps:[`Frame spaces = ${b} − ${a} = ${n}.`,`${n} × ${S}" = ${n*S}" = ${ftin(d)}.`],trap:`From Fr ${a} to Fr ${b} is ${n} spaces, not ${n+1}.`};};
+  return{q:`Frame spacing <b>${S}"</b>. How far is it from Fr ${a} to Fr ${b}?`,...mw(ftin(d),[[ftin((n+1)*S*16),`Step 1: count SPACES (${b} − ${a}), not frames.`],[ftin((n-1)*S*16),'Step 1: you lost a space. Spaces = bigger frame − smaller frame.'],[ftin(n*S*16+16*6),'Step 3: check the ÷ 12 remainder.']],i=>ftin(d+i*S*16+16)),
+  steps:[`Count the spaces: ${b} − ${a} = ${n}.`,`Multiply by the spacing: ${n} × ${S} = ${n*S} inches.`,...toFtSteps(d)],trap:`From Fr ${a} to Fr ${b} is ${n} spaces, not ${n+1}.`};};
 G.interp=()=>{const a=R(60,120)*16,b=a+R(2,20)*16+pick([0,8]),f=R(10,50),half=(a+b)/2;
-  return{q:`Practice chart: half-breadth is ${inch(a)} at Fr ${f} and ${inch(b)} at Fr ${f+2}. Assuming a straight line, what is it at Fr ${f+1}?`,...mc(inch(half),[inch(a),inch(b),inch(b-a)],i=>inch(half+i*4)),steps:[`Halfway between frames → halfway between values.`,`(${inch(a)} + ${inch(b)}) ÷ 2 = ${inch(half)}.`],trap:'A real hull curves, so only use this when the job says straight-line is OK.'};};
+  return{q:`Practice chart: half-breadth is ${inch(a)} at Fr ${f} and ${inch(b)} at Fr ${f+2}. Assuming a straight line, what is it at Fr ${f+1}?`,...mw(inch(half),[[inch(a),`Fr ${f+1} is halfway. Do not just copy the first value.`],[inch(b),`Fr ${f+1} is halfway. Do not just copy the second value.`],[inch(b-a),'You subtracted. To find halfway, ADD the two, then ÷ 2.']],i=>inch(half+i*4)),
+  steps:[`Fr ${f+1} is exactly halfway between Fr ${f} and Fr ${f+2}, so the answer is halfway between the two values.`,...relabel(inchAddSteps([a,b]),'Sum:'),`Divide by 2. In 16ths: ${a+b}/16 ÷ 2 = ${half}/16.`,`Change back: ${half} ÷ 16 = ${Math.floor(half/16)} remainder ${half%16}, so ${Math.floor(half/16)} and ${half%16}/16. Reduce: ${halve(half%16,16).txt}.`,`Answer: ${inch(half)}.`],trap:'A real hull curves, so only use this when the job says straight-line is OK.'};};
 
-// WORLD 6: LAYOUT GEOMETRY
+// ===== WORLD 6: LAYOUT GEOMETRY =====
 G.tri345=()=>{const k=pick([1,2,3,4,5,6,8]),unit=pick(['ft','in']);const legs=[3*k,4*k];
-  return{q:`Squaring a line with 3-4-5. One leg is <b>${legs[0]} ${unit}</b>, the other <b>${legs[1]} ${unit}</b>. What should the diagonal read for a square corner?`,...mc(5*k+' '+unit,[7*k+' '+unit,(5*k+1)+' '+unit,6*k+' '+unit],i=>(5*k+i+1)+' '+unit),steps:[`${legs[0]} is 3 × ${k}, ${legs[1]} is 4 × ${k}.`,`So the diagonal is 5 × ${k} = ${5*k} ${unit}.`],trap:'If the diagonal is long, the corner is open; if short, it is closed.'};};
+  return{q:`Squaring a line with 3-4-5. One leg is <b>${legs[0]} ${unit}</b>, the other <b>${legs[1]} ${unit}</b>. What should the diagonal read for a square corner?`,...mw(5*k+' '+unit,[[7*k+' '+unit,'You added the legs. The diagonal is 5 × the multiplier.'],[(5*k+1)+' '+unit,'Step 3: check 5 × the multiplier.'],[6*k+' '+unit,'Step 3: multiply 5 (not 6) by the multiplier.']],i=>(5*k+i+1)+' '+unit),
+  steps:[`Find the multiplier: ${legs[0]} ÷ 3 = ${k}.`,`Check it on the other leg: ${legs[1]} ÷ 4 = ${k}. Same, good.`,`Diagonal = 5 × multiplier = 5 × ${k} = ${5*k}.`,`Answer: ${5*k} ${unit}.`],trap:'If the diagonal is long, the corner is open; if short, it is closed.'};};
 G.pyth=()=>{const a=R(24,120),b=R(24,120),c=Math.sqrt(a*a+b*b),t=r16(c);
-  return{q:`Legs <b>${a}"</b> and <b>${b}"</b>. Diagonal to the nearest 1/16? (c = √(a² + b²))`,...mc(inch(t),[inch((a+b)*16),inch(t+1),inch(t-2)],i=>inch(t+i*3)),steps:[`a² + b² = ${a*a} + ${b*b} = ${a*a+b*b}.`,`√${a*a+b*b} = ${c.toFixed(4)}".`,`× 16 for the fraction → ${inch(t)}.`],trap:'Square, add, then square root. Never just add the legs.'};};
+  return{q:`Legs <b>${a}"</b> and <b>${b}"</b>. Diagonal to the nearest 1/16? (c = √(a² + b²))`,...mw(inch(t),[[inch((a+b)*16),'You just added the legs. Square, add, then square root.'],[inch(t+1),'Last steps: check the × 16 and rounding.'],[inch(t-2),'Last steps: check the × 16 and rounding.']],i=>inch(t+i*3)),
+  steps:[`Square leg a: ${a} × ${a} = ${a*a}.`,`Square leg b: ${b} × ${b} = ${b*b}.`,`Add: ${a*a} + ${b*b} = ${a*a+b*b}.`,`Square root (phone: type ${a*a+b*b} then √): ${c.toFixed(4)}".`,...dec16Steps(c)],trap:'Square, add, then square root. Never just add the legs.'};};
 G.radius=()=>{const D=R(8,96)*8;const Rr=D/2;
-  return{q:`A pipe penetration is <b>${inch(D)}</b> in diameter. What radius do you set on the trammel?`,...mc(inch(Rr),[inch(D),inch(D*2),inch(Rr+8)],i=>inch(Rr+i*4)),steps:[`Radius = diameter ÷ 2.`,`${inch(D)} ÷ 2 = ${inch(Rr)}.`],trap:'Trammel/compass is set to the radius, not the diameter.'};};
+  return{q:`A pipe penetration is <b>${inch(D)}</b> in diameter. What radius do you set on the trammel?`,...mw(inch(Rr),[[inch(D),'Step 2: radius is HALF the diameter.'],[inch(D*2),'Step 2: ÷ 2, not × 2.'],[inch(Rr+8),'Step 3: check the fraction after halving.']],i=>inch(Rr+i*4)),
+  steps:[`Radius = diameter ÷ 2.`,`Write the diameter in 16ths: ${inch(D)} = ${D}/16. Halve it: ${D} ÷ 2 = ${Rr}/16.`,`Change back: ${Rr} ÷ 16 = ${Math.floor(Rr/16)} remainder ${Rr%16}. Reduce ${Rr%16}/16: ${halve(Rr%16,16).txt}.`,`Answer: ${inch(Rr)}.`],trap:'Trammel/compass is set to the radius, not the diameter.'};};
 G.equalDiv=()=>{const marks=R(4,10),sp=R(4,24)*16+pick([0,8,4]),L=sp*(marks-1);
-  return{q:`Lay out <b>${marks} marks</b> evenly on a <b>${inch(L)}</b> line, with a mark on each end. Spacing?`,...mc(inch(sp),[inch(Math.round(L/marks)),inch(sp+16),inch(Math.round(L/(marks+1)))],i=>inch(sp+i*4)),steps:[`${marks} marks with both ends = ${marks-1} spaces.`,`${inch(L)} ÷ ${marks-1} = ${inch(sp)}.`],trap:'Divide by spaces, not by marks.'};};
-G.d45=()=>{const off=R(6,48),tr=r16(off*1.4142);
-  return{q:`A 45° jog with an offset of <b>${off}"</b>. Travel length (offset × 1.414), nearest 1/16?`,...mc(inch(tr),[inch(off*16),inch(r16(off*0.707)),inch(off*32)],i=>inch(tr+i*2)),steps:[`At 45°, travel = offset × 1.414.`,`${off} × 1.414 = ${(off*1.4142).toFixed(3)}" → ${inch(tr)}.`],trap:'Travel is always longer than the offset.'};};
+  return{q:`Lay out <b>${marks} marks</b> evenly on a <b>${inch(L)}</b> line, with a mark on each end. Spacing?`,...mw(inch(sp),[[inch(Math.round(L/marks)),`Step 1: divide by SPACES (${marks-1}), not marks.`],[inch(sp+16),'Step 3: check the division.'],[inch(Math.round(L/(marks+1))),`Step 1: spaces = marks − 1 = ${marks-1}.`]],i=>inch(sp+i*4)),
+  steps:[`Spaces = marks − 1 = ${marks} − 1 = ${marks-1}.`,`Write the line in 16ths: ${inch(L)} = ${L}/16.`,`Divide: ${L} ÷ ${marks-1} = ${sp} sixteenths.`,`Change back: ${sp} ÷ 16 = ${Math.floor(sp/16)} remainder ${sp%16}. Reduce ${sp%16}/16: ${halve(sp%16,16).txt}.`,`Answer: ${inch(sp)}.`],trap:'Divide by spaces, not by marks.'};};
+G.d45=()=>{const off=R(6,48),x=off*1.414,tr=r16(x);
+  return{q:`A 45° jog with an offset of <b>${off}"</b>. Travel length (offset × 1.414), nearest 1/16?`,...mw(inch(tr),[[inch(off*16),'Step 1: multiply by 1.414. Travel is longer than the offset.'],[inch(r16(off*0.707)),'Step 1: travel uses 1.414, not 0.707.'],[inch(off*32),'Step 1: × 1.414, not × 2.']],i=>inch(tr+i*2)),
+  steps:[`Multiply: ${off} × 1.414 = ${x.toFixed(4)}".`,...dec16Steps(x)],trap:'Travel is always longer than the offset.'};};
 G.square=()=>{const d1=R(80,200)*16+pick([0,4,8]),diff=pick([0,0,2,4,6,8]),d2=d1+diff*(R(0,1)?1:-1);
-  const c=diff===0?'Square':`Out by ${frac16(diff)}"`;return{q:`Checking a rectangle: diagonal 1 = <b>${inch(d1)}</b>, diagonal 2 = <b>${inch(d2)}</b>. Result?`,...mc(c,['Square',`Out by ${frac16(diff+2)}"`,`Out by ${frac16(diff*2||4)}"`,`Out by ${frac16(Math.max(1,diff-1))}"`],i=>`Out by ${i}"`),steps:[`Equal diagonals = square.`,`Difference = ${frac16(Math.abs(d1-d2))}".`],trap:'Compare the two diagonals. Sides alone can\'t prove square.'};};
-G.level=()=>{const run=pick([24,48,72,96]),hi=pick([1,2,3,4,6]);const perFt=hi/(run/12);const t16=Math.round(perFt*16*100)/100;
-  return{q:`A ${run}" long bar is level at one end and <b>${frac16(hi)}"</b> high at the other. How much is it out per foot?`,...mc((Math.round(perFt*16*1000)/1000)/16*1? (perFt).toFixed(4)+'"':'0',[(hi/16).toFixed(4)+'"',(hi/run).toFixed(4)+'"',((hi/16)*(run/12)).toFixed(4)+'"'],i=>((perFt/16)*(i+2)).toFixed(4)+'"'),steps:[`Out = ${frac16(hi)}" = ${(hi/16).toFixed(4)}".`,`Feet of run = ${run} ÷ 12 = ${run/12}.`,`Per foot = ${(hi/16).toFixed(4)} ÷ ${run/12} = ${(perFt/16).toFixed(4)}".`].map(s=>s),trap:'Divide by feet, not inches, for "per foot".',fix:'level'};};
+  const c=diff===0?'Square':`Out by ${frac16(diff)}"`;const big=Math.max(d1,d2),sm=Math.min(d1,d2);
+  return{q:`Checking a rectangle: diagonal 1 = <b>${inch(d1)}</b>, diagonal 2 = <b>${inch(d2)}</b>. Result?`,...mw(c,[['Square','Step 3: the diagonals are not equal.'],[`Out by ${frac16(diff+2)}"`,'Step 3: check the subtraction of the 16ths.'],[`Out by ${frac16(diff*2||4)}"`,'Do not double the difference. Out = bigger − smaller.'],[`Out by ${frac16(Math.max(1,diff-1))}"`,'Step 3: check the subtraction of the 16ths.']],i=>`Out by ${i}"`),
+  steps:[`Write both in 16ths: ${inch(d1)} = ${d1}/16 and ${inch(d2)} = ${d2}/16.`,`Equal diagonals mean square.`,`Bigger − smaller: ${big} − ${sm} = ${big-sm}/16. Reduce: ${halve(big-sm,16).txt}.`,`Answer: ${c}.`],trap:'Compare the two diagonals. Sides alone can\'t prove square.'};};
+G.level=()=>{const run=pick([24,48,72,96]),hi=pick([1,2,3,4,6]);const out=hi/16,feet=run/12,per=out/feet;const C=per.toFixed(4)+'"';
+  return{q:`A ${run}" long bar is level at one end and <b>${frac16(hi)}"</b> high at the other. How much is it out per foot? (4 decimals)`,...mw(C,[[out.toFixed(4)+'"','Step 3: you forgot to divide by the feet of run.'],[(out/run).toFixed(4)+'"','Step 2: divide by FEET (inches ÷ 12), not inches.'],[(out*feet).toFixed(4)+'"','Step 3: divide by the feet, do not multiply.']],i=>(per*(i+2)).toFixed(4)+'"'),
+  steps:[`Change the out to a decimal: ${frac16(hi)}" = ${hi} ÷ 16 = ${out.toFixed(4)}".`,`Change the run to feet: ${run} ÷ 12 = ${feet} ft.`,`Divide: ${out.toFixed(4)} ÷ ${feet} = ${per.toFixed(4)}.`,`Answer: ${C} per foot.`],trap:'Divide by feet, not inches, for "per foot".'};};
 
-// WORLD 7: BLUEPRINT & SPOT-AND-DOT (practice drawings)
+// ===== WORLD 7: BLUEPRINT & SPOT-AND-DOT =====
 G.bpChain=()=>{const n=R(3,4),segs=[];for(let i=0;i<n;i++)segs.push(R(1,4)*192+R(0,11)*16+pick([0,8]));const tot=segs.reduce((a,b)=>a+b,0),u=R(0,n-1);
-  return{q:`Practice drawing (plan view). Find the missing dimension <b style="color:#b03a2e">?</b>.`,svg:chainSvg(segs.map(s=>({w:s,label:ftin(s).replace(/ /g,'')})),'OA '+ftin(tot),u),...mc(ftin(segs[u]),[ftin(segs[u]+192),ftin(segs[u]-16),ftin(tot-segs[u])],i=>ftin(segs[u]+i*16)),steps:[`Known pieces: ${segs.filter((_,i)=>i!==u).map(ftin).join(' + ')} = ${ftin(tot-segs[u])}.`,`Overall − known = ${ftin(segs[u])}.`],trap:'Never scale the print. Use only written dimensions.'};};
+  const known=segs.filter((_,i)=>i!==u);let st=[`Overall (OA) = ${ftin(tot)}. Known pieces: ${known.map(ftin).join(', ')}.`,`Part 1: add the known pieces.`];let run=known[0];
+  for(let i=1;i<known.length;i++){st=st.concat(relabel(ftinSteps(run,known[i],false),'Known so far:'));run+=known[i];}
+  st.push(`Part 2: overall − known = the missing piece.`);st=st.concat(ftinSteps(tot,run,true));
+  return{q:`Practice drawing (plan view). Find the missing dimension <b style="color:#b03a2e">?</b>.`,svg:chainSvg(segs.map(s=>({w:s,label:ftin(s).replace(/ /g,'')})),'OA '+ftin(tot),u),...mw(ftin(segs[u]),[[ftin(segs[u]+192),'Part 2: check the foot borrow.'],[ftin(segs[u]-16),'Part 2: check the inch borrow.'],[ftin(tot-segs[u]),'That is the sum of the known pieces. Subtract it from the overall.']],i=>ftin(segs[u]+i*16)),
+  steps:st,trap:'Never scale the print. Use only written dimensions.'};};
 G.bpRead=()=>{const o=rndMark(),{f,aft,t}=o.mark;const ref=pick(['FR','CL']);
   const callout=`FR ${f} + ${aft}" AFT, ${sideTxt(t)}`;const q=ref==='FR'?`The callout says <b>${callout}</b>. What is the first thing you read?`:`For <b>${callout}</b>, what is the transverse reference?`;
   const c=ref==='FR'?`The reference: Fr ${f}`:'Centerline (CL)';
-  return{q,...mc(c,ref==='FR'?[`The dimension: ${aft}"`,`The direction: AFT`,`The side: ${t>=0?'port':'stbd'}`]:[`Fr ${f}`,'Baseline','Side shell'],i=>'Tank top'),steps:[`Order: reference → direction → dimension.`,ref==='FR'?`Fr ${f} is the reference for the fore-and-aft position.`:`Port/stbd distances are measured from CL.`],trap:'Reference, direction, dimension, always in that order.'};};
-G.sim=()=>{const o=rndMark();return{sim:o,q:`<b>Layout simulator.</b> Tap the plate to mark: <b>${o.mark.aft}" AFT of Fr ${o.mark.f}, ${sideTxt(o.mark.t)}</b>. Grid = 6". Frame spacing ${o.S}".`,steps:[`Start at Fr ${o.mark.f} (reference).`,`Go AFT (toward the stern, right) ${o.mark.aft}" = ${o.mark.aft/6} squares.`,o.mark.t===0?'Stay on CL.':`Go ${o.mark.t>0?'PORT (down here)':'STBD (up here)'} ${Math.abs(o.mark.t)}" = ${Math.abs(o.mark.t)/6} squares from CL.`],trap:'Port is the bottom edge here because the bow faces left.'};};
-G.simTwo=()=>{const o=rndMark();const S=o.S;const fwdFrame=o.mark.f+1,fwdDist=S-o.mark.aft;return{sim:o,q:`<b>Layout simulator.</b> The callout uses the next frame: <b>${fwdDist}" FWD of Fr ${fwdFrame}, ${sideTxt(o.mark.t)}</b>. Tap that spot.`,steps:[`Reference Fr ${fwdFrame}.`,`FWD = toward the bow (left) ${fwdDist}" = ${fwdDist/6} squares.`,o.mark.t===0?'On CL.':`${o.mark.t>0?'Port (down)':'Stbd (up)'} ${Math.abs(o.mark.t)}" from CL.`],trap:'Same spot can be called from either frame. Read the reference named on the drawing.'};};
-
-G.whereTwo=()=>{const S=pick([24,30,36]),f=R(10,70);const a=R(1,S/6-1)*6;let b=R(1,S/6-1)*6;if(b===a)b=a===6?12:6;const bFwd=S-b;
-  const d=Math.abs(b-a);const fa=a<b?'A is farther FWD':'B is farther FWD';
-  return{q:`Practice print, frame spacing <b>${S}"</b>. Mark A: <b>${a}" AFT of Fr ${f}</b>. Mark B: <b>${bFwd}" FWD of Fr ${f+1}</b>. How far apart are A and B (fore-and-aft)?`,...mc(d+'"',[(a+bFwd)+'"',Math.abs(bFwd-a)+'"',(S-d)+'"'],i=>(d+6*i)+'"'),steps:[`Put both on one reference: Fr ${f}.`,`B = ${S} − ${bFwd} = ${b}" AFT of Fr ${f}.`,`Distance = |${b} − ${a}| = ${d}". (${fa}.)`],trap:'Different references. Convert to one frame before subtracting.'};};
-G.acrossCL=()=>{const p=R(1,7)*6,s2=R(1,7)*6;const same=R(0,2)===0;const tA=p,tB=same?(s2===p?p+6:s2):-s2;const d=Math.abs(tA-tB);
-  return{q:`Mark A is <b>${sideTxt(tA)}</b>. Mark B is <b>${sideTxt(tB)}</b>. How far apart are they athwartships?`,...mc(d+'"',[(Math.abs(tA)+Math.abs(tB))+'"',Math.abs(Math.abs(tA)-Math.abs(tB))+'"',(d+12)+'"'],i=>(d+6*i)+'"'),steps:[same?'Same side of CL: subtract.':'Opposite sides of CL: add.',`${same?`|${Math.abs(tA)} − ${Math.abs(tB)}|`:`${Math.abs(tA)} + ${Math.abs(tB)}`} = ${d}".`],trap:'Check which side each mark is on before you add or subtract.'};};
-G.whichFrame=()=>{const S=pick([24,30,36]),f=R(10,70),x=R(1,3)*S+R(1,S/6-1)*6;const n=Math.floor(x/S),r=x-n*S;
-  return{q:`Practice print, frame spacing <b>${S}"</b>. A mark is <b>${x}" AFT of Fr ${f}</b>. Restate it from the nearest frame FWD of the mark.`,...mc(`${r}" AFT of Fr ${f+n}`,[`${r}" AFT of Fr ${f+n+1}`,`${S-r}" AFT of Fr ${f+n}`,`${r}" FWD of Fr ${f+n}`],i=>`${r+6*i}" AFT of Fr ${f+n}`),steps:[`${x} ÷ ${S} = ${n} full spaces, remainder ${r}".`,`Fr ${f} + ${n} = Fr ${f+n}.`,`So ${r}" AFT of Fr ${f+n}.`],trap:'Count whole frame spaces first, then the leftover inches.'};};
+  const pairs=ref==='FR'?[[`The dimension: ${aft}"`,'The number comes last: reference → direction → dimension.'],[`The direction: AFT`,'Direction is second. Reference is first.'],[`The side: ${t>=0?'port':'stbd'}`,'Side is read after the fore-and-aft part.']]:[[`Fr ${f}`,'The frame is the fore-and-aft reference. Port/stbd is measured from CL.'],['Baseline','Baseline is the reference for heights, not port/stbd.'],['Side shell','Port/stbd distances on a callout come from CL.']];
+  return{q,...mw(c,pairs,i=>'Tank top'),steps:[`Read in this order: 1 reference, 2 direction, 3 dimension.`,ref==='FR'?`Fore-and-aft: reference Fr ${f}, direction AFT, dimension ${aft}".`:`Port/stbd part: "${sideTxt(t)}" is measured from CL.`,`Answer: ${c}.`],trap:'Reference, direction, dimension, always in that order.'};};
+G.sim=()=>{const o=rndMark();return{sim:o,q:`<b>Layout simulator.</b> Tap the plate to mark: <b>${o.mark.aft}" AFT of Fr ${o.mark.f}, ${sideTxt(o.mark.t)}</b>. Grid = 6". Frame spacing ${o.S}".`,steps:[`Start at Fr ${o.mark.f} (the reference).`,`Go AFT (toward the stern, right): ${o.mark.aft} ÷ 6 = ${o.mark.aft/6} squares.`,o.mark.t===0?'Stay on CL.':`Go ${o.mark.t>0?'PORT (down here)':'STBD (up here)'} from CL: ${Math.abs(o.mark.t)} ÷ 6 = ${Math.abs(o.mark.t)/6} squares.`,`Mark it.`],trap:'Port is the bottom edge here because the bow faces left.'};};
+G.simTwo=()=>{const o=rndMark();const S=o.S;const fwdFrame=o.mark.f+1,fwdDist=S-o.mark.aft;return{sim:o,q:`<b>Layout simulator.</b> The callout uses the next frame: <b>${fwdDist}" FWD of Fr ${fwdFrame}, ${sideTxt(o.mark.t)}</b>. Tap that spot.`,steps:[`Start at Fr ${fwdFrame} (the reference).`,`FWD = toward the bow (left): ${fwdDist} ÷ 6 = ${fwdDist/6} squares.`,o.mark.t===0?'Stay on CL.':`${o.mark.t>0?'Port (down)':'Stbd (up)'} from CL: ${Math.abs(o.mark.t)} ÷ 6 = ${Math.abs(o.mark.t)/6} squares.`,`Mark it.`],trap:'Same spot can be called from either frame. Read the reference named on the drawing.'};};
 
 // ---------- worlds (book order) ----------
 const WORLDS=[
+ {id:'w0',name:'Math Toolbox',ch:'Start here',icon:'🧰',levels:[
+  {name:'Order of operations',g:['mtOrder'],n:5},{name:'Adding (carrying)',g:['mtAdd'],n:4},{name:'Subtracting (borrowing)',g:['mtSub'],n:4},
+  {name:'Multiplying',g:['mtMult'],n:4},{name:'Dividing with remainders',g:['mtDiv'],n:4},{name:'Decimal × 16',g:['mtDec16'],n:4},{name:'Decimal × 12',g:['mtDec12'],n:4},
+  {name:'Fractions: top & bottom',g:['mtFrac'],n:3},{name:'Change to 16ths',g:['mtTo16'],n:4},{name:'Reduce a fraction',g:['mtReduce'],n:4},{name:'Add fractions',g:['mtAddFrac'],n:4}]},
  {id:'w1',name:'Shop Math',ch:'Ch 1',icon:'📏',levels:[
   {name:'Decimals ↔ fractions',g:['decFrac','fracDec']},{name:'Reading the tape',g:['tape']},{name:'Adding inches',g:['addIn']},
   {name:'Feet & inches',g:['ftIn']},{name:'Tenths of a foot',g:['tenths']},{name:'Dimension chains',g:['chain']},{name:'Tolerance',g:['tol']}]},
@@ -206,6 +390,338 @@ const WORLDS=[
 WORLDS.forEach(w=>{w.levels.push({name:'BOSS: mixed review',boss:true,g:[...new Set(w.levels.flatMap(l=>l.g))]});});
 WORLDS.push({id:'w8',name:'Final Exam',ch:'Whole book',icon:'🏆',levels:[{name:'FINAL BOSS',boss:true,g:[...new Set(WORLDS.flatMap(w=>w.levels.flatMap(l=>l.g)))]}]});
 if(typeof module!=='undefined')module.exports={G,WORLDS,frac16,ftin};
+// ===== Shipfitter Trainer: LESSONS (one per generator). Made-up practice numbers only. =====
+// Each lesson: title, what, recipe[] (exact order of steps), mathHelp, example[] (fully worked), mistake.
+const LESSONS={
+// ---------------- MATH TOOLBOX ----------------
+mtOrder:{title:'Order of operations',
+ what:'Some problems have more than one math sign. You must do them in a set order, or you get the wrong number on the job.',
+ recipe:['Look for ( ). Do the math inside the ( ) first.','Next do every × and ÷, going left to right.','Last do every + and −, going left to right.','The number you have left is the answer.'],
+ mathHelp:'Rewrite the problem after each step, so you only ever look at the part that is left. A phone calculator in plain mode does NOT always follow this order, so do it one piece at a time.',
+ example:['Problem: 3 + (8 − 2) × 4','Step 1: ( ) first: 8 − 2 = 6. Now it is 3 + 6 × 4.','Step 2: × next: 6 × 4 = 24. Now it is 3 + 24.','Step 3: + last: 3 + 24 = 27.','Answer: 27.'],
+ mistake:'Going straight left to right. 3 + 6 × 4 is NOT 9 × 4 = 36. Times comes before plus, so it is 3 + 24 = 27.'},
+mtAdd:{title:'Adding with carrying',
+ what:'You add lengths all day. Carrying is how you add big numbers by hand.',
+ recipe:['Stack the numbers, lined up on the right side.','Add the ones column (right side).','If that is 10 or more, write the right digit and carry 1 to the next column.','Add the next column, plus any carry.','Keep going left until every column is done.'],
+ mathHelp:'Carry means: 14 is "1 ten and 4 ones". Write the 4, and put a small 1 on top of the tens column so you remember to add it.',
+ example:['Problem: 48 + 37','Step 1: Stack: 48 on top, 37 under it.','Step 2: Ones: 8 + 7 = 15.','Step 3: 15 is 10 or more: write 5, carry 1 to the tens.','Step 4: Tens: 4 + 3 + 1 (carried) = 8. Write 8.','Answer: 85.'],
+ mistake:'Forgetting to add the carried 1 into the next column.'},
+mtSub:{title:'Subtracting with borrowing',
+ what:'You subtract to find what is left over or what is missing. Borrowing is how you do it when the top digit is too small.',
+ recipe:['Stack the numbers, bigger one on top, lined up on the right.','Start with the ones column.','If the top digit is smaller than the bottom, borrow 1 from the next column left: that column goes down 1, this digit gets +10.','Subtract the column.','Move left and repeat.'],
+ mathHelp:'Borrowing 1 ten turns a 3 into 13. The tens digit you borrowed from goes down by 1.',
+ example:['Problem: 52 − 17','Step 1: Stack: 52 on top, 17 under it.','Step 2: Ones: 2 is smaller than 7. Borrow: 5 tens become 4, and 2 becomes 12.','Step 3: 12 − 7 = 5.','Step 4: Tens: 4 − 1 = 3.','Answer: 35.'],
+ mistake:'Flipping the digits (doing 7 − 2 instead of borrowing). That gives 45, which is wrong.'},
+mtMult:{title:'Multiplying (times)',
+ what:'Times is fast adding. You use it to count frame spaces, welds and inches.',
+ recipe:['Read 3 × 4 as "add 3, four times".','Count up by the first number.','Stop when you have counted the second number of times.','The number you land on is the answer.'],
+ mathHelp:'Counting by 3: 3, 6, 9, 12. Once you know a times table fact, you can skip the counting. On a phone: type 3 × 4 =.',
+ example:['Problem: 5 × 3','Step 1: 5 × 3 means add 5, three times.','Step 2: Count by 5: 5, 10, 15.','Step 3: That is 3 counts. You landed on 15.','Answer: 15.'],
+ mistake:'Adding instead of multiplying (5 + 3 = 8).'},
+mtDiv:{title:'Dividing with remainders',
+ what:'Divide asks "how many groups fit?" You use it for frame spaces, inches to feet, and 16ths to inches.',
+ recipe:['Read 23 ÷ 5 as "how many 5s fit in 23?"','Count up by the second number until the next count would go past the first number.','The number of counts is the answer.','Leftover = first number − (counts × second number). That is the remainder (R).'],
+ mathHelp:'The remainder is always smaller than the number you divide by. On a phone: 23 ÷ 5 = 4.6. The 4 is the whole groups. 4 × 5 = 20, and 23 − 20 = 3 is the remainder.',
+ example:['Problem: 23 ÷ 5','Step 1: How many 5s fit in 23?','Step 2: Count by 5: 5, 10, 15, 20. The next one, 25, is too big.','Step 3: 4 counts. 4 × 5 = 20.','Step 4: Leftover: 23 − 20 = 3.','Answer: 4 R 3.'],
+ mistake:'Reading the phone\'s decimal (4.6) as "4 R 6". The remainder is 3, not 6.'},
+mtDec16:{title:'Decimal × 16',
+ what:'A tape is marked in 16ths. Multiplying the decimal part by 16 tells you how many 16ths it is.',
+ recipe:['Split × 16 into × 10 plus × 6.','× 10: move the decimal point one place right.','× 6: multiply the decimal by 6.','Add the two results.','The answer is the top number over 16.'],
+ mathHelp:'Easiest: on a phone type 0.375 × 16 =. By hand, use the split: 0.375 × 10 = 3.75, and 0.375 × 6 = 2.25, then 3.75 + 2.25 = 6.',
+ example:['Problem: 0.25 × 16','Step 1: Split it: × 10 plus × 6.','Step 2: 0.25 × 10 = 2.5.','Step 3: 0.25 × 6 = 1.5.','Step 4: 2.5 + 1.5 = 4.','Answer: 4, so 4/16.'],
+ mistake:'Multiplying the whole number too. In 3.25" only the 0.25 gets × 16. The 3 stays whole inches.'},
+mtDec12:{title:'Decimal feet × 12',
+ what:'Charts give feet as decimals. × 12 turns the decimal part into inches.',
+ recipe:['Split × 12 into × 10 plus × 2.','× 10: move the decimal point one place right.','× 2: double the decimal.','Add the two results. That is inches.'],
+ mathHelp:'On a phone type 0.75 × 12 =. By hand: 0.75 × 10 = 7.5 and 0.75 × 2 = 1.5, then 7.5 + 1.5 = 9.',
+ example:['Problem: 0.5 ft × 12','Step 1: Split it: × 10 plus × 2.','Step 2: 0.5 × 10 = 5.','Step 3: 0.5 × 2 = 1.','Step 4: 5 + 1 = 6.','Answer: 6 inches.'],
+ mistake:'Thinking 0.5 ft is 5 inches. A foot has 12 inches, so 0.5 ft = 6".'},
+mtFrac:{title:'Fractions: top and bottom',
+ what:'Every tape mark is a fraction. You need to know what the two numbers mean.',
+ recipe:['Bottom number: how many equal parts one inch is cut into.','Top number: how many of those parts you have.','Write it as top / bottom.'],
+ mathHelp:'3/8 means: cut the inch into 8 equal parts, then take 3 of them. A bigger bottom means smaller pieces.',
+ example:['Problem: an inch cut into 8 parts, you have 5 of them.','Step 1: Bottom = 8 (parts in the inch).','Step 2: Top = 5 (parts you have).','Step 3: Top over bottom: 5/8.','Answer: 5/8.'],
+ mistake:'Putting the numbers upside down (8/5).'},
+mtTo16:{title:'Change a fraction to 16ths',
+ what:'To add or subtract tape readings, put them all in 16ths first.',
+ recipe:['Ask: 16 ÷ bottom = ? This is your multiplier.','Multiply the top by that number.','Multiply the bottom by that number (it becomes 16).','Write the new fraction over 16.'],
+ mathHelp:'Halves → ×8, quarters → ×4, eighths → ×2. So 1/2 = 8/16, 1/4 = 4/16, 1/8 = 2/16.',
+ example:['Problem: change 3/8 to 16ths.','Step 1: 16 ÷ 8 = 2.','Step 2: Top: 3 × 2 = 6.','Step 3: Bottom: 8 × 2 = 16.','Answer: 6/16.'],
+ mistake:'Changing only the bottom. 3/8 is NOT 3/16. Whatever you do to the bottom, do to the top.'},
+mtReduce:{title:'Reduce a fraction',
+ what:'Tape readings are said in the smallest fraction. 8/16 is said as 1/2.',
+ recipe:['Are the top AND bottom both even?','If yes, halve both (÷ 2).','Check again. Keep halving while both are even.','When the top is odd, stop. That is the answer.'],
+ mathHelp:'Even numbers end in 0, 2, 4, 6 or 8. Halving: 12 → 6, 16 → 8, 6 → 3.',
+ example:['Problem: reduce 12/16.','Step 1: 12 and 16 are both even. Halve: 6/8.','Step 2: 6 and 8 are both even. Halve: 3/4.','Step 3: 3 is odd. Stop.','Answer: 3/4.'],
+ mistake:'Stopping too early (6/8). Keep going while both are even.'},
+mtAddFrac:{title:'Add fractions with the same bottom',
+ what:'Adding two tape readings means adding their 16ths.',
+ recipe:['Check the bottoms are the same (both 16).','Add ONLY the tops.','Keep the same bottom.','If the top is 16 or more, take 16 away and make 1 whole inch.','Reduce what is left.'],
+ mathHelp:'16/16 = 1 whole inch. So 20/16 = 1 and 4/16 = 1 1/4.',
+ example:['Problem: 10/16 + 9/16','Step 1: Bottoms are both 16.','Step 2: Tops: 10 + 9 = 19.','Step 3: 19/16 is 16 or more: 19 − 16 = 3, so 1 and 3/16.','Step 4: 3 is odd, it cannot be reduced.','Answer: 1 3/16.'],
+ mistake:'Adding the bottoms too (10/16 + 9/16 is NOT 19/32).'},
+
+// ---------------- WORLD 1: SHOP MATH ----------------
+decFrac:{title:'Decimal inches → fraction',
+ what:'Prints and calculators give decimals. Your tape reads 16ths. This turns one into the other.',
+ recipe:['Keep the whole inches (the number before the point).','Take ONLY the decimal part.','Multiply the decimal part by 16. Round to a whole number. That is the 16ths.','Reduce: halve top and bottom while both are even.','Put it together: whole inches + fraction.'],
+ mathHelp:'On a phone: type 0.9375 × 16 = (answer 15). By hand: 0.9375 × 10 = 9.375, 0.9375 × 6 = 5.625, add them: 15.',
+ example:['Problem: 5.625"','Step 1: Whole inches: 5.','Step 2: Decimal part: 0.625.','Step 3: 0.625 × 16 = 10. That is 10/16.','Step 4: Reduce: 10/16 → 5/8.','Step 5: Answer: 5 5/8".'],
+ mistake:'Multiplying the whole number by 16 too, or forgetting to reduce.'},
+fracDec:{title:'Fraction → decimal inches',
+ what:'Some charts and calculators want decimals. This turns a tape reading into a decimal.',
+ recipe:['Keep the whole inches.','Divide the top of the fraction by the bottom.','Add the whole inches back on.'],
+ mathHelp:'On a phone: 3 ÷ 8 = 0.375. Write 4 decimal places (0.3750).',
+ example:['Problem: 2 3/8"','Step 1: Whole inches: 2.','Step 2: 3 ÷ 8 = 0.3750.','Step 3: 2 + 0.3750 = 2.3750.','Answer: 2.3750".'],
+ mistake:'Dividing bottom by top (8 ÷ 3) instead of top by bottom.'},
+tape:{title:'Reading the tape',
+ what:'Every cut starts with reading the tape right.',
+ recipe:['Find the last numbered inch at or left of the arrow.','Count the small marks from that inch to the arrow. Each mark is 1/16.','Reduce the 16ths.','Answer: the inch + the fraction.'],
+ mathHelp:'Long mark in the middle = 8/16 = 1/2. Quarter marks = 4/16 and 12/16.',
+ example:['Arrow is 6 marks past 12.','Step 1: Last inch: 12.','Step 2: 6 marks = 6/16.','Step 3: Reduce: 6/16 → 3/8.','Answer: 12 3/8".'],
+ mistake:'Counting from the next inch instead of the one before the arrow.'},
+addIn:{title:'Adding inches and fractions',
+ what:'You add piece lengths to get an overall length.',
+ recipe:['Write each length as whole inches + 16ths.','Add all the 16ths.','If the 16ths are 16 or more, every 16/16 is 1 inch: carry those inches, keep the leftover 16ths.','Add the whole inches plus the carry.','Reduce the leftover 16ths.'],
+ mathHelp:'Carry: 22/16 → 22 − 16 = 6, so carry 1 inch and keep 6/16. If the 16ths are 32 or more, carry 2.',
+ example:['Problem: 3 3/4" + 2 1/2"','Step 1: 3 and 12/16; 2 and 8/16.','Step 2: 16ths: 12 + 8 = 20/16.','Step 3: 20/16 is 16 or more: carry 1 inch, 20 − 16 = 4/16 left.','Step 4: Inches: 3 + 2 + 1 = 6.','Step 5: Reduce 4/16 → 1/4. Answer: 6 1/4".'],
+ mistake:'Forgetting the carry, or adding fractions with different bottoms.'},
+ftIn:{title:'Feet and inches (add / subtract)',
+ what:'Prints use feet and inches. You add or subtract them in columns.',
+ recipe:['Write both in columns: feet | inches | 16ths.','16ths column first. Adding: 16 or more → carry 1 inch. Subtracting: too small → borrow 1 inch (= 16/16).','Inches column next. Adding: 12 or more → carry 1 foot. Subtracting: too small → borrow 1 foot (= 12 in).','Feet column last.','Reduce the 16ths.'],
+ mathHelp:'1 foot = 12 inches. 1 inch = 16/16. Borrowing a foot adds 12 to the inches; borrowing an inch adds 16 to the 16ths.',
+ example:['Problem: 7\' 2 1/4" − 3\' 5 1/2"','Step 1: 7 | 2 | 4/16 minus 3 | 5 | 8/16.','Step 2: 16ths: 4 < 8, borrow 1 inch: 2 in → 1 in, 4/16 → 20/16. 20 − 8 = 12/16.','Step 3: Inches: 1 < 5, borrow 1 foot: 7 ft → 6 ft, 1 in → 13 in. 13 − 5 = 8.','Step 4: Feet: 6 − 3 = 3.','Step 5: Reduce 12/16 → 3/4. Answer: 3\' 8 3/4".'],
+ mistake:'Borrowing 10 instead of 12 (inches) or 16 (16ths).'},
+tenths:{title:'Decimal feet → feet and inches',
+ what:'Offset charts often give feet as decimals (like 12.59 ft). You need feet, inches and 16ths to mark it.',
+ recipe:['Keep the whole feet.','Take ONLY the decimal part. × 12 = inches.','Whole inches = the number before the point. Keep the leftover decimal.','Leftover × 16. Round to a whole number. That is 16ths.','Reduce. Put it together.'],
+ mathHelp:'Phone: 0.59 × 12 = 7.08. Then 0.08 × 16 = 1.28 → 1/16.',
+ example:['Problem: 4.25 ft','Step 1: Whole feet: 4.','Step 2: 0.25 × 12 = 3.00 in.','Step 3: Whole inches: 3. Leftover: 0.00.','Step 4: 0.00 × 16 = 0 → no 16ths.','Step 5: Answer: 4\' 3".'],
+ mistake:'Reading 0.25 ft as 2.5 inches. Tenths of a foot are NOT inches; multiply by 12.'},
+chain:{title:'Dimension chains (find the missing piece)',
+ what:'A row of pieces must add up to the overall. The missing piece = overall − the pieces you know.',
+ recipe:['Add the known pieces (16ths first, carry every 16/16).','Write overall and the known total as whole inches + 16ths.','Subtract the 16ths (borrow 1 inch = 16/16 if needed).','Subtract the whole inches.','Reduce.'],
+ mathHelp:'Check: missing + known should equal the overall.',
+ example:['Overall 30", pieces 10 1/2" and 12 1/4".','Step 1: Known: 10 8/16 + 12 4/16 = 22 12/16.','Step 2: 30 and 0/16 minus 22 and 12/16.','Step 3: 0 < 12, borrow: 29 and 16/16. 16 − 12 = 4/16.','Step 4: 29 − 22 = 7.','Step 5: Reduce 4/16 → 1/4. Answer: 7 1/4".'],
+ mistake:'Adding the overall in with the pieces instead of subtracting.'},
+tol:{title:'Tolerance (±)',
+ what:'± tells how far over or under a part may be and still pass.',
+ recipe:['Find the target size and the tolerance.','Biggest OK size: target + tolerance. Smallest OK size: target − tolerance.','Write both in 16ths (whole inches + 16ths).','Add or subtract the 16ths, borrowing or carrying as needed.','Reduce.'],
+ mathHelp:'1/16 = 1/16, 1/8 = 2/16, 1/4 = 4/16.',
+ example:['Problem: 20 1/4" ± 1/8". Smallest?','Step 1: Target 20 1/4", tolerance 1/8".','Step 2: Smallest, so subtract.','Step 3: 20 and 4/16 minus 0 and 2/16.','Step 4: 4 − 2 = 2/16; 20 − 0 = 20.','Step 5: Reduce 2/16 → 1/8. Answer: 20 1/8".'],
+ mistake:'Adding when the question asks for the smallest size.'},
+
+// ---------------- WORLD 2: WHERE IS IT? ----------------
+dirFace:{title:'Port, starboard, forward, aft',
+ what:'Every mark on a ship is described with these words, so you must know them cold.',
+ recipe:['Picture yourself standing on the ship facing the bow (front).','Forward (FWD) = toward the bow. Aft = toward the stern (back).','Port = your left. Starboard (STBD) = your right.','Inboard = toward the centerline (CL). Outboard = away from CL.'],
+ mathHelp:'Memory trick: "port" and "left" both have 4 letters.',
+ example:['Question: you face the bow and walk toward the back.','Step 1: Facing the bow.','Step 2: Walking to the back = toward the stern.','Answer: Aft.'],
+ mistake:'Using your own left/right when you are facing aft. Port and stbd belong to the ship, not you.'},
+locate:{title:'Locate a mark on the grid',
+ what:'You describe a mark by a reference line, a direction and a distance so anyone can find it.',
+ recipe:['Find the frame line just forward of the mark.','Count grid squares from that frame to the mark. Squares × grid size = inches. It is AFT of the frame.','Count squares from CL to the mark. Squares × grid size = inches. Up = STBD, down = PORT (in this picture).','Say it: inches + direction + frame, then inches + direction + CL.'],
+ mathHelp:'3 squares × 6" = 18".',
+ example:['Grid 6". Mark is 2 squares right of Fr 40 and 3 squares below CL.','Step 1: Frame: Fr 40.','Step 2: 2 × 6 = 12" AFT.','Step 3: 3 × 6 = 18", below = PORT.','Answer: 12" AFT of Fr 40, 18" PORT of CL.'],
+ mistake:'Measuring from the frame aft of the mark instead of the one forward of it.'},
+viewSide:{title:'Views: looking forward / aft',
+ what:'Section views flip left and right depending on which way you look.',
+ recipe:['Read the view label: LOOKING FWD or LOOKING AFT.','LOOKING FWD: left of view = PORT, right = STBD.','LOOKING AFT: you are turned around: left = STBD, right = PORT.','Find which side of the view the part is on and name it.'],
+ mathHelp:'No math. Turn the phone around in your mind if it helps.',
+ example:['View: LOOKING AFT. Bracket on the left.','Step 1: Label: LOOKING AFT.','Step 2: Looking aft, left = STBD.','Answer: Starboard.'],
+ mistake:'Using the LOOKING FWD rule on a LOOKING AFT view.'},
+frameDist:{title:'Distance between two marks (frames)',
+ what:'Two marks off different frames. Put both on one reference, then subtract.',
+ recipe:['Mark A: frame number × spacing. AFT of it: add the inches. FWD of it: subtract.','Mark B: same thing.','Subtract the smaller from the bigger.','Change inches to feet: ÷ 12, the remainder is inches.'],
+ mathHelp:'Phone: 15 × 24 = 360. Then 228 ÷ 12 = 19 exactly, so 19\' 0".',
+ example:['Spacing 30". A: 6" AFT of Fr 2. B: 12" FWD of Fr 5.','Step 1: A: 2 × 30 = 60, + 6 = 66".','Step 2: B: 5 × 30 = 150, − 12 = 138".','Step 3: 138 − 66 = 72".','Step 4: 72 ÷ 12 = 6 R 0. Answer: 6\' 0".'],
+ mistake:'Adding the FWD inches instead of subtracting them.'},
+height:{title:'Above / below baseline',
+ what:'Heights are measured from baseline (BL). Below a deck means subtract from the deck height.',
+ recipe:['Below the deck: subtract. Above: add.','Write both in columns: feet | inches | 16ths.','16ths first (borrow 1 inch = 16/16 if needed).','Inches next (borrow 1 foot = 12 in if needed).','Feet last. Reduce.'],
+ mathHelp:'Borrowing a foot: 3 in becomes 15 in, and the feet go down 1.',
+ example:['Deck 10\' 0" above BL. Hanger 2\' 6" below.','Step 1: Below → subtract.','Step 2: 10 | 0 | 0/16 minus 2 | 6 | 0/16.','Step 3: 16ths: 0 − 0 = 0.','Step 4: Inches: 0 < 6, borrow: 9 ft, 12 in. 12 − 6 = 6.','Step 5: Feet: 9 − 2 = 7. Answer: 7\' 6".'],
+ mistake:'Adding when the part is BELOW the deck.'},
+whereTwo:{title:'Where + math: two marks',
+ what:'Two marks called off neighbor frames. Change both to one frame, then find the gap.',
+ recipe:['Pick the first frame as the one reference.','Mark A: inches AFT of that frame.','Mark B: next frame is one spacing aft. FWD of it: spacing − inches = inches AFT of the reference.','Subtract the smaller from the bigger.'],
+ mathHelp:'Spacing 30", B is 10" FWD of the next frame: 30 − 10 = 20" AFT of the first frame.',
+ example:['Spacing 30". A: 25" AFT of Fr 10. B: 10" FWD of Fr 11.','Step 1: Reference Fr 10. A = 25".','Step 2: B: 30 − 10 = 20" AFT of Fr 10.','Step 3: 25 − 20 = 5".','Answer: 5".'],
+ mistake:'Adding the two numbers without first putting them on one frame.'},
+acrossCL:{title:'Across the centerline',
+ what:'Port/stbd distances are from CL. The gap depends on whether the marks are on the same side.',
+ recipe:['Check the sides: same side or opposite sides of CL?','Opposite sides (one PORT, one STBD): add the two distances.','Same side: subtract the smaller from the bigger.'],
+ mathHelp:'Picture CL as zero on a ruler. Port is one way, stbd the other.',
+ example:['A: 20" PORT. B: 15" STBD.','Step 1: Opposite sides.','Step 2: 20 + 15 = 35".','Answer: 35".'],
+ mistake:'Subtracting when the marks are on opposite sides.'},
+whichFrame:{title:'Restate from the nearest frame',
+ what:'A long distance from one frame is easier to mark from the frame closest to it.',
+ recipe:['How many whole frame spaces fit in the distance? (distance ÷ spacing, whole number only)','Leftover inches = distance − (spaces × spacing).','New frame = old frame + spaces.','Answer: leftover inches AFT of the new frame.'],
+ mathHelp:'70 ÷ 30 = 2 R 10: two whole spaces, 10" left over.',
+ example:['Spacing 30". Mark 70" AFT of Fr 12.','Step 1: 70 ÷ 30 = 2 whole spaces (2 × 30 = 60).','Step 2: 70 − 60 = 10".','Step 3: Fr 12 + 2 = Fr 14.','Answer: 10" AFT of Fr 14.'],
+ mistake:'Moving the frame the wrong way (FWD instead of AFT).'},
+sim:{title:'Simulator: mark the spot',
+ what:'This is the real job: read the callout, then put the mark in the right place.',
+ recipe:['Start at the frame named in the callout.','FWD/AFT inches ÷ grid size = squares to move (AFT = right, FWD = left).','PORT/STBD inches ÷ grid size = squares from CL (STBD = up, PORT = down here).','Tap that spot.'],
+ mathHelp:'24 ÷ 6 = 4 squares.',
+ example:['Callout: 12" AFT of Fr 20, 18" STBD of CL. Grid 6".','Step 1: Start at Fr 20.','Step 2: 12 ÷ 6 = 2 squares right.','Step 3: 18 ÷ 6 = 3 squares up.','Step 4: Tap there.'],
+ mistake:'Mixing up which way is FWD on the plate.'},
+simTwo:{title:'Simulator: other frame',
+ what:'Same as before, but the callout uses a different frame. Start from THAT frame.',
+ recipe:['Find the frame named in the callout (it may not be the first one you see).','FWD = left, AFT = right: inches ÷ grid size = squares.','STBD = up, PORT = down: inches ÷ grid size = squares from CL.','Tap that spot.'],
+ mathHelp:'18 ÷ 6 = 3 squares.',
+ example:['Callout: 18" FWD of Fr 31, 12" PORT of CL. Grid 6".','Step 1: Start at Fr 31.','Step 2: 18 ÷ 6 = 3 squares left.','Step 3: 12 ÷ 6 = 2 squares down.','Step 4: Tap there.'],
+ mistake:'Starting from the wrong frame.'},
+
+// ---------------- WORLD 3: WELDS ----------------
+weldCount:{title:'Weld count (intermittent)',
+ what:'How many short welds fit along a run.',
+ recipe:['Inside the ( ) first: run − one weld length.','Divide by the pitch. That is the number of spaces.','Add 1 for the first weld.'],
+ mathHelp:'Pitch = center to center of welds. Phone: (42 − 2) ÷ 5 + 1, but do the ( ) first.',
+ example:['Run 30", welds 2-4 (2" long, 4" pitch).','Step 1: 30 − 2 = 28.','Step 2: 28 ÷ 4 = 7 spaces.','Step 3: 7 + 1 = 8.','Answer: 8 welds.'],
+ mistake:'Forgetting the +1, or dividing before doing the ( ).'},
+weldTotal:{title:'Total inches of weld',
+ what:'Total weld tells you how much wire and time a job takes.',
+ recipe:['Total weld = number of welds × length of one weld.'],
+ mathHelp:'7 × 3 = 21 (add 3 seven times).',
+ example:['5 welds, each 3".','Step 1: 5 × 3 = 15.','Answer: 15".'],
+ mistake:'Using the pitch instead of the weld length.'},
+pitch:{title:'Find the pitch',
+ what:'Pitch spaces welds evenly with one at each end.',
+ recipe:['Spaces = welds − 1.','Inside the ( ) first: run − one weld length.','Divide by the spaces. That is the pitch.'],
+ mathHelp:'Check: spaces × pitch + one weld = run.',
+ example:['Run 26", 5 welds, each 2".','Step 1: 5 − 1 = 4 spaces.','Step 2: 26 − 2 = 24.','Step 3: 24 ÷ 4 = 6.','Answer: 6".'],
+ mistake:'Dividing by the number of welds instead of spaces.'},
+backing:{title:'Backing strap (S = ½T)',
+ what:'The strap size is half the plate thickness.',
+ recipe:['Write T in 16ths.','Halve the 16ths.','Reduce.'],
+ mathHelp:'3/4" = 12/16. Half: 6/16 = 3/8.',
+ example:['T = 3/4".','Step 1: 3/4 = 12/16.','Step 2: 12 ÷ 2 = 6/16.','Step 3: Reduce 6/16 → 3/8.','Answer: 3/8".'],
+ mistake:'Halving only the bottom (3/8 is right; 3/2 is not).'},
+throat:{title:'Fillet throat',
+ what:'The throat is the true strength size of a fillet weld.',
+ recipe:['Change the leg to a decimal: top ÷ bottom.','Multiply by 0.707.','Round to 3 places (look at the 4th digit: 5 or more rounds up).'],
+ mathHelp:'Phone: 5 ÷ 16 = 0.3125, then × 0.707 = 0.2209.',
+ example:['Leg 1/2".','Step 1: 1 ÷ 2 = 0.5000.','Step 2: 0.5000 × 0.707 = 0.3535.','Step 3: 4th digit is 5 → round up: 0.354.','Answer: 0.354".'],
+ mistake:'Using the leg size as the throat.'},
+
+// ---------------- WORLD 4: HEAT ----------------
+fc:{title:'°F ↔ °C',
+ what:'Procedures may give either temperature scale.',
+ recipe:['F to C: ( F − 32 ) first.','Multiply by 5.','Divide by 9.','(C to F: × 9, ÷ 5, then + 32.)'],
+ mathHelp:'Do the ( ) first. Phone: 212 − 32 = 180, × 5 = 900, ÷ 9 = 100.',
+ example:['Problem: 212°F to °C.','Step 1: 212 − 32 = 180.','Step 2: 180 × 5 = 900.','Step 3: 900 ÷ 9 = 100.','Answer: 100°C.'],
+ mistake:'Multiplying before subtracting 32.'},
+tempil:{title:'Temperature sticks',
+ what:'A stick melts when the steel reaches its rating. Pick the stick that proves the minimum.',
+ recipe:['Read the minimum temperature.','Pick the stick rated at that number.','If it melts, the steel is at least that hot.'],
+ mathHelp:'No math, just match the numbers.',
+ example:['Minimum 200°F.','Step 1: Minimum: 200°F.','Step 2: Pick the 200°F stick.','Answer: 200°F stick.'],
+ mistake:'Picking a lower stick; it melts before you reach the minimum.'},
+heatBand:{title:'Heated band width',
+ what:'You preheat a band on both sides of the joint.',
+ recipe:['Both sides: 2 × the inches per side.','Add the joint opening once.','The joint length does not change the width.'],
+ mathHelp:'2 × 3 = 6, then + opening.',
+ example:['3" each side, opening 1".','Step 1: 2 × 3 = 6.','Step 2: 6 + 1 = 7.','Answer: 7".'],
+ mistake:'Only counting one side, or adding the joint length.'},
+heatIn:{title:'Heat input',
+ what:'Heat input = how much heat goes into each inch of weld.',
+ recipe:['Amps × volts.','× 60.','÷ travel speed (in/min). Round to a whole number.'],
+ mathHelp:'Phone: 200 × 25 = 5,000; × 60 = 300,000; ÷ 12 = 25,000.',
+ example:['200 A, 25 V, 12 in/min.','Step 1: 200 × 25 = 5,000.','Step 2: 5,000 × 60 = 300,000.','Step 3: 300,000 ÷ 12 = 25,000.','Answer: 25,000 J/in.'],
+ mistake:'Forgetting the × 60.'},
+heatChange:{title:'Changing amps or speed',
+ what:'More amps means you must travel faster to keep the same heat.',
+ recipe:['New speed = old speed × new amps ÷ old amps.','Multiply first.','Then divide. Round to 2 places.'],
+ mathHelp:'Phone: 10 × 240 = 2400, ÷ 200 = 12.',
+ example:['200 A → 240 A, speed was 10 in/min.','Step 1: Rule: old speed × new ÷ old.','Step 2: 10 × 240 = 2400.','Step 3: 2400 ÷ 200 = 12.','Answer: 12 in/min.'],
+ mistake:'Flipping it (old ÷ new) so the speed goes the wrong way.'},
+
+// ---------------- WORLD 5: FRAMES & CHARTS ----------------
+frameSp:{title:'Frame spaces',
+ what:'Distance between two frames = spaces × spacing.',
+ recipe:['Spaces = bigger frame − smaller frame.','× spacing = inches.','Inches ÷ 12 = feet, remainder = inches.'],
+ mathHelp:'Phone: 7 × 36 = 252; 252 ÷ 12 = 21.',
+ example:['Spacing 30". Fr 10 to Fr 14.','Step 1: 14 − 10 = 4.','Step 2: 4 × 30 = 120".','Step 3: 120 ÷ 12 = 10 R 0.','Answer: 10\' 0".'],
+ mistake:'Counting frames (5) instead of spaces (4).'},
+chartHB:{title:'Read the offset chart',
+ what:'The chart gives the half-breadth (CL to shell) at each frame and waterline.',
+ recipe:['Find the frame column.','Find the waterline row.','Read where the row and column meet.'],
+ mathHelp:'Slide one finger down and one across.',
+ example:['Fr 30, WL 4.','Step 1: Column Fr 30.','Step 2: Row WL 4.','Step 3: Meet at 72 1/4".','Answer: 72 1/4".'],
+ mistake:'Reading the next row or column over.'},
+chartFull:{title:'Full breadth',
+ what:'The chart gives HALF. Full breadth (shell to shell) = half × 2.',
+ recipe:['Read the half-breadth from the chart.','Double it: write as inches + 16ths, add the 16ths, carry every 16/16.','Add the inches plus carry.','Change to feet: ÷ 12, remainder = inches.'],
+ mathHelp:'50 1/2 + 50 1/2: 8/16 + 8/16 = 16/16 = carry 1. 50 + 50 + 1 = 101.',
+ example:['Half-breadth 60 1/2".','Step 1: 60 and 8/16.','Step 2: 8 + 8 = 16/16 → carry 1, 0/16 left.','Step 3: 60 + 60 + 1 = 121".','Step 4: 121 ÷ 12 = 10 R 1. Answer: 10\' 1".'],
+ mistake:'Forgetting to double it.'},
+interp:{title:'Between frames (halfway)',
+ what:'When a frame is halfway between two chart frames, its value is halfway between theirs.',
+ recipe:['Add the two values (16ths first, carry).','Change the sum to 16ths.','Divide by 2.','Change back: ÷ 16, the remainder is 16ths. Reduce.'],
+ mathHelp:'Easy way: (smaller + bigger) ÷ 2. 100 + 110 = 210, ÷ 2 = 105.',
+ example:['100" at Fr 20, 107" at Fr 22. Fr 21?','Step 1: 100 + 107 = 207".','Step 2: 207 × 16 = 3312/16.','Step 3: 3312 ÷ 2 = 1656/16.','Step 4: 1656 ÷ 16 = 103 R 8 → 103 8/16 → 103 1/2".','Answer: 103 1/2".'],
+ mistake:'Taking one of the two values instead of the middle.'},
+
+// ---------------- WORLD 6: LAYOUT GEOMETRY ----------------
+tri345:{title:'3-4-5 squaring',
+ what:'A 3-4-5 triangle makes a perfect square corner.',
+ recipe:['Multiplier = short leg ÷ 3.','Check: long leg ÷ 4 = same multiplier.','Diagonal = 5 × multiplier.'],
+ mathHelp:'18 ÷ 3 = 6; 24 ÷ 4 = 6; 5 × 6 = 30.',
+ example:['Legs 18" and 24".','Step 1: 18 ÷ 3 = 6.','Step 2: 24 ÷ 4 = 6. Same.','Step 3: 5 × 6 = 30.','Answer: 30".'],
+ mistake:'Adding the legs instead (18 + 24).'},
+pyth:{title:'Diagonal (a² + b²)',
+ what:'Any square-corner diagonal: square both legs, add, square root.',
+ recipe:['Leg a × leg a.','Leg b × leg b.','Add them.','Square root (√) of the sum.','Whole inches stay; decimal part × 16, round. Reduce.'],
+ mathHelp:'Phone: type the sum, then press √ (turn the phone sideways for the √ key).',
+ example:['Legs 60" and 80".','Step 1: 60 × 60 = 3600.','Step 2: 80 × 80 = 6400.','Step 3: 3600 + 6400 = 10000.','Step 4: √10000 = 100.','Answer: 100".'],
+ mistake:'Taking the square root of each leg first and adding.'},
+radius:{title:'Radius from diameter',
+ what:'A trammel is set to the radius, which is half the diameter.',
+ recipe:['Write the diameter in 16ths (inches × 16 + 16ths).','Halve it.','Change back: ÷ 16, remainder = 16ths. Reduce.'],
+ mathHelp:'21 1/2" = 21 × 16 + 8 = 344/16. Half = 172/16. 172 ÷ 16 = 10 R 12 → 10 3/4".',
+ example:['Diameter 21 1/2".','Step 1: 344/16.','Step 2: 344 ÷ 2 = 172/16.','Step 3: 172 ÷ 16 = 10 R 12 → 12/16 → 3/4.','Answer: 10 3/4".'],
+ mistake:'Using the diameter on the trammel.'},
+equalDiv:{title:'Equal divisions',
+ what:'Spacing marks evenly with one at each end.',
+ recipe:['Spaces = marks − 1.','Write the line length in 16ths.','Divide by the spaces.','Change back: ÷ 16, remainder = 16ths. Reduce.'],
+ mathHelp:'60" = 960/16. 960 ÷ 4 = 240/16. 240 ÷ 16 = 15.',
+ example:['5 marks on 60".','Step 1: 5 − 1 = 4 spaces.','Step 2: 60 × 16 = 960/16.','Step 3: 960 ÷ 4 = 240/16.','Step 4: 240 ÷ 16 = 15 R 0.','Answer: 15".'],
+ mistake:'Dividing by the number of marks instead of spaces.'},
+d45:{title:'45° travel',
+ what:'A 45° jog is longer than its offset by 1.414 times.',
+ recipe:['Offset × 1.414.','Whole inches stay.','Decimal part × 16, round to a whole number.','Reduce.'],
+ mathHelp:'Phone: 10 × 1.414 = 14.14. 0.14 × 16 = 2.24 → 2/16 = 1/8.',
+ example:['Offset 10".','Step 1: 10 × 1.414 = 14.14.','Step 2: Whole: 14.','Step 3: 0.14 × 16 = 2.24 → 2/16.','Step 4: Reduce → 1/8. Answer: 14 1/8".'],
+ mistake:'Using the offset as the travel.'},
+square:{title:'Square check (diagonals)',
+ what:'A rectangle is square when both diagonals match.',
+ recipe:['Write both diagonals in 16ths.','Same? It is square.','Not the same: bigger − smaller = how far out. Reduce.'],
+ mathHelp:'80 1/4" = 80 × 16 + 4 = 1284/16.',
+ example:['80 1/4" and 80 1/2".','Step 1: 1284/16 and 1288/16.','Step 2: Not the same.','Step 3: 1288 − 1284 = 4/16 → 1/4.','Answer: Out by 1/4".'],
+ mistake:'Calling it square when they are close but not equal.'},
+level:{title:'Out of level per foot',
+ what:'How much a bar rises for each foot of length.',
+ recipe:['Change the out to a decimal: top ÷ bottom.','Change the length to feet: inches ÷ 12.','Divide: decimal out ÷ feet. Round to 4 places.'],
+ mathHelp:'Phone: 1 ÷ 16 = 0.0625. 72 ÷ 12 = 6. 0.0625 ÷ 6 = 0.0104.',
+ example:['Bar 72", 1/16" out.','Step 1: 1 ÷ 16 = 0.0625".','Step 2: 72 ÷ 12 = 6 ft.','Step 3: 0.0625 ÷ 6 = 0.0104.','Answer: 0.0104" per foot.'],
+ mistake:'Dividing by inches instead of feet.'},
+
+// ---------------- WORLD 7: BLUEPRINTS ----------------
+bpChain:{title:'Print dimension chains (ft-in)',
+ what:'Same as dimension chains, but in feet and inches.',
+ recipe:['Part 1: add the known pieces in columns (16ths, inches, feet), carrying 16/16 → 1 in and 12 in → 1 ft.','Part 2: overall − known, in columns, borrowing 1 in = 16/16 and 1 ft = 12 in.','Reduce the 16ths.'],
+ mathHelp:'Inches 17 → 17 − 12 = 5 in, carry 1 ft.',
+ example:['OA 10\' 0". Known 3\' 6" and 4\' 9".','Step 1: Add: inches 6 + 9 = 15 → 3 in, carry 1. Feet 3 + 4 + 1 = 8. Known 8\' 3".','Step 2: 10 | 0 minus 8 | 3: borrow 1 ft → 9 ft, 12 in. 12 − 3 = 9.','Step 3: Feet 9 − 8 = 1.','Answer: 1\' 9".'],
+ mistake:'Treating inches like base 10 (carry at 12, not 10).'},
+bpRead:{title:'Read the callout',
+ what:'A callout gives a reference, a direction and a dimension. Read them in that order.',
+ recipe:['1 Reference: which frame, CL or BL is it measured from?','2 Direction: FWD/AFT, PORT/STBD, ABOVE/BELOW.','3 Dimension: how many inches.'],
+ mathHelp:'No math, just break the callout into its three parts.',
+ example:['Callout: FR 50 + 18" AFT, 24" PORT.','Step 1: Reference: Fr 50 (and CL for port/stbd).','Step 2: Direction: AFT, PORT.','Step 3: Dimension: 18", 24".'],
+ mistake:'Measuring from the wrong reference line.'}
+};
+if(typeof module!=='undefined')module.exports={LESSONS};
 </script><script>(function(){
 const $=s=>document.querySelector(s),app=$('#app');
 const KEY='sft-career-v1';let st;try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){st={}}
@@ -218,7 +734,7 @@ function levelOpen(w,i,wi){return worldOpen(wi)&&(i===0||(st.stars[lk(w,i-1)]||0
 const rank=()=>{const x=st.xp;return x<300?'Helper':x<1000?'Apprentice':x<2500?'Fitter 3rd':x<5000?'Fitter 2nd':'Fitter 1st'};
 function top(){const today=new Date().toDateString();const d=st.days.includes(today)?'🔥 '+st.days.length+' day'+(st.days.length>1?'s':''):'';
  return `<div class="top"><b>${rank()}</b><span>⭐ ${Object.values(st.stars).reduce((a,b)=>a+b,0)}</span><span>XP ${st.xp}</span><span>${d}</span></div>`}
-function map(){let h=top()+'<h1>Shipfitter Trainer</h1><p class="sub">Worlds follow your book order. Pass a level (8 of 10) to unlock the next. Practice numbers are made up.</p>';
+function map(){let h=top()+'<h1>Shipfitter Trainer</h1><p class="sub">New here? Start with the Math Toolbox. Every level goes: 📖 Learn it, 🤝 2 practice questions With help, then ✍️ On your own. Get 8 of 10 right to unlock the next level. Practice numbers are made up.</p>';
  WORLDS.forEach((w,wi)=>{const open=worldOpen(wi);const got=w.levels.reduce((a,l,i)=>a+(st.stars[lk(w,i)]||0),0);
   h+=`<button class="world ${open?'':'locked'}" data-w="${wi}" ${open?'':'disabled'}><span class="ic">${open?w.icon:'🔒'}</span><span><b>${w.name}</b><br><small>${w.ch} · ⭐ ${got}/${w.levels.length*3}</small></span></button>`});
  h+=`<p class="foot"><button class="ghost" id="reset">Reset progress</button></p><p class="sub">Study aid only. Not work instructions. Always use your current drawings and technique sheets.</p>`;
@@ -229,24 +745,62 @@ function world(wi){const w=WORLDS[wi];let h=top()+`<button class="back">‹ Map<
   h+=`<button class="lvl ${l.boss?'boss':''} ${o?'':'locked'}" data-i="${i}" ${o?'':'disabled'}><span>${o?(l.boss?'👹':i+1):'🔒'}</span><span>${l.name}</span><span class="st">${'★'.repeat(s)}${'☆'.repeat(3-s)}</span></button>`});
  app.innerHTML=h;app.querySelector('.back').onclick=map;app.querySelectorAll('.lvl').forEach(b=>b.onclick=()=>play(wi,+b.dataset.i))}
 let run;
-function play(wi,li){const w=WORLDS[wi],l=w.levels[li];run={wi,li,w,l,n:l.boss?15:10,k:0,ok:0,streak:0};next()}
-function gen(){run.seen=run.seen||new Set();let last;for(let t=0;t<40;t++){try{const p=G[pick(run.l.g)]();last=p;const key=p.q+(p.sim?JSON.stringify(p.sim.mark):'');if(!run.seen.has(key)){run.seen.add(key);return p}}catch(e){}}return last||G.decFrac()}
-function next(){if(run.k>=run.n)return done();const p=gen();run.p=p;run.k++;
- let h=`<div class="bar"><button class="back">✕</button><div class="prog"><i style="width:${(run.k-1)/run.n*100}%"></i></div><span>${run.streak>=3?'🔥'+run.streak:''}</span></div><p class="cnt">${run.l.name} · ${run.k}/${run.n}</p><div class="q">${p.q}</div>`;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const HELP=2;
+function lessonFor(g){return (typeof LESSONS!=='undefined'&&LESSONS[g])||null}
+// Lesson card: what, recipe, math help, worked example revealed one step at a time.
+function lessonHTML(g,id){const L=lessonFor(g);if(!L)return '<p class="sub">No lesson for this one yet.</p>';
+ return `<div class="learn" id="${id}"><h2>📖 ${esc(L.title)}</h2><p class="what">${esc(L.what)}</p>
+ <h3>The recipe (do it in this order)</h3><ol class="recipe">${L.recipe.map(s=>'<li>'+esc(s)+'</li>').join('')}</ol>
+ <div class="helpbox"><b>🧮 Doing the math:</b> ${esc(L.mathHelp)}</div>
+ <h3>Watch me do one</h3><ol class="steps ex">${L.example.map((s,i)=>`<li class="${i===0?'':'hid'}">${esc(s)}</li>`).join('')}</ol>
+ <button class="go exnext">Next step ›</button>
+ <p class="trap">⚠ Common mistake: ${esc(L.mistake)}</p></div>`}
+function wireLesson(box,after){const items=box.querySelectorAll('.ex li'),b=box.querySelector('.exnext');let shown=1;
+ const upd=()=>{if(shown>=items.length){b.textContent=after?after.label:'Got it ✓';b.onclick=after?after.fn:()=>{b.disabled=true}}};
+ b.onclick=()=>{if(shown<items.length){items[shown].classList.remove('hid');shown++;items[shown-1].scrollIntoView&&items[shown-1].scrollIntoView({behavior:'smooth',block:'nearest'})}upd()};upd()}
+function recipeHTML(g){const L=lessonFor(g);if(!L)return '';return `<div class="recipe-box"><b>📋 Recipe: ${esc(L.title)}</b><ol class="recipe">${L.recipe.map(s=>'<li>'+esc(s)+'</li>').join('')}</ol><p class="mh">🧮 ${esc(L.mathHelp)}</p></div>`}
+function play(wi,li){const w=WORLDS[wi],l=w.levels[li];run={wi,li,w,l,n:l.n||(l.boss?15:10),k:0,hk:0,ok:0,streak:0,peeks:0};
+ if(l.boss)return next();learn(l.g[0])}
+// LEARN screen ("I do")
+function learn(g){const gs=run.l.g;let h=`<div class="bar"><button class="back">✕</button><span class="pill">📖 Learn</span><button class="ghost sm" id="skip">Skip ›</button></div><p class="cnt">${esc(run.l.name)}</p>`;
+ if(gs.length>1)h+='<div class="tabs">'+gs.map(x=>`<button class="pill tab ${x===g?'on':''}" data-g="${x}">${esc((lessonFor(x)||{title:x}).title)}</button>`).join('')+'</div>';
+ h+=lessonHTML(g,'lesson');app.innerHTML=h;app.querySelector('.back').onclick=()=>world(run.wi);$('#skip').onclick=next;
+ app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>learn(b.dataset.g));
+ wireLesson($('#lesson'),{label:'Try one with me ›',fn:next});typeof scrollTo==="function"&&scrollTo(0,0)}
+function gen(){run.seen=run.seen||new Set();let last;for(let t=0;t<40;t++){try{const g=pick(run.l.g);const p=G[g]();p._g=g;last=p;const key=p.q+(p.sim?JSON.stringify(p.sim.mark):'');if(!run.seen.has(key)){run.seen.add(key);return p}}catch(e){}}if(last)return last;const p=G.decFrac();p._g='decFrac';return p}
+function next(){const help=run.hk<HELP;if(!help&&run.k>=run.n)return done();const p=gen();run.p=p;p.help=help;if(help)run.hk++;else run.k++;
+ const pct=help?0:(run.k-1)/run.n*100;
+ let h=`<div class="bar"><button class="back">✕</button><div class="prog"><i style="width:${pct}%"></i></div><span>${run.streak>=3?'🔥'+run.streak:''}</span></div>
+ <p class="cnt">${esc(run.l.name)} · ${help?`<span class="pill help">🤝 With help ${run.hk}/${HELP}</span> <small>practice, doesn't count</small>`:`<span class="pill own">✍️ On your own ${run.k}/${run.n}</span>`}</p>
+ <div class="tools"><button class="ghost sm" id="how">📖 How</button>${help?'':'<button class="ghost sm" id="rcp">📋 Recipe</button>'}</div><div id="howbox"></div>
+ <div class="q">${p.q}</div>`;
  if(p.svg)h+=`<div class="fig">${p.svg}</div>`;
+ if(help)h+=recipeHTML(p._g)+`<div class="walk"><b>This question, step by step:</b><ol class="steps" id="walk"></ol><button class="go" id="sn">Show next step</button></div>`;
+ else h+='<div id="rbox"></div>';
  if(p.sim)h+=simSvg(p.sim)+`<p class="sub">Tap a grid point. Tap again to move it, then Check.</p><button class="go" id="chk" disabled>Check</button>`;
  else h+='<div class="opts">'+p.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')+'</div>';
  h+='<div id="fb"></div>';app.innerHTML=h;app.querySelector('.back').onclick=()=>{if(confirm('Quit this level?'))world(run.wi)};
- if(p.sim)simWire(p.sim);else app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.i===p.ci,b))}
+ $('#how').onclick=()=>{const hb=$('#howbox');if(hb.innerHTML){hb.innerHTML='';return}hb.innerHTML=lessonHTML(p._g,'howl')+'<button class="ghost" id="howx">Close lesson</button>';wireLesson($('#howl'));$('#howx').onclick=()=>{hb.innerHTML=''}};
+ if(help){let sh=0;const steps=p.steps||[];$('#sn').onclick=()=>{if(sh<steps.length){$('#walk').innerHTML+=`<li><b>Step ${sh+1}:</b> ${steps[sh]}</li>`;sh++}
+   if(sh>=steps.length){$('#sn').disabled=true;$('#sn').textContent=p.sim?'Now tap that spot ↓':'Now pick the answer ↓'}}}
+ else $('#rcp').onclick=()=>{const rb=$('#rbox');if(rb.innerHTML){rb.innerHTML='';return}rb.innerHTML=recipeHTML(p._g);if(!p.peek){p.peek=true;run.peeks++}};
+ if(p.sim)simWire(p.sim);else app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.i===p.ci,b));typeof scrollTo==="function"&&scrollTo(0,0)}
+// Feedback ("worked steps for THIS question")
 function answer(ok,btn){const p=run.p;app.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(i===p.ci)b.classList.add('right')});if(btn&&!ok)btn.classList.add('wrong');
- if(ok){run.ok++;run.streak++;st.xp+=10+(run.streak>=3?5:0);st.best=Math.max(st.best,run.streak)}else run.streak=0;save();
- $('#fb').innerHTML=`<div class="fbk ${ok?'g':'r'}"><b>${ok?'Correct!':'Not quite.'}</b><ol>${p.steps.map(s=>'<li>'+s+'</li>').join('')}</ol>${p.trap?`<p class="trap">⚠ Trap: ${p.trap}</p>`:''}</div><button class="go" id="nx">Next ›</button>`;
+ if(!p.help){if(ok){run.ok++;run.streak++;st.xp+=10+(run.streak>=3?5:0);st.best=Math.max(st.best,run.streak)}else run.streak=0;save()}
+ let slip='';if(!ok&&btn&&p.opts&&p.why){const w=p.why[String(p.opts[+btn.dataset.i])];if(w)slip=`<p class="slip">🔎 Where it likely went wrong: ${w}</p>`}
+ const right=p.opts?p.opts[p.ci]:'';
+ $('#fb').innerHTML=`<div class="fbk ${ok?'g':'r'}"><b>${ok?'Correct!':'Not quite.'}</b>${!ok&&right?` The answer is <b>${right}</b>.`:''}${p.help?' <small>(practice, not scored)</small>':''}${slip}
+ <p class="sub">How to get it:</p><ol class="steps">${(p.steps||[]).map((s,i)=>`<li><b>Step ${i+1}:</b> ${s}</li>`).join('')}</ol>${p.trap?`<p class="trap">⚠ Trap: ${p.trap}</p>`:''}</div>
+ <button class="go" id="nx">${p.help&&run.hk>=HELP?'Now on your own ›':'Next ›'}</button>`;
  $('#nx').onclick=next;$('#nx').scrollIntoView({behavior:'smooth',block:'end'})}
 function done(){const pct=run.ok/run.n,need=Math.ceil(run.n*0.8);const s=pct===1?3:pct>=0.9?2:run.ok>=need?1:0;const k=lk(run.w,run.li);const was=st.stars[k]||0;
  if(s>was)st.stars[k]=s;if(s>0)st.xp+=run.l.boss?100:30;const today=new Date().toDateString();if(!st.days.includes(today))st.days.push(today);save();
- const nextOpen=s>0;app.innerHTML=top()+`<div class="end"><div class="big">${s?'★'.repeat(s)+'☆'.repeat(3-s):'💪'}</div><h1>${s?(run.l.boss?'Boss beaten!':'Level passed!'):'Keep going'}</h1><p>${run.ok} of ${run.n} right. ${s?'':`Need ${need} to pass.`}</p>
- <button class="go" id="again">${s?'Play again':'Try again'}</button><button class="ghost" id="tw">Back to ${run.w.name}</button></div>`;
- $('#again').onclick=()=>play(run.wi,run.li);$('#tw').onclick=()=>world(run.wi)}
+ const peek=run.peeks?`<p class="sub">You checked the recipe on ${run.peeks} question${run.peeks>1?'s':''}. That's fine: that's how it sticks. Try a few without it next time.</p>`:'';
+ app.innerHTML=top()+`<div class="end"><div class="big">${s?'★'.repeat(s)+'☆'.repeat(3-s):'💪'}</div><h1>${s?(run.l.boss?'Boss beaten!':'Level passed!'):'Keep going'}</h1><p>${run.ok} of ${run.n} right on your own. ${s?'':`Need ${need} to pass. Every miss showed you the steps, so you're closer than you think.`}</p>${peek}
+ <button class="go" id="again">${s?'Play again':'Try again'}</button>${run.l.boss?'':'<button class="ghost" id="rl">📖 Review the lesson</button>'}<button class="ghost" id="tw">Back to ${run.w.name}</button></div>`;
+ $('#again').onclick=()=>play(run.wi,run.li);$('#tw').onclick=()=>world(run.wi);if(!run.l.boss)$('#rl').onclick=()=>{run.hk=0;run.k=0;run.ok=0;run.streak=0;run.peeks=0;learn(run.l.g[0])}}
 // ---- simulator ----
 const SC=4;
 function simSvg(o){const W=(o.nF)*o.S,H=2*o.hw,pad=28;let g='';
