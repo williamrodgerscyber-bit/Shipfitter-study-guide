@@ -729,12 +729,12 @@ st.xp=st.xp||0;st.stars=st.stars||{};st.best=st.best||0;st.days=st.days||[];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 const lk=(w,i)=>w.id+':'+i;
 function worldDone(w){return w.levels.every((l,i)=>(st.stars[lk(w,i)]||0)>0)}
-function worldOpen(wi){return wi===0||worldDone(WORLDS[wi-1])}
-function levelOpen(w,i,wi){return worldOpen(wi)&&(i===0||(st.stars[lk(w,i-1)]||0)>0)}
+function worldOpen(wi){return true}
+function levelOpen(w,i,wi){return true}
 const rank=()=>{const x=st.xp;return x<300?'Helper':x<1000?'Apprentice':x<2500?'Fitter 3rd':x<5000?'Fitter 2nd':'Fitter 1st'};
 function top(){const today=new Date().toDateString();const d=st.days.includes(today)?'🔥 '+st.days.length+' day'+(st.days.length>1?'s':''):'';
  return `<div class="top"><b>${rank()}</b><span>⭐ ${Object.values(st.stars).reduce((a,b)=>a+b,0)}</span><span>XP ${st.xp}</span><span>${d}</span></div>`}
-function map(){let h=top()+'<h1>Shipfitter Trainer</h1><p class="sub">New here? Start with the Math Toolbox. Every level goes: 📖 Learn it, 🤝 2 practice questions With help, then ✍️ On your own. Get 8 of 10 right to unlock the next level. Practice numbers are made up.</p>';
+function map(){let h=top()+'<h1>Shipfitter Trainer</h1><p class="sub">New here? Start with the Math Toolbox. Every level goes: 📖 Learn it, 🤝 2 practice questions With help, then ✍️ On your own. All tracks are open — Math, Blueprint, Spots, and Reference included. Pick any world or level. Get 8 of 10 right to earn stars in the next level. Practice numbers are made up.</p>';
  WORLDS.forEach((w,wi)=>{const open=worldOpen(wi);const got=w.levels.reduce((a,l,i)=>a+(st.stars[lk(w,i)]||0),0);
   h+=`<button class="world ${open?'':'locked'}" data-w="${wi}" ${open?'':'disabled'}><span class="ic">${open?w.icon:'🔒'}</span><span><b>${w.name}</b><br><small>${w.ch} · ⭐ ${got}/${w.levels.length*3}</small></span></button>`});
  h+=`<p class="foot"><button class="ghost" id="reset">Reset progress</button></p><p class="sub">Study aid only. Not work instructions. Always use your current drawings and technique sheets.</p>`;
