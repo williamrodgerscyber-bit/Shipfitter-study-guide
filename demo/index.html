@@ -734,7 +734,7 @@ function levelOpen(w,i,wi){return worldOpen(wi)&&(i===0||(st.stars[lk(w,i-1)]||0
 const rank=()=>{const x=st.xp;return x<300?'Helper':x<1000?'Apprentice':x<2500?'Fitter 3rd':x<5000?'Fitter 2nd':'Fitter 1st'};
 function top(){const today=new Date().toDateString();const d=st.days.includes(today)?'🔥 '+st.days.length+' day'+(st.days.length>1?'s':''):'';
  return `<div class="top"><b>${rank()}</b><span>⭐ ${Object.values(st.stars).reduce((a,b)=>a+b,0)}</span><span>XP ${st.xp}</span><span>${d}</span></div>`}
-function map(){let h=top()+'<h1>Shipfitter Trainer</h1><p class="sub">New here? Start with the Math Toolbox. Every level goes: 📖 Learn it, 🤝 2 practice questions With help, then ✍️ On your own. Get 8 of 10 right to unlock the next level. Practice numbers are made up.</p>';
+function map(){let h=top()+'<h1>Shipfitter Trainer</h1><p class="sub">New here? Start with the Math Toolbox. Every level goes: 📖 Learn it, 🤝 2 practice questions With help, then ✍️ On your own. Get at least 80% of the On your own questions right (for example 4 of 5) to unlock the next level. Practice numbers are made up.</p>';
  WORLDS.forEach((w,wi)=>{const open=worldOpen(wi);const got=w.levels.reduce((a,l,i)=>a+(st.stars[lk(w,i)]||0),0);
   h+=`<button class="world ${open?'':'locked'}" data-w="${wi}" ${open?'':'disabled'}><span class="ic">${open?w.icon:'🔒'}</span><span><b>${w.name}</b><br><small>${w.ch} · ⭐ ${got}/${w.levels.length*3}</small></span></button>`});
  h+=`<p class="foot"><button class="ghost" id="reset">Reset progress</button></p><p class="sub">Study aid only. Not work instructions. Always use your current drawings and technique sheets.</p>`;
@@ -755,9 +755,9 @@ function lessonHTML(g,id){const L=lessonFor(g);if(!L)return '<p class="sub">No l
  <div class="helpbox"><b>🧮 Doing the math:</b> ${esc(L.mathHelp)}</div>
  <h3>Watch me do one</h3><ol class="steps ex">${L.example.map((s,i)=>`<li class="${i===0?'':'hid'}">${esc(s)}</li>`).join('')}</ol>
  <button class="go exnext">Next step ›</button>
- <p class="trap">⚠ Common mistake: ${esc(L.mistake)}</p></div>`}
+ <p class="trap hid">⚠ Common mistake: ${esc(L.mistake)}</p></div>`}
 function wireLesson(box,after){const items=box.querySelectorAll('.ex li'),b=box.querySelector('.exnext');let shown=1;
- const upd=()=>{if(shown>=items.length){b.textContent=after?after.label:'Got it ✓';b.onclick=after?after.fn:()=>{b.disabled=true}}};
+ const upd=()=>{if(shown>=items.length){const tp=box.querySelector('.trap');if(tp)tp.classList.remove('hid');b.textContent=after?after.label:'Got it ✓';b.onclick=after?after.fn:()=>{b.disabled=true}}};
  b.onclick=()=>{if(shown<items.length){items[shown].classList.remove('hid');shown++;items[shown-1].scrollIntoView&&items[shown-1].scrollIntoView({behavior:'smooth',block:'nearest'})}upd()};upd()}
 function recipeHTML(g){const L=lessonFor(g);if(!L)return '';return `<div class="recipe-box"><b>📋 Recipe: ${esc(L.title)}</b><ol class="recipe">${L.recipe.map(s=>'<li>'+esc(s)+'</li>').join('')}</ol><p class="mh">🧮 ${esc(L.mathHelp)}</p></div>`}
 function play(wi,li){const w=WORLDS[wi],l=w.levels[li];run={wi,li,w,l,n:l.n||(l.boss?15:10),k:0,hk:0,ok:0,streak:0,peeks:0};
@@ -771,7 +771,7 @@ function learn(g){const gs=run.l.g;let h=`<div class="bar"><button class="back">
 function gen(){run.seen=run.seen||new Set();let last;for(let t=0;t<40;t++){try{const g=pick(run.l.g);const p=G[g]();p._g=g;last=p;const key=p.q+(p.sim?JSON.stringify(p.sim.mark):'');if(!run.seen.has(key)){run.seen.add(key);return p}}catch(e){}}if(last)return last;const p=G.decFrac();p._g='decFrac';return p}
 function next(){const help=run.hk<HELP;if(!help&&run.k>=run.n)return done();const p=gen();run.p=p;p.help=help;if(help)run.hk++;else run.k++;
  const pct=help?0:(run.k-1)/run.n*100;
- let h=`<div class="bar"><button class="back">✕</button><div class="prog"><i style="width:${pct}%"></i></div><span>${run.streak>=3?'🔥'+run.streak:''}</span></div>
+ let h=`<div class="bar"><button class="back">✕</button><div class="prog"><i style="width:${pct}%"></i></div><span>${run.streak>=3?'✅ '+run.streak+' in a row':''}</span></div>
  <p class="cnt">${esc(run.l.name)} · ${help?`<span class="pill help">🤝 With help ${run.hk}/${HELP}</span> <small>practice, doesn't count</small>`:`<span class="pill own">✍️ On your own ${run.k}/${run.n}</span>`}</p>
  <div class="tools"><button class="ghost sm" id="how">📖 How</button>${help?'':'<button class="ghost sm" id="rcp">📋 Recipe</button>'}</div><div id="howbox"></div>
  <div class="q">${p.q}</div>`;
@@ -787,7 +787,7 @@ function next(){const help=run.hk<HELP;if(!help&&run.k>=run.n)return done();cons
  else $('#rcp').onclick=()=>{const rb=$('#rbox');if(rb.innerHTML){rb.innerHTML='';return}rb.innerHTML=recipeHTML(p._g);if(!p.peek){p.peek=true;run.peeks++}};
  if(p.sim)simWire(p.sim);else app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.i===p.ci,b));typeof scrollTo==="function"&&scrollTo(0,0)}
 // Feedback ("worked steps for THIS question")
-function answer(ok,btn){const p=run.p;app.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(i===p.ci)b.classList.add('right')});if(btn&&!ok)btn.classList.add('wrong');
+function answer(ok,btn){const p=run.p;if(p.help){const sn=$('#sn');if(sn)sn.disabled=true}app.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(i===p.ci)b.classList.add('right')});if(btn&&!ok)btn.classList.add('wrong');
  if(!p.help){if(ok){run.ok++;run.streak++;st.xp+=10+(run.streak>=3?5:0);st.best=Math.max(st.best,run.streak)}else run.streak=0;save()}
  let slip='';if(!ok&&btn&&p.opts&&p.why){const w=p.why[String(p.opts[+btn.dataset.i])];if(w)slip=`<p class="slip">🔎 Where it likely went wrong: ${w}</p>`}
  const right=p.opts?p.opts[p.ci]:'';
