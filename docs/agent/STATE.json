@@ -1,0 +1,12 @@
+{
+  "phase": "demo",
+  "current_task": null,
+  "demo_approved_version": null,
+  "demo_approved_commit": null,
+  "next_step_rule": "lowest ready in phase deps done; resume unexpired in_progress",
+  "will_gates": [
+    "P15",
+    "P59",
+    "P63"
+  ]
+}

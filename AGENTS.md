@@ -1,0 +1,8 @@
+# AGENTS.md — Shipfitter demo/app (any AI)
+CRITICAL: Demo first. No app/download before STATE.phase=app and P59 done with Will approval exact version/commit.
+Repos: 1 shipfitting-study-system EB study/source private. 2 Shipfitter-study-guide demo+real app. Never copy private book/blueprint/handwritten/secrets to repo2/demo/outside AI. Redrawn/sanitized only. Corrections repo1 first.
+Locks: website teacher beside blueprint, not replacement. Math/Blueprint/Manufacturing/Installation/Spots/Reference separate all open. No XP/level/lock/score/streak/pass-fail/MC-only. One question blank, hints closed, teach before ask, random numbers only, procedure/calculator/by-hand/check, source trace every lesson, UNVERIFIED never guessed/drill answer. 3 SIDES=weld extent, bevel=edge prep separate.
+Next step: read docs/agent/STATE.json TASKS.json LOCKS.md; run scripts/agent-check; if in_progress unexpired resume it; else lowest ready in phase deps done; claim agent/branch/time/48h expiry; do ONLY that prompt in docs/agent/prompts/; verify tests+live/rendered; record evidence; update state/progress same PR. Blocked/waiting_owner: record blocker, stop, do not pick other work. Never edit acceptance criteria. Builder claim != verification.
+Adapters Copilot/Cursor/Aider only point here; this file + docs/agent are truth.
+
+Classroom lock: see LOCKS.md Classroom process lock. Mirror packet+EPL+blueprint -> verify pieces -> tape/paint-pen marking reference/weld symbol+letter/arrow place+direction -> teacher check -> install spots/dots centerline/main-axis/tolerance/cross/fit/weld points bulkhead -> teacher check -> break down -> next assembly. GAP test few weeks, week off study, career proficiency.
