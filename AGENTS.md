@@ -6,3 +6,5 @@ Next step: read docs/agent/STATE.json TASKS.json LOCKS.md; run scripts/agent-che
 Adapters Copilot/Cursor/Aider only point here; this file + docs/agent are truth.
 
 Classroom lock: see LOCKS.md Classroom process lock. Mirror packet+EPL+blueprint -> verify pieces -> tape/paint-pen marking reference/weld symbol+letter/arrow place+direction -> teacher check -> install spots/dots centerline/main-axis/tolerance/cross/fit/weld points bulkhead -> teacher check -> break down -> next assembly. GAP test few weeks, week off study, career proficiency.
+## Every-topic lock (Will, 2026-12-23)
+Teach+practice+drill EVERY book topic Front Safety/PPE + Ch1-12 + blueprint packet per docs/agent/COVERAGE.md, EB way, not math/blueprint only. Builder reads page image in repo1 before locking values; transcription derivative/incomplete. UNVERIFIED placeholders only.
