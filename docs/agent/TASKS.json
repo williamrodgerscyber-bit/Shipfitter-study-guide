@@ -3,715 +3,1055 @@
     "id": "P01",
     "title": "Reconcile report/gates/repo split/demo subset/prompt template",
     "phase": "demo",
-    "depends": "-",
-    "status": "ready",
+    "depends": [],
+    "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "No stale resolved UNVERIFIED; decision log",
-    "prompt": "prompts/P01.md"
+    "prompt": "prompts/P01.md",
+    "acceptance_sha256": "6d587ba410a1dd10"
   },
   {
     "id": "P02",
     "title": "Repo1 corrections + instructor question pack",
     "phase": "demo",
-    "depends": "P01",
+    "depends": [
+      "P01"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Corrections repo1 only",
-    "prompt": "prompts/P02.md"
+    "prompt": "prompts/P02.md",
+    "acceptance_sha256": "996576e88faf547e"
   },
   {
     "id": "P03",
     "title": "Audit existing demo/main/AI Studio keep-merge-retire baseline",
     "phase": "demo",
-    "depends": "P01",
+    "depends": [
+      "P01"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "One source truth",
-    "prompt": "prompts/P03.md"
+    "prompt": "prompts/P03.md",
+    "acceptance_sha256": "fa0b055cb2fec54e"
   },
   {
     "id": "P04",
     "title": "Coverage ledger 416+31 schema validator placeholders",
     "phase": "demo",
-    "depends": "P01",
+    "depends": [
+      "P01"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "412+4+31; no source=fail",
-    "prompt": "prompts/P04.md"
+    "prompt": "prompts/P04.md",
+    "acceptance_sha256": "641de1e937012b5a"
   },
   {
     "id": "P05",
-    "title": "App shell/home tracks all open no XP lock",
+    "title": "App shell/home/today/mistakes/progress/settings tracks all open no XP lock",
     "phase": "demo",
-    "depends": "P03 P04",
+    "depends": [
+      "P03",
+      "P04"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "All open fresh",
-    "prompt": "prompts/P05.md"
+    "prompt": "prompts/P05.md",
+    "acceptance_sha256": "5975aef3bb6567a6"
   },
   {
     "id": "P06",
     "title": "Lesson runner chain",
     "phase": "demo",
-    "depends": "P05",
+    "depends": [
+      "P05"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "One question hints closed",
-    "prompt": "prompts/P06.md"
+    "prompt": "prompts/P06.md",
+    "acceptance_sha256": "60985a478da39cb4"
   },
   {
     "id": "P07",
     "title": "Blank checker error feedback hint fade",
     "phase": "demo",
-    "depends": "P06",
+    "depends": [
+      "P06"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Error kinds distinct",
-    "prompt": "prompts/P07.md"
+    "prompt": "prompts/P07.md",
+    "acceptance_sha256": "b8072c8c69caafd5"
   },
   {
     "id": "P08",
     "title": "Storage IndexedDB export import",
     "phase": "demo",
-    "depends": "P06",
+    "depends": [
+      "P06"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Reload/restore",
-    "prompt": "prompts/P08.md"
+    "prompt": "prompts/P08.md",
+    "acceptance_sha256": "19ba7c72ba95fae8"
   },
   {
     "id": "P09",
     "title": "Search print reference skeleton",
     "phase": "demo",
-    "depends": "P05",
+    "depends": [
+      "P05"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Find/print separate key",
-    "prompt": "prompts/P09.md"
+    "prompt": "prompts/P09.md",
+    "acceptance_sha256": "6ad86b92b692734f"
   },
   {
     "id": "P10",
     "title": "3D loader local Three fallback keyboard",
     "phase": "demo",
-    "depends": "P06",
+    "depends": [
+      "P06"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "WebGL off same step",
-    "prompt": "prompts/P10.md"
+    "prompt": "prompts/P10.md",
+    "acceptance_sha256": "d76448c2370689c8"
   },
   {
     "id": "P11",
     "title": "J0039J test lesson J/K twin",
     "phase": "demo",
-    "depends": "P06 P07 P08 P09 P10",
+    "depends": [
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "3 runs highlight fourth dark; conflicts honest",
-    "prompt": "prompts/P11.md"
+    "prompt": "prompts/P11.md",
+    "acceptance_sha256": "23690029760eaecf"
   },
   {
     "id": "P12",
     "title": "Math demo fraction decimal feet inch",
     "phase": "demo",
-    "depends": "P06 P07 P08 P09",
+    "depends": [
+      "P06",
+      "P07",
+      "P08",
+      "P09"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Random blank seed match",
-    "prompt": "prompts/P12.md"
+    "prompt": "prompts/P12.md",
+    "acceptance_sha256": "221b8738a867cb2a"
   },
   {
     "id": "P13",
     "title": "Blueprint spots demo verify chain",
     "phase": "demo",
-    "depends": "P06 P07 P08 P09 P10",
+    "depends": [
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Frame Axis Buttock",
-    "prompt": "prompts/P13.md"
+    "prompt": "prompts/P13.md",
+    "acceptance_sha256": "154d6fc1dd1f2be1"
   },
   {
     "id": "P14",
     "title": "Demo allowlist leak scan PWA deploy demo",
     "phase": "demo",
-    "depends": "P11 P12 P13",
+    "depends": [
+      "P14A"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Leak clean offline HTTPS",
-    "prompt": "prompts/P14.md"
+    "prompt": "prompts/P14.md",
+    "acceptance_sha256": "a09b716be72969a6"
+  },
+  {
+    "id": "P14A",
+    "title": "Pre-deploy privacy gate allowlist leak scan canary",
+    "phase": "demo",
+    "depends": [
+      "P11",
+      "P12",
+      "P13"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Allowlist manifest + deny-scan repo/output/history + canary planted-file fails + no source maps/EXIF; repo2 treated public",
+    "acceptance_sha256": "609932cd52dd279c",
+    "prompt": "prompts/P14A.md"
   },
   {
     "id": "P15",
     "title": "WILL GATE demo approval",
     "phase": "demo",
-    "depends": "P14",
+    "depends": [
+      "P14"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Will approves exact version or fix loop",
-    "prompt": "prompts/P15.md"
+    "prompt": "prompts/P15.md",
+    "gate": "will",
+    "acceptance_sha256": "c51297be777fa143"
   },
   {
     "id": "P16",
     "title": "Generators checkers parser units",
     "phase": "demo",
-    "depends": "P15",
+    "depends": [
+      "P15"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Seed/range tests",
-    "prompt": "prompts/P16.md"
+    "prompt": "prompts/P16.md",
+    "acceptance_sha256": "2ac47e4e3a54a287"
   },
   {
     "id": "P17",
     "title": "Calculator scratchpad by-hand",
     "phase": "demo",
-    "depends": "P15",
+    "depends": [
+      "P15"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "No invented model keys",
-    "prompt": "prompts/P17.md"
+    "prompt": "prompts/P17.md",
+    "acceptance_sha256": "24912c2ba0146ad7"
   },
   {
     "id": "P18",
     "title": "Search synonyms filters print centre",
     "phase": "demo",
-    "depends": "P15",
+    "depends": [
+      "P15"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Find print no hunting",
-    "prompt": "prompts/P18.md"
+    "prompt": "prompts/P18.md",
+    "acceptance_sha256": "c9c8fa2533d8a210"
   },
   {
     "id": "P19",
     "title": "Glossary confusion reference framework",
     "phase": "demo",
-    "depends": "P15",
+    "depends": [
+      "P15"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Plain+source every term",
-    "prompt": "prompts/P19.md"
+    "prompt": "prompts/P19.md",
+    "acceptance_sha256": "7b4d6cb68afea61b"
   },
   {
     "id": "P20",
     "title": "Front Safety PPE pp1-39",
     "phase": "demo",
-    "depends": "P15",
+    "depends": [
+      "P15",
+      "P16",
+      "P18",
+      "P19"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Safety gate placeholders",
-    "prompt": "prompts/P20.md"
+    "prompt": "prompts/P20.md",
+    "acceptance_sha256": "81b5afe49ff973e1"
   },
   {
     "id": "P21",
     "title": "Ch1 Math 1a-1g",
     "phase": "demo",
-    "depends": "P16 P17",
+    "depends": [
+      "P16",
+      "P17",
+      "P18",
+      "P19"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Random blank procedure",
-    "prompt": "prompts/P21.md"
+    "prompt": "prompts/P21.md",
+    "acceptance_sha256": "9826f57d40ec41a0"
   },
   {
     "id": "P22",
     "title": "Ch2 Lines Reference exercises",
     "phase": "demo",
-    "depends": "P15",
+    "depends": [
+      "P15",
+      "P16",
+      "P18",
+      "P19"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "RFR placeholder not drilled",
-    "prompt": "prompts/P22.md"
+    "prompt": "prompts/P22.md",
+    "acceptance_sha256": "9ea2ee4388c5852e"
   },
   {
     "id": "P23",
     "title": "Ch2 Alphabet Orthographic",
     "phase": "demo",
-    "depends": "P15",
+    "depends": [
+      "P15",
+      "P16",
+      "P18",
+      "P19"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "NOT TO SCALE taught",
-    "prompt": "prompts/P23.md"
+    "prompt": "prompts/P23.md",
+    "acceptance_sha256": "8d17de5b8a792db5"
   },
   {
     "id": "P24",
     "title": "Ch2 Weld symbols sizing decoder",
     "phase": "demo",
-    "depends": "P15",
+    "depends": [
+      "P15",
+      "P16",
+      "P18",
+      "P19"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Derived/UNVERIFIED labelled",
-    "prompt": "prompts/P24.md"
+    "prompt": "prompts/P24.md",
+    "acceptance_sha256": "620fc15f9b32c34f"
   },
   {
     "id": "P25",
     "title": "Ch2 Advanced joints 2k",
     "phase": "demo",
-    "depends": "P24",
+    "depends": [
+      "P16",
+      "P18",
+      "P19",
+      "P24"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Second check values",
-    "prompt": "prompts/P25.md"
+    "prompt": "prompts/P25.md",
+    "acceptance_sha256": "bc36e0e1f4fb9870"
   },
   {
     "id": "P26",
     "title": "Ch2 Weld exercises 2l",
     "phase": "demo",
-    "depends": "P24 P25",
+    "depends": [
+      "P16",
+      "P18",
+      "P19",
+      "P24",
+      "P25"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Mismatch flagged",
-    "prompt": "prompts/P26.md"
+    "prompt": "prompts/P26.md",
+    "acceptance_sha256": "4d6542bc97e91c51"
   },
   {
     "id": "P27",
     "title": "Ch2 Blueprint format words",
     "phase": "demo",
-    "depends": "P15",
+    "depends": [
+      "P15",
+      "P16",
+      "P18",
+      "P19"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Verify chain",
-    "prompt": "prompts/P27.md"
+    "prompt": "prompts/P27.md",
+    "acceptance_sha256": "65f60ee7bc0d26ac"
   },
   {
     "id": "P28",
-    "title": "Ch3 Shapes",
+    "title": "Ch3 Materials and Shapes 3a-3g",
     "phase": "demo",
-    "depends": "P15",
+    "depends": [
+      "P15",
+      "P16",
+      "P18",
+      "P19"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Letters verified/placeholder",
-    "prompt": "prompts/P28.md"
+    "prompt": "prompts/P28.md",
+    "acceptance_sha256": "a3309fefd1db3fee"
   },
   {
     "id": "P29",
     "title": "Ch4 Cutting assessment types",
     "phase": "demo",
-    "depends": "P20",
+    "depends": [
+      "P16",
+      "P18",
+      "P19",
+      "P20"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "No work authorization",
-    "prompt": "prompts/P29.md"
+    "prompt": "prompts/P29.md",
+    "acceptance_sha256": "01e8ff5e26afd894"
   },
   {
     "id": "P30",
     "title": "Ch5 Preheat assessment types",
     "phase": "demo",
-    "depends": "P15",
+    "depends": [
+      "P15",
+      "P16",
+      "P18",
+      "P19"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Thickest bands",
-    "prompt": "prompts/P30.md"
+    "prompt": "prompts/P30.md",
+    "acceptance_sha256": "e4f68f18a4221edb"
   },
   {
     "id": "P31",
     "title": "Ch6 Grinding assessment types",
     "phase": "demo",
-    "depends": "P20",
+    "depends": [
+      "P16",
+      "P18",
+      "P19",
+      "P20"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Source trace",
-    "prompt": "prompts/P31.md"
+    "prompt": "prompts/P31.md",
+    "acceptance_sha256": "6b41c2918da83071"
   },
   {
     "id": "P32",
-    "title": "Ch7 Pulse welding 7a-7h",
+    "title": "Ch7 Pulse Arc Welding 7a-7h",
     "phase": "demo",
-    "depends": "P15",
+    "depends": [
+      "P15",
+      "P16",
+      "P18",
+      "P19"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Source trace",
-    "prompt": "prompts/P32.md"
+    "prompt": "prompts/P32.md",
+    "acceptance_sha256": "6b41c2918da83071"
   },
   {
     "id": "P33",
-    "title": "Ch7 technique heat 7i-7m",
+    "title": "Ch7 technique sheets and heat input 7i-7m",
     "phase": "demo",
-    "depends": "P32",
+    "depends": [
+      "P16",
+      "P18",
+      "P19",
+      "P32"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Thinner heat limit",
-    "prompt": "prompts/P33.md"
+    "prompt": "prompts/P33.md",
+    "acceptance_sha256": "b1ba88cd51e36b96"
   },
   {
     "id": "P34",
     "title": "Ch8 Job Ticket",
     "phase": "demo",
-    "depends": "P15",
+    "depends": [
+      "P15",
+      "P16",
+      "P18",
+      "P19"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Blank document fields",
-    "prompt": "prompts/P34.md"
+    "prompt": "prompts/P34.md",
+    "acceptance_sha256": "33c3bda589fa706b"
   },
   {
     "id": "P35",
     "title": "Ch9 Work Package",
     "phase": "demo",
-    "depends": "P15",
+    "depends": [
+      "P15",
+      "P16",
+      "P18",
+      "P19"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Sequence hold points",
-    "prompt": "prompts/P35.md"
+    "prompt": "prompts/P35.md",
+    "acceptance_sha256": "14cc0e4cae069bc3"
   },
   {
     "id": "P36",
     "title": "Ch10 Frame Lines",
     "phase": "demo",
-    "depends": "P22",
+    "depends": [
+      "P16",
+      "P18",
+      "P19",
+      "P22"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Per-interval charts",
-    "prompt": "prompts/P36.md"
+    "prompt": "prompts/P36.md",
+    "acceptance_sha256": "0d02a05204e5bde0"
   },
   {
     "id": "P37",
     "title": "Ch11 Layout squaring",
     "phase": "demo",
-    "depends": "P15",
+    "depends": [
+      "P15",
+      "P16",
+      "P18",
+      "P19"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "No invented formulas",
-    "prompt": "prompts/P37.md"
+    "prompt": "prompts/P37.md",
+    "acceptance_sha256": "3638f445292a8f53"
   },
   {
     "id": "P38",
     "title": "Ch12a Spots Dots cells",
     "phase": "demo",
-    "depends": "P13",
+    "depends": [
+      "P13",
+      "P15",
+      "P16",
+      "P18",
+      "P19"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Record form frame first",
-    "prompt": "prompts/P38.md"
+    "prompt": "prompts/P38.md",
+    "acceptance_sha256": "2eb2436c4c6e7171"
   },
   {
     "id": "P39",
     "title": "Ch12b TRNG packet EPL JSI tolerances",
     "phase": "demo",
-    "depends": "P27",
+    "depends": [
+      "P16",
+      "P18",
+      "P19",
+      "P27"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Second checker; repo1 evidence",
-    "prompt": "prompts/P39.md"
+    "prompt": "prompts/P39.md",
+    "acceptance_sha256": "c127565a07ff9af5"
   },
   {
     "id": "P40",
     "title": "Ch12c Exercises 1-9 types",
     "phase": "demo",
-    "depends": "P39",
+    "depends": [
+      "P16",
+      "P18",
+      "P19",
+      "P39"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "No assigned answers",
-    "prompt": "prompts/P40.md"
+    "prompt": "prompts/P40.md",
+    "acceptance_sha256": "c7baa1c21585e864"
   },
   {
     "id": "P41",
     "title": "Manufacturing A1-A9",
     "phase": "demo",
-    "depends": "P38 P39",
+    "depends": [
+      "P16",
+      "P18",
+      "P19",
+      "P38",
+      "P39"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "No invented EB numbers",
-    "prompt": "prompts/P41.md"
+    "prompt": "prompts/P41.md",
+    "acceptance_sha256": "c39f297cf23d10a4"
   },
   {
     "id": "P42",
     "title": "Installation A1-A9",
     "phase": "demo",
-    "depends": "P38 P39",
+    "depends": [
+      "P16",
+      "P18",
+      "P19",
+      "P38",
+      "P39"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Intersection INST",
-    "prompt": "prompts/P42.md"
+    "prompt": "prompts/P42.md",
+    "acceptance_sha256": "4382fd9a0ac2471f"
   },
   {
     "id": "P43",
     "title": "Jacking conversion ruler",
     "phase": "demo",
-    "depends": "P16",
+    "depends": [
+      "P16",
+      "P18",
+      "P19"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "F=PxA only",
-    "prompt": "prompts/P43.md"
+    "prompt": "prompts/P43.md",
+    "acceptance_sha256": "0f70b89576359880"
   },
   {
     "id": "P44",
-    "title": "Mixed recognition spaced review",
+    "title": "Mixed recognition spaced review mistakes review-due",
     "phase": "demo",
-    "depends": "P20-P43",
+    "depends": [
+      "P20",
+      "P21",
+      "P22",
+      "P23",
+      "P24",
+      "P25",
+      "P26",
+      "P27",
+      "P28",
+      "P29",
+      "P30",
+      "P31",
+      "P32",
+      "P33",
+      "P34",
+      "P35",
+      "P36",
+      "P37",
+      "P38",
+      "P39",
+      "P40",
+      "P41",
+      "P42",
+      "P43"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Practice labelled",
-    "prompt": "prompts/P44.md"
+    "prompt": "prompts/P44.md",
+    "acceptance_sha256": "2a4e172e755b1385"
   },
   {
     "id": "P45",
     "title": "3D Lines Reference",
     "phase": "demo",
-    "depends": "P10 P22",
+    "depends": [
+      "P10",
+      "P22"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Keyboard fallback",
-    "prompt": "prompts/P45.md"
+    "prompt": "prompts/P45.md",
+    "acceptance_sha256": "f7184225063d707b"
   },
   {
     "id": "P46",
     "title": "3D Orthographic",
     "phase": "demo",
-    "depends": "P10 P23",
+    "depends": [
+      "P10",
+      "P23"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Keyboard fallback",
-    "prompt": "prompts/P46.md"
+    "prompt": "prompts/P46.md",
+    "acceptance_sha256": "f7184225063d707b"
   },
   {
     "id": "P47",
     "title": "3D Frame Lines",
     "phase": "demo",
-    "depends": "P10 P36",
+    "depends": [
+      "P10",
+      "P36"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Keyboard fallback",
-    "prompt": "prompts/P47.md"
+    "prompt": "prompts/P47.md",
+    "acceptance_sha256": "f7184225063d707b"
   },
   {
     "id": "P48",
     "title": "3D Squaring",
     "phase": "demo",
-    "depends": "P10 P37",
+    "depends": [
+      "P10",
+      "P37"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Keyboard fallback",
-    "prompt": "prompts/P48.md"
+    "prompt": "prompts/P48.md",
+    "acceptance_sha256": "f7184225063d707b"
   },
   {
     "id": "P49",
     "title": "Spots simulator 2D 3D",
     "phase": "demo",
-    "depends": "P10 P38",
+    "depends": [
+      "P10",
+      "P38"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Tap/type frame first",
-    "prompt": "prompts/P49.md"
+    "prompt": "prompts/P49.md",
+    "acceptance_sha256": "d31931055471805d"
   },
   {
     "id": "P50",
     "title": "3D joint manufacturing scenes",
     "phase": "demo",
-    "depends": "P10 P41",
+    "depends": [
+      "P10",
+      "P41"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Extent absent side",
-    "prompt": "prompts/P50.md"
+    "prompt": "prompts/P50.md",
+    "acceptance_sha256": "1df7faa9025ced64"
   },
   {
     "id": "P51",
     "title": "3D installation compartment",
     "phase": "demo",
-    "depends": "P10 P42",
+    "depends": [
+      "P10",
+      "P42"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Place by references",
-    "prompt": "prompts/P51.md"
+    "prompt": "prompts/P51.md",
+    "acceptance_sha256": "ca6c95536d83003e"
   },
   {
     "id": "P52",
     "title": "3D audit accessibility fallback",
     "phase": "demo",
-    "depends": "P45-P51",
+    "depends": [
+      "P45",
+      "P46",
+      "P47",
+      "P48",
+      "P49",
+      "P50",
+      "P51"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "No CDN",
-    "prompt": "prompts/P52.md"
+    "prompt": "prompts/P52.md",
+    "acceptance_sha256": "f3ee655e07c36b91"
   },
   {
     "id": "P53",
     "title": "Search print reference integration",
     "phase": "demo",
-    "depends": "P44 P52",
+    "depends": [
+      "P18",
+      "P19",
+      "P44",
+      "P52"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Every pack findable printable",
-    "prompt": "prompts/P53.md"
+    "prompt": "prompts/P53.md",
+    "acceptance_sha256": "7fb9a29eae0df958"
   },
   {
     "id": "P54",
     "title": "Coverage content audit",
     "phase": "demo",
-    "depends": "P53",
+    "depends": [
+      "P53"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "UNVERIFIED count explicit",
-    "prompt": "prompts/P54.md"
+    "prompt": "prompts/P54.md",
+    "acceptance_sha256": "01c7659bdeba7ccf"
   },
   {
     "id": "P55",
     "title": "Accessibility WCAG AA",
     "phase": "demo",
-    "depends": "P53",
+    "depends": [
+      "P53"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Manual+axe",
-    "prompt": "prompts/P55.md"
+    "prompt": "prompts/P55.md",
+    "acceptance_sha256": "0cddce1923ecc594"
   },
   {
     "id": "P56",
     "title": "Offline PWA performance",
     "phase": "demo",
-    "depends": "P53",
+    "depends": [
+      "P53"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Offline update safe",
-    "prompt": "prompts/P56.md"
+    "prompt": "prompts/P56.md",
+    "acceptance_sha256": "e0e4f898a4dccf18"
   },
   {
     "id": "P57",
     "title": "Privacy leak permission final",
     "phase": "demo",
-    "depends": "P54",
+    "depends": [
+      "P54"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Redrawn only if no permission",
-    "prompt": "prompts/P57.md"
+    "prompt": "prompts/P57.md",
+    "acceptance_sha256": "5cdd7f2c87549085"
   },
   {
     "id": "P58",
     "title": "Deploy finished demo live play print",
     "phase": "demo",
-    "depends": "P55 P56 P57",
+    "depends": [
+      "P55",
+      "P56",
+      "P57"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Desktop phone live verified",
-    "prompt": "prompts/P58.md"
+    "prompt": "prompts/P58.md",
+    "acceptance_sha256": "97adec895d611162"
   },
   {
     "id": "P59",
     "title": "WILL GATE final demo approval",
     "phase": "demo",
-    "depends": "P58",
+    "depends": [
+      "P58"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Approve exact version/commit",
-    "prompt": "prompts/P59.md"
+    "prompt": "prompts/P59.md",
+    "gate": "will",
+    "acceptance_sha256": "32f55601e88bcc9b"
   },
   {
     "id": "P60",
     "title": "Freeze demo version changelog",
     "phase": "demo",
-    "depends": "P59",
+    "depends": [
+      "P59"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Version recorded",
-    "prompt": "prompts/P60.md"
+    "prompt": "prompts/P60.md",
+    "acceptance_sha256": "c399765d1a7ed545"
   },
   {
     "id": "P61",
     "title": "Download format packaging decision",
     "phase": "app",
-    "depends": "P59",
+    "depends": [
+      "P60"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Static ZIP first tested file",
-    "prompt": "prompts/P61.md"
+    "prompt": "prompts/P61.md",
+    "acceptance_sha256": "d806b2751e165f1a"
   },
   {
     "id": "P62",
     "title": "Build real download same approved commit hash",
     "phase": "app",
-    "depends": "P61",
+    "depends": [
+      "P61"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Offline migration hash",
-    "prompt": "prompts/P62.md"
+    "prompt": "prompts/P62.md",
+    "acceptance_sha256": "014bd9eea7e378cf"
   },
   {
     "id": "P63",
     "title": "WILL GATE laptop acceptance",
     "phase": "app",
-    "depends": "P62",
+    "depends": [
+      "P62"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Offline beside book blueprint",
-    "prompt": "prompts/P63.md"
+    "prompt": "prompts/P63.md",
+    "gate": "will",
+    "acceptance_sha256": "d890ec5082823658"
   },
   {
     "id": "P64",
     "title": "Handoff README update backup print troubleshoot",
     "phase": "app",
-    "depends": "P63",
+    "depends": [
+      "P63"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Will follows no dev knowledge",
-    "prompt": "prompts/P64.md"
+    "prompt": "prompts/P64.md",
+    "acceptance_sha256": "cc972296d8e4d499"
   },
   {
     "id": "P65",
     "title": "Maintenance instructor answer loop",
     "phase": "app",
-    "depends": "P64",
+    "depends": [
+      "P64"
+    ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Repo1 before repo2",
-    "prompt": "prompts/P65.md"
+    "prompt": "prompts/P65.md",
+    "acceptance_sha256": "a99c5941fc4a20c3"
   }
 ]

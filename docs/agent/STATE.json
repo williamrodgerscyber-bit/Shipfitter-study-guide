@@ -1,12 +1,13 @@
 {
+  "schemaVersion": 1,
   "phase": "demo",
-  "current_task": null,
   "demo_approved_version": null,
   "demo_approved_commit": null,
-  "next_step_rule": "lowest ready in phase deps done; resume unexpired in_progress",
+  "approval_record": null,
   "will_gates": [
     "P15",
     "P59",
     "P63"
-  ]
+  ],
+  "next_step_rule": "node scripts/agent-next.mjs: resume unexpired in_progress, else lowest-ID todo in current phase with all depends done; blocked blocks dependents only"
 }

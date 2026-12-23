@@ -1,1 +1,1 @@
-Validator must check JSON schema, one in_progress, deps, phase gate P59 before app, evidence before done, leak scan, no XP/lock text, coverage counts.
+Run `node scripts/agent-check.mjs` (validator, exit1 on fail) and `node scripts/agent-next.mjs` (computed next task). CI .github/workflows/agent-check.yml runs both every PR.

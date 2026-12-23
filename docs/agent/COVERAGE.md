@@ -1,50 +1,20 @@
-# COVERAGE — every book topic teach/practice/drill (2026-12-23 book read)
-
-Will lock: website teaches, practices and drills EVERY topic in Shipfitting Fundamentals (EB way) + training blueprint, not math/blueprint only. Goal GAP/whole-curriculum test, then career proficiency. Each topic: source page/sheet, plain meaning, recognition clue, EB expert order, worked/faded example (random only), blank practice, changed drill, error-kind diagnosis, spaced mixed review, search/print. UNVERIFIED = placeholder/gap only, never drilled as fact, never answer key. Private book/blueprint stays repo1; repo2 redrawn/sanitized only.
-
-Source reality (verified 2026-12-23): repo1 private, 412 numbered pages exist (pp.40-43 do not exist, last p.416), 11 scan PDFs + page photos + 2 blueprint PDFs (32p packet, 33p exercise packet). Transcription is derivative/incomplete: mainly pp.21-268 + blueprint fragments; Ch1 body, Ch8-11, most Ch12 rely on page photos/decoders. Builder must read page image before locking any value; transcription alone never authority.
-
-## Front Safety/PPE pp.1-39 (body 21-38)
-Intro a Handbook/Code pp.8-20 UNVERIFIED; b PPE pp.21-26 (clothing, gloves, boots, eye/face/head, hot-work, hearing, lifting, PPE matrix p.25 hard page, glove code p.26); c JHA pp.27-32; d CLEAR & SAFE pp.33-37; e Lab Clean Up p.38; f/g sign-off forms UNVERIFIED pages. Drill: task->PPE+glove matrix lookup, spot violation, blank JHA/CLEAR&SAFE, control hierarchy. Traps: earbuds, synthetics melt, conditional matrix codes. Current EB matrix/instructor overrides book.
-
-## Ch1 Mathematics pp.44-61
-1a Pre-assessment ~p.47 UNVERIFIED; 1b decimals 48-49; 1c inches p.50; 1d feet/inches 51-52; 1e tenths 53-54; 1f fraction->decimal 55-59; 1g decimal->fraction 60-61. Procedure-only random blank, calculator+by-hand+check, mixed-form composites. Traps: alignment, 12-carry, tenths vs sixteenths, direction.
-
-## Ch2 Drawing/blueprint/weld pp.62-161
-2a Lines of Ship 63-77 (buttock/frame/water, CL, main axis AMA/BMA, views, witness); 2b exercises 78-82 UNVERIFIED text; 2c Alphabet Lines 83-85; 2d ex p.86; 2e Orthographic 90-93; 2f ex 94-113; 2g Weld Symbols 114-115,117; 2h Joint Config p.116; 2i Sizing/intermittent 118-120; 2j Joint Numbering p.121; 2k Advanced Joints 122-136 (landing/bevel/root, catalog); 2l Weld Exercises 137-150; 2m Blueprint Format 151-160 (title/TOC/revision/reservations/references/notes/EPL/JSI/zoning); 2n Words p.161. Drill: spotlight line/symbol, blank label, decode->sketch->size/length/pitch, EPL/JSI/zone lookup. Traps: near/far side, AMA/BMA sign, FWD/AFT flip, RFR77 p.66 vs RFR65 p.73 INSTRUCTOR GATE.
-
-## Ch3 Materials & Shapes pp.162-171
-3a materials p.163 (HY/HSS/MS/CRES/Monel/CuNi/Inconel, colour code); 3b material control p.164; 3c segregated p.164; 3d other materials p.164; 3e shapes 165-167 (angle/channel/I/WF/flat/T/H/Z/round, callouts, anatomy); 3f/3g activities 168-171 UNVERIFIED. Drill: ID cards, callout decode, segregation sort.
-
-## Ch4 Oxy-fuel Cutting pp.172-193
-4a equipment 173-178; 4b setup p.179; 4c settings/leak p.180; 4d lighting p.181; 4e securing p.181; 4f confined p.181; 4g use 182-183; 4h safety 183-191; 4i words p.192; Assessment#1 ~p.193 UNVERIFIED. Drill: sequence order, fault diagnosis, tip-chart lookup, backfire vs flashback (opposite valve order). Simulation only, never live-work instruction.
-
-## Ch5 Preheat pp.194-214
-5a background 195-197; 5b equipment 197-200; 5c setup 201; 5d settings/leak 202; 5e lighting 203; 5f securing 203; 5g confined 204; 5h techniques 205-207 (strip vs torch, six-inch, Tempilstik zones, thickest member, interpass); 5i safety 208-212; 5j knowledge check p.213 chart lookup; 5k words p.214. Drill: thickest-member chart lookup random blank, boundary items. Real values from technique sheet/ticket only. p.211 hard.
-
-## Ch6 Grinding pp.216-225
-6a PPE p.217; 6b equipment 218-222; 6c procedures p.223; 6d techniques p.224; 6e safety p.225. Drill: equipment ID, sequence, stop/go scenarios. Limits/ratings UNVERIFIED beyond pages.
-
-## Ch7 Pulse Welding/Heat pp.226-275
-Confirmed: 7f technique p.235, 7i technique sheets p.240, heat-input worksheet pp.267-268. Rest UNVERIFIED section list/values (pp.226-234,236-239,241-266,269-275) — read page images before building. Drill: heat input random blank (multiply before divide, keep 60), sheet range lookup, direction-of-change. Never invent pulse settings/NOTE limits.
-
-## Ch8 Job Ticket pp.276-299
-Read-order only verified: identity, revision, steps sequence, references, sign-offs, hold points, stop on ticket/drawing/EPL mismatch. Exact fields/sections UNVERIFIED — page-photo audit required before fidelity build. Drill: mismatch spotting.
-
-## Ch9 Work Package pp.300-325
-Read order: index -> completeness -> title/revision -> notes before dimensions -> EPL row -> JSI joint -> sequence/checks. Exact forms UNVERIFIED. Drill: package completeness/mismatch.
-
-## Ch10 Frame Lines pp.326-340
-Charts Virginia p.328 Columbia p.329, sign rules 330-332, exercises 333-334, web thickness 335-340. Procedure: spaces not frames, chart decimals=inches, offset signs, web zero-side, /12 last. RFR gate above; chart values recheck images.
-
-## Ch11 Layout pp.342-351
-11a 3-4-5 p.343 + equal-distance p.344; 11b tools 345-349 (squares, dividers, radius/diameter, circle/hexagon, trammel, level, plumb, soapstone); 11c squaring hull p.350. No numbered exercises. Drill: procedure order, tool choice, changed layout.
-
-## Ch12 Fabrication/Assembly pp.352-416
-12a Spots/Dots 353-358 Cells1-8 Frame/Axis/Buttock/Center; 12b training blueprint 359-389; 12c exercises 390-399 (Ex1/2/9 types verified, pp.391-398 decoders missing); 12d fabrication/assembly/installation 400-402; 12e jacking/aids 403-413; 12f conversion 414-415; 12g ruler p.416. Classroom lock in LOCKS.md (packet/EPL/blueprint, tape wood / paint-pen metal, teacher check, install, teardown, repeat).
-
-## Blueprint packet 21 sheets Rev A
-1 title,2 contents/revision,3 reservations,4 revisions,5 references,6-1/6-2/6-3 notes,7-1..7-5 EPL,8-1..8-4 JSI,8-5 weld symbols,9 isometric A1-A9,10-17 installation,18-21 manufacturing. Read order package->revision->reservations->references->notes->EPL->JSI->zone->view->dimension; NOT TO SCALE never measure paper; pictorial shape only. Gates: fine print/EPL/JSI cells untranscribed, p.382 washed, A7 SA-92 vs SA-93, J0039J/K conflict + bevel member instructor/photo gate (3 SIDES=weld extent, bevel=edge prep separate; do not teach J0039J specifics beyond verified callout until settled).
-
-## Remaining gates (instructor/Will/page-image)
-RFR77/65; calculator model/test; fraction common-bottom; p.25/p.122/p.382 clear reads; Ch7/Ch8/Ch9 exact sections/forms; 12c pp.391-398; cell/team/foundation/grading/tools/PPE/tolerances; GAP/test parameters; EB material permission for public demo; Safety Shoes blank; intermittent start/end/stagger.
+# COVERAGE — every book topic teach/practice/drill (canonical 2026-12-23 deep research)
+Will lock: teach+practice+drill EVERY topic Shipfitting Fundamentals (EB way) + training blueprint, not math/blueprint only. GAP/whole-curriculum test, then career. Each topic: source page/sheet, plain meaning, recognition, EB expert order, worked/faded random-only, blank practice, changed drill/twin, error-kind diagnosis, spaced mixed review, search/print. UNVERIFIED placeholder only, never drilled/answer key. Repo1 private source; repo2 redrawn/sanitized, treated public.
+Counts verified: book 412 existing pages + pp.40-43 nonexistent = 416 ledger rows. Front39+Ch1 18+Ch2 100+Ch3 10+Ch4 22+Ch5 22+Ch6 10+Ch7 50+Ch8 24+Ch9 26+Ch10 16+Ch11 10+Ch12 65=412. Blueprint 21 numbered sheets = 31 sheet-faces (6-1..8-5 sub-sheets), 9 assemblies A1-A9, 42 JSI joints, 9 exercises/102 questions. Sections: Front a-g, 1a-1g, 2a-2n, 3a-3g, 4a-4i, 5a-5k, 6a-6e, 7a-7m, 8a-8k, 9a-9h, 10a-10e, 11a-11c, 12a-12g = 106 section rows. Prompt column: P20 Front, P21 Ch1, P22-27 Ch2, P28 Ch3, P29 Ch4, P30 Ch5, P31 Ch6, P32-33 Ch7, P34 Ch8, P35 Ch9, P36 Ch10, P37 Ch11, P38 12a, P39 12b, P40 12c, P41 manufacturing, P42 installation, P43 12e-12g, P44 mixed, P45-52 3D.
+Source reality: repo1 private 11 scan PDFs+photos+2 blueprint PDFs; transcription derivative/selective (mainly pp.21-268, Ch1 body absent) NEVER authority; builder reads page image repo1 before locking any value. Titles/order resolved ≠ every field transcribed: F-items (7e/7i tables, 8d/8f/8i, 9c/9d fields, EPL/JSI all rows, 2k diagram values) page-read + second check before fidelity build.
+Front Safety/PPE pp.1-39 (P20): a Handbook/Code, b PPE (matrix p.25 Safety Shoes UNVERIFIED), c JHA, d CLEAR&SAFE, e Lab Clean Up, f/g sign-offs. Drill task→PPE/glove, spot violation, blank JHA. Current EB/instructor overrides book.
+Ch1 Math pp.44-61 (P21): 1a pre-assessment,1b decimals,1c inches,1d feet/inches,1e tenths,1f fraction→decimal,1g decimal→fraction. Random blank procedure/calculator/by-hand/check.
+Ch2 Drawing pp.62-161 (P22-27): 2a Lines 63-66, 2b Reference 67-82, 2c Alphabet 83-86, 2d 86-89, 2e Orthographic 90-93, 2f 94-113, 2g Weld Symbols 114-117, 2h Joint Config, 2i Sizing 118-120, 2j decoder p.121, 2k Advanced Joints 122-136, 2l Exercises 137-150, 2m Blueprint Format 151-160, 2n Words 161. 3 SIDES=weld extent, bevel=edge prep separate. RFR77 p.66/327 vs RFR65 p.73 gate.
+Ch3 Materials&Shapes pp.162-171 (P28): 3a materials,3b control,3c segregated,3d other,3e shapes,3f/3g activities placeholder page-read.
+Ch4 Torch Oxy-Fuel Cutting pp.172-193 (P29): 4a-4i + Assessment#1. Simulation/recognition only, never live-work authorization. Backfire vs flashback opposite order.
+Ch5 Torch Preheating pp.194-215 (P30): 5a-5k + Assessment#2. Thickest member chart, Tempilstik zones; real values technique sheet/ticket only. p.215 divider status page-check.
+Ch6 Metal Grinding pp.216-225 (P31): 6a-6e + Assessment#3.
+Ch7 Pulse Arc Welding pp.226-275 (P32-33): 7a-7m RESOLVED letters/order; technique sheets p.240, heat input pp.267-268 thinner-member NOTE4.0 (preheat thickest — opposite, trap). Values page-read, never invent pulse settings.
+Ch8 Welder's Job Ticket pp.276-299 (P34): 8a-8k RESOLVED; identity/revision/steps/references/sign-offs/hold points, stop on ticket/drawing/EPL mismatch. Synthetic redrawn tickets only.
+Ch9 Production Control Work Package pp.300-325 (P35): 9a-9h RESOLVED; index→completeness→title/revision→notes before dimensions→EPL→JSI→sequence/checks. Synthetic packages only.
+Ch10 Frame Lines pp.326-341 (P36): 10a-10e, Virginia p.328 Columbia p.329 charts, sign rules, web thickness. Spaces not frames, /12 last.
+Ch11 Layout pp.342-351 (P37): 11a 3-4-5+equal-distance, 11b tools, 11c squaring hull.
+Ch12 Fabrication&Assembly pp.352-416 (P38-43): 12a Spots/Dots 353-358 Cells1-8; 12b packet 359-389; 12c Exercises1-9 390-399 decoded kinds 102Q none solved; 12d fab/assembly/install 400-402; 12e jacking/aids 403-413 F=P×A only; 12f conversion 414-415; 12g ruler 416.
+Blueprint packet RevA (P39/P41/P42): 1 title,2 contents,3 reservations,4 revisions (content state gate G13),5 references,6-1..6-3 notes (7000-series),7-1..7-5 EPL,8-1..8-4 JSI,8-5 weld symbols,9 isometric,10-17 installation,18-21 manufacturing. Read package→revision→reservations→references→notes→EPL→JSI→zone→view→dimension; NOT TO SCALE never measure paper. J0039J Sheet19 3SIDES vs JSI K conflict + bevel member gate; A7 SA number gate (SA-95 unrecorded repo1, SA-92/93 in decoders).
+Classroom: packet+EPL+blueprint, verify pieces, tape wood/paint-pen metal marking reference/symbol+letter/arrow, teacher check, install centerline/main-axis/tolerance/cross, weld points bulkhead, teacher check, teardown, repeat.
+REMAINING GATES ONLY (instructor/Will, exact questions in report): RFR77/65; fraction common-bottom; calculator model/permitted/GAP rules (Will photo); Safety Shoes p.25; p.122 col3 + p.382 clearer; intermittent start/end/stagger; Ex4 18v16; J0039 letter/bevel/root C1V.2; A7 SA number; Sheets3-4 content; MIL-STD-1680 vs1689; cell/team/foundation/date/grading/tools/PPE/tolerances/soapstone-vs-paint-pen; GAP date/format/coverage/open-book; EB public-demo permission; AMA Ex7 Q2/Q3 Will confirm; repo2-public acceptance; laptop OS/browser. Everything else decided in DEFAULTS.md.

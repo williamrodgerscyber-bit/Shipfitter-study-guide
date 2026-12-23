@@ -1,3 +1,7 @@
 read:
   - AGENTS.md
   - docs/agent/LOCKS.md
+  - docs/agent/COVERAGE.md
+  - docs/agent/DEFAULTS.md
+auto-commits: false
+test-cmd: node scripts/agent-check.mjs

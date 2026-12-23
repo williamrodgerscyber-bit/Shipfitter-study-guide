@@ -1,3 +1,3 @@
 Do the next step.
 
-Read AGENTS.md + docs/agent/STATE.json + TASKS.json + LOCKS.md. Run scripts/agent-check. Resume unexpired in_progress or claim lowest ready task in current phase with deps done. Execute only its prompt file. Verify, record evidence, update STATE/TASKS/PROGRESS same PR. If blocked/waiting Will, record and stop.
+Run `node scripts/agent-next.mjs`, read AGENTS.md + docs/agent/STATE.json TASKS.json LOCKS.md COVERAGE.md DEFAULTS.md + computed prompt. Claim, execute only it, verify typed evidence, update state/progress same PR. Blocked/waiting Will: record exact blocker, stop that task.
