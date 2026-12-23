@@ -4,3 +4,4 @@ Classroom: packet+EPL+blueprint triangulate, verify pieces, marking reference/we
 Every-topic: Front Safety/PPE + Ch1-12 + blueprint packet teach/practice/drill per COVERAGE.md. Demo first, Will approves exact demo (P15 early, P59 final) before app/download (P60 freeze, P61+). Repo1 private source, repo2 public-safe redrawn only, P14A privacy gate before deploy.
 
 Puzzle lock (Will 2026-12-23): EPL + JSI + manufacturing + installation each tell part; teach triangulation in that order, stop on mismatch. 3 SIDES: flat edge bottom unwelded. RFR = reference number; 77/65 conflict UNVERIFIED.
+Unresolved workaround (Will 2026-12-23): flagged UNVERIFIED/not-fully-understood assembly/section stays playable-but-unscored, never blocks build, no chosen answer drilled; Will figures in game, reports, then fix. Remove assembly only if flagging impossible.
