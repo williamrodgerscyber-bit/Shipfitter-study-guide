@@ -122,7 +122,8 @@ export function genAddSub() {
   } else if (op === '−') {
     how = `Fractions in 16ths: ${f16a} − ${f16b} = ${f16a - f16b} → ${f16a - f16b}/16. Inches: ${ai} − ${bi} = ${ai - bi}. Reduce → ${fin(R)}.`;
   } else if (carry) {
-    how = `Fractions in 16ths: ${f16a} + ${f16b} = ${f16a + f16b} → ${f16a + f16b}/16 is more than 16/16, so carry 1": ${f16a + f16b - 16}/16 and add 1 to the inches. Inches: ${ai} + ${bi} + 1 = ${ai + bi + 1}. Reduce → ${fin(R)}.`;
+    const fsum = f16a + f16b;
+    how = `Fractions in 16ths: ${f16a} + ${f16b} = ${fsum} → ${fsum === 16 ? `16/16 = 1", so carry 1" and write 0/16` : `${fsum}/16 is more than 16/16, so carry 1": ${fsum - 16}/16`}. Inches: ${ai} + ${bi} + 1 = ${ai + bi + 1}. Reduce → ${fin(R)}.`;
   } else {
     how = `Fractions in 16ths: ${f16a} + ${f16b} = ${f16a + f16b} → ${f16a + f16b}/16. Inches: ${ai} + ${bi} = ${ai + bi}. Reduce → ${fin(R)}.`;
   }
@@ -247,7 +248,7 @@ export function genConvert() {
       kind: 'length', expected: v - p.feet * PER_FOOT, format: 'inches', ctx: { unitMode: 'ft-in-32' },
       think: 'Rule: leftover = total inches − inches used by the feet. Bring the fraction along unchanged.',
       formula: `Leftover = ${fin(v)} − ${p.feet * 12}"`,
-      doThis: `Subtract ${p.feet * 12} from ${inTot}; keep the fraction.`,
+      doThis: `Subtract ${p.feet * 12}" (the used inches) from the total ${fin(v)}; keep the fraction.`,
       whys: [
         'Why subtract? What is not used by whole feet is the leftover.',
         'Why keep the fraction? It was never part of the feet.',
@@ -255,10 +256,12 @@ export function genConvert() {
         'Why do this by subtraction? It is exact; the decimal of a foot is not.',
         'Why check it? Feet × 12 + leftover must give back the total.',
       ],
-      how: `Write ${inTot} − ${p.feet * 12} = ${p.inches}, then ${fin(v - p.feet * PER_FOOT)}.`,
-      calc: [calc(`${inTot} − ${p.feet * 12} =`, `${p.inches}`)],
+      how: p.frac32
+        ? `Write ${inTot} − ${p.feet * 12} = ${p.inches}, keep the ${reduce32(p.frac32)}" fraction → ${fin(v - p.feet * PER_FOOT)}.`
+        : `Write ${inTot} − ${p.feet * 12} = ${p.inches}.`,
+      calc: [calc(`${inTot} − ${p.feet * 12} =`, `${p.inches}`), ...(p.frac32 ? [{ note: `Keep the ${reduce32(p.frac32)}" fraction: ${fin(v - p.feet * PER_FOOT)}` }] : [])],
       doAction: 'Tap the marked spot on the tape.', highlight: 'mark', visual: { mode: 'tape', mark32: v },
-      hint: 'Tap both earlier answers on the memory tape: total − used.',
+      hint: `Type the total ${fin(v)}, tap −, then tap the step 2 answer (${p.feet * 12}") on the memory tape, then =.`,
       worked: `${fin(v)} − ${p.feet * 12}" = ${fin(v - p.feet * PER_FOOT)}`,
     },
     toFeetStep(v),
@@ -347,7 +350,7 @@ export function genTape() {
       ],
       how: `Write ${fin(mark)}.`, calc: null,
       doAction: 'Tap the mark on the tape.', highlight: 'mark', visual: { mode: 'tape', mark32: mark, tickMode: true },
-      hint: 'Tap both earlier answers on the memory tape and add them.', worked: `${whole}" + ${reduce32(k32)}" = ${fin(mark)}`,
+      hint: 'Tap the step 1 whole-inch answer and the step 3 fraction answer on the memory tape, with + between them, then =.', worked: `${whole}" + ${reduce32(k32)}" = ${fin(mark)}`,
     },
   ];
   return {
@@ -444,7 +447,7 @@ export function genFrames() {
       how: `Write ${fin(span)} + ${fin(offset)} = ${fin(dist)} (${fmt(dist)}).`,
       calc: [...fracCalc(split32nds(offset).frac32, Math.floor(offset / PER_INCH)), calc(`${dec(span)} + ${dec(offset)} =`, dec(dist))],
       doAction: 'Tap the offset arrow on the plan.', highlight: 'offset',
-      visual: { mode: 'plan' }, hint: 'Tap the span on the memory tape, then + and the offset.', worked: `${fin(span)} + ${fin(offset)} = ${fin(dist)}`,
+      visual: { mode: 'plan' }, hint: `Tap the step 3 span on the memory tape, then type + ${fin(offset)} (the offset from the question) and press =.`, worked: `${fin(span)} + ${fin(offset)} = ${fin(dist)}`,
     },
     {
       title: 'Give it a direction from the datum',

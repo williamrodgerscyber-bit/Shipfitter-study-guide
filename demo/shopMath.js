@@ -272,7 +272,7 @@ export function diagnoseMistake(user32nds, expected32nds, context = {}) {
 
   // Tick counting (count of smallest ticks)
   if (c.unitMode === 'count' && c.tickCount) {
-    if (user32nds * 2 === expected32nds) return 'You counted only the 1/16" ticks. Count every smallest tick — on this tape each one is 1/32".';
+    if (expected32nds >= 2 && Math.abs(user32nds * 2 - expected32nds) <= 1) return 'You counted only the 1/16" ticks. Count every smallest tick — on this tape each one is 1/32".';
     if (user32nds === expected32nds * 2) return 'That is twice the ticks. Start counting at the inch line (it is zero), and count each smallest tick once.';
     if (Math.abs(user32nds - expected32nds) === 1) return 'Off by one tick. The inch line itself is zero — the first tick after it is 1.';
   }
