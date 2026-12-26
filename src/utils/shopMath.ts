@@ -65,7 +65,9 @@ function parseInchesValue(text: string): number | null {
 /**
  * Parse a shop measurement string into integer 32nds.
  * Accepts: 14' 6 3/8", 14' 6-3/8", 14' 6", 14', 6 3/8", 15/32", 46 1/2", 6.375", 14.5'.
- * A bare number is read as inches. Values finer than 1/32" round to the nearest 32nd.
+ * A bare number is read as inches. The calculator buffer reads input as typed, so values
+ * finer than 1/32" round to the nearest 32nd here. Scored lesson and drill answers use
+ * fractionMath.ts instead: decimals must be exact 32nds (see decimalToExact32nds).
  * Returns null when the text is not a valid measurement.
  */
 export function parseTo32nds(input: string): number | null {
@@ -529,9 +531,13 @@ export function classifyMistake(
   // 2. Wrong direction from the datum (FWD vs AFT).
   if (context.expectedDirection && expectedValue !== 0 && userValue === -expectedValue) {
     const other = context.expectedDirection === 'FWD' ? 'AFT' : 'FWD';
+    const rule =
+      context.forwardIsIncreasing === false
+        ? 'On this real-boat view, lower frame numbers are FWD (frame numbers increase AFT).'
+        : 'On this drawing, higher frame numbers are FWD.';
     return {
       code: 'wrong-direction',
-      message: `Wrong direction from the datum. This offset goes ${context.expectedDirection} of the datum, not ${other}. Check the frame numbers: on this drawing, higher frame numbers are FWD.`,
+      message: `Wrong direction from the datum. This offset goes ${context.expectedDirection} of the datum, not ${other}. Check the frame numbers: ${rule}`,
     };
   }
 
