@@ -4,7 +4,7 @@
 
 **https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/demo/**
 
-A free phone game for practicing shipfitter shop math and layout. All numbers are made up for practice.
+A free, offline phone workbench for generic shipfitter shop math. It walks you through one atomic step at a time (THINK → WRITE → DO) with a tape measure and frame-line visual, by-hand steps with the 5 whys, regular-calculator key presses, and a shop calculator that works in feet, inches and fractions. Practice numbers are random. Your instructor and the blueprint override this app.
 
 ### Put it on your phone
 - **iPhone (Safari):** open the link, tap **Share**, then **Add to Home Screen**.
@@ -13,19 +13,15 @@ A free phone game for practicing shipfitter shop math and layout. All numbers ar
 After the first load it works offline.
 
 ### What's inside
-| World | Topic |
+| Topic | What you practice |
 |---|---|
-| 1 | Shop Math: decimals ↔ fractions, tape reading, feet & inches, tolerance |
-| 2 | Where Is It? FWD/AFT, port/starboard, frame lines (tap simulator) |
-| 3 | Welds & Straps |
-| 4 | Heat |
-| 5 | Frames & Charts |
-| 6 | Layout Geometry |
-| 7 | Blueprint & Spot Layout |
-| 8 | Final Exam |
+| Add / subtract | Feet-inches-fractions, with borrow and carry |
+| Convert ft-in | Feet-inches → inches, inches → feet-inches |
+| Read a tape | Whole inch, count 1/32 ticks, reduce the fraction |
+| Frame span | Frame lines → spaces (n − 1) → × spacing → offset → FWD/AFT from a datum |
 
-Pass a level with 8 of 10 to unlock the next. Stars, XP and streaks are saved on your device only. No accounts, no tracking.
+Your own calculation is checked with exact math, and common traps are named when you slip. No scores, XP or streaks. No accounts, no tracking.
 
 ### Files
-- [`demo/`](demo/) – the game (`index.html`, offline files, icons)
-- [`demo/README.md`](demo/README.md) – game notes
+- [`demo/`](demo/) – the workbench (`index.html`, `shopMath.js`, `problems.js`, offline files, icons)
+- [`demo/README.md`](demo/README.md) – workbench notes
