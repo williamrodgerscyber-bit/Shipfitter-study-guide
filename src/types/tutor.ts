@@ -1,9 +1,10 @@
 /** Shared types for the Shipfitter Trainer workbench. */
 
 export type UnitMode = 'ft-in-32' | 'count' | 'degrees';
-export type VisualKind = 'blueprint' | 'tape' | 'compartment';
+export type VisualKind = 'blueprint' | 'tape' | 'compartment' | 'boat';
 export type Direction = 'FWD' | 'AFT';
 export type StepPhase = 'think' | 'write' | 'do' | 'step-complete' | 'done';
+export type PracticeMode = 'learn' | 'guided' | 'practice' | 'challenge' | 'review';
 
 export interface ThinkCheckQuestion {
   prompt: string;
@@ -34,7 +35,7 @@ export interface AtomicStep {
   visual?: VisualKind;
   /** Window start for a tape-measure step, in whole inches. */
   tapeWindowStartInches?: number;
-  /** DO interaction: 'inspect' taps a named target, 'mark' places a chalk cross on a frame. */
+  /** DO interaction: 'inspect' taps a named target, 'mark' places a mark on a frame. */
   doMode?: 'inspect' | 'mark';
   /** Action id the left column must return to complete the DO phase. */
   doTarget?: string;
@@ -65,7 +66,7 @@ export interface ProblemSpec {
   spacingChartValue: string;
   /** True when the chart gives the spacing in inches and it must be converted to ft-in. */
   chartInInches: boolean;
-  /** Training drawings use increasing frame numbers toward FWD. */
+  /** True when frame numbers increase toward FWD. False on the real-boat view (they increase AFT). */
   forwardIsIncreasing: boolean;
   steps: AtomicStep[];
   /** True when the step wording came from the JIT engine and passed shop-math checks. */
@@ -121,4 +122,39 @@ export interface ChatMessage {
   role: 'user' | 'instructor';
   text: string;
   source?: 'ai' | 'local';
+}
+
+/* ---------------- Worked Twin (different numbers) ---------------- */
+
+export interface WorkedTwinStep {
+  label: string;
+  work: string;
+  result: string;
+}
+
+export interface WorkedTwin {
+  question: string;
+  datumFrame: number;
+  targetFrame: number;
+  spacingLabel: string;
+  spaces: number;
+  direction: Direction;
+  byHand: WorkedTwinStep[];
+  calculator: WorkedTwinStep[];
+  answer: string;
+}
+
+/* ---------------- Saved mistake log (for Review mode) ---------------- */
+
+export interface StoredMistake {
+  problemId: string;
+  problemTitle: string;
+  stepNumber: number;
+  stepTitle: string;
+  rawExpr: string;
+  entered: string;
+  expected: string;
+  trapCode: TrapCode | null;
+  rule: string;
+  at: number;
 }
