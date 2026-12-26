@@ -1,13 +1,26 @@
-import { useEffect, useState, type FormEvent } from 'react';
-import type { ProblemSpec } from './types/tutor';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import type { PracticeMode, ProblemSpec, StoredMistake } from './types/tutor';
 import { AtomicTutor } from './components/AtomicTutor';
-import { PRESET_PROBLEMS, buildCustomFrameProblem, type CustomDrillForm } from './utils/problems';
+import {
+  PRESET_PROBLEMS,
+  buildCustomFrameProblem,
+  buildDecimalFractionProblem,
+  type CustomDrillForm,
+} from './utils/problems';
 import { generateAtomicSteps, isJitAvailable } from './services/jitTutor';
+import {
+  MODES,
+  loadSaved,
+  saveState,
+  searchWorkbench,
+  type SearchResult,
+} from './utils/workbench';
 
 const TAB_NAMES: Record<string, string> = {
   'blueprint-fwd': 'FR 64 → 71',
   'compartment-aft': 'FR 52 → 47',
   'blueprint-fraction': 'FR 40 → 46',
+  'boat-orient': 'Boat FR 26 → 18',
 };
 
 interface ActiveProblem {
@@ -15,8 +28,18 @@ interface ActiveProblem {
   nonce: number;
 }
 
+type CardResult = Extract<SearchResult, { kind: 'card' }>;
+
 export default function App() {
-  const [active, setActive] = useState<ActiveProblem>({ problem: PRESET_PROBLEMS[0], nonce: 0 });
+  const [saved] = useState(() => loadSaved());
+  const [active, setActive] = useState<ActiveProblem>(() => ({
+    problem: PRESET_PROBLEMS.find((p) => p.id === saved.lastProblemId) ?? PRESET_PROBLEMS[0],
+    nonce: 0,
+  }));
+  const [mode, setMode] = useState<PracticeMode>(saved.mode);
+  const [xp, setXp] = useState(saved.xp);
+  const [stars, setStars] = useState<Record<string, number>>(saved.stars);
+  const [mistakeLog, setMistakeLog] = useState<StoredMistake[]>(saved.mistakes);
   const [jitAvailable, setJitAvailable] = useState<boolean | null>(null);
   const [drillOpen, setDrillOpen] = useState(false);
   const [form, setForm] = useState<CustomDrillForm>({
@@ -28,6 +51,11 @@ export default function App() {
   const [formError, setFormError] = useState<string | null>(null);
   const [generating, setGenerating] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [query, setQuery] = useState('');
+  const [searchFocus, setSearchFocus] = useState(false);
+  const [card, setCard] = useState<CardResult | null>(null);
+
+  const results = useMemo(() => searchWorkbench(query), [query]);
 
   useEffect(() => {
     let alive = true;
@@ -39,12 +67,52 @@ export default function App() {
     };
   }, []);
 
+  useEffect(() => {
+    const presetId = PRESET_PROBLEMS.some((p) => p.id === active.problem.id) ? active.problem.id : null;
+    saveState({ xp, stars, mode, mistakes: mistakeLog, lastProblemId: presetId });
+  }, [xp, stars, mode, mistakeLog, active.problem.id]);
+
   const chooseProblem = (problem: ProblemSpec) => {
     setNotice(null);
     setActive((prev) => ({ problem, nonce: prev.nonce + 1 }));
   };
 
+  const chooseById = (problemId: string) => {
+    const preset = PRESET_PROBLEMS.find((p) => p.id === problemId);
+    if (preset) {
+      chooseProblem(preset);
+    } else {
+      setNotice('That saved miss came from a custom drill. Use + New drill to build it again.');
+    }
+  };
+
+  const pickResult = (result: SearchResult) => {
+    setSearchFocus(false);
+    setQuery('');
+    if (result.kind === 'decimal') {
+      const problem = buildDecimalFractionProblem(result.decimal, result.ticks);
+      if (problem) chooseProblem(problem);
+      return;
+    }
+    if (result.kind === 'drill') {
+      chooseById(result.problemId);
+      return;
+    }
+    if (result.kind === 'new') {
+      setDrillOpen(true);
+      return;
+    }
+    setCard(result);
+  };
+
+  const handleDrillComplete = (info: { problemId: string; stars: number; xp: number; mistakes: number }) => {
+    setXp((value) => value + info.xp);
+    setStars((prev) => ({ ...prev, [info.problemId]: Math.max(prev[info.problemId] ?? 0, info.stars) }));
+    setNotice(`Drill complete: ★ ${info.stars} · +${info.xp} XP. Saved in this browser.`);
+  };
+
   const activeIsPreset = PRESET_PROBLEMS.some((p) => p.id === active.problem.id);
+  const bestStars = stars[active.problem.id] ?? 0;
 
   const submitCustom = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -109,13 +177,104 @@ export default function App() {
           {!activeIsPreset && (
             <span className="drill-tab is-current" aria-current="true">
               <span className="drill-tab-tag">{active.problem.aiAuthored ? 'AI' : 'Custom'}</span>
-              FR {active.problem.datumFrame} → {active.problem.targetFrame}
+              {active.problem.datumFrame === 0 && active.problem.targetFrame === 0
+                ? active.problem.title
+                : `FR ${active.problem.datumFrame} → ${active.problem.targetFrame}`}
             </span>
           )}
           <button type="button" className="drill-tab drill-tab-new" onClick={() => setDrillOpen(true)}>
             + New drill
           </button>
         </nav>
+
+        <div
+          className="topbar-search"
+          onFocus={() => setSearchFocus(true)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setSearchFocus(false);
+          }}
+        >
+          <form
+            role="search"
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (results[0]) pickResult(results[0]);
+            }}
+          >
+            <label htmlFor="wb-search" className="sr-only">
+              Search drills, fractions and topics in your own words
+            </label>
+            <input
+              id="wb-search"
+              className="search-input"
+              type="text"
+              autoComplete="off"
+              spellCheck={false}
+              placeholder="Search: .375, tape, AFT, torch…"
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setSearchFocus(true);
+              }}
+            />
+          </form>
+          {searchFocus && (
+            <div className="search-results" aria-label="Search results">
+              {results.length === 0 && (
+                <p className="search-empty">
+                  No match. Try “frame”, “tape”, “boat”, “torch”, or a decimal like .375.
+                </p>
+              )}
+              {results.map((result) => (
+                <button
+                  key={`${result.kind}-${result.id}`}
+                  type="button"
+                  className={`search-result${result.kind === 'card' && result.flagged ? ' is-flagged' : ''}`}
+                  onMouseDown={(event) => event.preventDefault()}
+                  onClick={() => pickResult(result)}
+                >
+                  <span className="search-result-kind">
+                    {result.kind === 'decimal'
+                      ? 'Fraction · one tap'
+                      : result.kind === 'drill'
+                        ? 'Drill · one tap'
+                        : result.kind === 'new'
+                          ? 'Build'
+                          : result.flagged
+                            ? 'Unresolved · not scored'
+                            : 'Topic'}
+                  </span>
+                  <span className="search-title">{result.title}</span>
+                  <span className="search-sub">{result.subtitle}</span>
+                </button>
+              ))}
+              <p className="search-hint">
+                Decimals become fractions in one tap. One-tap drill results start the drill at once.
+              </p>
+            </div>
+          )}
+        </div>
+
+        <label className="mode-select-wrap">
+          <span className="sr-only">Practice mode</span>
+          <select
+            className="mode-select"
+            value={mode}
+            title={MODES.find((m) => m.id === mode)?.desc}
+            onChange={(event) => setMode(event.target.value as PracticeMode)}
+          >
+            {MODES.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.label}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <div className="topbar-xp" title="Stars and XP are saved in this browser.">
+          <span aria-label={`Best stars for this drill: ${bestStars} of 3`}>★ {bestStars}</span>
+          <span aria-label={`Total XP: ${xp}`}>{xp} XP</span>
+        </div>
 
         <div className="topbar-status" title="The JIT tutor uses GEMINI_API_KEY on the server. Offline, a local coach answers.">
           <span className={`jit-dot${jitAvailable === true ? ' is-on' : ''}`} aria-hidden="true" />
@@ -133,8 +292,47 @@ export default function App() {
       )}
 
       <main className="workbench-main">
-        <AtomicTutor key={`${active.problem.id}:${active.nonce}`} problem={active.problem} jitAvailable={jitAvailable} />
+        <AtomicTutor
+          key={`${active.problem.id}:${active.nonce}`}
+          problem={active.problem}
+          jitAvailable={jitAvailable}
+          mode={mode}
+          reviewMistakes={mistakeLog}
+          onChooseProblem={chooseById}
+          onDrillComplete={handleDrillComplete}
+          onMistakeLogged={(record) => setMistakeLog((prev) => [...prev, record].slice(-50))}
+        />
       </main>
+
+      {card && (
+        <div
+          className="modal-backdrop"
+          role="presentation"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setCard(null);
+          }}
+        >
+          <section className={`modal card-modal${card.flagged ? ' is-flagged' : ''}`} role="dialog" aria-modal="true" aria-labelledby="topic-card-title">
+            <header className="modal-head">
+              <h2 id="topic-card-title">{card.title}</h2>
+              <button type="button" className="modal-close" aria-label="Close topic card" onClick={() => setCard(null)}>
+                ×
+              </button>
+            </header>
+            <p className="modal-sub">{card.subtitle}</p>
+            {card.body.map((line) => (
+              <p key={line} className="card-modal-line">
+                {line}
+              </p>
+            ))}
+            <div className="modal-actions">
+              <button type="button" className="btn btn-accent" onClick={() => setCard(null)}>
+                Back to workbench
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
 
       {drillOpen && (
         <div
