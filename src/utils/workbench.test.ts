@@ -53,6 +53,15 @@ describe('decimal to fraction', () => {
     expect(decimalFractionFromQuery('25.5')).toBeNull();
   });
 
+  it('never rounds a decimal that is not an exact 32nd into a scored drill', () => {
+    expect(decimalFractionFromQuery('0.1')).toBeNull();
+    expect(decimalFractionFromQuery('0.33')).toBeNull();
+    expect(decimalFractionFromQuery('0.0313')).toBeNull();
+    expect(decimalFractionFromQuery('1.1')).toBeNull();
+    expect(decimalFractionFromQuery('0.333')).toBeNull();
+    expect(decimalFractionFromQuery('0.46875')).toMatchObject({ ticks: 15, fraction: `15/32"` });
+  });
+
   it('builds a tape drill with count, fraction and tick steps', () => {
     const problem = buildDecimalFractionProblem('.375', 12)!;
     expect(problem.visual).toBe('tape');
@@ -82,20 +91,36 @@ describe('own-words search', () => {
     expect(searchWorkbench('test readiness').some((r) => r.kind === 'card' && r.id === 'test-readiness')).toBe(true);
   });
 
-  it('flags unresolved items and never returns a drill for them', () => {
+  it('finds lessons in one tap by decimal and by plain words', () => {
+    const dec = searchWorkbench('.375');
+    expect(dec[0].kind).toBe('decimal');
+    expect(dec.some((r) => r.kind === 'lesson' && r.lessonId === 'decimal-to-fraction')).toBe(true);
+    expect(searchWorkbench('borrow').some((r) => r.kind === 'lesson' && r.lessonId === 'adding-subtracting-fractions')).toBe(true);
+    expect(searchWorkbench('centerline').some((r) => r.kind === 'lesson' && r.lessonId === 'centerline-offsets')).toBe(true);
+    expect(searchWorkbench('tape marks').some((r) => r.kind === 'lesson' && r.lessonId === 'reading-tape-marks')).toBe(true);
+    expect(searchWorkbench('blueprint dimensions').some((r) => r.kind === 'lesson' && r.lessonId === 'blueprint-dimensions')).toBe(true);
+    expect(searchWorkbench('frame spaces').some((r) => r.kind === 'lesson' && r.lessonId === 'frame-spacing-direction')).toBe(true);
+  });
+
+  it('flags unresolved items and never returns a drill or lesson for them', () => {
     const results = searchWorkbench('J0039J');
     expect(results.some((r) => r.kind === 'card' && r.id === 'unresolved-flagged' && r.flagged)).toBe(true);
     expect(results.some((r) => r.kind === 'drill')).toBe(false);
+    expect(results.some((r) => r.kind === 'lesson')).toBe(false);
     expect(searchWorkbench('RFR 77/65').some((r) => r.kind === 'card' && r.id === 'unresolved-flagged')).toBe(true);
+    expect(searchWorkbench('RFR 77/65').some((r) => r.kind === 'lesson')).toBe(false);
+    expect(searchWorkbench('J0039J').some((r) => r.kind === 'decimal')).toBe(false);
   });
 
-  it('returns drills and core cards for an empty query', () => {
-    const ids = searchWorkbench('').map((r) => r.id);
+  it('returns drills, core cards and all lessons for an empty query', () => {
+    const all = searchWorkbench('');
+    const ids = all.map((r) => r.id);
     expect(ids).toContain('blueprint-fwd');
     expect(ids).toContain('boat-orient');
     expect(ids).toContain('safety-ppe');
     expect(ids).toContain('tools-torch');
     expect(ids).toContain('test-readiness');
+    expect(all.filter((r) => r.kind === 'lesson')).toHaveLength(6);
   });
 });
 
@@ -140,7 +165,35 @@ describe('modes, stars and saved state', () => {
 
   it('saves and loads state safely when storage is missing', () => {
     const empty = loadSaved();
-    expect(empty).toMatchObject({ xp: 0, mode: 'learn', mistakes: [] });
-    expect(() => saveState({ ...empty, xp: 10 })).not.toThrow();
+    expect(empty).toMatchObject({ xp: 0, mode: 'learn', mistakes: [], lastLessonId: null });
+    expect(() => saveState({ ...empty, xp: 10, lastLessonId: 'decimal-to-fraction' })).not.toThrow();
+  });
+
+  it('restores saved XP, mode, misses and last lesson from localStorage', async () => {
+    const store = new Map<string, string>();
+    const fakeStorage = {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => void store.set(k, v),
+      removeItem: (k: string) => void store.delete(k),
+    };
+    const original = (globalThis as { localStorage?: unknown }).localStorage;
+    (globalThis as { localStorage?: unknown }).localStorage = fakeStorage;
+    try {
+      saveState({
+        xp: 120,
+        stars: { 'lesson:decimal-to-fraction': 3 },
+        mode: 'practice',
+        mistakes: [],
+        lastProblemId: 'blueprint-fwd',
+        lastLessonId: 'decimal-to-fraction',
+      });
+      const loaded = loadSaved();
+      expect(loaded.xp).toBe(120);
+      expect(loaded.mode).toBe('practice');
+      expect(loaded.lastLessonId).toBe('decimal-to-fraction');
+      expect(loaded.stars['lesson:decimal-to-fraction']).toBe(3);
+    } finally {
+      (globalThis as { localStorage?: unknown }).localStorage = original;
+    }
   });
 });
