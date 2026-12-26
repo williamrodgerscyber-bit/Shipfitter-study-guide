@@ -1,6 +1,8 @@
 import type { PracticeMode, ProblemSpec, StoredMistake, WorkedTwin, WorkedTwinStep } from '../types/tutor';
 import { directionOf } from './problems';
-import { formatFrom32nds, formatInchesFrom32nds, parseTo32nds } from './shopMath';
+import { decimalToExact32nds } from './fractionMath';
+import { searchLessons } from './lessons';
+import { formatFrom32nds, parseTo32nds } from './shopMath';
 
 /* ------------------------------------------------------------------ */
 /* Practice modes (help fades from Learn to Challenge)                 */
@@ -121,16 +123,18 @@ export interface DecimalFraction {
   fraction: string;
 }
 
-/** Read a decimal inch value (0.375, .375, 0.375") and return its 32nds fraction. */
+/**
+ * Read a decimal inch value (0.375, .375, 0.375") and return its 32nds fraction.
+ * Exact only: decimal x 32 must land on a whole tick. A value like 0.1 in (3.2 ticks)
+ * returns null. It is never rounded into a scored drill.
+ */
 export function decimalFractionFromQuery(query: string): DecimalFraction | null {
   if (typeof query !== 'string') return null;
   const q = query.trim().replace(/\s*(in|inch|inches|")\s*$/i, '').trim();
   if (!/^\d*\.\d+$/.test(q)) return null;
-  const value = Number(q);
-  if (!Number.isFinite(value) || value <= 0 || value > 24) return null;
-  const ticks = Math.round(value * 32);
-  if (ticks < 1) return null;
-  return { decimal: q, value, ticks, fraction: formatInchesFrom32nds(ticks) };
+  const exact = decimalToExact32nds(q);
+  if (!exact) return null;
+  return { decimal: q, value: Number(q), ticks: exact.ticks, fraction: exact.fraction };
 }
 
 export interface SearchCard {
@@ -186,11 +190,12 @@ export const STUDY_CARDS: Record<string, SearchCard> = {
     ],
   },
   'unresolved-flagged': {
-    title: 'Unresolved (not scored)',
-    subtitle: 'Do not drill these as fact',
+    title: 'Unresolved — UNVERIFIED (not scored)',
+    subtitle: 'Not drilled, not scored, does not gate progress',
     body: [
-      'RFR 77/65 is unresolved. It is not scored and not drilled as fact.',
-      'J0039J (3 SIDES) and J0039K (2 SIDES) conflict. They are unresolved. They are not scored and not drilled as fact.',
+      'RFR 77/65 is unresolved: UNVERIFIED · not scored. No drill uses it.',
+      'J0039J (3 SIDES) and J0039K (2 SIDES) conflict: UNVERIFIED · not scored. No drill uses them.',
+      'Real-boat frame spacing is UNVERIFIED. Boat Scale drills use a made-up 4\' 0" training spacing.',
       'Will resolves these. Until then, ask your instructor.',
     ],
   },
@@ -207,6 +212,7 @@ export const STUDY_CARDS: Record<string, SearchCard> = {
 
 export type SearchResult =
   | { kind: 'decimal'; id: string; title: string; subtitle: string; decimal: string; ticks: number; fraction: string }
+  | { kind: 'lesson'; id: string; lessonId: string; title: string; subtitle: string }
   | { kind: 'drill'; id: string; problemId: string; title: string; subtitle: string }
   | { kind: 'new'; id: string; title: string; subtitle: string }
   | { kind: 'card'; id: string; title: string; subtitle: string; body: string[]; flagged?: boolean };
@@ -294,22 +300,33 @@ export function searchWorkbench(query: string): SearchResult[] {
     results.push({ kind: 'card', id: 'safety-ppe', ...STUDY_CARDS['safety-ppe'] });
     results.push({ kind: 'card', id: 'tools-torch', ...STUDY_CARDS['tools-torch'] });
     results.push({ kind: 'card', id: 'test-readiness', ...STUDY_CARDS['test-readiness'] });
-    return results;
-  }
-
-  for (const d of DRILL_ENTRIES) {
-    if (matches(d.keywords, q, words)) results.push({ kind: 'drill', id: d.problemId, ...d });
-  }
-  if (matches(['new', 'custom', 'build', 'own', 'numbers'], q, words)) {
-    results.push({ kind: 'new', id: 'new-drill', title: 'New drill (your own numbers)', subtitle: 'Build a frame drill with your own datum, target, and spacing' });
-  }
-  for (const c of CARD_ENTRIES) {
-    if (matches(c.keywords, q, words)) {
-      const card = STUDY_CARDS[c.cardId];
-      results.push({ kind: 'card', id: c.cardId, ...card, flagged: c.cardId === 'unresolved-flagged' });
+  } else {
+    for (const d of DRILL_ENTRIES) {
+      if (matches(d.keywords, q, words)) results.push({ kind: 'drill', id: d.problemId, ...d });
+    }
+    if (matches(['new', 'custom', 'build', 'own', 'numbers'], q, words)) {
+      results.push({ kind: 'new', id: 'new-drill', title: 'New drill (your own numbers)', subtitle: 'Build a frame drill with your own datum, target, and spacing' });
+    }
+    for (const c of CARD_ENTRIES) {
+      if (matches(c.keywords, q, words)) {
+        const card = STUDY_CARDS[c.cardId];
+        results.push({ kind: 'card', id: c.cardId, ...card, flagged: c.cardId === 'unresolved-flagged' });
+      }
     }
   }
-  return results.slice(0, 8);
+
+  // Lessons come from the single registry. Unresolved items never match a lesson.
+  const lessonHits = q ? searchLessons(q) : searchLessons('');
+  for (const lesson of lessonHits) {
+    results.push({
+      kind: 'lesson',
+      id: `lesson-${lesson.id}`,
+      lessonId: lesson.id,
+      title: lesson.title,
+      subtitle: `${lesson.subtitle} · ${lesson.status === 'unverified' ? 'UNVERIFIED · not scored' : 'Lesson · 5 Whys + 1 How'}`,
+    });
+  }
+  return results.slice(0, 16);
 }
 
 /* ------------------------------------------------------------------ */
@@ -322,12 +339,13 @@ export interface SavedState {
   mode: PracticeMode;
   mistakes: StoredMistake[];
   lastProblemId: string | null;
+  lastLessonId: string | null;
 }
 
 const STORE_KEY = 'sf-workbench-v1';
 
 export function emptySaved(): SavedState {
-  return { xp: 0, stars: {}, mode: 'learn', mistakes: [], lastProblemId: null };
+  return { xp: 0, stars: {}, mode: 'learn', mistakes: [], lastProblemId: null, lastLessonId: null };
 }
 
 export function loadSaved(): SavedState {
@@ -343,6 +361,7 @@ export function loadSaved(): SavedState {
       mode,
       mistakes: Array.isArray(data.mistakes) ? data.mistakes.slice(-50) : [],
       lastProblemId: typeof data.lastProblemId === 'string' ? data.lastProblemId : null,
+      lastLessonId: typeof data.lastLessonId === 'string' ? data.lastLessonId : null,
     };
   } catch {
     return emptySaved();
