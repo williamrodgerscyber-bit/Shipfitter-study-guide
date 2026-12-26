@@ -121,9 +121,9 @@ export function AtomicTutor({
     frameSpaces: spaces,
     datumFrame: problem.datumFrame,
     targetFrame: problem.targetFrame,
-    // The boat view uses lower FR = FWD. The shared trap text assumes higher FR = FWD,
-    // so on that view the WRITE correction names the direction rule instead.
-    expectedDirection: problem.forwardIsIncreasing ? direction : undefined,
+    // The boat view uses lower FR = FWD. classifyMistake reads forwardIsIncreasing so the
+    // wrong-direction correction names the correct rule for this view.
+    expectedDirection: direction,
     forwardIsIncreasing: problem.forwardIsIncreasing,
   };
 
@@ -499,10 +499,17 @@ export function AtomicTutor({
                           ))}
                         </div>
                         {thinkWrongIndex !== null && (
-                          <p className="card-feedback bad" role="alert">
-                            Not yet. Re-read the THINK rule and pick the answer that matches it. The calculator stays
-                            locked until you pass this check.
-                          </p>
+                          <div className="coach-fix" role="alert">
+                            <strong>
+                              Step {step.stepNumber} · {step.title} — this rule check is not verified yet.
+                            </strong>
+                            <p>
+                              You picked “{step.thinkCheckQuestion.options[thinkWrongIndex]}”. Correct answer:{' '}
+                              <strong>{step.thinkCheckQuestion.options[step.thinkCheckQuestion.correctIndex]}</strong>.
+                            </p>
+                            <p>Rule: {step.think}</p>
+                            <p>Pick the correct rule to unlock the calculator. The calculator stays locked until it passes.</p>
+                          </div>
                         )}
                       </div>
                     )}
