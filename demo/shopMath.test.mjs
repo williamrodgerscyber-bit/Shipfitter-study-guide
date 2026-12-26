@@ -7,14 +7,14 @@ import {
 import { GENERATORS } from './problems.js';
 
 test('parseTo32nds reads shop notation', () => {
-  assert.equal(parseTo32nds(`14' 6 3/8"`), 14 * 384 + 6 * 32 + 12);
-  assert.equal(parseTo32nds(`14'-6 3/8"`), 14 * 384 + 6 * 32 + 12);
+  assert.equal(parseTo32nds(`14' 6 3/8\"`), 14 * 384 + 6 * 32 + 12);
+  assert.equal(parseTo32nds(`14'-6 3/8\"`), 14 * 384 + 6 * 32 + 12);
   assert.equal(parseTo32nds(`14' 6-3/8`), 14 * 384 + 6 * 32 + 12);
   assert.equal(parseTo32nds(`14’ 6 3/8”`), 14 * 384 + 6 * 32 + 12);
-  assert.equal(parseTo32nds(`6 3/8"`), 204);
-  assert.equal(parseTo32nds(`15/32"`), 15);
+  assert.equal(parseTo32nds(`6 3/8\"`), 204);
+  assert.equal(parseTo32nds(`15/32\"`), 15);
   assert.equal(parseTo32nds('24'), 768);
-  assert.equal(parseTo32nds(`-3 1/4"`), -104);
+  assert.equal(parseTo32nds(`-3 1/4\"`), -104);
   assert.equal(parseTo32nds(`3'`), 1152);
   assert.equal(parseTo32nds('6.5'), 208);
 });
@@ -22,19 +22,19 @@ test('parseTo32nds reads shop notation', () => {
 test('parseTo32nds rejects junk and non-32nds', () => {
   assert.equal(parseTo32nds(''), null);
   assert.equal(parseTo32nds('abc'), null);
-  assert.equal(parseTo32nds('1/3"'), null);
+  assert.equal(parseTo32nds('1/3\"'), null);
   assert.equal(parseTo32nds('3 + 4'), null);
   assert.equal(parseTo32nds(null), null);
 });
 
 test('formatFrom32nds gives reduced shop notation', () => {
-  assert.equal(formatFrom32nds(14 * 384 + 6 * 32 + 12), `14' 6 3/8"`);
-  assert.equal(formatFrom32nds(14 * 384 + 6 * 32 + 12, { feet: false }), `174 3/8"`);
-  assert.equal(formatFrom32nds(24), `3/4"`);
-  assert.equal(formatFrom32nds(0), `0"`);
-  assert.equal(formatFrom32nds(384), `1' 0"`);
-  assert.equal(formatFrom32nds(-104), `-3 1/4"`);
-  assert.equal(formatFrom32nds(15), `15/32"`);
+  assert.equal(formatFrom32nds(14 * 384 + 6 * 32 + 12), `14' 6 3/8\"`);
+  assert.equal(formatFrom32nds(14 * 384 + 6 * 32 + 12, { feet: false }), `174 3/8\"`);
+  assert.equal(formatFrom32nds(24), `3/4\"`);
+  assert.equal(formatFrom32nds(0), `0\"`);
+  assert.equal(formatFrom32nds(384), `1' 0\"`);
+  assert.equal(formatFrom32nds(-104), `-3 1/4\"`);
+  assert.equal(formatFrom32nds(15), `15/32\"`);
   assert.equal(reduce32(12), '3/8');
 });
 
@@ -46,21 +46,21 @@ test('round trip for every 32nd up to 10 feet', () => {
 });
 
 test('evaluateShopExpression handles multi-term shop math', () => {
-  assert.equal(evaluateShopExpression(`14' 6" + (5 - 1) * 24"`), 14 * 384 + 6 * 32 + 4 * 24 * 32);
-  assert.equal(evaluateShopExpression(`5 3/16" - 2 7/16"`), 88); // 2 3/4"
+  assert.equal(evaluateShopExpression(`14' 6\" + (5 - 1) * 24\"`), 14 * 384 + 6 * 32 + 4 * 24 * 32);
+  assert.equal(evaluateShopExpression(`5 3/16\" - 2 7/16\"`), 88); // 2 3/4\"
   assert.equal(evaluateShopExpression(`5 3/16 − 2 7/16`), 88);
-  assert.equal(evaluateShopExpression(`7 × 22 1/2"`), 7 * 720);
-  assert.equal(evaluateShopExpression(`48" ÷ 2`), 768);
+  assert.equal(evaluateShopExpression(`7 × 22 1/2\"`), 7 * 720);
+  assert.equal(evaluateShopExpression(`48\" ÷ 2`), 768);
   assert.equal(evaluateShopExpression(`48 / 2`), 768);
-  assert.equal(evaluateShopExpression(`14'-6 3/8" + 1/32"`), 14 * 384 + 6 * 32 + 13);
-  assert.equal(evaluateShopExpression(`-(3' + 2")`), -(1152 + 64));
+  assert.equal(evaluateShopExpression(`14'-6 3/8\" + 1/32\"`), 14 * 384 + 6 * 32 + 13);
+  assert.equal(evaluateShopExpression(`-(3' + 2\")`), -(1152 + 64));
   assert.equal(evaluateShopExpression(`2' × 3'`), null);
   assert.equal(evaluateShopExpression(`5 ÷ 0`), null);
   assert.equal(evaluateShopExpression('(1 + 2'), null);
   const d = evaluateDetailed('19 - 12');
   assert.equal(d.kind, 'number');
   assert.equal(d.number, 7);
-  assert.equal(evaluateDetailed(`10" ÷ 3`).exact, false);
+  assert.equal(evaluateDetailed(`10\" ÷ 3`).exact, false);
 });
 
 test('diagnoseMistake: n frames vs n-1 spaces', () => {
@@ -74,6 +74,8 @@ test('diagnoseMistake: 1/16 vs 1/32 tick misread', () => {
   const exp = 7 * 32 + 5; // 7 5/32
   assert.match(diagnoseMistake(7 * 32 + 10, exp, { tick: true }), /32nd/);
   assert.match(diagnoseMistake(5, 10, { unitMode: 'count', tickCount: true }), /1\/16/);
+  assert.match(diagnoseMistake(5, 11, { unitMode: 'count', tickCount: true }), /1\/16/);
+  assert.match(diagnoseMistake(6, 11, { unitMode: 'count', tickCount: true }), /1\/16/);
   assert.match(diagnoseMistake(exp + 1, exp, {}), /1\/32/);
 });
 
