@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import type { PracticeMode, ProblemSpec, StoredMistake } from './types/tutor';
 import { AtomicTutor } from './components/AtomicTutor';
+import { LessonsScreen } from './components/LessonCard';
 import {
   PRESET_PROBLEMS,
   buildCustomFrameProblem,
@@ -8,8 +9,10 @@ import {
   type CustomDrillForm,
 } from './utils/problems';
 import { generateAtomicSteps, isJitAvailable } from './services/jitTutor';
+import type { LessonDrillLink } from './utils/lessons';
 import {
   MODES,
+  decimalFractionFromQuery,
   loadSaved,
   saveState,
   searchWorkbench,
@@ -54,6 +57,8 @@ export default function App() {
   const [query, setQuery] = useState('');
   const [searchFocus, setSearchFocus] = useState(false);
   const [card, setCard] = useState<CardResult | null>(null);
+  const [view, setView] = useState<'workbench' | 'lessons'>('workbench');
+  const [lessonId, setLessonId] = useState<string | null>(saved.lastLessonId);
 
   const results = useMemo(() => searchWorkbench(query), [query]);
 
@@ -69,8 +74,8 @@ export default function App() {
 
   useEffect(() => {
     const presetId = PRESET_PROBLEMS.some((p) => p.id === active.problem.id) ? active.problem.id : null;
-    saveState({ xp, stars, mode, mistakes: mistakeLog, lastProblemId: presetId });
-  }, [xp, stars, mode, mistakeLog, active.problem.id]);
+    saveState({ xp, stars, mode, mistakes: mistakeLog, lastProblemId: presetId, lastLessonId: lessonId });
+  }, [xp, stars, mode, mistakeLog, active.problem.id, lessonId]);
 
   const chooseProblem = (problem: ProblemSpec) => {
     setNotice(null);
@@ -91,10 +96,19 @@ export default function App() {
     setQuery('');
     if (result.kind === 'decimal') {
       const problem = buildDecimalFractionProblem(result.decimal, result.ticks);
-      if (problem) chooseProblem(problem);
+      if (problem) {
+        setView('workbench');
+        chooseProblem(problem);
+      }
+      return;
+    }
+    if (result.kind === 'lesson') {
+      setLessonId(result.lessonId);
+      setView('lessons');
       return;
     }
     if (result.kind === 'drill') {
+      setView('workbench');
       chooseById(result.problemId);
       return;
     }
@@ -109,6 +123,29 @@ export default function App() {
     setXp((value) => value + info.xp);
     setStars((prev) => ({ ...prev, [info.problemId]: Math.max(prev[info.problemId] ?? 0, info.stars) }));
     setNotice(`Drill complete: ★ ${info.stars} · +${info.xp} XP. Saved in this browser.`);
+  };
+
+  const handleLessonComplete = (info: { lessonId: string; stars: number; xp: number; mistakes: number }) => {
+    const key = `lesson:${info.lessonId}`;
+    setXp((value) => value + info.xp);
+    setStars((prev) => ({ ...prev, [key]: Math.max(prev[key] ?? 0, info.stars) }));
+    setNotice(`Lesson passed: ★ ${info.stars} · +${info.xp} XP. Saved in this browser.`);
+  };
+
+  const handleStartLessonDrill = (link: LessonDrillLink, id: string) => {
+    setLessonId(id);
+    setView('workbench');
+    if (link.kind === 'preset') {
+      chooseById(link.id);
+      return;
+    }
+    const dec = decimalFractionFromQuery(link.id);
+    const problem = dec ? buildDecimalFractionProblem(dec.decimal, dec.ticks) : null;
+    if (problem) {
+      chooseProblem(problem);
+    } else {
+      setNotice(`The value ${link.id} is not an exact 32nd, so no scored drill was built.`);
+    }
   };
 
   const activeIsPreset = PRESET_PROBLEMS.some((p) => p.id === active.problem.id);
@@ -162,19 +199,31 @@ export default function App() {
         </div>
 
         <nav className="drill-tabs" aria-label="Choose a training drill">
+          <button
+            type="button"
+            className="drill-tab lessons-tab"
+            aria-pressed={view === 'lessons'}
+            onClick={() => setView('lessons')}
+          >
+            <span className="drill-tab-tag">5 Whys</span>
+            Lessons
+          </button>
           {PRESET_PROBLEMS.map((problem) => (
             <button
               key={problem.id}
               type="button"
               className="drill-tab"
-              aria-pressed={active.problem.id === problem.id}
-              onClick={() => chooseProblem(problem)}
+              aria-pressed={view === 'workbench' && active.problem.id === problem.id}
+              onClick={() => {
+                setView('workbench');
+                chooseProblem(problem);
+              }}
             >
               <span className="drill-tab-tag">{problem.tag}</span>
               {TAB_NAMES[problem.id] ?? problem.title}
             </button>
           ))}
-          {!activeIsPreset && (
+          {view === 'workbench' && !activeIsPreset && (
             <span className="drill-tab is-current" aria-current="true">
               <span className="drill-tab-tag">{active.problem.aiAuthored ? 'AI' : 'Custom'}</span>
               {active.problem.datumFrame === 0 && active.problem.targetFrame === 0
@@ -182,7 +231,14 @@ export default function App() {
                 : `FR ${active.problem.datumFrame} → ${active.problem.targetFrame}`}
             </span>
           )}
-          <button type="button" className="drill-tab drill-tab-new" onClick={() => setDrillOpen(true)}>
+          <button
+            type="button"
+            className="drill-tab drill-tab-new"
+            onClick={() => {
+              setView('workbench');
+              setDrillOpen(true);
+            }}
+          >
             + New drill
           </button>
         </nav>
@@ -236,12 +292,14 @@ export default function App() {
                   <span className="search-result-kind">
                     {result.kind === 'decimal'
                       ? 'Fraction · one tap'
-                      : result.kind === 'drill'
+                      : result.kind === 'lesson'
+                        ? 'Lesson · one tap'
+                        : result.kind === 'drill'
                         ? 'Drill · one tap'
                         : result.kind === 'new'
                           ? 'Build'
                           : result.flagged
-                            ? 'Unresolved · not scored'
+                            ? 'UNVERIFIED · not scored'
                             : 'Topic'}
                   </span>
                   <span className="search-title">{result.title}</span>
@@ -292,16 +350,26 @@ export default function App() {
       )}
 
       <main className="workbench-main">
-        <AtomicTutor
-          key={`${active.problem.id}:${active.nonce}`}
-          problem={active.problem}
-          jitAvailable={jitAvailable}
-          mode={mode}
-          reviewMistakes={mistakeLog}
-          onChooseProblem={chooseById}
-          onDrillComplete={handleDrillComplete}
-          onMistakeLogged={(record) => setMistakeLog((prev) => [...prev, record].slice(-50))}
-        />
+        {view === 'lessons' ? (
+          <LessonsScreen
+            mode={mode}
+            lessonId={lessonId}
+            onSelectLesson={(id) => setLessonId(id)}
+            onStartDrill={handleStartLessonDrill}
+            onLessonComplete={handleLessonComplete}
+          />
+        ) : (
+          <AtomicTutor
+            key={`${active.problem.id}:${active.nonce}`}
+            problem={active.problem}
+            jitAvailable={jitAvailable}
+            mode={mode}
+            reviewMistakes={mistakeLog}
+            onChooseProblem={chooseById}
+            onDrillComplete={handleDrillComplete}
+            onMistakeLogged={(record) => setMistakeLog((prev) => [...prev, record].slice(-50))}
+          />
+        )}
       </main>
 
       {card && (

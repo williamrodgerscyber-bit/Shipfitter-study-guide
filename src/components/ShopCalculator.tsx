@@ -10,6 +10,7 @@ import {
   formatStepValue,
   type MistakeContext,
 } from '../utils/shopMath';
+import { decimalTicksExact } from '../utils/fractionMath';
 
 type CalcMode = 'shop' | 'decimal';
 
@@ -100,13 +101,34 @@ function appendDot(prev: string): string {
   return `${t}.`;
 }
 
-type EvalOutcome = { ok: true; stepValue: number; display: string } | { ok: false };
+type EvalOutcome = { ok: true; stepValue: number; display: string } | { ok: false; reason?: string };
+
+/**
+ * Find a decimal literal that is not an exact tick (1/32" for inches, or 1/384 ft for feet).
+ * The shop calculator must not silently round 0.1" into 3 ticks and score it.
+ */
+function firstNonExactDecimal(expr: string): string | null {
+  const re = /(\d*\.\d+)\s*(')?/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(expr))) {
+    const factor = m[2] === "'" ? UNITS_PER_INCH * 12 : UNITS_PER_INCH;
+    if (decimalTicksExact(m[1], factor) === null) return m[1];
+  }
+  return null;
+}
 
 function evaluateCalc(buffer: string, mode: CalcMode, unitMode: UnitMode): EvalOutcome {
   const expr = buffer.trim();
   if (!expr) return { ok: false };
 
   if (mode === 'shop') {
+    const badDecimal = firstNonExactDecimal(expr);
+    if (badDecimal) {
+      return {
+        ok: false,
+        reason: `${badDecimal} is not an exact 32nd. Rounding is not allowed in a scored answer. Use a fraction like 3/32" instead.`,
+      };
+    }
     const value = evaluateShopValue(expr);
     if (!value) return { ok: false };
     if (unitMode === 'ft-in-32') {
@@ -273,7 +295,9 @@ export function ShopCalculator({
       setJustEvaluated(false);
       setFeedback({
         kind: 'error',
-        text: `The calculator could not read that. Check the units (' and ") and the parentheses.`,
+        text:
+          outcome.reason ??
+          `The calculator could not read that. Check the units (' and ") and the parentheses.`,
       });
       return;
     }
@@ -365,7 +389,17 @@ export function ShopCalculator({
         </div>
       )}
 
-      <div className={`calc-body${isLocked ? ' is-locked' : ''}`} aria-disabled={isLocked}>
+      <div
+        className={`calc-body${isLocked ? ' is-locked' : ''}`}
+        role="group"
+        aria-disabled={isLocked}
+        data-locked={isLocked ? 'true' : 'false'}
+        aria-label={
+          isLocked
+            ? 'Calculator locked during THINK. Confirm the rule check in the THINK card to unlock the keys.'
+            : 'Calculator keys and memory tape'
+        }
+      >
         <div className="mode-switch" role="group" aria-label="Calculator mode">
           <button
             type="button"
