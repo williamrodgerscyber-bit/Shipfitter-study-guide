@@ -203,6 +203,25 @@ describe('diagnoseMistake', () => {
     expect(classifyMistake(-expected, expected, { expectedDirection: 'FWD' })?.code).toBe('wrong-direction');
   });
 
+  it('coaches the real-boat direction rule: lower FR = FWD', () => {
+    const expected = parseTo32nds(`32' 0"`) as number; // 8 spaces x 4' 0"
+    const boatMessage = diagnoseMistake(-expected, expected, {
+      topic: 'frame-offset',
+      unitMode: 'ft-in-32',
+      datumFrame: 26,
+      targetFrame: 18,
+      expectedDirection: 'FWD',
+      forwardIsIncreasing: false,
+    });
+    expect(boatMessage).toMatch(/Wrong direction from the datum/);
+    expect(boatMessage).toMatch(/goes FWD of the datum, not AFT/);
+    expect(boatMessage).toMatch(/lower frame numbers are FWD/);
+    expect(boatMessage).not.toMatch(/higher frame numbers are FWD/);
+    expect(classifyMistake(-expected, expected, { expectedDirection: 'FWD', forwardIsIncreasing: false })?.code).toBe(
+      'wrong-direction',
+    );
+  });
+
   it('returns null for a correct answer or an unknown trap', () => {
     expect(diagnoseMistake(10752, 10752, frameContext)).toBeNull();
     expect(diagnoseMistake(10752 + 500, 10752, frameContext)).toBeNull();
