@@ -162,7 +162,7 @@ Hard rules:
 - fallbackHint guides the student without stating the final numeric answer.
 The app checks every numeric field against the plan and rejects any step that does not match.`;
 
-function mergeAiSteps(baseSteps: AtomicStep[], raw: unknown): AtomicStep[] | null {
+export function mergeAiSteps(baseSteps: AtomicStep[], raw: unknown): AtomicStep[] | null {
   if (!isRecord(raw) || !Array.isArray(raw.steps)) return null;
   const aiSteps = raw.steps;
   if (aiSteps.length !== baseSteps.length) return null;
@@ -316,6 +316,15 @@ export async function generateRemedialDrill(input: RemedialInput): Promise<Remed
   };
 
   const raw = parseJsonValue(await callGemini(body, 25_000));
+  return validateRemedial(raw);
+}
+
+/**
+ * Acceptance check for an AI remedial micro-drill. Pure and deterministic.
+ * Returns null when any field is missing, too long, duplicated, or out of range,
+ * so the caller can fall back to the local coach.
+ */
+export function validateRemedial(raw: unknown): RemedialDrill | null {
   if (!isRecord(raw)) return null;
 
   const title = cleanText(raw.title, 70);
@@ -389,10 +398,17 @@ export function buildLocalRemedial(
         typeof context.targetFrame === 'number' &&
         context.expectedDirection
       ) {
+        const realBoat = context.forwardIsIncreasing === false;
+        const fwdOption = realBoat ? 'FWD (toward lower frame numbers)' : 'FWD (toward higher frame numbers)';
+        const aftOption = realBoat ? 'AFT (toward higher frame numbers)' : 'AFT (toward lower frame numbers)';
         return {
           title: 'Direction from the datum',
-          prompt: `On this drawing, frame numbers increase FWD. FR ${context.targetFrame} is in which direction from datum FR ${context.datumFrame}?`,
-          options: ['FWD (toward higher frame numbers)', 'AFT (toward lower frame numbers)'],
+          prompt: `${
+            realBoat
+              ? 'On this real-boat view, frame numbers increase AFT (lower FR = FWD)'
+              : 'On this drawing, frame numbers increase FWD (higher FR = FWD)'
+          }. FR ${context.targetFrame} is in which direction from datum FR ${context.datumFrame}?`,
+          options: [fwdOption, aftOption],
           correctIndex: context.expectedDirection === 'FWD' ? 0 : 1,
           explanation: `${step.think}`,
           source: 'local',
