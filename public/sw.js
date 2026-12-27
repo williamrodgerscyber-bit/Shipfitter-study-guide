@@ -1,6 +1,14 @@
 /* Shipfitter Trainer - offline app shell. Same-origin requests only. */
-const CACHE = 'sf-paper-shell-v2';
+const CACHE = 'sf-paper-shell-v3';
 const HTML_HEADERS = { 'Content-Type': 'text/html; charset=utf-8' };
+// Local install files. Same origin only, so the app still makes zero external requests.
+const SHELL_FILES = [
+  '/manifest.webmanifest',
+  '/icons/icon-192.png',
+  '/icons/icon-512.png',
+  '/icons/icon-maskable-512.png',
+  '/icons/apple-touch-icon.png',
+];
 
 async function fetchShell() {
   const response = await fetch('/index.html', { cache: 'reload' });
@@ -18,12 +26,12 @@ async function precache() {
   const html = await fetchShell();
   await cacheHtml(cache, html);
   const assetUrls = Array.from(html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)).map((match) => match[1]);
-  for (const url of assetUrls) {
+  for (const url of [...assetUrls, ...SHELL_FILES]) {
     try {
       const response = await fetch(url, { cache: 'reload' });
       if (response.ok) await cache.put(url, response.clone());
     } catch {
-      // One missing asset does not stop the service worker from installing.
+      // One missing file does not stop the service worker from installing.
     }
   }
 }
