@@ -1,0 +1,74 @@
+const inst = await page.evaluate(() => ({ gate: !!document.querySelector('[data-testid="gate-closed"]'), title: document.querySelector('.ad-title-row h1')?.textContent, hscroll: document.documentElement.scrollWidth - window.innerWidth, doText: document.querySelector('.ad-job-do')?.textContent?.slice(0, 40) }));
+evidence.checks.installation = inst;
+if (inst.gate || inst.title !== 'Installation') fail.push('installation deep link blocked after Manufacturing seed');
+await shot('installation-shell-390.png');
+screens.push({ file: 'installation-shell-390.png', caption: 'Installation — opens after the Manufacturing checklist; fit/weld tolerances UNVERIFIED', url: '/?door=installation&stage=guided&step=2' });
+
+/* ================= 5. Offline reload (service worker) ================= */
+await resetSave();
+await page.goto(ORIGIN + '/?door=dec-add&stage=guided&step=3', { waitUntil: 'domcontentloaded' });
+await loaded('[data-testid="guided"]');
+await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+await wait(600);
+if (!(await page.evaluate(() => !!navigator.serviceWorker.controller))) { await page.reload({ waitUntil: 'domcontentloaded' }); await loaded('[data-testid="guided"]'); await wait(500); }
+const onlineStep = await page.evaluate(() => ({ step: document.querySelector('[data-testid="guided"]')?.getAttribute('data-step-id'), build: document.querySelector('meta[name="shipfitter-build"]')?.getAttribute('content') || '' }));
+const errBefore = consoleErrors.length;
+await ctx.setOffline(true);
+await page.reload({ waitUntil: 'domcontentloaded' }).catch(() => {});
+await loaded('[data-testid="guided"]', 600);
+const offlineState = await page.evaluate(() => ({ step: document.querySelector('[data-testid="guided"]')?.getAttribute('data-step-id'), build: document.querySelector('meta[name="shipfitter-build"]')?.getAttribute('content') || '', font: document.fonts.check('16px "SF Hand"'), hscroll: document.documentElement.scrollWidth - window.innerWidth, url: location.search }));
+await shot('offline-390.png');
+screens.push({ file: 'offline-390.png', caption: 'Offline reload at a deep link — same cockpit, same step, handwritten font loaded', url: '/?door=dec-add&stage=guided&step=3' });
+await ctx.setOffline(false);
+const offlineErrors = consoleErrors.slice(errBefore);
+evidence.checks.offline = { onlineStep, offlineState, consoleErrors: offlineErrors };
+if (!offlineState.build.startsWith('cockpit-v4') || offlineState.step !== onlineStep.step || offlineState.hscroll > 0) fail.push('offline reload did not keep the cockpit and step');
+if (!offlineState.font) fail.push('offline: handwritten font not loaded');
+if (offlineErrors.length) fail.push('offline console errors: ' + offlineErrors.join(' | '));
+
+/* ================= 6. All 28 doors: deep link, refresh, Blueprint flip + close ================= */
+for (const [id, title, status] of DOORS) {
+  const isTest = id === 'test';
+  const url = isTest ? '/?door=test' : `/?door=${id}&stage=guided&step=${id === 'manufacturing' ? 1 : 2}`;
+  if (id === 'installation') await seedGate(); else await resetSave();
+  await page.goto(ORIGIN + url, { waitUntil: 'domcontentloaded' });
+  await loaded(isTest ? '[data-testid="test-screen"]' : '.ad-cockpit', 450);
+  const sig = () => page.evaluate((id) => {
+    const cock = document.querySelector('.ad-cockpit');
+    const step = id === 'test' ? (cock?.querySelector('.ad-title-row h1')?.textContent || '') : (cock?.querySelector('[data-testid="guided"]')?.getAttribute('data-step-id') || cock?.querySelector('.ad-job-do')?.textContent?.slice(0, 50) || '');
+    const shop = document.body.innerText.split('\n').filter((l) => /^SHOPFITTER|^SHIPFITTER TRAINER|WAITS ON THE BOOK/i.test(l)).length;
+    return { url: location.search, door: cock?.getAttribute('data-door') || null, stage: cock?.getAttribute('data-stage') || (id === 'test' ? 'test' : null), step, shop, hscroll: document.documentElement.scrollWidth - window.innerWidth };
+  }, id);
+  const a = await sig();
+  await page.screenshot({ path: path.join(DOORS_DIR, `${id}-390.png`), fullPage: false });
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await loaded(isTest ? '[data-testid="test-screen"]' : '.ad-cockpit', 450);
+  const b = await sig();
+  const deepOk = a.door === id && b.door === id && a.step === b.step && a.step !== '' && a.hscroll <= 0;
+  await click('[data-ad-tab="cheat"]');
+  await wait(180);
+  const before = await page.evaluate(() => document.querySelector('.ad-cockpit').innerText);
+  await click('.ad-blueprint-btn');
+  await loaded('[data-testid="blueprint-drawer"]', 250);
+  const cat = await page.evaluate(() => [...document.querySelectorAll('[aria-label="Blueprint category"] button')].map((x) => x.textContent));
+  const rows = {};
+  for (const c of cat) {
+    await page.evaluate((c) => { const b = [...document.querySelectorAll('[aria-label="Blueprint category"] button')].find((x) => x.textContent === c); if (b) b.click(); }, c);
+    await wait(120);
+    rows[c] = await page.locator('[data-testid^="bp-table-"] tbody tr').count();
+  }
+  await click('[data-testid="bp-close"]');
+  await wait(220);
+  const after = await page.evaluate(() => ({ text: document.querySelector('.ad-cockpit').innerText, tab: document.querySelector('.ad-sheet')?.getAttribute('data-tab'), drawer: !!document.querySelector('[data-testid="blueprint-drawer"]') }));
+  const returnOk = !after.drawer && after.tab === 'cheat' && after.text === before;
+  const flipOk = cat.join('/') === 'EPL/JSI/Manufacturing/Installation' && Object.values(rows).every((n) => n > 0);
+  const row = { id, title, status, deepLink: a.url, door: a.door, step: a.step, refreshKeptStep: a.step === b.step, hscroll: Math.max(a.hscroll, b.hscroll), blueprintTabs: rows, closeReturned: returnOk };
+  evidence.doors.push(row);
+  if (!deepOk) fail.push(`${id}: deep link/refresh mismatch ${JSON.stringify({ a, b })}`);
+  if (!flipOk) fail.push(`${id}: blueprint flip failed ${JSON.stringify({ cat, rows })}`);
+  if (!returnOk) fail.push(`${id}: Blueprint Close did not return to Cheat with the exact step`);
+}
+if (consoleErrors.length) fail.push('console errors: ' + consoleErrors.join(' | '));
+evidence.failed = fail;
+
+/* ================= 7. Write proof index + doors index + docs ================= */
