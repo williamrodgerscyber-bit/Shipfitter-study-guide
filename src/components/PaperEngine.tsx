@@ -4,6 +4,7 @@ import {
   analyzeDecimal,
   calcMatchesDecimal,
   evaluateCalculator,
+  isVerifyExpression,
   loadPaperLedger,
   makeSoloDecimal,
   savePaperLedger,
@@ -127,7 +128,7 @@ function BasicCalculator({
   onEvaluated,
   onChange,
 }: {
-  onEvaluated: (result: Rational) => void;
+  onEvaluated: (result: Rational, expression: string) => void;
   onChange: () => void;
 }) {
   const [buffer, setBuffer] = useState('');
@@ -157,7 +158,7 @@ function BasicCalculator({
         return;
       }
       setDisplay(outcome.result.display);
-      onEvaluated(outcome.result.rational);
+      onEvaluated(outcome.result.rational, buffer.trim());
       return;
     }
     setBuffer((prev) => prev + key);
@@ -734,19 +735,20 @@ export function PaperEngine({
   const [ledger, setLedger] = useState(() => loadPaperLedger());
   const [soloClean, setSoloClean] = useState(0);
   const [calcOpen, setCalcOpen] = useState(true);
-  const [calcVerified, setCalcVerified] = useState(false);
+  const [calcOutcome, setCalcOutcome] = useState<{ rational: Rational; expression: string } | null>(null);
 
+  const playable = topic.source_status === 'VERIFIED' && topic.scored;
   const progressCb = useRef(onProgress);
   progressCb.current = onProgress;
   useEffect(() => {
+    // UNVERIFIED placeholders never replace the Resume card.
+    if (!playable) return;
     progressCb.current(stage, stage === 'twin' ? twinStep : stage === 'guided' ? guidedStep : 0);
-  }, [stage, twinStep, guidedStep]);
+  }, [stage, twinStep, guidedStep, playable]);
 
   useEffect(() => {
-    setCalcVerified(false);
+    setCalcOutcome(null);
   }, [stage, solo.seed]);
-
-  const playable = topic.source_status === 'VERIFIED' && topic.scored;
   if (!playable) {
     return (
       <div className="sf-paper-page">
@@ -784,6 +786,13 @@ export function PaperEngine({
 
   const soloParts: DecimalParts = analyzeDecimal(solo.decimal) ?? analyzeDecimal('0.875')!;
   const activeDecimal = stage === 'guided' ? GUIDED.decimal : stage === 'solo' ? soloParts.decimal : null;
+  const checkParts = stage === 'guided' ? GUIDED : stage === 'solo' ? soloParts : null;
+  const calcVerified = Boolean(
+    checkParts &&
+      calcOutcome &&
+      calcMatchesDecimal(calcOutcome.rational, checkParts.decimal) &&
+      isVerifyExpression(calcOutcome.expression, checkParts.reducedNum, checkParts.reducedDen),
+  );
 
   const handleIssue = (ledgerStep: number) => {
     setLedger((prev) => {
@@ -810,9 +819,8 @@ export function PaperEngine({
     setSolo((prev) => makeSoloDecimal((prev.seed + 101) >>> 0, ['0.625', '0.375', prev.decimal]));
   };
 
-  const handleEvaluated = (result: Rational) => {
-    if (activeDecimal && calcMatchesDecimal(result, activeDecimal)) setCalcVerified(true);
-    else setCalcVerified(false);
+  const handleEvaluated = (result: Rational, expression: string) => {
+    setCalcOutcome({ rational: result, expression });
   };
 
   return (
@@ -914,7 +922,7 @@ export function PaperEngine({
         <BasicCalculator
           key={`${stage}-${solo.seed}`}
           onEvaluated={handleEvaluated}
-          onChange={() => setCalcVerified(false)}
+          onChange={() => setCalcOutcome(null)}
         />
       )}
       {activeDecimal && calcVerified && (

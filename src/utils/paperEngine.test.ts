@@ -5,6 +5,7 @@ import {
   divisionMatchesDecimal,
   evaluateCalculator,
   gcdInt,
+  isVerifyExpression,
   makeSoloDecimal,
   ratFromDecimal,
   rationalToDecimal,
@@ -133,6 +134,16 @@ describe('basic calculator (exact, no fraction magic)', () => {
     expect(divisionMatchesDecimal(5, 8, '0.625')).toBe(true);
     expect(divisionMatchesDecimal(3, 8, '0.38')).toBe(false);
     expect(divisionMatchesDecimal(3, 0, '0.375')).toBe(false);
+  });
+
+  it('verify expression must be the reduced top divided by the reduced bottom', () => {
+    expect(isVerifyExpression('3÷8', 3, 8)).toBe(true);
+    expect(isVerifyExpression('3 / 8', 3, 8)).toBe(true);
+    expect(isVerifyExpression('0.375', 3, 8)).toBe(false);
+    expect(isVerifyExpression('75÷200', 3, 8)).toBe(false);
+    expect(isVerifyExpression('3÷8+0', 3, 8)).toBe(false);
+    expect(isVerifyExpression('3−8', 3, 8)).toBe(false);
+    expect(isVerifyExpression('3÷8', 0, 8)).toBe(false);
   });
 
   it('calcMatchesDecimal compares exact rationals', () => {
