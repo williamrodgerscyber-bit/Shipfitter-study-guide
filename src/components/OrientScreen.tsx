@@ -79,11 +79,17 @@ export function OrientScreen({
             <text x="320" y="205" fill="#f2f7ff" fontSize="17" fontWeight="700" textAnchor="middle">
               your piece
             </text>
-            <text x="90" y="42" fill="#35d99a" fontSize="19" fontWeight="800">
-              FORWARD — low frame numbers
+            <text x="70" y="26" fill="#35d99a" fontSize="19" fontWeight="800">
+              ← FORWARD
             </text>
-            <text x="550" y="42" fill="#ffb020" fontSize="19" fontWeight="800" textAnchor="end">
-              AFT — high
+            <text x="70" y="50" fill="#35d99a" fontSize="16" fontWeight="700">
+              low frame numbers
+            </text>
+            <text x="570" y="26" fill="#ffb020" fontSize="19" fontWeight="800" textAnchor="end">
+              AFT →
+            </text>
+            <text x="570" y="50" fill="#ffb020" fontSize="16" fontWeight="700" textAnchor="end">
+              high frame numbers
             </text>
             <text x="320" y="335" fill="#a9c2dd" fontSize="17" textAnchor="middle">
               Small 4-wall cell — you can see the whole thing
