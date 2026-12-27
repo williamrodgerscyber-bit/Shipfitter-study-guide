@@ -1,0 +1,101 @@
+/**
+ * Proof generator: serves the built demo/ app, drives it with Playwright at 390x844,
+ * screenshots every proof screen and all 28 door deep links, checks deep link + refresh +
+ * Blueprint flip/close + Resume stage + math jump + offline, and writes:
+ *   proof/*.png, proof/doors/*.png, proof/doors/index.html, proof/index.html, proof/evidence.json,
+ *   docs/proof-cockpit-v4.md
+ * Exits non-zero if any check fails. Usage (from repo root): node scripts/make-proof.mjs
+ */
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { chromium } from 'playwright';
+
+const ROOT = process.cwd();
+const DEMO = path.join(ROOT, 'demo');
+const PROOF = path.join(ROOT, 'proof');
+const DOORS_DIR = path.join(PROOF, 'doors');
+const PORT = 4173;
+const ORIGIN = `http://127.0.0.1:${PORT}`;
+const VIEW = { width: 390, height: 844 };
+const SOURCE_SHA = process.env.PROOF_SOURCE_SHA || 'local';
+const DATE = new Date().toISOString().slice(0, 10);
+const STORE_KEY = 'sf-trainer-v2';
+const M36 = Array.from({ length: 8 }, () => true);
+
+const DOORS = [
+  ['dec-to-frac', 'Decimals to Fractions', 'VERIFIED · scored'],
+  ['frac-to-dec', 'Fractions to Decimals', 'WAITS ON THE BOOK · not built'],
+  ['frac-add', 'Adding Fractions', 'Playable · UNVERIFIED (generic practice)'],
+  ['frac-sub', 'Subtracting Fractions', 'WAITS ON THE BOOK · not built'],
+  ['frac-mult', 'Multiplying Fractions', 'WAITS ON THE BOOK · not built'],
+  ['frac-div', 'Dividing Fractions', 'WAITS ON THE BOOK · not built'],
+  ['dec-add', 'Adding Decimals', 'VERIFIED · scored'],
+  ['dec-sub', 'Subtracting Decimals', 'WAITS ON THE BOOK · not built'],
+  ['dec-mult', 'Multiplying Decimals', 'WAITS ON THE BOOK · not built'],
+  ['dec-div', 'Dividing Decimals', 'WAITS ON THE BOOK · not built'],
+  ['inches-32nds', 'Inches / Tape / 32nds', 'WAITS ON THE BOOK · not built'],
+  ['feet-inches', 'Feet and Inches', 'WAITS ON THE BOOK · not built'],
+  ['tenths', 'Tenths of an Inch', 'WAITS ON THE BOOK · not built'],
+  ['ruler', 'Engineering Ruler', 'WAITS ON THE BOOK · not built'],
+  ['welds', 'Welds & Backing Straps', 'WAITS ON THE BOOK · not built'],
+  ['preheat', 'Preheat & Heat Input', 'WAITS ON THE BOOK · not built'],
+  ['frames', 'Frame Lines & Offsets', 'WAITS ON THE BOOK · not built'],
+  ['geometry', 'Layout Geometry', 'WAITS ON THE BOOK · not built'],
+  ['chains', 'Blueprint Math & Chains', 'WAITS ON THE BOOK · not built'],
+  ['blueprint', 'Blueprint', 'Shell · UNVERIFIED (SAMPLE package)'],
+  ['manufacturing', 'Manufacturing', 'Book-traced checklist · UNVERIFIED'],
+  ['installation', 'Installation', 'Book-traced checklist · UNVERIFIED (after gate)'],
+  ['spots-dots', 'Spots and Dots', 'Sample shell · UNVERIFIED'],
+  ['boat', 'Boat Scale', 'Shell · UNVERIFIED · 2D schematic'],
+  ['classroom', 'Classroom Cell', 'Shell · UNVERIFIED · picture 08 missing'],
+  ['safety', 'Safety / PPE', 'Book-traced checklist · UNVERIFIED'],
+  ['tools', 'Tools / Torch', 'Book-traced checklist · UNVERIFIED'],
+  ['test', 'Test Readiness', 'Open-book · GAP unknown · no pass score'],
+];
+
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
+const sha = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
+const fail = [];
+const evidence = { generatedAt: new Date().toISOString(), sourceCommit: SOURCE_SHA, viewport: '390x844', build: {}, checks: {}, doors: [] };
+
+fs.rmSync(PROOF, { recursive: true, force: true });
+fs.mkdirSync(DOORS_DIR, { recursive: true });
+
+/* ---------- build hashes (demo == preview-slice2 == dist) ---------- */
+const relFiles = (dir, base = dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? relFiles(path.join(dir, e.name), base) : [path.relative(base, path.join(dir, e.name)).replace(/\\/g, '/')]));
+const buildFiles = relFiles(DEMO).filter((f) => f !== 'README.md').sort();
+for (const f of buildFiles) {
+  const buf = fs.readFileSync(path.join(DEMO, f));
+  evidence.build[f] = { sha256: sha(buf), bytes: buf.length };
+  for (const other of ['preview-slice2', 'dist']) {
+    const p = path.join(ROOT, other, f);
+    if (!fs.existsSync(p) || sha(fs.readFileSync(p)) !== evidence.build[f].sha256) fail.push(`${other}/${f} differs from demo/${f}`);
+  }
+}
+
+/* ---------- static server for demo/ (SPA fallback) ---------- */
+const server = http.createServer((req, res) => {
+  const url = new URL(req.url, ORIGIN);
+  let file = path.join(DEMO, path.normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, ''));
+  if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) file = path.join(DEMO, 'index.html');
+  res.setHeader('Content-Type', MIME[path.extname(file).toLowerCase()] || 'application/octet-stream');
+  res.setHeader('Cache-Control', 'no-store');
+  fs.createReadStream(file).pipe(res);
+});
+await new Promise((r) => server.listen(PORT, '127.0.0.1', r));
+
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+const page = await ctx.newPage();
+const consoleErrors = [];
+page.on('pageerror', (e) => consoleErrors.push('pageerror: ' + String(e).slice(0, 160)));
+page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push('console: ' + m.text().slice(0, 160)); });
+
+const wait = (ms) => page.waitForTimeout(ms);
+const shot = async (name) => { await page.screenshot({ path: path.join(PROOF, name), fullPage: false }); };
+const loaded = async (sel, ms = 500) => { await page.waitForSelector(sel, { timeout: 15000 }); await page.evaluate(() => document.fonts.ready); await wait(ms); };
+const click = (sel) => page.evaluate((s) => { const el = document.querySelector(s); if (!el) throw new Error('missing ' + s); el.click(); }, sel);
+const resetSave = () => page.evaluate((k) => localStorage.removeItem(k), STORE_KEY);
+const seedGate = () => page.evaluate(([k, done]) => localStorage.setItem(k, JSON.stringify({ schemaVersion: 2, last: 'manufacturing', lastJump: false, doors: {}, jobs: { manufacturing: { params: {}, step: 0, entries: {}, done, frozen: null, freezes: 0, misses: {}, skipped: false, helped: false, solved: true, revealed: false } }, ledger: {}, mastery: {}, help: {}, jump: null })), [STORE_KEY, M36]);
