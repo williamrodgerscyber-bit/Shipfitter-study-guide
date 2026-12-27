@@ -1,170 +1,380 @@
-import { useMemo, useState } from 'react';
-import { getTopic, isPlayable, searchTopics, type Topic } from '../utils/registry';
-import type { PaperProgress, PaperStage } from '../utils/paperEngine';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
+import {
+  AlertTriangle,
+  BookOpen,
+  Download,
+  FileText,
+  GraduationCap,
+  Play,
+  RotateCcw,
+  Search,
+  ShieldCheck,
+  Target,
+  Upload,
+  Wrench,
+} from 'lucide-react';
+import { DOORS, getDoor, isScored, searchDoors } from '../engine/registry';
+import type { SaveData } from '../engine/storage';
+import type { DoorEntry } from '../engine/types';
 
-export interface HomeScreenProps {
-  resume: PaperProgress;
+export interface HomeProps {
+  save: SaveData;
+  resumeText: string;
   onResume: () => void;
-  onOpenTopic: (id: string) => void;
-  onOpenOrient: (mode: 'classroom' | 'boat') => void;
-  onOpenTest: () => void;
-  onOpenPrint: () => void;
+  onOpen: (id: string) => void;
+  onExport: () => void;
+  onImport: (file: File) => void;
+  onReset: () => void;
+  dataMsg: string | null;
 }
 
-function stageName(stage: PaperStage): string {
-  if (stage === 'twin') return 'Watch Twin';
-  if (stage === 'guided') return 'Guided checklist';
-  return 'Solo blank';
+function isPlaceholderDoor(door: DoorEntry): boolean {
+  return door.engine === 'placeholder' || door.steps.every((s) => s.id === 'placeholder');
 }
 
-function resumeDetail(progress: PaperProgress): string {
-  if (progress.stage === 'solo') {
-    if (progress.step >= 4) return 'Solo blank · all 4 steps verified — start a new rep';
-    return `Solo blank · Step ${Math.min(Math.max(progress.step, 0), 3) + 1} of 4 · no checklist`;
+function doorTag(door: DoorEntry): { text: string; tone: 'ver' | 'unv' } {
+  if (isScored(door)) return { text: 'VERIFIED · scored', tone: 'ver' };
+  if (door.engine === 'math') return { text: 'Playable · UNVERIFIED', tone: 'unv' };
+  if (isPlaceholderDoor(door)) return { text: 'WAITS ON THE BOOK · not built', tone: 'unv' };
+  if (door.engine === 'job') {
+    if (door.status_note.startsWith('book-traced')) return { text: 'Book-traced · UNVERIFIED', tone: 'unv' };
+    return { text: 'Shell · UNVERIFIED', tone: 'unv' };
   }
-  const step = Math.min(Math.max(progress.step, 0), 3) + 1;
-  return `${stageName(progress.stage)} · Step ${step} of 4`;
+  return { text: 'UNVERIFIED · unscored', tone: 'unv' };
 }
 
-function TopicCard({ topic, onOpen }: { topic: Topic; onOpen: (id: string) => void }) {
-  const playable = isPlayable(topic);
+function doorNote(door: DoorEntry): string | null {
+  if (isScored(door)) return null;
+  if (isPlaceholderDoor(door)) return 'Not built. Not scored.';
+  if (door.engine === 'math') return door.status_note;
+  if (door.engine === 'job') {
+    if (door.id === 'classroom') return 'Picture 08 missing — no dimensions or spacing invented.';
+    if (door.status_note.startsWith('book-traced')) return 'EB procedure, tolerances and page ranges UNVERIFIED where flagged.';
+    return 'Sample shell only. Not EB procedure.';
+  }
+  if (door.engine === 'test') return 'Real GAP format, syllabus and date UNKNOWN. No pass score invented.';
+  return null;
+}
+
+function DoorRow({ door, onOpen }: { door: DoorEntry; onOpen: (id: string) => void }) {
+  const scored = isScored(door);
+  const tag = doorTag(door);
+  const note = doorNote(door);
   return (
     <button
       type="button"
-      className="sf-topic"
-      aria-label={`${topic.title}${playable ? ', playable' : ', UNVERIFIED, unscored'}`}
-      data-scene={topic.scene_mode}
-      data-scored={String(playable)}
-      onClick={() => onOpen(topic.id)}
+      className={`hc-door${scored ? ' is-ver' : ''}`}
+      data-door-id={door.id}
+      data-scored={String(scored)}
+      onClick={() => onOpen(door.id)}
     >
-      <span className="sf-topic-text">
-        <span className="sf-topic-name">{topic.title}</span>
-        <span className="sf-topic-desc">{topic.desc}</span>
+      <span className="hc-door-text">
+        <span className="hc-door-name">
+          {door.title}
+          <span className={`hc-tag is-${tag.tone}`}>{tag.text}</span>
+        </span>
+        <span className="hc-door-desc">{door.desc}</span>
+        {note && <span className="hc-door-note">{note}</span>}
       </span>
-      <span className={`sf-tag ${playable ? 'sf-tag-play' : 'sf-tag-unv'}`}>{playable ? 'Playable' : 'UNVERIFIED'}</span>
-      <span className="sf-arrow" aria-hidden="true">
-        ›
+      <span className="hc-open" aria-hidden="true">
+        OPEN <i>▸</i>
       </span>
     </button>
   );
 }
 
-export function HomeScreen({
-  resume,
-  onResume,
-  onOpenTopic,
-  onOpenOrient,
-  onOpenTest,
-  onOpenPrint,
-}: HomeScreenProps) {
+interface FreezeHit {
+  door: DoorEntry;
+  stepTitle: string;
+  count: number;
+}
+
+function findLastFreeze(save: SaveData): FreezeHit | null {
+  let best: FreezeHit | null = null;
+  for (const [key, count] of Object.entries(save.ledger)) {
+    if (!count || count < 1) continue;
+    for (const door of DOORS) {
+      const step = door.steps.find((s) => s.mistake_ledger_key === key);
+      const doorLevel = !step && door.mistake_ledger_key === key;
+      if (step || doorLevel) {
+        if (!best || count > best.count) best = { door, stepTitle: step ? step.title : door.title, count };
+        break;
+      }
+    }
+  }
+  return best;
+}
+
+function SectionHead({ icon, title, note }: { icon: ReactNode; title: string; note?: string }) {
+  return (
+    <div className="hc-sec-head">
+      <h2>
+        {icon}
+        <span>{title}</span>
+      </h2>
+      {note && <span className="hc-sec-note">{note}</span>}
+    </div>
+  );
+}
+
+export function HomeScreen({ save, resumeText, onResume, onOpen, onExport, onImport, onReset, dataMsg }: HomeProps) {
   const [query, setQuery] = useState('');
-  const hits = useMemo(() => searchTopics(query), [query]);
-  const mathTopics = hits.filter((t) => t.group === 'math');
-  const bpTopics = hits.filter((t) => t.group === 'bp');
+  const fileRef = useRef<HTMLInputElement>(null);
   const q = query.trim();
-  const countText = q ? `${hits.length} match${hits.length === 1 ? '' : 'es'} — tap one to start.` : '';
-  const resumeTopic = getTopic(resume.topicId) ?? getTopic('dec-to-frac')!;
-  const resumeLine = resumeDetail(resume);
+  const hits = useMemo(() => (q ? searchDoors(q) : []), [q]);
+  const resumeDoor = getDoor(save.last) ?? getDoor('dec-add')!;
+  const target = resumeDoor;
+  const targetMastery = save.mastery[target.id];
+  const targetSave = save.doors[target.id];
+  const freeze = useMemo(() => findLastFreeze(save), [save.ledger]);
+  const sec = (s: DoorEntry['section']) => DOORS.filter((d) => d.section === s);
+  const verifiedCount = DOORS.filter((d) => isScored(d)).length;
+  const mathDoors = sec('math');
+  const bookMath = sec('book-math');
+  const jobDoors = sec('job');
+  const testDoors = sec('test');
+  const builtMath = mathDoors.filter((d) => d.engine === 'math').length;
+  const waitMath = mathDoors.filter(isPlaceholderDoor).length;
+  const placeholderList = [...mathDoors.filter(isPlaceholderDoor), ...bookMath].map((d) => d.title);
+
+  const targetMeta =
+    target.engine === 'math'
+      ? targetMastery
+        ? `Clean reps ${targetMastery.cleanReps} of ${targetMastery.reps}`
+        : targetSave
+          ? targetSave.stage === 'twin'
+            ? 'Watch Twin in progress'
+            : targetSave.stage === 'guided'
+              ? 'Checklist in progress'
+              : 'Solo blank in progress'
+          : 'Start: Watch Twin → Checklist → Solo blank'
+      : target.engine === 'job'
+        ? target.status_note.startsWith('book-traced')
+          ? 'Book-traced checklist · UNVERIFIED'
+          : 'Sample shell · UNVERIFIED'
+        : target.engine === 'test'
+          ? 'Open-book mixed reps · GAP format unknown'
+          : 'Open-book mixed reps';
 
   return (
-    <div className="sf-home">
-      <h1>Pick one skill. Start.</h1>
-      <p className="sf-lede">
-        Every skill is listed in plain words. Tap one and you go straight to the paper work — a worked twin first, then
-        your turn.
-      </p>
+    <div className="sf-home hc-home" data-testid="home-console">
+      <div className="hc-console" aria-label="Home map console">
+        <div className="hc-console-top">
+          <span className="hc-console-kicker">
+            <span className="hc-console-dot" aria-hidden="true" /> SHIPYARD TRAINING CONSOLE
+          </span>
+          <span className="hc-console-chips">
+            <span className="hc-console-status">
+              <ShieldCheck size={12} aria-hidden="true" /> {verifiedCount} VERIFIED TOPICS
+            </span>
+            <span className="hc-console-chip">OPEN BOOK</span>
+          </span>
+        </div>
 
-      <section className="sf-resume" aria-label="Resume">
-        <div className="sf-kicker">Resume</div>
-        <h2>{resumeTopic.title}</h2>
-        <p>{resumeLine}</p>
-        <button type="button" className="sf-big-btn" onClick={onResume}>
-          <span>▶ Resume {resumeTopic.title}</span>
-          <small>{resumeLine}</small>
-        </button>
-      </section>
+        <div className="hc-toprow">
+          <div className="hc-tile hc-target" data-testid="home-target">
+            <div className="hc-tile-label">
+              <Target size={13} aria-hidden="true" /> CURRENT TARGET
+            </div>
+            <strong>{target.title}</strong>
+            <span className="hc-tile-meta">{targetMeta}</span>
+            <div className="hc-tile-foot">
+              <span className={`hc-tag is-${isScored(target) ? 'ver' : 'unv'}`}>{doorTag(target).text}</span>
+              <button type="button" className="hc-mini-btn" onClick={() => onOpen(target.id)}>
+                OPEN
+              </button>
+            </div>
+          </div>
 
-      <section className="sf-search-box" aria-label="Search">
-        <label htmlFor="sf-search-input">Search in your own words</label>
-        <div className="sf-search-row">
+          <div className="hc-tile hc-freeze" data-testid="home-freeze">
+            <div className="hc-tile-label">
+              <AlertTriangle size={13} aria-hidden="true" /> LAST FREEZE
+            </div>
+            {freeze ? (
+              <>
+                <strong>{freeze.door.title}</strong>
+                <span className="hc-tile-meta">
+                  {freeze.stepTitle} · {freeze.count} miss{freeze.count === 1 ? '' : 'es'} on record
+                </span>
+                <div className="hc-tile-foot">
+                  <span className="hc-tag is-unv">TIME-FREEZE</span>
+                  <button type="button" className="hc-mini-btn" data-testid="fix-freeze" onClick={() => onOpen(freeze.door.id)}>
+                    FIX STEP
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <strong>No freeze on record</strong>
+                <span className="hc-tile-meta">A missed box in Guided shows here.</span>
+              </>
+            )}
+          </div>
+
+          <button type="button" className="hc-resume" onClick={onResume} data-testid="resume">
+            <span className="hc-resume-ic" aria-hidden="true">
+              <Play size={20} />
+            </span>
+            <span className="hc-resume-text">
+              <b>RESUME CHALKBOARD</b>
+              <small>
+                {resumeDoor.title} · {resumeText}
+              </small>
+            </span>
+            <span className="hc-resume-go" aria-hidden="true">
+              ▶
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <section className="hc-search" aria-label="Search">
+        <label htmlFor="sf-search-input">
+          <Search size={14} aria-hidden="true" /> Search doors in your own words
+        </label>
+        <div className="hc-search-row">
           <input
             id="sf-search-input"
             type="search"
             autoComplete="off"
             spellCheck={false}
-            placeholder="Try: decimals into fractions"
+            placeholder="Try: adding decimals, fractions, blueprint"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(e) => setQuery(e.target.value)}
           />
-          <button
-            type="button"
-            onClick={() => {
-              setQuery('');
-              document.getElementById('sf-search-input')?.focus();
-            }}
-          >
-            Clear
-          </button>
+          {q && (
+            <button type="button" onClick={() => setQuery('')}>
+              Clear
+            </button>
+          )}
         </div>
-        <p className="sf-search-hint">
-          Examples: “decimals into fractions”, “reduce”, “ruler”, “frames”, “weld”.
-        </p>
-        <p className="sf-search-count" aria-live="polite">
-          {countText}
-        </p>
+        {q && (
+          <div className="hc-hits" data-testid="search-results">
+            {hits.length === 0 ? (
+              <p className="hc-empty">Nothing matched. Try one word, like “fractions”, “decimals”, or “blueprint”.</p>
+            ) : (
+              hits.slice(0, 6).map((d) => <DoorRow key={d.id} door={d} onOpen={onOpen} />)
+            )}
+          </div>
+        )}
       </section>
 
-      <div className="sf-map">
-        <section className="sf-panel" aria-labelledby="sf-math-head">
-          <h2 id="sf-math-head">Math</h2>
-          <p className="sf-sub">Decimals and fractions, one operation at a time.</p>
-          {mathTopics.length > 0 ? (
-            mathTopics.map((topic) => <TopicCard key={topic.id} topic={topic} onOpen={onOpenTopic} />)
-          ) : (
-            <div className="sf-empty">No math skill matches those words.</div>
-          )}
-        </section>
+      {!q && (
+        <>
+          <div className="hc-panels">
+            <section className="hc-sec hc-sec-core" aria-labelledby="h-math">
+              <SectionHead
+                icon={<GraduationCap size={16} aria-hidden="true" />}
+                title="CORE ARITHMETIC & CONVERSIONS"
+                note={`${builtMath} built · ${waitMath} wait on book`}
+              />
+              <div className="hc-doorlist">
+                {mathDoors.map((d) => (
+                  <DoorRow key={d.id} door={d} onOpen={onOpen} />
+                ))}
+              </div>
+            </section>
 
-        <section className="sf-panel" aria-labelledby="sf-bp-head">
-          <h2 id="sf-bp-head">Blueprint &amp; book math</h2>
-          <p className="sf-sub">
-            These need the book / blueprint / instructor rule first. They are listed so you can find them — not scored,
-            not taught as fact yet.
+            <section className="hc-sec hc-sec-book" aria-labelledby="h-book">
+              <SectionHead icon={<BookOpen size={16} aria-hidden="true" />} title="APPLIED BOOK & BLUEPRINT MATH" note="UNVERIFIED · waits on book" />
+              <div className="hc-doorlist">
+                {bookMath.map((d) => (
+                  <DoorRow key={d.id} door={d} onOpen={onOpen} />
+                ))}
+              </div>
+            </section>
+
+            <section className="hc-sec hc-sec-job" aria-labelledby="h-job">
+              <SectionHead icon={<Wrench size={16} aria-hidden="true" />} title="JOB DOORS — BOOK-TRACED + SHELLS" note="UNVERIFIED · never work authorization" />
+              <div className="hc-doorlist hc-doorlist-job">
+                {jobDoors.map((d) => (
+                  <DoorRow key={d.id} door={d} onOpen={onOpen} />
+                ))}
+              </div>
+            </section>
+
+            <section className="hc-sec hc-sec-test" aria-labelledby="h-test">
+              <SectionHead icon={<FileText size={16} aria-hidden="true" />} title="TEST & QUICK LABS" note="Open book · GAP format unknown" />
+              <div className="hc-doorlist">
+                {testDoors.map((d) => (
+                  <DoorRow key={d.id} door={d} onOpen={onOpen} />
+                ))}
+              </div>
+              <div className="hc-labs">
+                <button type="button" className="hc-lab" onClick={() => onOpen('blueprint')}>
+                  <FileText size={14} aria-hidden="true" /> Blueprint chain (sample)
+                </button>
+                <button type="button" className="hc-lab" onClick={() => onOpen('boat')}>
+                  <Wrench size={14} aria-hidden="true" /> Boat Scale (shell)
+                </button>
+                <button type="button" className="hc-lab" onClick={() => onOpen('classroom')}>
+                  <Wrench size={14} aria-hidden="true" /> Classroom Cell (shell · picture 08 missing)
+                </button>
+                <button type="button" className="hc-lab" onClick={() => onOpen('dec-add')}>
+                  <GraduationCap size={14} aria-hidden="true" /> Adding Decimals drill
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <p className="hc-wait" data-testid="waits-list">
+            <b>Waits on the book (exact list — placeholders, not built, not scored):</b> {placeholderList.join(' · ')}.{' '}
+            <b>Adding Fractions</b> is playable generic practice; its book method is UNVERIFIED. <b>Safety / PPE</b> and{' '}
+            <b>Tools / Torch</b> are book-traced recognition checklists, unscored and never work authorization. Job-door EB procedure,
+            tolerances and page ranges stay UNVERIFIED until the book, blueprint or instructor confirms them. Classroom Cell picture 08
+            is missing.
           </p>
-          {bpTopics.length > 0 ? (
-            bpTopics.map((topic) => <TopicCard key={topic.id} topic={topic} onOpen={onOpenTopic} />)
-          ) : (
-            <div className="sf-empty">No blueprint topic matches those words.</div>
-          )}
-        </section>
-      </div>
 
-      {q !== '' && hits.length === 0 && (
-        <div className="sf-empty">
-          Nothing matched those words. Try one word, like <strong>decimals</strong>, <strong>fractions</strong>,{' '}
-          <strong>ruler</strong>, or <strong>frames</strong>.
-        </div>
+          <section className="hc-sec hc-data" aria-labelledby="h-data">
+            <SectionHead icon={<ShieldCheck size={16} aria-hidden="true" />} title="SAVED ON THIS PHONE" note="Local only · no accounts" />
+            <p className="hc-data-note">Progress, mistake ledger and reps stay in this browser only. Nothing is sent anywhere.</p>
+            <div className="hc-data-row">
+              <button type="button" className="hc-data-btn" onClick={onExport}>
+                <Download size={14} aria-hidden="true" /> Export
+              </button>
+              <button type="button" className="hc-data-btn" onClick={() => fileRef.current?.click()}>
+                <Upload size={14} aria-hidden="true" /> Import
+              </button>
+              <button type="button" className="hc-data-btn" onClick={onReset}>
+                <RotateCcw size={14} aria-hidden="true" /> Reset
+              </button>
+              <input
+                ref={fileRef}
+                type="file"
+                accept="application/json,.json"
+                hidden
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) onImport(f);
+                  e.target.value = '';
+                }}
+              />
+            </div>
+            {dataMsg && (
+              <p className="hc-data-note" role="status">
+                {dataMsg}
+              </p>
+            )}
+          </section>
+
+          <div className="hc-quicklabs" aria-label="Quick labs">
+            <span className="hc-quicklabs-label">QUICK LABS:</span>
+            <button type="button" className="hc-lab" onClick={() => onOpen('blueprint')}>
+              Blueprint chain
+            </button>
+            <button type="button" className="hc-lab" onClick={() => onOpen('boat')}>
+              Boat Scale
+            </button>
+            <button type="button" className="hc-lab" onClick={() => onOpen('classroom')}>
+              Classroom Cell
+            </button>
+            <button type="button" className="hc-lab" onClick={() => onOpen('dec-add')}>
+              Adding Decimals
+            </button>
+          </div>
+          <p className="hc-foot">Shipfitter Trainer · Shipyard Training Console</p>
+        </>
       )}
-
-      <div className="sf-doors">
-        <button type="button" className="sf-door" onClick={() => onOpenOrient('classroom')}>
-          <strong>Boat / Classroom</strong>
-          <span>Orient first: low frame numbers forward, high numbers aft.</span>
-        </button>
-        <button type="button" className="sf-door" onClick={onOpenTest}>
-          <strong>Test</strong>
-          <span>What you can test now, and what is still UNVERIFIED.</span>
-        </button>
-        <button type="button" className="sf-door" onClick={onOpenPrint}>
-          <strong>One-page sheet</strong>
-          <span>One clean page to screenshot or save.</span>
-        </button>
-      </div>
-
-      <footer className="sf-footer">
-        Green “Playable” = twin + your turn, checked on this page. Amber “UNVERIFIED” = findable, but unscored until the
-        book / blueprint / instructor rule is in hand.
-      </footer>
     </div>
   );
 }

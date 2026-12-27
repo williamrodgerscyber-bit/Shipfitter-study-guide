@@ -1,203 +1,29 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#060914">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'">
-<title>Shipfitter Trainer: Atomic Workbench</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="icon-192.png">
-<style>
-:root{
-  --bg-canvas:#060914;--bg-surface:#0c1224;--bg-elevated:#121a36;
-  --border-subtle:rgba(148,163,184,.18);--border-accent:rgba(99,102,241,.45);
-  --text-primary:#f8fafc;--text-muted:#94a3b8;
-  --accent-cyan:#38bdf8;--accent-indigo:#6366f1;--accent-violet:#a855f7;--accent-pink:#ec4899;
-  --ok:#34d399;--warn:#fbbf24;
-  --spotlight-glow:0 0 0 1px rgba(192,132,252,.7),0 0 24px rgba(139,92,246,.35);
-  --font-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
-}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{background:radial-gradient(circle at 50% -10%,rgba(79,70,229,.28),transparent 55%),var(--bg-canvas);color:var(--text-primary);font:15px/1.45 var(--font-sans);overflow-wrap:break-word}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent-cyan);outline-offset:2px}
-.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
-.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
-
-/* top bar */
-.top{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--border-subtle);background:rgba(6,9,20,.9);flex-wrap:wrap}
-.brand{display:flex;flex-direction:column;line-height:1.15;margin-right:auto;min-width:0}
-.brand b{font-size:16px;letter-spacing:.2px}
-.brand span{font-size:12px;color:var(--accent-cyan);font-weight:600;letter-spacing:.6px;text-transform:uppercase}
-.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--border-subtle);border-radius:999px;background:rgba(2,6,23,.85)}
-.seg button{padding:7px 12px;border-radius:999px;font-size:13px;color:var(--text-muted);min-height:36px}
-.seg button[aria-pressed=true]{background:var(--accent-indigo);color:#fff;font-weight:600}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:12px;border:1px solid var(--border-accent);background:rgba(15,23,42,.85);font-weight:600;font-size:14px}
-.btn.primary{background:linear-gradient(90deg,#4f46e5 0%,#38bdf8 100%);color:#050814;border:0}
-.btn.ghost{background:transparent}
-.btn:disabled{opacity:.45;cursor:default}
-
-/* workbench */
-.bench{flex:1;min-height:0;display:grid;grid-template-columns:1.1fr 1.1fr .9fr;gap:12px;padding:12px}
-.col{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;border-radius:16px;padding:12px;background:linear-gradient(180deg,rgba(20,28,58,.92),rgba(10,15,32,.96));border:1px solid var(--border-subtle)}
-.col h2{margin:0;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);display:flex;justify-content:space-between;align-items:center;gap:8px}
-.panel{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:14px;padding:12px}
-
-/* left: visuals */
-.tabs{display:inline-flex;gap:4px}
-.tabs button{padding:5px 10px;border-radius:8px;font-size:12px;color:var(--text-muted);border:1px solid transparent;min-height:32px}
-.tabs button[aria-pressed=true]{color:#fff;border-color:var(--border-accent);background:rgba(99,102,241,.18)}
-.vis{background:#070b17;border:1px solid rgba(99,102,241,.3);border-radius:14px;padding:8px}
-.vis svg{display:block;width:100%;height:auto;touch-action:manipulation}
-.cap{font-size:13px;color:var(--text-muted);margin:6px 2px 0}
-.cap b{color:#e9d5ff}
-.pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pill{background:rgba(15,23,42,.85);border:1px solid var(--border-accent);border-radius:12px;padding:8px;text-align:center;min-width:0}
-.pill small{display:block;font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.6px}
-.cheat h3{margin:0 0 8px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#c7d2fe}
-.cheat dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px}
-.cheat dt{color:var(--text-muted)}
-.cheat dd{margin:0}
-.pill b{display:block;font-family:var(--font-mono);font-size:14px;overflow-wrap:anywhere}
-svg .tgt{cursor:pointer}
-svg .hl{filter:drop-shadow(0 0 6px rgba(168,85,247,.9))}
-svg .pulse{animation:pulse 1.4s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.45}}
-@media (prefers-reduced-motion:reduce){svg .pulse{animation:none}}
-
-/* center: tutor */
-.prob{font-size:16px;line-height:1.5}
-.prob .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--accent-cyan);border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.1);border-radius:999px;padding:2px 9px;margin-bottom:6px}
-.prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-muted)}
-.bar{flex:1;display:flex;gap:4px}
-.bar i{flex:1;height:6px;border-radius:4px;background:rgba(148,163,184,.2)}
-.bar i.done{background:var(--accent-cyan)}
-.bar i.now{background:linear-gradient(90deg,var(--accent-indigo),var(--accent-violet))}
-.steptitle{font-size:17px;font-weight:700;margin:0}
-.card{border-radius:14px;border:1px solid var(--border-subtle);background:var(--bg-surface);padding:12px;transition:opacity .2s}
-.card.wait{opacity:.5}
-.card.active{border-color:rgba(216,180,254,.85);box-shadow:var(--spotlight-glow);background:linear-gradient(90deg,rgba(79,70,229,.16),rgba(168,85,247,.12)),var(--bg-surface)}
-.card.done{border-color:rgba(52,211,153,.45)}
-.card h3{margin:0 0 6px;font-size:12px;letter-spacing:1px;text-transform:uppercase;display:flex;align-items:center;gap:8px}
-.card h3 .k{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;font-size:11px;color:#050814;font-weight:800}
-.think h3 .k{background:var(--accent-cyan)}.write h3 .k{background:#a5b4fc}.do h3 .k{background:#d8b4fe}
-.card p{margin:4px 0}
-.formula{font-family:var(--font-mono);background:#070b17;border:1px solid rgba(99,102,241,.3);border-radius:10px;padding:8px 10px;margin:8px 0;font-size:14px;overflow-wrap:anywhere}
-.sub{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--text-muted);margin:10px 0 4px}
-details{border-radius:10px;background:rgba(2,6,23,.5);border:1px solid var(--border-subtle);margin:6px 0}
-summary{cursor:pointer;padding:8px 10px;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center}
-details>div,details>ol{padding:0 12px 10px}
-ol.whys{margin:0;padding-left:30px}
-ol.whys li{margin:4px 0}
-.keys{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:4px 0}
-.keys kbd{font-family:var(--font-mono);min-width:24px;text-align:center;padding:2px 6px;border-radius:6px;background:#1e293b;border:1px solid #334155;border-bottom-width:2px;font-size:13px}
-.keys .ar{color:var(--text-muted)}
-.keys .res{font-family:var(--font-mono);color:var(--accent-cyan)}
-.keys .res.hidden{color:var(--text-muted)}
-.note{font-size:13px;color:var(--text-muted);margin:2px 0}
-.fb{border-radius:12px;padding:10px 12px;font-size:14px}
-.fb.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.45)}
-.fb.no{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.45)}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
-.only-narrow{display:none}
-.worked{margin:6px 0 0;padding-left:22px}
-.worked li{margin:4px 0}
-
-/* right: calculator */
-.calc.locked .keypad,.calc.locked .disp{opacity:.5;pointer-events:none}
-.disp{background:#070b17;border:1px solid rgba(99,102,241,.35);border-radius:14px;padding:8px 10px}
-.disp input{width:100%;background:transparent;border:0;color:var(--text-primary);font:600 20px/1.3 var(--font-mono);padding:4px 0;outline:none;text-align:right}
-.disp .out{text-align:right;font-family:var(--font-mono);font-size:15px;color:var(--accent-cyan);min-height:22px;overflow-wrap:anywhere}
-.disp .out.err{color:var(--warn)}
-.modes{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
-.keypad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.keypad button{min-height:44px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border-subtle);font:600 16px var(--font-mono)}
-.keypad button:active{transform:translateY(1px)}
-.keypad .op{color:var(--accent-cyan)}
-.keypad .unit{color:#fcd34d}
-.keypad .fr{color:#c4b5fd;font-size:14px}
-.keypad .fn{color:var(--text-muted);font-size:14px}
-.keypad .eq{grid-column:span 3;background:linear-gradient(90deg,#4f46e5 0%,#38bdf8 100%);color:#050814;border:0}
-.status{font-size:13px;border-radius:10px;padding:8px 10px;background:rgba(2,6,23,.55);border:1px solid var(--border-subtle)}
-.status.ok{border-color:rgba(52,211,153,.5)}.status.no{border-color:rgba(251,191,36,.5)}
-.tape{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.tape button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(15,23,42,.85);border:1px solid var(--border-subtle);min-height:40px}
-.tape button.v{border-color:rgba(52,211,153,.45)}
-.tape .ex{color:var(--text-muted);font-family:var(--font-mono);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.tape .val{font-family:var(--font-mono);font-weight:700;white-space:nowrap}
-.tape small{color:var(--ok);font-size:11px;font-weight:700;margin-right:4px}
-.empty{font-size:13px;color:var(--text-muted)}
-
-footer{padding:6px 16px 8px;font-size:12px;color:var(--text-muted);text-align:center;border-top:1px solid var(--border-subtle)}
-
-@media (max-width:1023px){
-  .app{height:auto;min-height:100vh}
-  .bench{grid-template-columns:1fr;padding:10px;gap:10px}
-  .col{overflow:visible}
-  .only-narrow{display:inline-flex}
-  .top{padding:10px 12px;gap:8px}
-  .brand{order:1}
-  #newBtn{order:2}
-  .seg{order:3;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:14px}
-  .seg button{padding:6px 4px;border-radius:10px;font-size:12.5px;line-height:1.2}
-}
-@media (max-width:600px){
-  .seg{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (max-width:420px){
-  body{font-size:15px}
-  .col{padding:10px}
-  .pill b{font-size:13px}
-  .keypad{gap:5px}
-  .keypad button{min-height:46px}
-}
-</style>
-</head>
-<body>
-<div class="app">
-  <header class="top">
-    <div class="brand"><b>Shipfitter Trainer</b><span>Atomic Workbench</span></div>
-    <nav class="seg" id="topics" aria-label="Topic"></nav>
-    <button class="btn" id="newBtn" type="button">New numbers</button>
-  </header>
-
-  <main class="bench">
-    <section class="col" id="colVis" aria-label="Visual reference">
-      <h2><span>Visual reference</span><span class="tabs" id="visTabs"><button type="button" data-v="tape">Tape</button><button type="button" data-v="plan">Plan view</button></span></h2>
-      <div class="vis" id="vis"></div>
-      <p class="cap" id="visCap"></p>
-      <div class="pills" id="pills"></div>
-      <div class="panel cheat" id="cheat"></div>
-    </section>
-
-    <section class="col" id="colTutor" aria-label="Step tutor">
-      <div class="panel prob" id="prob"></div>
-      <div class="prog" id="prog"></div>
-      <div id="tutor"></div>
-    </section>
-
-    <section class="col calc" id="colCalc" aria-label="Shop calculator">
-      <h2><span>Shop calculator</span><span class="modes"><span class="tabs" id="modes"><button type="button" data-m="ftin">Ft-In</button><button type="button" data-m="in">In</button><button type="button" data-m="dec">Dec</button></span></span></h2>
-      <div class="disp">
-        <label for="expr" class="note" style="display:block">Type or tap. Example: 14' 6 3/8" + 2 1/4"</label>
-        <input id="expr" class="mono" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" aria-label="Calculator entry">
-        <div class="out" id="out" aria-live="polite"></div>
-      </div>
-      <div class="keypad" id="keypad"></div>
-      <div class="status" id="status" aria-live="polite"></div>
-      <h2><span>Memory tape</span><button class="btn ghost" type="button" id="clearTape" style="min-height:32px;padding:4px 10px;font-size:12px">Clear</button></h2>
-      <ul class="tape" id="tape"></ul>
-    </section>
-  </main>
-
-  <footer>Practice numbers are random. Your instructor and the blueprint override this app.</footer>
-</div>
-
-<script type="module" src="app.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#050b14" />
+    <meta name="shipfitter-build" content="cockpit-v4-2026-12-27" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Shipfitter" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff7a00'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='700' text-anchor='middle' font-family='Arial' fill='%23111317'%3ESF%3C/text%3E%3C/svg%3E"
+    />
+    <title>Shipfitter Trainer</title>
+    <meta
+      name="description"
+      content="Phone-first shipfitter paper tutor: pick a skill, watch a twin, fill the paper, check the exact step. Works offline."
+    />
+    <script type="module" crossorigin src="./assets/index-D8ChVUJi.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CL75ZI9I.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
 </html>

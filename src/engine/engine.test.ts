@@ -1,0 +1,434 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { calcInit, calcPress, runMatches, tokenize, CALC_KEYS } from './basicCalc';
+import { rat, ratEqual, ratFromDecimal, rationalToDecimal } from './rational';
+import {
+  analyzeDecAdd,
+  analyzeDecimal,
+  buildDecAdd,
+  buildDecToFrac,
+  buildFracAdd,
+  freshParams,
+  MATH_IMPLS,
+  solvedEntries,
+} from './mathDoors';
+import { firstMissFreeze, firstMissText, leakValues, numberTokens, revealValue } from './freeze';
+import { buildJobProblem, INSTALL_OFFSETS, MANUFACTURING_DECIMAL } from './jobDoors';
+import { DOORS, GENERIC_NOTE, getDoor, searchDoors } from './registry';
+import { validateRegistry } from './validate';
+import { cleanSave, emptySave, exportSave, importSave, loadSave, migrateV1, newDraft, resetSave, STORE_KEY, writeSave } from './storage';
+import type { Entries, ProblemInst } from './types';
+
+function press(keys: string[]) {
+  let s = calcInit();
+  for (const k of keys) s = calcPress(s, k);
+  return s;
+}
+
+/** Fill every blank of every step with its answer, then the calculator flag. */
+function solveAll(inst: ProblemInst): Entries {
+  const e = solvedEntries(inst);
+  return e;
+}
+
+describe('basic calculator: keys only, left-to-right like a desk calculator', () => {
+  it('has exactly the basic keys', () => {
+    expect([...CALC_KEYS].sort()).toEqual(['+', '.', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '=', '×', '÷', '−', '⌫'].sort());
+  });
+  it('5 ÷ 8 = 0.625 exactly', () => {
+    const s = press(['5', '÷', '8', '=']);
+    expect(s.screen).toBe('0.625');
+    expect(ratEqual(s.last!.value, rat(5, 8))).toBe(true);
+  });
+  it('0.1 + 0.2 = 0.3 with no float drift', () => {
+    expect(press(['.', '1', '+', '.', '2', '=']).screen).toBe('0.3');
+  });
+  it('runs left to right: 2 + 3 × 4 = 20 (no precedence)', () => {
+    expect(press(['2', '+', '3', '×', '4', '=']).screen).toBe('20');
+  });
+  it('backspace, clear, divide by zero', () => {
+    expect(press(['1', '2', '⌫', '+', '1', '=']).screen).toBe('2');
+    expect(press(['9', 'C']).screen).toBe('0');
+    expect(press(['1', '÷', '0', '=']).screen).toBe('Error');
+  });
+  it('1 ÷ 3 shows a cut screen value but keeps the exact value', () => {
+    const s = press(['1', '÷', '3', '=']);
+    expect(s.screen).toBe('0.33333333');
+    expect(ratEqual(s.last!.value, rat(1, 3))).toBe(true);
+  });
+  it('run matching compares numbers exactly and needs the right result', () => {
+    const run = press(['1', '2', '.', '4', '0', '+', '3', '.', '7', '5', '=']).last;
+    expect(tokenize(run!.keys)).toEqual(['12.40', '+', '3.75', '=']);
+    expect(runMatches(run, ['1', '2', '.', '4', '+', '3', '.', '7', '5', '='], ratFromDecimal('16.15')!)).toBe(true);
+    expect(runMatches(run, ['3', '.', '7', '5', '+', '1', '2', '.', '4', '='], ratFromDecimal('16.15')!)).toBe(false);
+    expect(runMatches(press(['8', '÷', '3', '=']).last, ['3', '÷', '8', '='], rat(3, 8))).toBe(false);
+  });
+  it('rationalToDecimal is exact for terminating values', () => {
+    expect(rationalToDecimal(rat(5, 8)).text).toBe('0.625');
+    expect(rationalToDecimal(rat(7, 4)).text).toBe('1.75');
+  });
+});
+
+describe('Decimals to Fractions (VERIFIED) engine steps', () => {
+  it('0.375 -> 375/1000, divisor 125, 3/8', () => {
+    const p = analyzeDecimal('0.375')!;
+    expect([p.num, p.den, p.div, p.rt, p.rb]).toEqual([375, 1000, 125, 3, 8]);
+  });
+  it('has 7 atomic steps in order and every one passes with correct entries', () => {
+    const inst = buildDecToFrac({ decimal: '0.375' });
+    expect(inst.steps.map((s) => s.id)).toEqual(['numerator', 'denominator', 'divisor', 'cross', 'reduced-top', 'reduced-bottom', 'calc']);
+    const e = solveAll(inst);
+    inst.steps.forEach((s) => expect(s.firstWrong(e)).toBeNull());
+  });
+  it('freezes the exact broken box', () => {
+    const inst = buildDecToFrac({ decimal: '0.375' });
+    const e = solveAll(inst);
+    expect(inst.steps[0].firstWrong({ ...e, num: '0375.' })).toBe('num');
+    expect(inst.steps[1].firstWrong({ ...e, den: '100' })).toBe('den');
+    expect(inst.steps[2].firstWrong({ ...e, div: '5' })).toBe('div');
+    expect(inst.steps[3].firstWrong({ ...e, xDen: '' })).toBe('xDen');
+    expect(inst.steps[6].firstWrong({ ...e, calc: '' })).toBe('calc');
+    expect(inst.steps[2].fix(e)).toContain('125');
+  });
+  it('calculator check uses new top ÷ new bottom', () => {
+    const inst = buildDecToFrac({ decimal: '0.375' });
+    const calc = inst.steps[6].calc!;
+    const e = solveAll(inst);
+    expect(calc.keys(e)).toEqual(['3', '÷', '8', '=']);
+    expect(runMatches(press(['3', '÷', '8', '=']).last, calc.keys(e), calc.target(e))).toBe(true);
+  });
+  it('200 fresh problems: valid, reducible, never the twin, no repeat in a row', () => {
+    let prev = '';
+    for (let seed = 1; seed <= 200; seed += 1) {
+      const params = freshParams('dec-to-frac', seed * 7919, prev ? [prev] : []);
+      const d = String(params.decimal);
+      expect(d).not.toBe('0.625');
+      expect(d).not.toBe(prev);
+      const p = analyzeDecimal(d)!;
+      expect(p.div).toBeGreaterThan(1);
+      expect(p.rt * p.den).toBe(p.num * p.rb);
+      prev = d;
+    }
+  });
+});
+
+describe('Adding Fractions (UNVERIFIED generic practice) engine steps', () => {
+  it('twin 1/6 + 1/3 = 1/2 through all 9 steps', () => {
+    const inst = buildFracAdd(MATH_IMPLS['frac-add'].twin);
+    expect(inst.steps.length).toBe(9);
+    const e = solveAll(inst);
+    expect(e.L).toBe('6');
+    expect([e.ra, e.rc, e.S, e.g, e.rt, e.rb]).toEqual(['1', '2', '3', '3', '1', '2']);
+    inst.steps.slice(0, 8).forEach((s) => expect(s.firstWrong(e)).toBeNull());
+    expect(inst.answer).toBe('1/2');
+  });
+  it('accepts any common bottom, and later steps follow the bottom he chose', () => {
+    const inst = buildFracAdd({ a: 1, b: 6, c: 1, d: 3 });
+    const e: Entries = { L: '18' };
+    expect(inst.steps[0].firstWrong(e)).toBeNull();
+    expect(inst.steps[0].firstWrong({ L: '9' })).toBe('L');
+    expect(inst.steps[0].firstWrong({ L: '9' + '' })).toBe('L');
+    expect(inst.steps[1].firstWrong({ ...e, ra: '3' })).toBeNull();
+    expect(inst.steps[2].firstWrong({ ...e, rc: '6' })).toBeNull();
+    expect(inst.steps[3].firstWrong({ ...e, S: '9' })).toBeNull();
+    expect(inst.steps[4].firstWrong({ ...e, g: '9' })).toBeNull();
+    expect(inst.steps[6].firstWrong({ ...e, rt: '1', g: '9', S: '9' })).toBeNull();
+    expect(inst.steps[7].firstWrong({ ...e, rb: '2', g: '9', S: '9' })).toBeNull();
+  });
+  it('adding the bottoms is caught at the exact step', () => {
+    const inst = buildFracAdd({ a: 1, b: 4, c: 5, d: 12 });
+    expect(inst.steps[0].firstWrong({ L: '16' })).toBe('L');
+  });
+  it('300 fresh problems: proper, reducible, exact answer by integers', () => {
+    for (let seed = 1; seed <= 300; seed += 1) {
+      const p = freshParams('frac-add', seed * 104729, []);
+      const inst = buildFracAdd(p);
+      const e = solveAll(inst);
+      const top = Number(e.rt);
+      const bot = Number(e.rb);
+      const a = Number(p.a), b = Number(p.b), c = Number(p.c), d = Number(p.d);
+      expect(top * b * d).toBe(bot * (a * d + c * b));
+      expect(top).toBeLessThan(bot);
+      expect(Number(e.g)).toBeGreaterThan(1);
+      expect(`${p.a}/${p.b}+${p.c}/${p.d}`).not.toBe('1/6+1/3');
+    }
+  });
+});
+
+describe('Adding Decimals (VERIFIED method direction) engine steps', () => {
+  it('twin 4.75 + 2.6: line up, fill zero, columns right to left with separate carries, drop point, reverse-check', () => {
+    const inst = buildDecAdd({ x: '4.75', y: '2.6' });
+    expect(inst.steps.map((s) => s.id)).toEqual(['lineup', 'pad', 'add-0', 'carry-0', 'add-1', 'carry-1', 'add-2', 'carry-2', 'point', 'calc']);
+    const e = solveAll(inst);
+    expect([e.x2, e.x1, e.x0, e.y2, e.y1, e.y0]).toEqual(['4', '7', '5', '2', '6', '0']);
+    expect([e.d0, e.c0, e.d1, e.c1, e.d2, e.c2, e.pt]).toEqual(['5', '', '3', '1', '7', '', '2']);
+    inst.steps.slice(0, -1).forEach((s) => expect(s.firstWrong(e)).toBeNull());
+  });
+  it('line-up is checked: right-edge alignment freezes the line-up step', () => {
+    const inst = buildDecAdd({ x: '4.75', y: '2.6' });
+    const lineup = inst.steps[0];
+    // 2.6 written right-aligned under 4.75: 2 in tenths, 6 in hundredths.
+    expect(lineup.firstWrong({ x2: '4', x1: '7', x0: '5', y2: '', y1: '2', y0: '6' })).toBe('y2');
+    expect(lineup.firstWrong({ x2: '4', x1: '7', x0: '5', y2: '2', y1: '6', y0: '' })).toBeNull();
+  });
+  it('fill zeros is its own step on the empty decimal place', () => {
+    const inst = buildDecAdd({ x: '4.75', y: '2.6' });
+    const pad = inst.steps[1];
+    expect(pad.blanks.map((b) => b.id)).toEqual(['y0']);
+    expect(pad.firstWrong({ y0: '' })).toBe('y0');
+    expect(pad.firstWrong({ y0: '0' })).toBeNull();
+    expect(buildDecAdd({ x: '1.25', y: '3.41' }).steps.some((s) => s.id === 'pad')).toBe(false);
+  });
+  it('the point is dropped straight down: only the point column passes', () => {
+    const inst = buildDecAdd({ x: '4.75', y: '2.6' });
+    const point = inst.steps.find((s) => s.id === 'point')!;
+    expect(point.firstWrong({ pt: '2' })).toBeNull();
+    expect(point.firstWrong({ pt: '3' })).toBe('pt');
+    expect(point.firstWrong({ pt: '1' })).toBe('pt');
+    expect(point.firstWrong({})).toBe('pt');
+  });
+  it('a missed carry freezes the carry step, a stray carry too', () => {
+    const inst = buildDecAdd({ x: '4.75', y: '2.6' });
+    const carry1 = inst.steps.find((s) => s.id === 'carry-1')!;
+    expect(carry1.firstWrong({ c1: '' })).toBe('c1');
+    const carry0 = inst.steps.find((s) => s.id === 'carry-0')!;
+    expect(carry0.firstWrong({ c0: '1' })).toBe('c0');
+    expect(carry0.firstWrong({ c0: '0' })).toBeNull();
+  });
+  it('reverse-check is answer − second number = first number', () => {
+    const inst = buildDecAdd({ x: '4.75', y: '2.6' });
+    const calc = inst.steps[inst.steps.length - 1];
+    const e = solveAll(inst);
+    expect(calc.calc!.keys(e)).toEqual(['7', '.', '3', '5', '−', '2', '.', '6', '=']);
+    expect(runMatches(press(['7', '.', '3', '5', '−', '2', '.', '6', '=']).last, calc.calc!.keys(e), calc.calc!.target(e))).toBe(true);
+    expect(runMatches(press(['4', '.', '7', '5', '+', '2', '.', '6', '=']).last, calc.calc!.keys(e), calc.calc!.target(e))).toBe(false);
+  });
+  it('300 fresh problems: column digits and final carry rebuild the exact sum', () => {
+    for (let seed = 1; seed <= 300; seed += 1) {
+      const p = freshParams('dec-add', seed * 7907, []);
+      const A = analyzeDecAdd(p);
+      const front = A.carries[A.carries.length - 1] ? '1' : '';
+      const digits = front + [...A.digits].reverse().join('');
+      const text = `${digits.slice(0, digits.length - A.P)}.${digits.slice(digits.length - A.P)}`;
+      expect(ratEqual(ratFromDecimal(text)!, A.sum)).toBe(true);
+      const inst = buildDecAdd(p);
+      const e = solveAll(inst);
+      inst.steps.slice(0, -1).forEach((s) => expect(s.firstWrong(e)).toBeNull());
+      const calc = inst.steps[inst.steps.length - 1].calc!;
+      expect(ratEqual(calc.target(e), ratFromDecimal(String(p.x))!)).toBe(true);
+    }
+  });
+  it('focus on the weak carry step brings back problems with a carry', () => {
+    for (let seed = 1; seed <= 50; seed += 1) {
+      const A = analyzeDecAdd(freshParams('dec-add', seed * 31, [], 'dec-add.carry'));
+      expect(A.carries.some((c) => c === 1)).toBe(true);
+    }
+  });
+});
+
+describe('Time-Freeze: first miss never gives the answer', () => {
+  const wrongFor = (bl: { kind: string; id: string }, ans: string): string => {
+    if (bl.kind === 'mark') return '';
+    if (bl.kind === 'col') return '1';
+    if (bl.kind === 'calc') return '';
+    if (ans === '') return '7';
+    return ans === '9' ? '8' : String(Number(ans) + 1 || 9);
+  };
+  it('for every box of 40 fresh problems per door: freeze text has no current-step answer value; examples use different numbers', () => {
+    let checked = 0;
+    for (const id of Object.keys(MATH_IMPLS)) {
+      const door = getDoor(id)!;
+      for (let seed = 1; seed <= 40; seed += 1) {
+        const inst = MATH_IMPLS[id].build(freshParams(id, seed * 104729, []));
+        const good = solvedEntries(inst);
+        inst.steps.forEach((step, si) => {
+          step.blanks.forEach((bl) => {
+            const before = solvedEntries(inst, si);
+            const ans = bl.answer(before);
+            const e = { ...before, [bl.id]: wrongFor(bl, ans) };
+            const f = firstMissFreeze(door, inst, si, bl.id, e);
+            const text = firstMissText(f);
+            const ruleTokens = new Set(numberTokens(f.method));
+            const banned = leakValues(step, bl.id, before).filter((v) => !ruleTokens.has(v));
+            const toks = numberTokens(text);
+            for (const v of banned) expect(toks, `${id} ${inst.prompt} ${step.id}/${bl.id} leaked ${v}: ${text}`).not.toContain(v);
+            // never the current problem's own worked line or fix line
+            expect(text).not.toContain(step.fix(good));
+            expect(text).not.toContain(step.show(good));
+            expect(f.examples.length, `${id} ${step.id} has an example`).toBeGreaterThan(0);
+            f.examples.forEach((x) => expect(x.prompt).not.toBe(inst.prompt));
+            checked += 1;
+          });
+        });
+      }
+    }
+    expect(checked).toBeGreaterThan(500);
+  });
+  it('the value box answer itself is never in the first-miss text (num boxes, explicit)', () => {
+    const inst = buildDecToFrac({ decimal: '0.375' });
+    const door = getDoor('dec-to-frac')!;
+    for (const [si, bid, ans] of [[0, 'num', '375'], [1, 'den', '1000'], [2, 'div', '125'], [4, 'rt', '3'], [5, 'rb', '8']] as const) {
+      const e = { ...solvedEntries(inst, si), [bid]: '1' };
+      const text = firstMissText(firstMissFreeze(door, inst, si, bid, e));
+      expect(numberTokens(text)).not.toContain(ans);
+    }
+  });
+  it('carry: example shows both outcomes and never this column total', () => {
+    const inst = buildDecAdd({ x: '4.75', y: '2.6' });
+    const si = inst.steps.findIndex((s) => s.id === 'carry-1');
+    const f = firstMissFreeze(getDoor('dec-add')!, inst, si, 'c1', { ...solvedEntries(inst, si), c1: '' });
+    expect(f.examples).toHaveLength(2);
+    f.examples.forEach((x) => expect(numberTokens(x.text)).not.toContain('13'));
+  });
+  it('second miss on the same box reveals the value', () => {
+    const inst = buildDecToFrac({ decimal: '0.375' });
+    expect(revealValue(inst.steps[2], 'div', {})).toBe('125');
+    expect(inst.steps[2].fix({})).toContain('125');
+  });
+});
+
+describe('no answer leakage in blank labels', () => {
+  it('blank labels are neutral words with no digits', () => {
+    for (const id of Object.keys(MATH_IMPLS)) {
+      for (let seed = 1; seed <= 20; seed += 1) {
+        const inst = MATH_IMPLS[id].build(freshParams(id, seed, []));
+        inst.steps.forEach((s) => s.blanks.forEach((b) => expect(b.label).not.toMatch(/\d/)));
+      }
+    }
+  });
+});
+
+describe('registry validation', () => {
+  it('every door and step has every required field', () => {
+    expect(validateRegistry(DOORS)).toEqual([]);
+  });
+  it('UNVERIFIED => unscored; only Decimals to Fractions and Adding Decimals are VERIFIED and scored', () => {
+    for (const d of DOORS) if (d.source_status === 'UNVERIFIED') expect(d.scored).toBe(false);
+    expect(DOORS.filter((d) => d.scored).map((d) => d.id)).toEqual(['dec-to-frac', 'dec-add']);
+    expect(DOORS.filter((d) => d.source_status === 'VERIFIED').map((d) => d.id)).toEqual(['dec-to-frac', 'dec-add']);
+  });
+  it('Adding Fractions stays playable generic practice, UNVERIFIED, labelled', () => {
+    const d = getDoor('frac-add')!;
+    expect(d.engine).toBe('math');
+    expect(d.status_note).toBe(GENERIC_NOTE);
+    expect(d.scored).toBe(false);
+  });
+  it('no door teaches a page number as fact (Chapter 1 page range is UNVERIFIED)', () => {
+    for (const d of DOORS) expect(d.source).not.toMatch(/p\.\s*\d|pp\.\s*\d/);
+    expect(getDoor('dec-add')!.source).toMatch(/verified by Scout/i);
+  });
+  it('catches a broken entry', () => {
+    const bad = { ...getDoor('frac-add')!, scored: true };
+    expect(validateRegistry([bad]).join(' ')).toMatch(/UNVERIFIED but scored/);
+    const noWhy = { ...getDoor('dec-to-frac')!, steps: [{ ...getDoor('dec-to-frac')!.steps[0], why: '' }] };
+    expect(validateRegistry([noWhy]).join(' ')).toMatch(/missing why/);
+  });
+  it('installation is gated behind manufacturing', () => {
+    const inst = getDoor('installation')!;
+    expect(inst.install_gate).toBe(true);
+    expect(inst.prerequisite).toBe('manufacturing');
+  });
+});
+
+describe('own-words search', () => {
+  const first = (q: string) => searchDoors(q)[0]?.id;
+  it('reaches the right door first', () => {
+    expect(first('decimals into fractions')).toBe('dec-to-frac');
+    expect(first('adding fractions')).toBe('frac-add');
+    expect(first('adding decimals')).toBe('dec-add');
+    expect(first('spots and dots')).toBe('spots-dots');
+    expect(first('manufacturing')).toBe('manufacturing');
+    expect(first('installation')).toBe('installation');
+    expect(searchDoors('zzzz')).toEqual([]);
+  });
+});
+
+describe('job doors use the same step contract', () => {
+  it('every job and placeholder door builds', () => {
+    for (const d of DOORS) if (d.engine === 'job' || d.engine === 'placeholder') expect(buildJobProblem(d.id).steps.length).toBe(d.steps.length);
+  });
+  it('manufacturing math step matches the Decimals to Fractions result', () => {
+    const job = buildJobProblem('manufacturing');
+    const step = job.steps[1];
+    expect(step.needsMath?.door).toBe('dec-to-frac');
+    const math = buildDecToFrac({ decimal: MANUFACTURING_DECIMAL });
+    expect(math.answer).toBe('3/8');
+    expect(step.firstWrong({ top: '3', bot: '8' })).toBeNull();
+    expect(step.firstWrong({ top: '375', bot: '1000' })).toBe('top');
+  });
+  it('installation math step matches the Adding Fractions result', () => {
+    const job = buildJobProblem('installation');
+    const step = job.steps[1];
+    expect(step.needsMath?.door).toBe('frac-add');
+    expect(buildFracAdd(INSTALL_OFFSETS).answer).toBe('1/2');
+    expect(step.firstWrong({ top: '1', bot: '2' })).toBeNull();
+    expect(step.firstWrong({ top: '4', bot: '8' })).toBe('top');
+  });
+});
+
+describe('saved data schema v2', () => {
+  beforeEach(() => {
+    const store: Record<string, string> = {};
+    (globalThis as unknown as { localStorage: Storage }).localStorage = {
+      getItem: (k: string) => (k in store ? store[k] : null),
+      setItem: (k: string, v: string) => {
+        store[k] = String(v);
+      },
+      removeItem: (k: string) => {
+        delete store[k];
+      },
+      clear: () => Object.keys(store).forEach((k) => delete store[k]),
+      key: () => null,
+      length: 0,
+    } as Storage;
+  });
+
+  it('migrates a Slice 1 solo draft and ledger safely', () => {
+    const v1 = JSON.stringify({
+      topicId: 'dec-to-frac',
+      stage: 'solo',
+      step: 2,
+      solo: { decimal: '0.25', seed: 5, boxes: { num: '25', den: '100', div: '', crossNum: false, crossDen: false, redNum: '', redDen: '' }, done: [true, true, false, false], step: 2 },
+    });
+    const m = migrateV1(v1, JSON.stringify({ weak: { '2': 3, '9': 1 }, cleanStreak: 0 }))!;
+    expect(m.last).toBe('dec-to-frac');
+    expect(m.doors['dec-to-frac'].stage).toBe('solo');
+    expect(m.doors['dec-to-frac'].solo?.entries.num).toBe('25');
+    expect(m.doors['dec-to-frac'].solo?.done.slice(0, 3)).toEqual([true, true, false]);
+    expect(m.ledger).toEqual({ 'dec-to-frac.denominator': 3 });
+  });
+  it('migration survives garbage', () => {
+    expect(migrateV1('{not json', 'also bad')).not.toBeNull();
+    expect(migrateV1(null, null)).toBeNull();
+  });
+  it('loadSave migrates v1 keys once into v2', () => {
+    localStorage.setItem('sf-paper-progress-v1', JSON.stringify({ topicId: 'frac-add', stage: 'twin', step: 0 }));
+    const s = loadSave();
+    expect(s.last).toBe('frac-add');
+    expect(localStorage.getItem(STORE_KEY)).not.toBeNull();
+  });
+  it('rejects unknown versions and bad drafts', () => {
+    expect(cleanSave({ schemaVersion: 3 })).toBeNull();
+    const s = cleanSave({ ...emptySave(), doors: { 'dec-to-frac': { stage: 'solo', solo: { params: { decimal: '<script>' }, done: [] } } } })!;
+    expect(s.doors['dec-to-frac'].solo).toBeNull();
+  });
+  it('export -> import round trip, with a backup of the current data', () => {
+    const data = emptySave();
+    data.last = 'dec-add';
+    data.ledger['dec-add.carry'] = 2;
+    data.jobs.manufacturing = { ...newDraft({}, 4), done: [true, true, false, false], step: 2, entries: { top: '3', bot: '8' } };
+    writeSave(emptySave());
+    const r = importSave(exportSave(data));
+    expect(r.ok).toBe(true);
+    expect(loadSave()).toEqual(data);
+    expect(localStorage.getItem('sf-trainer-v2-backup')).not.toBeNull();
+    expect(importSave('{}').ok).toBe(false);
+    expect(importSave('nope').ok).toBe(false);
+  });
+  it('reset clears progress', () => {
+    const d = emptySave();
+    d.last = 'dec-add';
+    writeSave(d);
+    expect(resetSave().last).toBeNull();
+    expect(loadSave().last).toBeNull();
+  });
+});
