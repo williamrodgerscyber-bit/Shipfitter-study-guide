@@ -3,13 +3,19 @@ import {
   analyzeDecimal,
   calcMatchesDecimal,
   divisionMatchesDecimal,
+  emptyPaperBoxes,
   evaluateCalculator,
+  fieldStep,
   gcdInt,
   isVerifyExpression,
+  loadPaperProgress,
   makeSoloDecimal,
   ratFromDecimal,
   rationalToDecimal,
+  sanitizeSoloDraft,
+  savePaperProgress,
   twinSteps,
+  wrongCoachText,
 } from './paperEngine';
 import { TOPICS, getTopic, isPlayable, searchTopics } from './registry';
 
@@ -178,6 +184,162 @@ describe('solo decimal generator', () => {
       seed = next.seed;
     }
   });
+
+  it('makes 200 fresh valid decimals with no repeat in a row (many solo reps)', () => {
+    let seed = 11;
+    let prev = '';
+    const avoid = ['0.625', '0.375'];
+    const seen = new Set<string>();
+    for (let i = 0; i < 200; i += 1) {
+      const next = makeSoloDecimal(seed, [...avoid, prev]);
+      const p = analyzeDecimal(next.decimal);
+      expect(p).not.toBeNull();
+      expect(p!.numerator % 10).not.toBe(0);
+      expect(Number.isInteger(p?.numerator)).toBe(true);
+      expect(Number.isInteger(p?.denominator)).toBe(true);
+      expect(Number.isInteger(p?.divisor)).toBe(true);
+      expect(p?.numerator).toBe(p!.reducedNum * p!.divisor);
+      expect(p?.denominator).toBe(p!.reducedDen * p!.divisor);
+      expect(next.decimal).not.toBe(prev);
+      expect(avoid).not.toContain(next.decimal);
+      seen.add(next.decimal);
+      prev = next.decimal;
+      seed = next.seed;
+    }
+    expect(seen.size).toBeGreaterThanOrEqual(100);
+  });
+});
+
+describe('exact coach wording (no repeated label)', () => {
+  const p = analyzeDecimal('0.375')!;
+  it('maps every box to its exact step', () => {
+    expect(fieldStep('num')).toBe(1);
+    expect(fieldStep('den')).toBe(2);
+    expect(fieldStep('div')).toBe(3);
+    expect(fieldStep('cross')).toBe(3);
+    expect(fieldStep('redNum')).toBe(3);
+    expect(fieldStep('redDen')).toBe(3);
+    expect(fieldStep('verify')).toBe(4);
+  });
+
+  it('names the exact broken box and the exact fix for 0.375', () => {
+    expect(wrongCoachText(p, 'num')).toBe(
+      'Step 1 (numerator) is frozen. Write the decimal digits and drop the point. 0.375 → write 375. Fix this box, then check again.',
+    );
+    expect(wrongCoachText(p, 'den')).toBe(
+      'Step 2 (denominator) is frozen. Place value: 0.375 has 3 decimal places, so write 1 with 3 zeros = 1000. Fix this box, then check again.',
+    );
+    expect(wrongCoachText(p, 'div')).toBe(
+      'Step 3 (common divisor) is frozen. Find the largest number that divides both 375 and 1000. That number is 125. Fix this box, then check again.',
+    );
+    expect(wrongCoachText(p, 'cross')).toBe(
+      'Step 3 (cross-out) is frozen. Cross out the old top (375) and the old bottom (1000) before you write the reduced stack. Tap both Cross out buttons, then check again.',
+    );
+    expect(wrongCoachText(p, 'redNum')).toBe(
+      'Step 3 (reduced numerator) is frozen. Divide 375 by 125: 3. Write 3 on top, then check again.',
+    );
+    expect(wrongCoachText(p, 'redDen')).toBe(
+      'Step 3 (reduced denominator) is frozen. Divide 1000 by 125: 8. Write 8 on the bottom, then check again.',
+    );
+    expect(wrongCoachText(p, 'verify')).toBe(
+      'Step 4 (verify) is frozen. On the calculator press 3 ÷ 8 =. The result must equal 0.375. Then check again.',
+    );
+    for (const field of ['num', 'den', 'div', 'cross', 'redNum', 'redDen', 'verify'] as const) {
+      expect(wrongCoachText(p, field)).not.toContain('Time-Freeze');
+      expect(wrongCoachText(p, field).startsWith(`Step ${fieldStep(field)} (`)).toBe(true);
+    }
+  });
+
+  it('uses one place and one zero for 0.4', () => {
+    const q = analyzeDecimal('0.4')!;
+    expect(wrongCoachText(q, 'den')).toBe(
+      'Step 2 (denominator) is frozen. Place value: 0.4 has 1 decimal place, so write 1 with 1 zero = 10. Fix this box, then check again.',
+    );
+    expect(wrongCoachText(q, 'num')).toContain('0.4 → write 4.');
+  });
+});
+
+describe('saved progress keeps the exact Solo paper', () => {
+  function withStorage(initial: Record<string, string>, run: () => void): void {
+    const store = new Map<string, string>(Object.entries(initial));
+    const mockStorage = {
+      getItem: (key: string) => store.get(key) ?? null,
+      setItem: (key: string, value: string) => {
+        store.set(key, String(value));
+      },
+      removeItem: (key: string) => {
+        store.delete(key);
+      },
+      clear: () => {
+        store.clear();
+      },
+      key: (index: number) => Array.from(store.keys())[index] ?? null,
+      get length() {
+        return store.size;
+      },
+    };
+    const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+    Object.defineProperty(globalThis, 'localStorage', { value: mockStorage, configurable: true });
+    try {
+      run();
+    } finally {
+      if (original) Object.defineProperty(globalThis, 'localStorage', original);
+      else delete (globalThis as { localStorage?: unknown }).localStorage;
+    }
+  }
+
+  it('accepts a complete Solo draft and rejects bad shapes', () => {
+    const draft = {
+      decimal: '0.4',
+      seed: 123,
+      boxes: { ...emptyPaperBoxes(), num: '4', den: '10' },
+      done: [false, false, false, false],
+      step: 0,
+    };
+    expect(sanitizeSoloDraft(draft)).toEqual(draft);
+    expect(sanitizeSoloDraft({ ...draft, decimal: '1.5' })).toBeNull();
+    expect(sanitizeSoloDraft({ ...draft, done: [true] })).toBeNull();
+    expect(sanitizeSoloDraft({ ...draft, seed: -3 })).toBeNull();
+    expect(sanitizeSoloDraft({ ...draft, boxes: { ...draft.boxes, crossNum: 'yes' } })).toBeNull();
+    expect(sanitizeSoloDraft({ ...draft, boxes: { ...draft.boxes, num: '4x' } })?.boxes.num).toBe('4');
+    expect(sanitizeSoloDraft(null)).toBeNull();
+  });
+
+  it('round-trips Solo progress through localStorage', () => {
+    withStorage({}, () => {
+      const draft = {
+        decimal: '0.9',
+        seed: 55,
+        boxes: { ...emptyPaperBoxes(), num: '9', den: '10', div: '1' },
+        done: [true, true, false, false],
+        step: 2,
+      };
+      savePaperProgress({ topicId: 'dec-to-frac', stage: 'solo', step: 2, solo: draft });
+      expect(loadPaperProgress()).toEqual({ topicId: 'dec-to-frac', stage: 'solo', step: 2, solo: draft });
+    });
+  });
+
+  it('drops a bad draft and clamps steps for older saved data', () => {
+    withStorage(
+      {
+        'sf-paper-progress-v1': JSON.stringify({
+          topicId: 'dec-to-frac',
+          stage: 'solo',
+          step: 99,
+          solo: { decimal: 'bad' },
+        }),
+      },
+      () => {
+        expect(loadPaperProgress()).toEqual({ topicId: 'dec-to-frac', stage: 'solo', step: 4, solo: null });
+      },
+    );
+    withStorage(
+      { 'sf-paper-progress-v1': JSON.stringify({ topicId: 'dec-to-frac', stage: 'guided', step: 7, solo: null }) },
+      () => {
+        expect(loadPaperProgress()).toEqual({ topicId: 'dec-to-frac', stage: 'guided', step: 3, solo: null });
+      },
+    );
+  });
 });
 
 describe('topic registry', () => {
@@ -222,5 +384,44 @@ describe('topic registry', () => {
     expect(searchTopics('frames').map((t) => t.id)).toContain('frames');
     expect(searchTopics('zzzz')).toHaveLength(0);
     expect(searchTopics('').length).toBe(TOPICS.length);
+  });
+
+  it('gives every topic every required field with valid values', () => {
+    const scenes = ['PAPER', 'BLUEPRINT', 'BOAT_ORIENT', 'CLASSROOM_CELL'];
+    const ids = new Set<string>();
+    const twins = new Set<string>();
+    for (const t of TOPICS) {
+      expect(typeof t.id).toBe('string');
+      expect(t.id.length).toBeGreaterThan(0);
+      expect(typeof t.title).toBe('string');
+      expect(t.title.length).toBeGreaterThan(0);
+      expect(Array.isArray(t.aliases)).toBe(true);
+      expect(t.aliases.length).toBeGreaterThan(0);
+      expect(t.aliases.every((alias) => typeof alias === 'string' && alias.length > 0)).toBe(true);
+      expect(['VERIFIED', 'UNVERIFIED']).toContain(t.source_status);
+      expect(typeof t.scored).toBe('boolean');
+      if (t.source_status === 'UNVERIFIED') {
+        expect(t.scored).toBe(false);
+        expect(t.unv).toBeTruthy();
+      }
+      expect(Array.isArray(t.checklist)).toBe(true);
+      expect(t.checklist.length).toBeGreaterThanOrEqual(1);
+      expect(t.checklist.length).toBeLessThanOrEqual(4);
+      expect(t.checklist.every((item) => typeof item === 'string' && item.length > 0)).toBe(true);
+      expect(t.twin_id).toBe(`${t.id}-twin`);
+      expect(Number.isInteger(t.coach_broken_step)).toBe(true);
+      expect(t.coach_broken_step).toBeGreaterThanOrEqual(1);
+      expect(t.coach_broken_step).toBeLessThanOrEqual(4);
+      expect(t.highlight_target).toBe(`step-${t.coach_broken_step}`);
+      expect(scenes).toContain(t.scene_mode);
+      expect(typeof t.install_gate).toBe('boolean');
+      if (t.install_gate) expect(t.scene_mode).not.toBe('PAPER');
+      ids.add(t.id);
+      twins.add(t.twin_id);
+    }
+    expect(ids.size).toBe(TOPICS.length);
+    expect(twins.size).toBe(TOPICS.length);
+    expect(TOPICS).toHaveLength(17);
+    expect(TOPICS.filter(isPlayable).map((t) => t.id)).toEqual(['dec-to-frac']);
   });
 });
