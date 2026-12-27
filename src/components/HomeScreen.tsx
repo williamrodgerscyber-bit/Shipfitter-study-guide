@@ -18,7 +18,10 @@ function stageName(stage: PaperStage): string {
 }
 
 function resumeDetail(progress: PaperProgress): string {
-  if (progress.stage === 'solo') return 'Solo blank · fresh numbers, no checklist';
+  if (progress.stage === 'solo') {
+    if (progress.step >= 4) return 'Solo blank · all 4 steps verified — start a new rep';
+    return `Solo blank · Step ${Math.min(Math.max(progress.step, 0), 3) + 1} of 4 · no checklist`;
+  }
   const step = Math.min(Math.max(progress.step, 0), 3) + 1;
   return `${stageName(progress.stage)} · Step ${step} of 4`;
 }
@@ -30,6 +33,8 @@ function TopicCard({ topic, onOpen }: { topic: Topic; onOpen: (id: string) => vo
       type="button"
       className="sf-topic"
       aria-label={`${topic.title}${playable ? ', playable' : ', UNVERIFIED, unscored'}`}
+      data-scene={topic.scene_mode}
+      data-scored={String(playable)}
       onClick={() => onOpen(topic.id)}
     >
       <span className="sf-topic-text">
@@ -75,7 +80,7 @@ export function HomeScreen({
         <p>{resumeLine}</p>
         <button type="button" className="sf-big-btn" onClick={onResume}>
           <span>▶ Resume {resumeTopic.title}</span>
-          <small>Twin first → your turn</small>
+          <small>{resumeLine}</small>
         </button>
       </section>
 

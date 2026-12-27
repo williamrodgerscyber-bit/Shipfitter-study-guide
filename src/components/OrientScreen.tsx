@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { TOPICS } from '../utils/registry';
+
+const GATED_TOPIC_TITLES = TOPICS.filter((topic) => topic.install_gate).map((topic) => topic.title);
 
 const GATE = [
   'First manufacturing check — piece examined and measured. (Detail UNVERIFIED, unscored.)',
@@ -57,7 +60,7 @@ export function OrientScreen({
       </div>
 
       {mode === 'classroom' ? (
-        <div className="sf-scene" id="sf-scene-classroom">
+        <div className="sf-scene" id="sf-scene-classroom" data-scene-mode="CLASSROOM_CELL">
           <svg
             viewBox="0 0 640 360"
             role="img"
@@ -93,7 +96,7 @@ export function OrientScreen({
           </p>
         </div>
       ) : (
-        <div className="sf-scene" id="sf-scene-boat">
+        <div className="sf-scene" id="sf-scene-boat" data-scene-mode="BOAT_ORIENT">
           <svg
             viewBox="0 0 640 360"
             role="img"
@@ -132,6 +135,9 @@ export function OrientScreen({
       <h2 className="sf-orient-h2">Manufacturing before installation</h2>
       <p className="sf-lede">
         Orient is always open. Work / install stays blocked until the manufacturing checks are done, in order.
+      </p>
+      <p className="sf-sub sf-gate-topics">
+        The gate applies to these UNVERIFIED blueprint topics: {GATED_TOPIC_TITLES.join(', ')}. They stay unscored.
       </p>
       <div className="sf-gate-steps">
         {GATE.map((text, index) => (

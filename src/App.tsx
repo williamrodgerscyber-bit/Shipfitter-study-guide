@@ -9,6 +9,7 @@ import {
   savePaperProgress,
   type PaperProgress,
   type PaperStage,
+  type SoloDraft,
 } from './utils/paperEngine';
 
 type View = 'home' | 'paper' | 'orient' | 'test' | 'print';
@@ -17,6 +18,7 @@ interface PaperStart {
   stage: PaperStage;
   step: number;
   test: boolean;
+  solo?: SoloDraft | null;
 }
 
 export default function App() {
@@ -30,27 +32,38 @@ export default function App() {
     const topic = getTopic(id);
     if (!topic) return;
     setActiveTopicId(id);
-    setPaperStart({ stage: 'twin', step: 0, test: false });
+    setPaperStart({ stage: 'twin', step: 0, test: false, solo: null });
     setView('paper');
   };
 
   const resume = () => {
     const topic = getTopic(progress.topicId);
     setActiveTopicId(topic ? topic.id : 'dec-to-frac');
-    setPaperStart({ stage: progress.stage, step: progress.step, test: false });
+    setPaperStart({
+      stage: progress.stage,
+      step: progress.step,
+      test: false,
+      solo: progress.stage === 'solo' ? progress.solo ?? null : null,
+    });
     setView('paper');
   };
 
   const startTest = (id: string) => {
     setActiveTopicId(id);
-    setPaperStart({ stage: 'solo', step: 0, test: true });
+    setPaperStart({ stage: 'solo', step: 0, test: true, solo: null });
     setView('paper');
   };
 
-  const handleProgress = (stage: PaperStage, step: number) => {
+  const handleProgress = (stage: PaperStage, step: number, solo: SoloDraft | null = null) => {
     setProgress((prev) => {
-      if (prev.topicId === activeTopicId && prev.stage === stage && prev.step === step) return prev;
-      const next = { topicId: activeTopicId, stage, step };
+      const nextSolo = stage === 'solo' ? solo ?? prev.solo ?? null : null;
+      const same =
+        prev.topicId === activeTopicId &&
+        prev.stage === stage &&
+        prev.step === step &&
+        JSON.stringify(prev.solo ?? null) === JSON.stringify(nextSolo);
+      if (same) return prev;
+      const next: PaperProgress = { topicId: activeTopicId, stage, step, solo: nextSolo };
       savePaperProgress(next);
       return next;
     });
@@ -129,6 +142,7 @@ export default function App() {
               topic={activeTopic}
               initialStage={paperStart.stage}
               initialStep={paperStart.step}
+              initialSolo={paperStart.solo ?? null}
               testMode={paperStart.test}
               onHome={() => setView('home')}
               onProgress={handleProgress}
