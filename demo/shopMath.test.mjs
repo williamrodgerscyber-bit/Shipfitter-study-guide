@@ -74,6 +74,8 @@ test('diagnoseMistake: 1/16 vs 1/32 tick misread', () => {
   const exp = 7 * 32 + 5; // 7 5/32
   assert.match(diagnoseMistake(7 * 32 + 10, exp, { tick: true }), /32nd/);
   assert.match(diagnoseMistake(5, 10, { unitMode: 'count', tickCount: true }), /1\/16/);
+  assert.match(diagnoseMistake(5, 11, { unitMode: 'count', tickCount: true }), /1\/16/);
+  assert.match(diagnoseMistake(6, 11, { unitMode: 'count', tickCount: true }), /1\/16/);
   assert.match(diagnoseMistake(exp + 1, exp, {}), /1\/32/);
 });
 

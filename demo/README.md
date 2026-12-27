@@ -31,7 +31,8 @@ The app never uses a fixed answer key: each problem is generated with fresh numb
 
 ## Files
 
-- `index.html` — the workbench (HTML/CSS/JS, no build step)
+- `index.html` — the workbench shell and styles (no build step)
+- `app.js` — the workbench UI module (step tutor, visuals, calculator)
 - `shopMath.js` — exact 32nds math and trap diagnosis (ES module)
 - `problems.js` — random problem generators and the step text
 - `shopMath.test.mjs` — tests: `node --test demo/shopMath.test.mjs` (no dependencies)
