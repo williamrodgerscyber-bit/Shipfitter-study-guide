@@ -1,4 +1,4 @@
-# Shipfitter Study Guide
+# Shipfitter demo+Study Guide
 
 ## ▶ Play the Shipfitter Trainer
 
