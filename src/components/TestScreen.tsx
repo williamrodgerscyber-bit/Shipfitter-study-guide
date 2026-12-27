@@ -103,7 +103,7 @@ export function PrintScreen({ onHome }: { onHome: () => void }) {
         </ul>
 
         <h2>Waiting on the book — UNVERIFIED, unscored</h2>
-        <ul>
+        <ul className="sf-unv-list">
           {unverified.map((topic) => (
             <li key={topic.id}>
               {topic.title} <strong>[UNVERIFIED]</strong>

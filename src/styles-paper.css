@@ -1249,13 +1249,21 @@ body {
   margin-top: 10px;
 }
 
+@page {
+  margin: 10mm;
+}
+
 @media print {
+  html,
   body {
+    height: auto;
     background: #fff;
   }
   .sf-shell {
     background: #fff;
     color: #111;
+    min-height: 0;
+    padding-bottom: 0;
   }
   .sf-header,
   .sf-no-print,
@@ -1263,7 +1271,76 @@ body {
     display: none !important;
   }
   .sf-wrap {
+    max-width: none;
     padding: 0;
+  }
+  .sf-page,
+  .sf-print-page {
+    max-width: none;
+    margin: 0;
+  }
+  .sf-sheet {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background: #fff;
+    color: #111;
+    font-size: 10pt;
+    line-height: 1.32;
+  }
+  .sf-sheet h1 {
+    color: #111;
+    font-size: 16pt;
+    margin: 0 0 4pt;
+  }
+  .sf-sheet h2 {
+    color: #111;
+    font-size: 11pt;
+    margin: 9pt 0 4pt;
+    padding-bottom: 2pt;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .sf-sheet p,
+  .sf-sheet li {
+    color: #222;
+    font-size: 10pt;
+    line-height: 1.32;
+    margin: 0 0 2pt;
+  }
+  .sf-sheet ul,
+  .sf-sheet ol {
+    margin: 0 0 3pt;
+    padding-left: 16pt;
+  }
+  .sf-sheet li {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .sf-sheet-twin {
+    padding: 7pt 10pt;
+    margin-top: 4pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .sf-sheet-twin p {
+    margin: 0 0 2pt;
+  }
+  .sf-sheet-twin ol {
+    margin: 0 0 2pt;
+  }
+}
+
+@media print and (min-width: 520px) {
+  .sf-sheet .sf-unv-list {
+    columns: 2;
+    column-gap: 16pt;
+  }
+  .sf-sheet .sf-unv-list li {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
 
