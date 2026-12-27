@@ -1,51 +1,28 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Topic } from '../utils/registry';
 import {
   analyzeDecimal,
   calcMatchesDecimal,
+  emptyPaperBoxes,
   evaluateCalculator,
+  fieldStep,
   isVerifyExpression,
   loadPaperLedger,
   makeSoloDecimal,
   savePaperLedger,
   twinSteps,
+  wrongCoachText,
   type DecimalParts,
+  type PaperBoxes,
+  type PaperField,
   type PaperStage,
   type Rational,
+  type SoloDraft,
   type TwinStep,
 } from '../utils/paperEngine';
 
 const TWIN: DecimalParts = analyzeDecimal('0.625')!;
 const GUIDED: DecimalParts = analyzeDecimal('0.375')!;
-
-type Field = 'num' | 'den' | 'div' | 'cross' | 'redNum' | 'redDen' | 'verify';
-
-interface Boxes {
-  num: string;
-  den: string;
-  div: string;
-  crossNum: boolean;
-  crossDen: boolean;
-  redNum: string;
-  redDen: string;
-}
-
-const EMPTY_BOXES: Boxes = {
-  num: '',
-  den: '',
-  div: '',
-  crossNum: false,
-  crossDen: false,
-  redNum: '',
-  redDen: '',
-};
-
-function fieldStep(field: Field): number {
-  if (field === 'num') return 1;
-  if (field === 'den') return 2;
-  if (field === 'verify') return 4;
-  return 3;
-}
 
 function digitsOnly(value: string): string {
   return value.replace(/[^0-9]/g, '').slice(0, 6);
@@ -206,20 +183,24 @@ interface PaperProblemProps {
   mode: 'guided' | 'solo';
   checklist?: string[];
   initialStep?: number;
+  highlightTarget?: string;
+  coachBrokenStep?: number;
+  initialDraft?: SoloDraft | null;
   calcVerified: boolean;
   weak: Record<string, number>;
   showWeakHint?: boolean;
   onIssue: (ledgerStep: number) => void;
   onSolved: (info: { clean: boolean }) => void;
   onStepChange?: (step: number) => void;
+  onDraftChange?: (draft: { boxes: PaperBoxes; done: boolean[]; step: number }) => void;
   onStartSolo?: () => void;
   onNewNumbers?: () => void;
   testMode?: boolean;
 }
 
-function buildInitialBoxes(problem: DecimalParts, mode: 'guided' | 'solo', startStep: number): Boxes {
-  if (mode !== 'guided' || startStep <= 0) return { ...EMPTY_BOXES };
-  const boxes: Boxes = { ...EMPTY_BOXES };
+function buildInitialBoxes(problem: DecimalParts, mode: 'guided' | 'solo', startStep: number): PaperBoxes {
+  if (mode !== 'guided' || startStep <= 0) return emptyPaperBoxes();
+  const boxes: PaperBoxes = emptyPaperBoxes();
   const s = Math.min(startStep, 3);
   if (s >= 1) boxes.num = String(problem.numerator);
   if (s >= 2) boxes.den = String(problem.denominator);
@@ -244,29 +225,44 @@ function PaperProblem({
   mode,
   checklist,
   initialStep,
+  highlightTarget,
+  coachBrokenStep,
+  initialDraft,
   calcVerified,
   weak,
   showWeakHint,
   onIssue,
   onSolved,
   onStepChange,
+  onDraftChange,
   onStartSolo,
   onNewNumbers,
   testMode,
 }: PaperProblemProps) {
+  const restored = mode === 'solo' && initialDraft && initialDraft.decimal === problem.decimal ? initialDraft : null;
   const startStep = mode === 'guided' ? Math.min(Math.max(initialStep ?? 0, 0), 3) : 0;
-  const [boxes, setBoxes] = useState<Boxes>(() => buildInitialBoxes(problem, mode, startStep));
-  const [done, setDone] = useState<boolean[]>(() => buildInitialDone(mode, startStep));
+  const [boxes, setBoxes] = useState<PaperBoxes>(() =>
+    restored ? { ...restored.boxes } : buildInitialBoxes(problem, mode, startStep),
+  );
+  const [done, setDone] = useState<boolean[]>(() =>
+    restored ? [...restored.done] : buildInitialDone(mode, startStep),
+  );
   const [step, setStep] = useState(startStep);
-  const [frozenField, setFrozenField] = useState<Field | null>(null);
+  const [frozenField, setFrozenField] = useState<PaperField | null>(null);
   const [coach, setCoach] = useState<{ kind: 'bad' | 'good' | 'info'; text: string } | null>(null);
-  const [solved, setSolved] = useState(false);
+  const [solved, setSolved] = useState(() => Boolean(restored && restored.done.every(Boolean)));
   const [skipped, setSkipped] = useState(false);
   const issuesRef = useRef(0);
 
   useEffect(() => {
     onStepChange?.(step);
   }, [step, onStepChange]);
+
+  useEffect(() => {
+    if (mode !== 'solo' || !onDraftChange) return;
+    const firstOpen = done.findIndex((value) => !value);
+    onDraftChange({ boxes, done: [...done], step: firstOpen === -1 ? 4 : firstOpen });
+  }, [mode, boxes, done, onDraftChange]);
 
   useEffect(() => {
     if (frozenField === 'verify' && calcVerified) {
@@ -296,7 +292,7 @@ function PaperProblem({
     return calcVerified;
   }
 
-  function brokenField(target: number): Field {
+  function brokenField(target: number): PaperField {
     if (target === 0) return 'num';
     if (target === 1) return 'den';
     if (target === 2) {
@@ -306,27 +302,6 @@ function PaperProblem({
       return 'redDen';
     }
     return 'verify';
-  }
-
-  function wrongText(field: Field): string {
-    const placeWord = problem.places === 1 ? 'place' : 'places';
-    const zeroWord = problem.places === 1 ? 'zero' : 'zeros';
-    switch (field) {
-      case 'num':
-        return `Time-Freeze: Step 1 (numerator) is frozen. Write the decimal digits and drop the point. ${problem.decimal} → write ${problem.digits}. Fix this box, then check again.`;
-      case 'den':
-        return `Time-Freeze: Step 2 (denominator) is frozen. Place value: ${problem.decimal} has ${problem.places} decimal ${placeWord}, so write 1 with ${problem.places} ${zeroWord} = ${problem.denominator}. Fix this box, then check again.`;
-      case 'div':
-        return `Time-Freeze: Step 3 (common divisor) is frozen. Find the largest number that divides both ${problem.numerator} and ${problem.denominator}. That number is ${problem.divisor}. Fix this box, then check again.`;
-      case 'cross':
-        return `Time-Freeze: Step 3 (cross-out) is frozen. Cross out the old top (${problem.numerator}) and the old bottom (${problem.denominator}) before you write the reduced stack. Tap both Cross out buttons, then check again.`;
-      case 'redNum':
-        return `Time-Freeze: Step 3 (reduced numerator) is frozen. Divide ${problem.numerator} by ${problem.divisor}: ${problem.reducedNum}. Write ${problem.reducedNum} on top, then check again.`;
-      case 'redDen':
-        return `Time-Freeze: Step 3 (reduced denominator) is frozen. Divide ${problem.denominator} by ${problem.divisor}: ${problem.reducedDen}. Write ${problem.reducedDen} on the bottom, then check again.`;
-      case 'verify':
-        return `Time-Freeze: Step 4 (verify) is frozen. On the calculator press ${problem.reducedNum} ÷ ${problem.reducedDen} =. The result must equal ${problem.verifyDecimal}. Then check again.`;
-    }
   }
 
   function isDisabled(stepIndex: number): boolean {
@@ -358,7 +333,7 @@ function PaperProblem({
     const field = brokenField(target);
     issuesRef.current += 1;
     setFrozenField(field);
-    setCoach({ kind: 'bad', text: wrongText(field) });
+    setCoach({ kind: 'bad', text: wrongCoachText(problem, field) });
     onIssue(fieldStep(field));
   }
 
@@ -400,14 +375,14 @@ function PaperProblem({
         const field = brokenField(i);
         issuesRef.current += 1;
         setFrozenField(field);
-        setCoach({ kind: 'bad', text: wrongText(field) });
+        setCoach({ kind: 'bad', text: wrongCoachText(problem, field) });
         onIssue(fieldStep(field));
         return;
       }
       nextDone[i] = true;
     }
     setDone(nextDone);
-    setCoach({ kind: 'good', text: 'Correct — no checklist. All 4 steps verified on the paper.' });
+    setCoach({ kind: 'good', text: 'No checklist. All 4 steps verified on the paper.' });
     setSolved(true);
     onSolved({ clean: issuesRef.current === 0 });
   }
@@ -456,12 +431,14 @@ function PaperProblem({
       : null;
 
   return (
-    <div className="sf-problem">
+    <div className="sf-problem" data-mode={mode} data-coach-step={coachBrokenStep}>
       {mode === 'guided' && checklist && (
         <ol className="sf-checklist" aria-label="Guided checklist">
           {checklist.map((text, index) => (
             <li
               key={text}
+              id={`step-${index + 1}`}
+              data-highlight={highlightTarget === `step-${index + 1}` ? 'true' : undefined}
               className={`sf-check-item${done[index] ? ' is-done' : ''}${!done[index] && index === step ? ' is-current' : ''}${
                 !done[index] && index > step ? ' is-waiting' : ''
               }`}
@@ -610,7 +587,7 @@ function PaperProblem({
             role={coach.kind === 'bad' ? 'alert' : 'status'}
             aria-live="polite"
           >
-            <strong>{coach.kind === 'bad' ? 'Time-Freeze' : coach.kind === 'good' ? 'Correct' : 'Note'}</strong>
+            <strong>{coach.kind === 'bad' ? 'Time-Freeze' : coach.kind === 'good' ? 'Correct' : 'Note'}</strong>{' '}
             <span>{coach.text}</span>
           </div>
         )}
@@ -664,17 +641,19 @@ function PaperProblem({
 function TwinPanel({
   steps,
   step,
+  twinId,
   onStep,
   onStartGuided,
 }: {
   steps: TwinStep[];
   step: number;
+  twinId: string;
   onStep: (next: number) => void;
   onStartGuided?: () => void;
 }) {
   const current = steps[step];
   return (
-    <div className="sf-twin">
+    <div className="sf-twin" data-twin-id={twinId}>
       <div className="sf-kicker">Twin — watch this one first (different numbers)</div>
       <TwinPaper problem={TWIN} stepIndex={step} />
       <div className="sf-twin-step">
@@ -714,37 +693,60 @@ export interface PaperEngineProps {
   topic: Topic;
   initialStage: PaperStage;
   initialStep: number;
+  initialSolo?: SoloDraft | null;
   testMode?: boolean;
   onHome: () => void;
-  onProgress: (stage: PaperStage, step: number) => void;
+  onProgress: (stage: PaperStage, step: number, solo?: SoloDraft | null) => void;
 }
 
 export function PaperEngine({
   topic,
   initialStage,
   initialStep,
+  initialSolo = null,
   testMode = false,
   onHome,
   onProgress,
 }: PaperEngineProps) {
   const steps = twinSteps(TWIN);
+  const restoredSolo =
+    !testMode && initialStage === 'solo' && initialSolo && analyzeDecimal(initialSolo.decimal) ? initialSolo : null;
   const [stage, setStage] = useState<PaperStage>(testMode ? 'solo' : initialStage);
   const [twinStep, setTwinStep] = useState(() => Math.min(Math.max(initialStep, 0), steps.length - 1));
   const [guidedStep, setGuidedStep] = useState(initialStage === 'guided' ? Math.min(Math.max(initialStep, 0), 3) : 0);
-  const [solo, setSolo] = useState(() => makeSoloDecimal(((Date.now() & 0xffff) + 7) >>> 0, ['0.625', '0.375']));
+  const [solo, setSolo] = useState(() =>
+    restoredSolo
+      ? { decimal: restoredSolo.decimal, seed: restoredSolo.seed }
+      : makeSoloDecimal(((Date.now() & 0xffff) + 7) >>> 0, ['0.625', '0.375']),
+  );
+  const [soloDraft, setSoloDraft] = useState<SoloDraft | null>(() => restoredSolo);
   const [ledger, setLedger] = useState(() => loadPaperLedger());
   const [soloClean, setSoloClean] = useState(0);
   const [calcOpen, setCalcOpen] = useState(true);
   const [calcOutcome, setCalcOutcome] = useState<{ rational: Rational; expression: string } | null>(null);
 
-  const playable = topic.source_status === 'VERIFIED' && topic.scored;
+  const playable = topic.source_status === 'VERIFIED' && topic.scored && topic.scene_mode === 'PAPER';
   const progressCb = useRef(onProgress);
   progressCb.current = onProgress;
   useEffect(() => {
-    // UNVERIFIED placeholders never replace the Resume card.
-    if (!playable) return;
-    progressCb.current(stage, stage === 'twin' ? twinStep : stage === 'guided' ? guidedStep : 0);
-  }, [stage, twinStep, guidedStep, playable]);
+    // UNVERIFIED placeholders and Test mode never replace the Resume card.
+    if (!playable || testMode) return;
+    if (stage === 'solo') {
+      const draft: SoloDraft =
+        soloDraft && soloDraft.decimal === solo.decimal
+          ? soloDraft
+          : {
+              decimal: solo.decimal,
+              seed: solo.seed,
+              boxes: emptyPaperBoxes(),
+              done: [false, false, false, false],
+              step: 0,
+            };
+      progressCb.current('solo', draft.step, draft);
+      return;
+    }
+    progressCb.current(stage, stage === 'twin' ? twinStep : guidedStep, null);
+  }, [stage, twinStep, guidedStep, soloDraft, solo.decimal, solo.seed, playable, testMode]);
 
   useEffect(() => {
     setCalcOutcome(null);
@@ -817,14 +819,22 @@ export function PaperEngine({
 
   const startNewSolo = () => {
     setSolo((prev) => makeSoloDecimal((prev.seed + 101) >>> 0, ['0.625', '0.375', prev.decimal]));
+    setSoloDraft(null);
   };
+
+  const handleSoloDraft = useCallback(
+    (draft: { boxes: PaperBoxes; done: boolean[]; step: number }) => {
+      setSoloDraft({ decimal: solo.decimal, seed: solo.seed, boxes: draft.boxes, done: draft.done, step: draft.step });
+    },
+    [solo.decimal, solo.seed],
+  );
 
   const handleEvaluated = (result: Rational, expression: string) => {
     setCalcOutcome({ rational: result, expression });
   };
 
   return (
-    <div className="sf-paper-page">
+    <div className="sf-paper-page" data-scene-mode={topic.scene_mode}>
       <button type="button" className="sf-back" onClick={onHome}>
         ← Back to Home
       </button>
@@ -857,6 +867,7 @@ export function PaperEngine({
         <TwinPanel
           steps={steps}
           step={twinStep}
+          twinId={topic.twin_id}
           onStep={setTwinStep}
           onStartGuided={
             testMode
@@ -875,6 +886,8 @@ export function PaperEngine({
           mode="guided"
           checklist={topic.checklist}
           initialStep={guidedStep}
+          highlightTarget={topic.highlight_target}
+          coachBrokenStep={topic.coach_broken_step}
           onStepChange={setGuidedStep}
           calcVerified={calcVerified}
           weak={ledger.weak}
@@ -896,11 +909,13 @@ export function PaperEngine({
             key={`solo-${solo.seed}`}
             problem={soloParts}
             mode="solo"
+            initialDraft={soloDraft && soloDraft.decimal === solo.decimal ? soloDraft : null}
             calcVerified={calcVerified}
             weak={ledger.weak}
             showWeakHint={!testMode && ledger.cleanStreak < 2 && Object.keys(ledger.weak).length > 0}
             onIssue={handleIssue}
             onSolved={handleSoloSolved}
+            onDraftChange={handleSoloDraft}
             onNewNumbers={startNewSolo}
             testMode={testMode}
           />
