@@ -1,0 +1,86 @@
+
+const screens = [];
+async function snapScreen(url, name, caption, sel, before) {
+  await resetSave();
+  await page.goto(ORIGIN + url, { waitUntil: 'domcontentloaded' });
+  await loaded(sel);
+  if (before) await before();
+  await shot(name);
+  const m = await page.evaluate(() => ({ hscroll: document.documentElement.scrollWidth - window.innerWidth, small: [...document.querySelectorAll('button')].filter((b) => { const r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.height < 44; }).length }));
+  if (m.hscroll > 0) fail.push(`${name}: horizontal scroll ${m.hscroll}px`);
+  screens.push({ file: name, caption, url });
+  return m;
+}
+
+/* ================= 1. Phone screens ================= */
+await page.goto(ORIGIN + '/', { waitUntil: 'domcontentloaded' });
+await loaded('[data-testid="home-console"]', 700);
+const home = await page.evaluate(() => ({
+  doors: new Set([...document.querySelectorAll('[data-door-id]')].map((e) => e.getAttribute('data-door-id'))).size,
+  hscroll: document.documentElement.scrollWidth - window.innerWidth,
+  small: [...document.querySelectorAll('button')].filter((b) => { const r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.height < 44; }).length,
+}));
+await shot('01-home-390.png');
+screens.push({ file: '01-home-390.png', caption: 'Home 01 map console (phone)', url: '/' });
+if (home.hscroll > 0) fail.push('home: horizontal scroll');
+if (home.small > 0) fail.push(`home: ${home.small} visible buttons under 44px`);
+if (home.doors !== 28) fail.push(`home: ${home.doors} door rows, expected 28`);
+evidence.checks.home = home;
+
+// Home search in own words (2 taps excluding typing)
+await click('#sf-search-input');
+await page.locator('#sf-search-input').fill('borrow 12');
+await wait(350);
+const hits = await page.locator('[data-testid="search-results"] [data-door-id]').evaluateAll((els) => els.map((e) => e.getAttribute('data-door-id')));
+evidence.checks.search = { query: 'borrow 12', hits, first: hits[0] || null, taps: 2 };
+if (hits[0] !== 'feet-inches') fail.push(`home search: first result ${hits[0]}`);
+
+// Adding Decimals 04 guided: blank boxes before Check, tabs/checklist/nav visible
+const m04 = await snapScreen('/?door=dec-add&stage=guided&step=1', '04-adding-decimals-390.png', 'Adding Decimals 04 cockpit — handwritten paper, spotlight, blank boxes, checklist, tabs, Back/Skip/Check/Forward', '[data-testid="guided"]');
+const g04 = await page.evaluate(() => ({
+  paper: (document.querySelector('.ad-hand')?.innerText || '').slice(0, 120),
+  boxes: [...document.querySelectorAll('.ad-hand input')].map((i) => i.value),
+  tabs: [...document.querySelectorAll('.ad-tabbar button')].map((b) => b.textContent.trim()),
+  nav: [...document.querySelectorAll('.ad-bottom-nav button')].map((b) => b.textContent.trim()),
+  handFont: document.fonts.check('16px "SF Hand"'),
+  navVisible: (() => { const n = document.querySelector('.ad-bottom-nav').getBoundingClientRect(); return n.top >= 0 && n.bottom <= 844; })(),
+}));
+evidence.checks.addingDecimals04 = { ...g04, hscroll: m04.hscroll, smallButtons: m04.small };
+if (g04.boxes.some((v) => v !== '')) fail.push('04: answer boxes are not blank before Check');
+if (g04.tabs.join('/') !== 'Teach/Cheat/Calculator/Blueprint') fail.push('04: wrong tab labels ' + g04.tabs.join('/'));
+if (g04.nav.join('/') !== 'Back/Skip/Check/Forward') fail.push('04: wrong nav labels ' + g04.nav.join('/'));
+if (!g04.navVisible) fail.push('04: bottom nav not visible in the 390x844 viewport');
+
+// 06 Blueprint drawer + flip + close back to previous tab
+await resetSave();
+await page.goto(ORIGIN + '/?door=dec-add&stage=guided&step=1', { waitUntil: 'domcontentloaded' });
+await loaded('[data-testid="guided"]');
+await click('[data-ad-tab="cheat"]');
+await wait(200);
+await click('.ad-blueprint-btn');
+await loaded('[data-testid="blueprint-drawer"]', 350);
+await shot('06-blueprint-drawer-390.png');
+screens.push({ file: '06-blueprint-drawer-390.png', caption: 'Blueprint drawer — EPL / JSI / Manufacturing / Installation SAMPLE tabs, chain and flags', url: '/?door=dec-add&stage=guided&step=1' });
+const bpFlip = {};
+for (const c of ['EPL', 'JSI', 'Manufacturing', 'Installation']) {
+  bpFlip[c] = await page.evaluate((c) => { const b = [...document.querySelectorAll('[aria-label="Blueprint category"] button')].find((x) => x.textContent === c); if (b) b.click(); return !!b; }, c);
+  await wait(160);
+  bpFlip[c] = bpFlip[c] && (await page.locator('[data-testid^="bp-table-"] tbody tr').count());
+}
+evidence.checks.blueprintFlip = bpFlip;
+await click('[data-testid="bp-close"]');
+await wait(250);
+const closeState = await page.evaluate(() => ({ tab: document.querySelector('.ad-sheet')?.getAttribute('data-tab'), step: document.querySelector('[data-testid="guided"]')?.getAttribute('data-step-id'), drawer: !!document.querySelector('[data-testid="blueprint-drawer"]') }));
+if (closeState.tab !== 'cheat' || closeState.drawer || closeState.step !== 'lineup') fail.push('blueprint close did not return to Cheat + same step');
+await shot('blueprint-close-cheat-390.png');
+screens.push({ file: 'blueprint-close-cheat-390.png', caption: 'Blueprint Close returns to the previous tab (Cheat) and exact step', url: '/?door=dec-add&stage=guided&step=1' });
+
+// Calculator collapsed by default, then expanded
+await click('[data-ad-tab="calc"]');
+await wait(300);
+const calcCollapsed = await page.evaluate(() => ({ expanded: document.querySelector('[data-testid="calc-toggle"]')?.getAttribute('aria-expanded'), keys: document.querySelectorAll('.calc-key').length, checkVisible: (() => { const b = document.querySelector('.ad-check').getBoundingClientRect(); return b.top >= 0 && b.bottom <= 844; })() }));
+await shot('calc-collapsed-390.png');
+screens.push({ file: 'calc-collapsed-390.png', caption: 'Calculator tab collapsed by default; Check and Forward stay visible', url: '/?door=dec-add&stage=guided&step=1' });
+await click('[data-testid="calc-toggle"]');
+await wait(300);
+const calcExpanded = await page.evaluate(() => ({ expanded: document.querySelector('[data-testid="calc-toggle"]')?.getAttribute('aria-expanded'), keys: document.querySelectorAll('.calc-key').length, labels: [...document.querySelectorAll('.calc-key')].map((k) => k.textContent).join(' ') }));
