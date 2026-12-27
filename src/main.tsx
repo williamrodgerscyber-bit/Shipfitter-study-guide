@@ -18,7 +18,7 @@ createRoot(rootElement).render(
 // Production only: cache the app shell so a reload works with no network.
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {
       // Offline cache is optional. The app still runs when it is not available.
     });
   });

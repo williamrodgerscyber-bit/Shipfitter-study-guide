@@ -1,31 +1,34 @@
 /* Shipfitter Trainer - offline app shell. Same-origin requests only. */
-const CACHE = 'sf-paper-shell-v3';
+const CACHE = 'sf-paper-shell-v4';
+// Paths resolve against the service worker's own folder, so the app works at / or in a subfolder.
+const BASE = new URL('./', self.location.href).href;
+const at = (p) => new URL(p, BASE).href;
 const HTML_HEADERS = { 'Content-Type': 'text/html; charset=utf-8' };
 // Local install files. Same origin only, so the app still makes zero external requests.
 const SHELL_FILES = [
-  '/manifest.webmanifest',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
-  '/icons/icon-maskable-512.png',
-  '/icons/apple-touch-icon.png',
+  at('manifest.webmanifest'),
+  at('icons/icon-192.png'),
+  at('icons/icon-512.png'),
+  at('icons/icon-maskable-512.png'),
+  at('icons/apple-touch-icon.png'),
 ];
 
 async function fetchShell() {
-  const response = await fetch('/index.html', { cache: 'reload' });
+  const response = await fetch(at('index.html'), { cache: 'reload' });
   if (!response.ok) throw new Error('Cannot fetch the app shell.');
   return response.text();
 }
 
 async function cacheHtml(cache, html) {
-  await cache.put('/index.html', new Response(html, { headers: HTML_HEADERS }));
-  await cache.put('/', new Response(html, { headers: HTML_HEADERS }));
+  await cache.put(at('index.html'), new Response(html, { headers: HTML_HEADERS }));
+  await cache.put(BASE, new Response(html, { headers: HTML_HEADERS }));
 }
 
 async function precache() {
   const cache = await caches.open(CACHE);
   const html = await fetchShell();
   await cacheHtml(cache, html);
-  const assetUrls = Array.from(html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)).map((match) => match[1]);
+  const assetUrls = Array.from(html.matchAll(/(?:src|href)="((?:\.\/|\/)?[^"]*assets\/[^"]+)"/g)).map((match) => at(match[1].replace(/^\//, '')));
   for (const url of [...assetUrls, ...SHELL_FILES]) {
     try {
       const response = await fetch(url, { cache: 'reload' });
@@ -69,7 +72,7 @@ self.addEventListener('fetch', (event) => {
           }
           return fresh;
         } catch {
-          const cached = (await cache.match('/index.html')) || (await cache.match('/'));
+          const cached = (await cache.match(at('index.html'))) || (await cache.match(BASE));
           if (cached) return cached;
           throw new Error('Offline and no cached app shell.');
         }

@@ -252,6 +252,10 @@ function PaperProblem({
   const [coach, setCoach] = useState<{ kind: 'bad' | 'good' | 'info'; text: string } | null>(null);
   const [solved, setSolved] = useState(() => Boolean(restored && restored.done.every(Boolean)));
   const [skipped, setSkipped] = useState(false);
+  const [soloChecked, setSoloChecked] = useState(false);
+  const showVerifyBlock = mode !== 'solo' || soloChecked || Boolean(boxes.redNum && boxes.redDen);
+  const topLabel = boxes.num;
+  const bottomLabel = boxes.den;
   const issuesRef = useRef(0);
 
   useEffect(() => {
@@ -366,6 +370,7 @@ function PaperProblem({
   }
 
   function checkSolo() {
+    setSoloChecked(true);
     if (frozenField !== null || solved) return;
     const nextDone = [...done];
     for (let i = 0; i < 4; i += 1) {
@@ -519,7 +524,7 @@ function PaperProblem({
               disabled={isDisabled(2)}
               onClick={() => setBoxes((prev) => ({ ...prev, crossNum: !prev.crossNum }))}
             >
-              {boxes.crossNum ? `✓ Old top crossed out (${problem.numerator})` : `Cross out old top (${problem.numerator})`}
+              {boxes.crossNum ? `✓ Old top crossed out${topLabel ? ` (${topLabel})` : ''}` : `Cross out old top${topLabel ? ` (${topLabel})` : ''}`}
             </button>
             <button
               type="button"
@@ -529,8 +534,8 @@ function PaperProblem({
               onClick={() => setBoxes((prev) => ({ ...prev, crossDen: !prev.crossDen }))}
             >
               {boxes.crossDen
-                ? `✓ Old bottom crossed out (${problem.denominator})`
-                : `Cross out old bottom (${problem.denominator})`}
+                ? `✓ Old bottom crossed out${bottomLabel ? ` (${bottomLabel})` : ''}`
+                : `Cross out old bottom${bottomLabel ? ` (${bottomLabel})` : ''}`}
             </button>
           </div>
 
@@ -563,6 +568,7 @@ function PaperProblem({
           </div>
         </div>
 
+        {showVerifyBlock && (
         <div
           className={`sf-verify${frozenField === 'verify' ? ' is-frozen' : ''}${
             done[3] || calcVerified ? ' is-done' : ''
@@ -580,6 +586,7 @@ function PaperProblem({
               : 'Not verified yet. Tap = on the calculator.'}
           </p>
         </div>
+        )}
 
         {coach && (
           <div
