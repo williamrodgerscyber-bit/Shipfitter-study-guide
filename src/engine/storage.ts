@@ -36,6 +36,9 @@ export interface Draft {
   solved: boolean;
   /** Solo: calculator check revealed (only after he answers). */
   revealed: boolean;
+  /** Job doors only: last stage and Twin step, so Resume returns to the exact stage and step. */
+  stage?: Stage;
+  twinStep?: number;
 }
 
 export interface DoorSave {
@@ -137,6 +140,8 @@ export function cleanDraft(v: unknown): Draft | null {
   if (isObj(v.misses)) {
     for (const [k, n] of Object.entries(v.misses)) if (/^\d{1,2}:[a-zA-Z0-9_-]{1,20}$/.test(k) && nat(n, 99) !== null) misses[k] = n as number;
   }
+  const draftStage: Stage | undefined = v.stage === 'twin' || v.stage === 'guided' || v.stage === 'solo' ? v.stage : undefined;
+  const draftTwinStep = nat(v.twinStep, 40);
   return {
     params,
     step: Math.min(step, Math.max(done.length - 1, 0)),
@@ -149,6 +154,8 @@ export function cleanDraft(v: unknown): Draft | null {
     helped: v.helped === true,
     solved: v.solved === true,
     revealed: v.revealed === true,
+    ...(draftStage ? { stage: draftStage } : {}),
+    ...(draftTwinStep !== null ? { twinStep: draftTwinStep } : {}),
   };
 }
 

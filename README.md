@@ -37,6 +37,9 @@ npm run build      # vite build -> dist/ (copy to demo/ and preview-slice2/)
 ### Files
 - [`demo/`](demo/) – the published build of the trainer app (same build as `preview-slice2/`).
 - [`preview-slice1/`](preview-slice1/), [`preview-slice2/`](preview-slice2/) – static preview builds for Will's phone check.
+- [`proof/`](proof/) – phone proof at 390×844 (proof index `proof/index.html`, all 28 doors `proof/doors/index.html`, checks in `proof/evidence.json`). After merge browsable at `https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/`. Unmerged proof — not book truth.
+- `scripts/make-proof.mjs` – serves `demo/`, checks deep links, refresh, Resume, math jump, Blueprint flip/close and offline, and regenerates `proof/` + `docs/proof-cockpit-v4.md`.
 - `src/engine/` – registry, generators, calculator, storage, validation (+ `engine.test.ts`)
 - `src/components/` – `MathCockpit`, `JobCockpit`, `Paper`, `Calculator`, `Scenes`, `CockpitParts`, `HomeScreen`, `TestScreen`
 - `docs/slice2-audit.md` – Slice 2 audit against the cockpit brief
+- `docs/proof-cockpit-v4.md` – fingerprinted phone proof: build hashes, observed checks, all 28 doors, still-missing list

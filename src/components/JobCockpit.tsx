@@ -383,11 +383,16 @@ export function JobCockpit({ door, draft: saved, initialRoute, onRoute, gate, ma
   const [calc, setCalc] = useState<CalcState>(calcInit);
   const [sheet, setSheet] = useState<SheetTab | null>(null);
   const prevSheetRef = useRef<SheetTab | null>(null);
-  const [stage, setStage] = useState<Stage>(() => initialRoute?.stage ?? 'guided');
-  const [twinStep, setTwinStep] = useState(() => Math.max(0, Math.min(inst.steps.length - 1, ((initialRoute?.stage === 'twin' ? initialRoute.step : undefined) ?? 1) - 1)));
+  const savedSame = !!saved && saved.done.length === inst.steps.length;
+  const [stage, setStage] = useState<Stage>(() => initialRoute?.stage ?? (savedSame ? saved?.stage ?? 'guided' : 'guided'));
+  const [twinStep, setTwinStep] = useState(() => {
+    const fromRoute = initialRoute?.stage === 'twin' ? initialRoute.step : undefined;
+    const wanted = fromRoute !== undefined ? fromRoute - 1 : savedSame ? saved?.twinStep ?? 0 : 0;
+    return Math.max(0, Math.min(inst.steps.length - 1, wanted));
+  });
   const saveRef = useRef(onSave);
   saveRef.current = onSave;
-  useEffect(() => saveRef.current(d), [d]);
+  useEffect(() => saveRef.current({ ...d, stage, twinStep }), [d, stage, twinStep]);
   const onRouteRef = useRef(onRoute);
   onRouteRef.current = onRoute;
   useEffect(() => {

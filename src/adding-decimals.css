@@ -2784,3 +2784,8 @@
 .ad-cockpit[data-door="dec-to-frac"] .ad-problem-strip strong {
   font-size: 25px;
 }
+
+/* Test Readiness: the spotlight pill must not cover the START MIXED DRILL button. */
+.ad-cockpit[data-testid="test-screen"] .ad-spot-pill {
+  display: none;
+}

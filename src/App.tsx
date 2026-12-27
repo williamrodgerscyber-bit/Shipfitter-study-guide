@@ -80,7 +80,11 @@ function resumeText(save: SaveData): string {
   }
   if (door.engine === 'job' || door.engine === 'placeholder') {
     const j = save.jobs[door.id];
-    return j ? `Step ${j.step + 1} of ${j.done.length}` : 'Step 1';
+    if (!j) return 'Checklist · Step 1';
+    const stage = j.stage ?? 'guided';
+    if (stage === 'twin') return `Watch Twin · Step ${(j.twinStep ?? 0) + 1} of ${j.done.length}`;
+    if (stage === 'solo') return `Solo Blank · Step ${j.step + 1} of ${j.done.length}`;
+    return `Checklist · Step ${j.step + 1} of ${j.done.length}`;
   }
   if (door.engine === 'test') return 'Open-book test mode';
   return 'Open';
@@ -117,7 +121,7 @@ export default function App() {
     });
   }, []);
 
-  const open = (id: string, jump = false) => {
+  const open = (id: string) => {
     const door = getDoor(id);
     if (!door) return;
     if (door.engine === 'test') {
@@ -127,12 +131,23 @@ export default function App() {
       window.scrollTo(0, 0);
       return;
     }
-    const canJump = jump && !!saveRef.current.jump && saveRef.current.jump.mathDoor === door.id;
-    update((s) => ({ ...s, last: door.id, lastJump: canJump }));
+    update((s) => ({ ...s, last: door.id, lastJump: false }));
     setNonce((n) => n + 1);
     setRoute(null);
-    setView({ kind: 'door', id: door.id, jump: canJump });
-    pushUrl(urlFor(door.id, null, canJump ? 'jump' : undefined));
+    setView({ kind: 'door', id: door.id, jump: false });
+    pushUrl(urlFor(door.id));
+    window.scrollTo(0, 0);
+  };
+
+  /** Math jump from a job step: enter the math door in jump mode (URL keeps jump=1) so it returns to the exact job step. */
+  const openJump = (id: string) => {
+    const door = getDoor(id);
+    if (!door || door.engine !== 'math') return;
+    update((s) => ({ ...s, last: door.id, lastJump: true }));
+    setNonce((n) => n + 1);
+    setRoute(null);
+    setView({ kind: 'door', id: door.id, jump: true });
+    pushUrl(urlFor(door.id, null, 'jump'));
     window.scrollTo(0, 0);
   };
 
@@ -257,7 +272,7 @@ export default function App() {
               const same = s.jump && s.jump.jobId === door.id && s.jump.step === step && s.jump.mathDoor === need.door;
               return { ...s, jump: same ? s.jump : { jobId: door.id, step, mathDoor: need.door, params: need.params, draft: null } };
             });
-            open(need.door, true);
+            openJump(need.door);
           }}
           onOpenDoor={(id) => open(id)}
           onIssue={onIssue}
@@ -276,7 +291,11 @@ export default function App() {
       <HomeScreen
         save={save}
         resumeText={resumeText(save)}
-        onResume={() => open(save.last ?? 'dec-add', save.lastJump)}
+        onResume={() => {
+          const id = save.last ?? 'dec-add';
+          if (save.lastJump && save.jump && save.jump.mathDoor === id) openJump(id);
+          else open(id);
+        }}
         onOpen={(id) => open(id)}
         dataMsg={dataMsg}
         onExport={() => {
