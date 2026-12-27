@@ -25,6 +25,7 @@ jobs:
       - name: Apply audit fixes
         run: |
           git apply --whitespace=nowarn .audit-bot/fixes.patch
+          git apply --whitespace=nowarn .audit-bot/fixes2.patch
           mkdir -p scripts
           cat .audit-bot/mp.part* > scripts/make-proof.mjs
           node --check scripts/make-proof.mjs
