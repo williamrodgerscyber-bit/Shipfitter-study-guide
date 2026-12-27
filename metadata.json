@@ -1,6 +1,6 @@
 {
   "name": "Shipfitter Trainer",
-  "description": "Offline mobile-first shop math trainer for entry-level shipfitters and welders with 18 randomized drill topics, SVG tape and weld symbol visuals, spaced repetition, formula cheat sheet, and personal notes.",
+  "description": "Offline, phone-first shipfitter trainer: one registry-driven cockpit engine for by-hand math doors and job-door shells. Deterministic checking, no network calls.",
   "requestFramePermissions": [],
   "majorCapabilities": []
 }

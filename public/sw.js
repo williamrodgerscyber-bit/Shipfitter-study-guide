@@ -1,5 +1,18 @@
 /* Shipfitter Trainer - offline app shell. Same-origin requests only. */
-const CACHE = 'sf-paper-shell-v4';
+// Every cache this worker owns is named for its own app folder, e.g.
+//   "sf-trainer:/Shipfitter-study-guide/demo/:v3"
+//   "sf-trainer:/Shipfitter-study-guide/preview-slice2/:v3"
+// Cleanup deletes ONLY older caches with this same folder prefix (plus this folder's own legacy names),
+// so updating /demo/ never deletes /preview-slice2/ offline files, and the other way round.
+const VERSION = 'v3';
+const SCOPE_PATH = new URL(self.registration.scope).pathname;
+const PREFIX = `sf-trainer:${SCOPE_PATH}:`;
+const CACHE = `${PREFIX}${VERSION}`;
+// Legacy names this same folder used before (never another folder's cache).
+const LEGACY = [
+  `sf-cockpit-v2:${self.registration.scope}`, // Slice 2 preview before v3
+  ...(SCOPE_PATH.endsWith('/demo/') ? ['sft-v7-atomic-workbench'] : []), // the old /demo/ game
+];
 // Paths resolve against the service worker's own folder, so the app works at / or in a subfolder.
 const BASE = new URL('./', self.location.href).href;
 const at = (p) => new URL(p, BASE).href;
@@ -24,18 +37,35 @@ async function cacheHtml(cache, html) {
   await cache.put(BASE, new Response(html, { headers: HTML_HEADERS }));
 }
 
+function assetUrlsOf(html) {
+  return Array.from(html.matchAll(/(?:src|href)="((?:\.\/|\/)?[^"]*assets\/[^"]+)"/g)).map((match) => at(match[1].replace(/^\//, '')));
+}
+
 async function precache() {
   const cache = await caches.open(CACHE);
   const html = await fetchShell();
   await cacheHtml(cache, html);
-  const assetUrls = Array.from(html.matchAll(/(?:src|href)="((?:\.\/|\/)?[^"]*assets\/[^"]+)"/g)).map((match) => at(match[1].replace(/^\//, '')));
-  for (const url of [...assetUrls, ...SHELL_FILES]) {
+  for (const url of [...assetUrlsOf(html), ...SHELL_FILES]) {
     try {
       const response = await fetch(url, { cache: 'reload' });
       if (response.ok) await cache.put(url, response.clone());
     } catch {
       // One missing file does not stop the service worker from installing.
     }
+  }
+}
+
+/** Another app's worker may have cleared Cache Storage. When online, quietly put our shell back. */
+async function healIfEmptied() {
+  try {
+    const cache = await caches.open(CACHE);
+    const html = await cache.match(at('index.html'));
+    if (!html) return precache();
+    const missing = [];
+    for (const url of assetUrlsOf(await html.clone().text())) if (!(await cache.match(url))) missing.push(url);
+    if (missing.length) await precache();
+  } catch {
+    // Offline or blocked: try again on the next visit.
   }
 }
 
@@ -47,7 +77,10 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
-      await Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)));
+      // Only this folder's own older caches. Never another folder's.
+      await Promise.all(
+        keys.filter((key) => key !== CACHE && (key.startsWith(PREFIX) || LEGACY.includes(key))).map((key) => caches.delete(key)),
+      );
       await self.clients.claim();
     })(),
   );
@@ -64,11 +97,17 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       (async () => {
         const cache = await caches.open(CACHE);
+        // Known offline: answer from the cache without trying the network.
+        if (self.navigator && self.navigator.onLine === false) {
+          const cachedFirst = (await cache.match(at('index.html'))) || (await cache.match(BASE));
+          if (cachedFirst) return cachedFirst;
+        }
         try {
           const fresh = await fetch(request);
           if (fresh && fresh.ok) {
             const html = await fresh.clone().text();
             await cacheHtml(cache, html);
+            event.waitUntil(healIfEmptied());
           }
           return fresh;
         } catch {

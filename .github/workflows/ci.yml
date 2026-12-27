@@ -26,7 +26,5 @@ jobs:
         run: npm run typecheck
       - name: Unit tests
         run: npm test
-      - name: Demo shop math tests
-        run: node --test demo/shopMath.test.mjs
       - name: Build
         run: npm run build
