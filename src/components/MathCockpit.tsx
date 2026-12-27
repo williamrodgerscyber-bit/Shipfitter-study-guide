@@ -14,6 +14,10 @@ export interface MathCockpitProps {
   door: DoorEntry;
   mode: 'study' | 'test' | 'jump';
   save?: DoorSave | null;
+  /** Initial stage/step from the URL on refresh or a shared link. */
+  initialRoute?: { stage?: Stage; step?: number } | null;
+  /** Report the exact stage and step so the URL stays shareable. */
+  onRoute?: (r: { stage: Stage; step: number }) => void;
   fixedParams?: Params;
   jumpDraft?: Draft | null;
   jumpLabel?: string;
@@ -112,8 +116,35 @@ function FreezeView({ door, inst, frozen, entries }: { door: DoorEntry; inst: Pr
   );
 }
 
+/** Show fraction prompts as a stacked chalk fraction, not a flat "3/8". */
+function PromptText({ text }: { text: string }) {
+  const parts = text.split(/(\d+\/\d+)/g);
+  return (
+    <>
+      {parts.map((p, i) => {
+        const m = /^(\d+)\/(\d+)$/.exec(p);
+        if (!m) return <span key={i}>{p}</span>;
+        return (
+          <span key={i} className="pp-frac pp-prompt-frac">
+            <span>{m[1]}</span>
+            <span className="pp-slash" aria-hidden="true" />
+            <span>{m[2]}</span>
+          </span>
+        );
+      })}
+    </>
+  );
+}
+
 function nextSeed(seed: number): number {
   return (Math.imul(seed || 1, 1103515245) + 12345) >>> 0;
+}
+
+/** Clamp a guided draft to the step number in the URL (1-based), when one is present. */
+function withRouteStep(d: Draft, step?: number): Draft {
+  if (!step || !Number.isFinite(step)) return d;
+  const idx = Math.max(0, Math.min(d.done.length - 1, step - 1));
+  return idx === d.step ? d : { ...d, step: idx };
 }
 
 export function MathCockpit(props: MathCockpitProps) {
@@ -122,18 +153,28 @@ export function MathCockpit(props: MathCockpitProps) {
   const tplOf = (id: string): StepTemplate => door.steps.find((s) => s.id === id) ?? door.steps[0];
 
   const initSeed = props.save?.seed ?? ((Date.now() & 0x7fffffff) ^ 0x5bd1e995) >>> 0;
+  const routeStage = props.initialRoute?.stage;
+  const routeStep = props.initialRoute?.step;
   const [seed, setSeed] = useState(initSeed);
   const [recent, setRecent] = useState<string[]>(props.save?.recent ?? []);
-  const [stage, setStage] = useState<Stage>(mode === 'test' ? 'solo' : mode === 'jump' ? 'guided' : props.save?.stage ?? 'twin');
-  const [twinStep, setTwinStep] = useState(props.save?.twinStep ?? 0);
+  const [stage, setStage] = useState<Stage>(() => (mode === 'test' ? 'solo' : mode === 'jump' ? 'guided' : routeStage ?? props.save?.stage ?? 'twin'));
+  const [twinStep, setTwinStep] = useState(() => {
+    const wanted = routeStage === 'twin' && routeStep ? routeStep - 1 : props.save?.twinStep ?? 0;
+    const len = buildProblem(door.id, impl.twin).steps.length;
+    return Math.max(0, Math.min(len - 1, wanted));
+  });
   const [guided, setGuided] = useState<Draft>(() => {
+    let d: Draft;
     if (mode === 'jump') {
       const inst = buildProblem(door.id, props.fixedParams);
-      return props.jumpDraft && JSON.stringify(props.jumpDraft.params) === JSON.stringify(inst.params) ? props.jumpDraft : newDraft(inst.params, inst.steps.length);
+      d = props.jumpDraft && JSON.stringify(props.jumpDraft.params) === JSON.stringify(inst.params) ? props.jumpDraft : newDraft(inst.params, inst.steps.length);
+    } else if (props.save?.guided) {
+      d = props.save.guided;
+    } else {
+      const p = freshParams(door.id, nextSeed(initSeed), recent);
+      d = newDraft(p, buildProblem(door.id, p).steps.length);
     }
-    if (props.save?.guided) return props.save.guided;
-    const p = freshParams(door.id, nextSeed(initSeed), recent);
-    return newDraft(p, buildProblem(door.id, p).steps.length);
+    return withRouteStep(d, routeStage === 'guided' ? routeStep : undefined);
   });
   const [solo, setSolo] = useState<Draft>(() => {
     if (mode === 'test') {
@@ -162,6 +203,13 @@ export function MathCockpit(props: MathCockpitProps) {
     if (mode === 'study') saveRef.current?.({ stage, twinStep, guided, solo, recent, seed });
     if (mode === 'jump') jumpRef.current?.(guided);
   }, [mode, stage, twinStep, guided, solo, recent, seed]);
+
+  // Keep the URL on the exact door stage and step (refresh, share, resume).
+  const onRouteRef = useRef(props.onRoute);
+  onRouteRef.current = props.onRoute;
+  useEffect(() => {
+    onRouteRef.current?.({ stage, step: stage === 'twin' ? twinStep + 1 : stage === 'guided' ? guided.step + 1 : 1 });
+  }, [stage, twinStep, guided.step]);
 
   // New stage or problem: fresh calculator, collapsed by default.
   useEffect(() => {
@@ -393,7 +441,7 @@ export function MathCockpit(props: MathCockpitProps) {
       panel = (
         <div data-testid="twin" data-twin-id={door.twin_id ?? ''}>
           <div className="ad-problem-strip">
-            <strong data-testid="prompt">{twinInst.prompt}</strong>
+            <strong data-testid="prompt"><PromptText text={twinInst.prompt} /></strong>
           </div>
           <Paper
             inst={twinInst}
@@ -440,7 +488,7 @@ export function MathCockpit(props: MathCockpitProps) {
       panel = (
         <div data-testid="guided" data-step-id={gStep.id}>
           <div className="ad-problem-strip">
-            <strong data-testid="prompt">{guidedInst.prompt}</strong>
+            <strong data-testid="prompt"><PromptText text={guidedInst.prompt} /></strong>
           </div>
           <Paper
             inst={guidedInst}
@@ -563,7 +611,7 @@ export function MathCockpit(props: MathCockpitProps) {
       panel = (
         <div data-testid="solo" data-solved={String(s.solved)}>
           <div className="ad-problem-strip">
-            <strong data-testid="prompt">{soloInst.prompt}</strong>
+            <strong data-testid="prompt"><PromptText text={soloInst.prompt} /></strong>
           </div>
           <Paper
             inst={soloInst}

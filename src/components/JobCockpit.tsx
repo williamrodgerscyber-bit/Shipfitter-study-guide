@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { calcInit, calcPress, type CalcState } from '../engine/basicCalc';
 import { buildJobProblem } from '../engine/jobDoors';
-import { getDoor } from '../engine/registry';
+import { DOORS, getDoor } from '../engine/registry';
 import { newDraft, type Draft, type Stage } from '../engine/storage';
 import type { DoorEntry, Entries } from '../engine/types';
 import { Calculator } from './Calculator';
@@ -18,6 +18,10 @@ export interface GateInfo {
 export interface JobCockpitProps {
   door: DoorEntry;
   draft: Draft | null;
+  /** Initial stage/step from the URL on refresh or a shared link. */
+  initialRoute?: { stage?: Stage; step?: number } | null;
+  /** Report the exact stage and step so the URL stays shareable. */
+  onRoute?: (r: { stage: Stage; step: number }) => void;
   gate: GateInfo | null;
   /** Answer from a finished math jump for this exact step, if any. */
   mathResult: { step: number; answer: string } | null;
@@ -44,25 +48,33 @@ interface JobShellLook {
 const JOB_SHELL_LOOKS: Record<string, JobShellLook> = {
   manufacturing: {
     title: 'Manufacturing Marking',
-    eyebrow: 'SHIPFITTER TRAINER',
-    subtitle: 'Sample marking station. Not EB label detail.',
-    leadAlert: 'UNVERIFIED LABEL DETAILS — CHECK BOOK PAGE',
+    eyebrow: 'SHIPFITTER TRAINER · BOOK-TRACED CHECKLIST',
+    subtitle: 'Sample marking station. Six sample markings; EB detail and tolerances UNVERIFIED.',
+    leadAlert: 'UNVERIFIED LABEL / TOLERANCE DETAILS — FLAGGED UNSCORED',
     panelHead: 'WORKBENCH — MANUFACTURING MARKING STATION',
     chips: [
-      { label: 'DATUM POINT', value: 'Frame line / Joint 3' },
+      { label: 'DATUM / BAJ', value: 'SAMPLE only · UNVERIFIED' },
       { label: 'PIECE ID', value: '#SAMPLE-M42' },
-      { label: 'MATERIAL', value: 'Structural plate' },
+      { label: 'MARKS', value: '6 sample marks' },
     ],
     lead: {
-      'match-piece': 'Match the piece on the bench to the SAMPLE list first.',
+      'match-piece': 'Verify the piece mark on the bench against the SAMPLE list first.',
       'size-fraction': 'Write the SAMPLE size as a tape fraction in lowest terms.',
-      'mark-piece': 'Mark the joint flag and tape label at the assembly seam. Ensure arrow points to joint.',
-      'check-marks': 'Check the marks against the SAMPLE drawing before release.',
+      'measure-piece': 'Measure the SAMPLE length and width. Real EB dimensions and tolerances are not invented here.',
+      'mark-piece': 'Mark the sample piece identity: the piece mark only. Exact EB detail is UNVERIFIED.',
+      'mark-reference': 'Mark the SAMPLE reference / datum. BAJ and datum term, format and placement are UNVERIFIED.',
+      'mark-weld': 'Mark the SAMPLE joint number, WS letter, and weld symbol. EB detail is UNVERIFIED.',
+      'mark-arrow': 'Mark the SAMPLE arrow place and direction. Exact EB place and direction are UNVERIFIED.',
+      'check-marks': 'Check the sample marks against the SAMPLE drawing and get the teacher check.',
     },
     spotlight: {
       'match-piece': 'PIECE MARK',
       'size-fraction': 'SAMPLE LIST',
-      'mark-piece': 'MARKING SPOT',
+      'measure-piece': 'MEASURE',
+      'mark-piece': 'IDENTITY MARK',
+      'mark-reference': 'DATUM / REFERENCE',
+      'mark-weld': 'WELD MARK',
+      'mark-arrow': 'ARROW PLACE',
       'check-marks': 'CHECK MARKS',
     },
   },
@@ -88,64 +100,94 @@ const JOB_SHELL_LOOKS: Record<string, JobShellLook> = {
   },
   safety: {
     title: 'Safety & PPE',
-    eyebrow: 'SHIPFITTER TRAINER',
-    subtitle: 'Reference only. Never work authorization.',
-    leadAlert: 'BOOK PAGE NEEDED — NOT CONFIRMED',
-    panelHead: 'SAFETY REFERENCE — BOOK PAGE UNVERIFIED',
+    eyebrow: 'SHIPFITTER TRAINER · BOOK-TRACED',
+    subtitle: 'Book safety checklist. Reference only. Never work authorization.',
+    leadAlert: 'BOOK-TRACED · UNSCORED — VERIFY PPE MATRIX WITH PRINTED BOOK',
+    panelHead: 'SAFETY / PPE — BOOK CHECKLIST',
     chips: [
-      { label: 'MODULE', value: 'Safety & PPE' },
+      { label: 'SOURCE', value: 'Book front matter' },
       { label: 'STATUS', value: 'UNVERIFIED · unscored' },
       { label: 'USAGE', value: 'Never work authorization' },
     ],
     lead: {
-      placeholder: 'No PPE or safety rule is confirmed here yet. Read the reference and ask the instructor.',
+      jha: 'Start every shift with a JHA of your work area.',
+      clothing: 'Natural fibers only: long pants, long-sleeve shirt, welding jacket in the lab.',
+      boots: 'Steel/composite toe, all leather, minimum 5 inches high.',
+      eyes: 'Arc UV causes arc burn and flash burn. Helmet and face shield.',
+      hearing: 'Earplugs required. Ear buds are not acceptable.',
+      grinding: 'Grinding needs goggles with a face shield and shroud.',
+      hotwork: 'Cover nearby flammables with nonflammable blankets.',
+      'ppe-matrix': 'PPE Matrix: safety shoes are marked X in all four task columns. Verify the printed book.',
+      'stop-work': 'Replace damaged PPE, ask the instructor, and never treat this as work authorization.',
     },
     spotlight: {
-      placeholder: 'WAITS ON THE BOOK',
+      jha: 'JHA',
+      clothing: 'CLOTHING',
+      boots: 'BOOTS',
+      eyes: 'EYE / FACE',
+      hearing: 'HEARING',
+      grinding: 'GRINDING PPE',
+      hotwork: 'HOT WORK',
+      'ppe-matrix': 'PPE MATRIX',
+      'stop-work': 'STOP + ASK',
     },
   },
   blueprint: {
     title: 'Blueprint',
-    eyebrow: 'SHIPFITTER TRAINER · SHELL',
-    subtitle: 'Sample drawing shell. Not an EB drawing.',
-    leadAlert: 'SHELL · SAMPLE ONLY — EB RULES UNVERIFIED',
-    panelHead: 'WORKBENCH — SAMPLE BLUEPRINT SHELL',
+    eyebrow: 'SHIPFITTER TRAINER · SAMPLE PACKAGE',
+    subtitle: 'Sample chain: title → piece mark → EPL row → JSI row → check. Not an EB drawing.',
+    leadAlert: 'SAMPLE PACKAGE — EB PROCEDURE / TOLERANCES UNVERIFIED',
+    panelHead: 'WORKBENCH — SAMPLE BLUEPRINT PACKAGE',
     chips: [
       { label: 'SHEET', value: 'SAMPLE · not EB' },
-      { label: 'STATUS', value: 'UNVERIFIED · unscored' },
-      { label: 'USE', value: 'Reference only' },
+      { label: 'CHAIN', value: 'EPL → JSI → check' },
+      { label: 'RULES', value: 'EB order UNVERIFIED' },
     ],
     lead: {
       'find-title': 'Find the boxed title block on the SAMPLE sheet.',
       'find-mark': 'Read the label on the SAMPLE part. That is the piece mark.',
-      'not-taught': 'EB reading order waits on the book. Nothing is guessed here.',
+      'epl-row': 'Open EPL in the Blueprint drawer and match the piece mark to one row.',
+      'jsi-row': 'Open JSI and match the same sheet and zone. EPL and JSI must agree.',
+      'chain-check': 'Check the chain agrees: piece mark → EPL → JSI → view. Never scale the drawing.',
+      flags: 'Read the flagged unscored conflicts in the drawer. Stop and ask; never guess.',
     },
     spotlight: {
       'find-title': 'TITLE BLOCK',
       'find-mark': 'PIECE MARK',
-      'not-taught': 'WAITS ON THE BOOK',
+      'epl-row': 'EPL ROW',
+      'jsi-row': 'JSI ROW',
+      'chain-check': 'CHECK CHAIN',
+      flags: 'FLAGS — UNSCORED',
     },
   },
   installation: {
     title: 'Installation',
-    eyebrow: 'SHIPFITTER TRAINER · SHELL',
-    subtitle: 'Shell steps only. Opens after the Manufacturing checklist.',
-    leadAlert: 'SHELL — FIT / WELD DETAIL UNVERIFIED',
-    panelHead: 'WORKBENCH — INSTALLATION SHELL',
+    eyebrow: 'SHIPFITTER TRAINER · BOOK-TRACED CHECKLIST',
+    subtitle: 'Opens after Manufacturing. Fit / weld sample steps; tolerances UNVERIFIED.',
+    leadAlert: 'FIT / WELD TOLERANCES UNVERIFIED — NO INVENTED VALUES',
+    panelHead: 'WORKBENCH — INSTALLATION CHECKLIST',
     chips: [
       { label: 'GATE', value: 'Manufacturing first' },
-      { label: 'STATUS', value: 'UNVERIFIED · unscored' },
-      { label: 'DETAIL', value: 'SAMPLE only' },
+      { label: 'FIT', value: 'Centerline / main axis' },
+      { label: 'TOLERANCE', value: 'UNVERIFIED · real drawing' },
     ],
     lead: {
       orient: 'Which way is forward in this SAMPLE space? Use the frame numbers.',
       'offset-total': 'Add the two SAMPLE offsets. Do the math, then write top and bottom.',
-      'fit-weld': 'Fit-up, tolerance and weld detail are not confirmed. Placeholder only.',
+      'fit-centerline': 'Set the SAMPLE piece from the marked centerline or main axis.',
+      'fit-tolerance': 'Check the SAMPLE fit-up. Real tolerances come from the drawing or instructor only.',
+      'weld-points': 'Confirm the SAMPLE joint and weld from the JSI row and its weld symbol.',
+      'weld-check': 'Get the teacher check after fit and weld points. Recognition only.',
+      'fit-weld': 'Exact fit-up, tolerance, weld size and procedure are UNVERIFIED. Nothing here authorizes live work.',
     },
     spotlight: {
       orient: 'FORWARD',
       'offset-total': 'OFFSET TOTAL',
-      'fit-weld': 'WAITS ON THE BOOK',
+      'fit-centerline': 'CENTERLINE / MAIN AXIS',
+      'fit-tolerance': 'FIT-UP CHECK',
+      'weld-points': 'WELD POINTS',
+      'weld-check': 'TEACHER CHECK',
+      'fit-weld': 'FLAGGED — UNSCORED',
     },
   },
   boat: {
@@ -173,11 +215,11 @@ const JOB_SHELL_LOOKS: Record<string, JobShellLook> = {
   classroom: {
     title: 'Classroom Cell',
     eyebrow: 'SHIPFITTER TRAINER · SHELL',
-    subtitle: 'Drawn 2D schematic shell. Not to scale.',
-    leadAlert: 'SHELL — SAMPLE SCENE, NO REAL DIMENSIONS',
+    subtitle: 'Drawn 2D schematic. Picture 08 missing; no dimensions or spacing invented.',
+    leadAlert: 'PICTURE 08 MISSING — NO DIMENSIONS OR SPACING INVENTED',
     panelHead: 'WORKBENCH — CLASSROOM CELL SHELL',
     chips: [
-      { label: 'VIEW', value: 'Whole cell visible' },
+      { label: 'PICTURE 08', value: 'Missing — not invented' },
       { label: 'STATUS', value: 'UNVERIFIED · unscored' },
       { label: 'SCALE', value: 'Schematic only' },
     ],
@@ -192,20 +234,36 @@ const JOB_SHELL_LOOKS: Record<string, JobShellLook> = {
   },
   tools: {
     title: 'Tools / Torch',
-    eyebrow: 'SHIPFITTER TRAINER · WAITS ON THE BOOK',
-    subtitle: 'Placeholder shell. Book pages not in hand.',
-    leadAlert: 'BOOK PAGE NEEDED — NOT CONFIRMED',
-    panelHead: 'WORKBENCH — TOOLS / TORCH WAITS ON BOOK',
+    eyebrow: 'SHIPFITTER TRAINER · BOOK CH. 4',
+    subtitle: 'Torch recognition: set up, drop test, light, cut, secure, backfire vs flashback.',
+    leadAlert: 'BOOK-TRACED · UNSCORED — SIMULATION ONLY, NEVER LIVE WORK',
+    panelHead: 'WORKBENCH — OXY-FUEL CUTTING (Ch. 4)',
     chips: [
-      { label: 'MODULE', value: 'Tools / Torch' },
+      { label: 'SOURCE', value: 'Book Ch. 4' },
       { label: 'STATUS', value: 'UNVERIFIED · unscored' },
-      { label: 'USAGE', value: 'Never work authorization' },
+      { label: 'USAGE', value: 'Recognition only' },
     ],
     lead: {
-      placeholder: 'No tool or torch procedure is confirmed here yet. Read the book and ask the instructor.',
+      setup: 'Inspect, trace lines, and crack valves standing to the side.',
+      adjust: 'Training settings: 35 PSI oxygen / 5 PSI propane. Drop test every set-up.',
+      light: 'Striker only. Neutral flame is clear blue; trim the feather with cutting oxygen.',
+      cut: 'Soapstone line, bright cherry red, then cutting oxygen. Vertical tip, steady speed.',
+      secure: 'Normal order: fuel off first, then oxygen. Supply off, bleed, back off regulators.',
+      backfire: 'Rapid popping, flame out and re-ignites: close fuel first, then oxygen. Fix the cause.',
+      flashback: 'Loud whistle or hissing: close OXYGEN first, then fuel. Flashback burns back into hoses.',
+      oxygen: 'Never use oxygen for cleaning or ventilation.',
+      stop: 'Recognition only. Never live-work authorization.',
     },
     spotlight: {
-      placeholder: 'WAITS ON THE BOOK',
+      setup: 'SET-UP',
+      adjust: 'DROP TEST',
+      light: 'STRIKER / NEUTRAL',
+      cut: 'CHERRY RED',
+      secure: 'FUEL OFF FIRST',
+      backfire: 'BACKFIRE',
+      flashback: 'FLASHBACK',
+      oxygen: 'OXYGEN SAFETY',
+      stop: 'RECOGNITION ONLY',
     },
   },
 };
@@ -311,17 +369,30 @@ function jobFreezeOf(door: DoorEntry, tplId: string): JobFreeze {
   };
 }
 
-export function JobCockpit({ door, draft: saved, gate, mathResult, onSave, onDoMath, onOpenDoor, onIssue, onHome }: JobCockpitProps) {
+export function JobCockpit({ door, draft: saved, initialRoute, onRoute, gate, mathResult, onSave, onDoMath, onOpenDoor, onIssue, onHome }: JobCockpitProps) {
   const inst = useMemo(() => buildJobProblem(door.id), [door.id]);
-  const [d, setD] = useState<Draft>(() => (saved && saved.done.length === inst.steps.length ? saved : newDraft({}, inst.steps.length)));
+  const [d, setD] = useState<Draft>(() => {
+    let base = saved && saved.done.length === inst.steps.length ? saved : newDraft({}, inst.steps.length);
+    const initStage = initialRoute?.stage ?? 'guided';
+    const rs = initialRoute?.step;
+    if (rs && Number.isFinite(rs) && initStage !== 'twin') {
+      base = { ...base, step: Math.max(0, Math.min(base.done.length - 1, rs - 1)) };
+    }
+    return base;
+  });
   const [calc, setCalc] = useState<CalcState>(calcInit);
   const [sheet, setSheet] = useState<SheetTab | null>(null);
   const prevSheetRef = useRef<SheetTab | null>(null);
-  const [stage, setStage] = useState<Stage>('guided');
-  const [twinStep, setTwinStep] = useState(0);
+  const [stage, setStage] = useState<Stage>(() => initialRoute?.stage ?? 'guided');
+  const [twinStep, setTwinStep] = useState(() => Math.max(0, Math.min(inst.steps.length - 1, ((initialRoute?.stage === 'twin' ? initialRoute.step : undefined) ?? 1) - 1)));
   const saveRef = useRef(onSave);
   saveRef.current = onSave;
   useEffect(() => saveRef.current(d), [d]);
+  const onRouteRef = useRef(onRoute);
+  onRouteRef.current = onRoute;
+  useEffect(() => {
+    onRouteRef.current?.({ stage, step: stage === 'twin' ? twinStep + 1 : d.step + 1 });
+  }, [stage, twinStep, d.step]);
 
   if (gate && !gate.open) {
     return (
@@ -621,31 +692,139 @@ export function JobCockpit({ door, draft: saved, gate, mathResult, onSave, onDoM
             </ol>
           </div>
           {door.id === 'safety' && (
-            <div className="ad-ref-card">
-              <div className="ad-ref-head">SAFETY REFERENCE — BOOK PAGE UNVERIFIED</div>
+            <div className="ad-ref-card" data-testid="safety-checklist">
+              <div className="ad-ref-head">SAFETY / PPE BOOK CHECKLIST — UNSCORED REFERENCE</div>
               <ul className="ad-ref-list">
                 <li>
-                  <b>PPE checklist (sample)</b>
-                  <span>Hard hat · Safety glasses · Steel-toe boots · Hearing protection · Gloves</span>
+                  <b>Start of every shift</b>
+                  <span>Complete a JHA (Job Hazard Analysis) of your work area.</span>
                 </li>
                 <li>
-                  <b>Hot work awareness</b>
-                  <span>Required (UNVERIFIED)</span>
+                  <b>Clothing</b>
+                  <span>Long pants and long-sleeve natural-fiber shirt; welding jacket in the lab; no shorts, hoodies, or synthetics.</span>
                 </li>
                 <li>
-                  <b>Housekeeping</b>
-                  <span>Keep clear access</span>
+                  <b>Steel-toe boots</b>
+                  <span>All leather, steel/composite toe, minimum 5 inches high; heel 3/8 to 1-1/2 inches.</span>
                 </li>
                 <li>
-                  <b>Stop-work authority</b>
-                  <span>Use it</span>
+                  <b>Eye, face, head</b>
+                  <span>Safety glasses, goggles, face shield; helmet lens minimum shade 10. Arc UV causes arc burn and flash burn.</span>
                 </li>
                 <li>
-                  <b>Teacher check</b>
-                  <span>Required (UNVERIFIED)</span>
+                  <b>Hearing and gloves</b>
+                  <span>Earplugs required — ear buds are not acceptable. Gloves when burning and welding.</span>
+                </li>
+                <li>
+                  <b>Grinding and hot work</b>
+                  <span>Grinding: goggles + face shield + shroud. Cover nearby flammables with nonflammable blankets.</span>
+                </li>
+                <li>
+                  <b>PPE Matrix</b>
+                  <span>Safety shoes marked X in all four task columns. Verify the printed book / instructor.</span>
+                </li>
+                <li>
+                  <b>Damaged PPE and stop work</b>
+                  <span>Replace damaged PPE before any task. Ask the instructor when unsure.</span>
                 </li>
               </ul>
-              <p className="ad-ref-warn">SAFETY &amp; PPE NEVER AUTHORIZES WORK. WAIT FOR TEACHER SIGN-OFF.</p>
+              <p className="ad-ref-warn">BOOK-TRACED REFERENCE ONLY — NEVER WORK AUTHORIZATION. EB / INSTRUCTOR AND THE PRINTED PPE MATRIX OVERRIDE.</p>
+            </div>
+          )}
+          {door.id === 'tools' && (
+            <div className="ad-ref-card" data-testid="tools-checklist">
+              <div className="ad-ref-head">TORCH RECOGNITION — BOOK CH. 4 (UNSCORED)</div>
+              <ul className="ad-ref-list">
+                <li>
+                  <b>Set up</b>
+                  <span>Inspect, caps off, crack valves standing to the side, trace lines, regulators on with screws backed off, ID tags on hoses.</span>
+                </li>
+                <li>
+                  <b>Adjust and drop-test</b>
+                  <span>Torch valves closed; training 35 PSI oxygen / 5 PSI propane; line pressure Drop Test mandatory every set-up.</span>
+                </li>
+                <li>
+                  <b>Light</b>
+                  <span>Striker only. Neutral flame is clear blue; trim the feather with cutting oxygen.</span>
+                </li>
+                <li>
+                  <b>Cut</b>
+                  <span>Soapstone line, preheat to bright cherry red, cutting oxygen trigger, vertical tip, uniform speed.</span>
+                </li>
+                <li>
+                  <b>Secure</b>
+                  <span>Normal order: fuel off first, then oxygen; supply off; bleed lines; back off regulators; disconnect.</span>
+                </li>
+                <li>
+                  <b>Backfire vs flashback</b>
+                  <span>Backfire: popping, flame out — close fuel first, then oxygen. Flashback: loud whistle/hissing — close OXYGEN first, then fuel (only exception).</span>
+                </li>
+                <li>
+                  <b>Oxygen safety</b>
+                  <span>Never use oxygen for cleaning or ventilation. Check valves help prevent flashback to the hoses.</span>
+                </li>
+              </ul>
+              <p className="ad-ref-warn">SIMULATION / RECOGNITION ONLY — NEVER LIVE TORCH WORK. CONFIRM SETTINGS AND CHARTS WITH THE PRINTED BOOK AND INSTRUCTOR.</p>
+            </div>
+          )}
+          {placeholderDoor && (
+            <div className="ad-ref-card" data-testid="placeholder-list">
+              <div className="ad-ref-head">WAITS ON THE BOOK — EXACT LIST (NOT BUILT, NOT SCORED)</div>
+              <ul className="ad-ref-list">
+                <li>
+                  <b>Math placeholders</b>
+                  <span>{DOORS.filter((d) => d.engine === 'placeholder').map((d) => d.title).join(' · ')}</span>
+                </li>
+                <li>
+                  <b>Adding Fractions</b>
+                  <span>Playable generic practice only — book method UNVERIFIED (not book truth, not scored).</span>
+                </li>
+              </ul>
+              <p className="ad-ref-warn">NOTHING HERE IS TAUGHT OR SCORED. BRING THE BOOK PAGE TO HARK.</p>
+            </div>
+          )}
+          {(door.id === 'manufacturing' || door.id === 'blueprint' || door.id === 'installation') && (
+            <div className="ad-ref-card" data-testid="flags-card">
+              <div className="ad-ref-head">FLAGGED UNSCORED — CONFIRM WITH BOOK / BLUEPRINT / INSTRUCTOR</div>
+              <ul className="ad-ref-list">
+                <li>
+                  <b>RFR 77 vs RFR 65</b>
+                  <span>Book pages disagree on the frame line side — do not pick one.</span>
+                </li>
+                <li>
+                  <b>J0039 J/E vs K/F</b>
+                  <span>Sheet 19 vs JSI paired conflict — stop and ask; no chosen pair is drilled.</span>
+                </li>
+                <li>
+                  <b>Bevel 6-3 · C1V.2 root/angle</b>
+                  <span>Inference / root / angle UNVERIFIED.</span>
+                </li>
+                <li>
+                  <b>BAJ / datum · six markings · arrow place</b>
+                  <span>Term, format, direction and placement UNVERIFIED until confirmed.</span>
+                </li>
+                <li>
+                  <b>EB procedure · tolerances · page ranges</b>
+                  <span>UNVERIFIED — sample steps only; never a real work instruction.</span>
+                </li>
+              </ul>
+              <p className="ad-ref-warn">UNSCORED REFERENCES. NOTHING HERE IS AN EB PROCEDURE OR TOLERANCE.</p>
+            </div>
+          )}
+          {door.id === 'classroom' && (
+            <div className="ad-ref-card" data-testid="classroom-note">
+              <div className="ad-ref-head">PICTURE 08 MISSING — NO DIMENSIONS OR SPACING INVENTED</div>
+              <ul className="ad-ref-list">
+                <li>
+                  <b>Classroom Cell</b>
+                  <span>Drawn 2D schematic only. Real cell dimensions, spacing, tools and tolerances await the book / blueprint / instructor.</span>
+                </li>
+                <li>
+                  <b>Boat Scale is separate</b>
+                  <span>Boat Scale door is its own shell; this classroom door never pretends to be the whole boat.</span>
+                </li>
+              </ul>
+              <p className="ad-ref-warn">SAMPLE SCENE ONLY. NOT TO SCALE. NO REAL DIMENSIONS.</p>
             </div>
           )}
         </div>

@@ -8,7 +8,7 @@ export function Scene({ mode, spot }: { mode: SceneMode; spot: string }) {
   let label: string;
   switch (mode) {
     case 'classroom':
-      label = 'Classroom cell: a small four-wall room, whole cell visible. Low frame numbers at the forward end, high frame numbers at the aft end.';
+      label = 'Classroom cell: a small four-wall room, whole cell visible. Picture 08 is missing; no dimensions or spacing are invented. Low frame numbers at the forward end, high frame numbers at the aft end.';
       body = (
         <>
           <rect x="70" y="70" width="500" height="230" fill="#0b1d33" stroke="#38d6f5" strokeWidth="3" className={hi('walls')} />
@@ -28,7 +28,7 @@ export function Scene({ mode, spot }: { mode: SceneMode; spot: string }) {
             <text x="570" y="26" fill="#ffb020" fontSize="19" fontWeight="800" textAnchor="end">AFT →</text>
             <text x="570" y="50" fill="#ffb020" fontSize="16" fontWeight="700" textAnchor="end">high frame numbers</text>
           </g>
-          <text x="320" y="335" fill="#a9c2dd" fontSize="17" textAnchor="middle">Small 4-wall cell — you can see the whole thing</text>
+          <text x="320" y="335" fill="#ffb020" fontSize="15" fontWeight="700" textAnchor="middle">Picture 08 missing — no dimensions or spacing invented · SAMPLE only</text>
         </>
       );
       break;
@@ -55,7 +55,7 @@ export function Scene({ mode, spot }: { mode: SceneMode; spot: string }) {
       );
       break;
     case 'blueprint':
-      label = 'Sample practice drawing, not an EB drawing: notes area, front view with part P-1, and a title block.';
+      label = 'Sample practice drawing, not an EB drawing: notes area, front view with part P-1, title block. SAMPLE EPL and JSI tables and chain are in the Blueprint drawer.';
       body = (
         <>
           <rect x="20" y="20" width="600" height="320" fill="#f7fafc" stroke="#102a43" strokeWidth="3" />
@@ -79,7 +79,7 @@ export function Scene({ mode, spot }: { mode: SceneMode; spot: string }) {
       );
       break;
     case 'manufacturing':
-      label = 'Sample bench: a piece marked P-1 next to a sample list with lines A to C.';
+      label = 'Sample bench: a piece marked P-1 next to a sample list with lines A to C. Six sample markings; EB procedure, BAJ/datum, tolerances and arrow place are UNVERIFIED.';
       body = (
         <>
           <rect x="20" y="220" width="600" height="24" fill="#334e68" />
@@ -97,12 +97,12 @@ export function Scene({ mode, spot }: { mode: SceneMode; spot: string }) {
           <g className={hi('mark-piece')}>
             <text x="180" y="150" fill="#ffb020" fontSize="16" fontWeight="700" textAnchor="middle">mark here (detail UNVERIFIED)</text>
           </g>
-          <text x="320" y="300" fill="#a9c2dd" fontSize="16" textAnchor="middle">Manufacturing first. Installation stays shut until this list is done in order.</text>
+          <text x="320" y="300" fill="#a9c2dd" fontSize="15" textAnchor="middle">Six sample markings · BAJ/datum, RFR 77/65, J0039 J/K UNVERIFIED</text>
         </>
       );
       break;
     case 'installation':
-      label = 'Sample installation space: frame lines with low numbers forward, a piece, and two sample offsets.';
+      label = 'Sample installation space: frame lines with low numbers forward, a piece, two sample offsets. Fit and weld sample steps; tolerances UNVERIFIED.';
       body = (
         <>
           <rect x="40" y="60" width="560" height="220" fill="#0b1d33" stroke="#38d6f5" strokeWidth="2" />
@@ -123,7 +123,7 @@ export function Scene({ mode, spot }: { mode: SceneMode; spot: string }) {
             <line x1="300" y1="210" x2="320" y2="210" stroke="#f2f7ff" strokeWidth="2" />
             <text x="345" y="232" fill="#f2f7ff" fontSize="15">1/8 (sample)</text>
           </g>
-          <text x="320" y="345" fill="#a9c2dd" fontSize="15" textAnchor="middle">Schematic, not to scale. Fit / weld detail UNVERIFIED.</text>
+          <text x="320" y="345" fill="#a9c2dd" fontSize="15" textAnchor="middle">Schematic, not to scale. Fit / weld tolerances UNVERIFIED.</text>
         </>
       );
       break;
@@ -145,6 +145,71 @@ export function Scene({ mode, spot }: { mode: SceneMode; spot: string }) {
         </>
       );
       break;
+    case 'safety': {
+      label = 'Book-traced Safety and PPE checklist: JHA, clothing, boots, eye and face, hearing, grinding, hot work, PPE Matrix. Reference only, never work authorization.';
+      const items: [string, string][] = [
+        ['jha', 'JHA each shift'],
+        ['clothing', 'Natural fibers + jacket'],
+        ['boots', 'Boots min 5 in'],
+        ['eyes', 'Helmet shade 10+'],
+        ['hearing', 'Earplugs — no ear buds'],
+        ['grinding', 'Goggles + face shield'],
+        ['hotwork', 'Nonflammable blankets'],
+        ['ppe-matrix', 'PPE Matrix X all 4'],
+      ];
+      body = (
+        <>
+          <rect x="24" y="28" width="592" height="300" rx="12" fill="#0b1d33" stroke="#38d6f5" strokeWidth="2" />
+          <text x="44" y="62" fill="#ffb020" fontSize="20" fontWeight="800">SAFETY / PPE — BOOK CHECKLIST (UNSCORED)</text>
+          {items.map(([id, text], i) => (
+            <g key={id} className={hi(id)}>
+              <rect x="44" y={78 + i * 29} width="552" height="24" rx="4" fill="#102a43" stroke={spot === id ? '#ffb020' : '#1e3a5c'} strokeWidth={spot === id ? 2.5 : 1} />
+              <text x="56" y={95 + i * 29} fill="#f2f7ff" fontSize="14" fontWeight="700">✓ {text}</text>
+            </g>
+          ))}
+          <text x="320" y="348" fill="#ffb020" fontSize="14" fontWeight="700" textAnchor="middle">Reference only — never work authorization</text>
+        </>
+      );
+      break;
+    }
+    case 'tools': {
+      label = 'Book Ch. 4 torch recognition: oxygen and fuel cylinders, regulators, hoses, torch with neutral flame. Simulation only, never live torch work.';
+      body = (
+        <>
+          <rect x="24" y="28" width="592" height="300" rx="12" fill="#0b1d33" stroke="#38d6f5" strokeWidth="2" />
+          <g className={hi('setup')}>
+            <rect x="48" y="78" width="54" height="170" rx="22" fill="#1e6f5c" stroke="#35d99a" strokeWidth="2" />
+            <text x="75" y="168" fill="#f2f7ff" fontSize="13" fontWeight="800" textAnchor="middle">OXY</text>
+            <rect x="118" y="98" width="48" height="150" rx="20" fill="#8a4b12" stroke="#ffb020" strokeWidth="2" />
+            <text x="142" y="178" fill="#f2f7ff" fontSize="12" fontWeight="800" textAnchor="middle">FUEL</text>
+          </g>
+          <g className={hi('adjust')}>
+            <circle cx="75" cy="104" r="13" fill="#0b1d33" stroke="#35d99a" strokeWidth="2" />
+            <circle cx="142" cy="122" r="12" fill="#0b1d33" stroke="#ffb020" strokeWidth="2" />
+            <text x="175" y="110" fill="#a9c2dd" fontSize="13" fontWeight="700">35 PSI OXY / 5 PSI FUEL (training)</text>
+            <text x="175" y="128" fill="#ffb020" fontSize="13" fontWeight="700">Drop test every set-up</text>
+          </g>
+          <path d="M90 104 C 190 70, 260 70, 330 142 M156 122 C 220 108, 280 112, 330 150" fill="none" stroke="#38d6f5" strokeWidth="3" />
+          <g className={hi('light')}>
+            <rect x="330" y="140" width="66" height="22" rx="5" fill="#486581" stroke="#f2f7ff" strokeWidth="2" />
+            <path d="M396 151 L 430 140 L 430 162 Z" fill="#ffb020" />
+            <path d="M430 151 L 468 133 L 460 151 L 468 169 Z" fill="#56c7ff" />
+            <text x="452" y="196" fill="#a9c2dd" fontSize="13" fontWeight="700" textAnchor="middle">neutral flame</text>
+          </g>
+          <g className={hi('backfire')}>
+            <text x="404" y="82" fill="#ff8a5c" fontSize="13" fontWeight="800">BACKFIRE: fuel first</text>
+          </g>
+          <g className={hi('flashback')}>
+            <text x="404" y="104" fill="#ff5c7a" fontSize="13" fontWeight="800">FLASHBACK: oxygen first</text>
+          </g>
+          <g className={hi('oxygen')}>
+            <text x="404" y="126" fill="#35d99a" fontSize="13" fontWeight="700">No O₂ for cleaning/venting</text>
+          </g>
+          <text x="320" y="316" fill="#ffb020" fontSize="14" fontWeight="700" textAnchor="middle">Book Ch. 4 recognition · simulation only · never live torch work</text>
+        </>
+      );
+      break;
+    }
     default:
       label = 'Placeholder: this door waits on the book.';
       body = (

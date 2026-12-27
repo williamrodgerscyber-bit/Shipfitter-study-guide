@@ -8,9 +8,11 @@
  */
 import type { DoorEntry, StepTemplate } from './types';
 
-export const GENERIC_NOTE = 'generic practice, method not yet verified against the book';
+export const GENERIC_NOTE = 'generic practice — Adding Fractions book method UNVERIFIED (not checked against the book)';
 const WAITS_NOTE = 'placeholder: waits on the book, blueprint, or instructor; not taught';
 const JOB_NOTE = 'shell: sample scene and placeholder steps only, not EB procedure';
+const BOOK_JOB_NOTE = 'book-traced checklist: sample values only; EB procedure, tolerances and page ranges UNVERIFIED';
+const SAFETY_NOTE = 'book-traced safety checklist · unscored · never work authorization · verify PPE details with printed book/instructor';
 
 /** A single honest placeholder step for doors whose method is not in hand. */
 function placeholderStep(door: string, what: string): StepTemplate {
@@ -540,18 +542,23 @@ export const DOORS: readonly DoorEntry[] = [
   {
     id: 'blueprint',
     title: 'Blueprint',
-    desc: 'Find things on a SAMPLE drawing. Placeholder steps.',
-    aliases: ['blueprint', 'read a blueprint', 'drawing', 'title block', 'piece mark'],
+    desc: 'Follow a SAMPLE package chain: title → piece mark → EPL row → JSI row → check.',
+    aliases: ['blueprint', 'read a blueprint', 'drawing', 'title block', 'piece mark', 'epl', 'jsi'],
     door_type: 'blueprint',
     section: 'job',
     engine: 'job',
     source_status: 'UNVERIFIED',
     scored: false,
-    status_note: JOB_NOTE,
+    status_note: BOOK_JOB_NOTE,
     steps: [
       jobStep('blueprint', 'find-title', 'Find the title block', 'On the SAMPLE sheet, tap the part that is the title block.', ['First: look at the whole sample sheet.', 'Second: find the boxed area with the sheet name.', 'Third: choose it.'], 'You know which drawing you are on before reading anything else (generic habit; EB reading order UNVERIFIED).', 'choice', 'Starting on a view before knowing the sheet.'),
       jobStep('blueprint', 'find-mark', 'Find the sample piece mark', 'Read the piece mark printed on the SAMPLE part.', ['First: find the sample part.', 'Second: read the label on it.', 'Third: choose that label.'], 'Every piece has a label that ties it to the list (sample only).', 'choice', 'Reading the sheet number as the piece mark.'),
-      jobStep('blueprint', 'not-taught', 'EB reading order', 'CANNOT DETERMINE: the EB package reading order is not confirmed in this repo. Placeholder.', ['First: ask the instructor.', 'Second: bring the page to Hark.', 'Third: this step stays unscored.'], 'A guessed order would teach the wrong habit.', 'mark', 'Treating this sample as the EB order.'),
+      jobStep('blueprint', 'epl-row', 'Follow the piece mark to the EPL row', 'In the SAMPLE package the piece mark is P-1. Which EPL row belongs to P-1?', ['First: open the Blueprint drawer and choose EPL.', 'Second: match every character of the piece mark.', 'Third: choose that one row only.'], 'The EPL is the authority for parts: assembly, sheet, zone, material, thickness (sample values only).', 'choice', 'Reading the EPL row above or below the piece mark.'),
+      jobStep('blueprint', 'jsi-row', 'Match the EPL row to the JSI row', 'The SAMPLE EPL row says Sheet 19, zone 2C, sample steel. Which JSI row is for the same joint?', ['First: open the Blueprint drawer and choose JSI.', 'Second: find the joint row for the same sheet and zone.', 'Third: choose that row.'], 'The JSI is the authority for joints and material; EPL and JSI sheet and zone must agree (sample only).', 'choice', 'Guessing material or joint from the weld symbol alone.'),
+      jobStep('blueprint', 'chain-check', 'Check the chain agrees', 'Check the SAMPLE chain: piece mark → EPL row → JSI row → sheet / zone / view. Never scale the drawing.', ['First: check EPL and JSI sheet and zone agree.', 'Second: go to the named view and zone.', 'Third: tap the check box.'], 'Triangulate EPL, JSI, manufacturing sheet and installation sheet; stop on any mismatch (puzzle lock).', 'mark', 'Accepting the first matching row without checking sheet and zone.'),
+      jobStep('blueprint', 'flags', 'Known conflicts — flagged unscored', 'Known book and blueprint conflicts are listed in the Blueprint drawer and flagged unscored. Nothing is chosen or drilled here.', ['First: open the Blueprint drawer.', 'Second: read the flagged unscored list.', 'Third: tap the check box.'], 'A known conflict must stop and ask; it is never guessed or drilled.', 'mark', 'Picking one side of a known book or blueprint conflict.', {
+        coach_broken_step: 'Flags: acknowledge the conflicts. Conflicting items stay unscored until the book, blueprint, or instructor decides.',
+      }),
     ],
     twin_id: null,
     calculator_key_sequence: null,
@@ -559,21 +566,21 @@ export const DOORS: readonly DoorEntry[] = [
     install_gate: false,
     prerequisite: null,
     mistake_ledger_key: 'blueprint',
-    source: 'UNVERIFIED: sample drawing drawn for this app; not an EB drawing.',
+    source: 'UNVERIFIED: sample package chain built from the book blueprint-format sections and the training packet structure; not an EB drawing. EB reading order, procedures, tolerances and page ranges await the book, blueprint, or instructor.',
   },
   {
     id: 'manufacturing',
     title: 'Manufacturing',
-    desc: 'Checklist in order before any installation. Sample piece.',
-    aliases: ['manufacturing', 'manufacture', 'make the piece', 'cut list', 'fabrication'],
+    desc: 'Marking checklist in order: verify piece, measure, identity, reference, weld, arrow, teacher check.',
+    aliases: ['manufacturing', 'manufacture', 'make the piece', 'cut list', 'fabrication', 'marking'],
     door_type: 'manufacturing',
     section: 'job',
     engine: 'job',
     source_status: 'UNVERIFIED',
     scored: false,
-    status_note: JOB_NOTE,
+    status_note: BOOK_JOB_NOTE,
     steps: [
-      jobStep('manufacturing', 'match-piece', 'Match the piece to the list', 'Which SAMPLE list line matches the piece on the bench?', ['First: read the mark on the piece.', 'Second: find that mark on the sample list.', 'Third: choose the matching line.'], 'Make sure it is the right piece before any marking (sample only).', 'choice', 'Picking a line by size alone.'),
+      jobStep('manufacturing', 'match-piece', 'Verify the piece mark', 'Which SAMPLE list line matches the piece on the bench?', ['First: read the mark on the piece.', 'Second: find that mark on the sample list.', 'Third: choose the matching line.'], 'Make sure it is the right piece before any marking (sample only).', 'choice', 'Picking a line by size alone.'),
       jobStep('manufacturing', 'size-fraction', 'Write the size as a tape fraction', 'The SAMPLE list gives the size as a decimal. Do the math, then write the fraction here.', ['First: tap “Do the math”.', 'Second: finish Decimals to Fractions.', 'Third: come back and write top and bottom.'], 'The sample asks for the size as a fraction (generic practice).', 'num', 'Writing the unreduced fraction.', {
         blank_fields: [
           { id: 'top', label: 'Fraction top', kind: 'num' },
@@ -581,8 +588,12 @@ export const DOORS: readonly DoorEntry[] = [
         ],
         check: 'Top/bottom equals the sample decimal in lowest terms (integer check).',
       }),
-      jobStep('manufacturing', 'mark-piece', 'Mark the piece', 'Mark the sample piece so the next person knows what it is. The exact EB markings are UNVERIFIED and are not taught here.', ['First: confirm the piece is right.', 'Second: mark it (detail UNVERIFIED).', 'Third: tap the mark box.'], 'Marking comes before the piece leaves manufacturing.', 'mark', 'Guessing which markings EB requires.'),
-      jobStep('manufacturing', 'check-marks', 'Check marks against the drawing', 'Check the marks against the SAMPLE drawing before release.', ['First: open the Blueprint drawer.', 'Second: compare.', 'Third: tap the check box.'], 'A wrong mark caught here never reaches installation.', 'mark', 'Skipping the check because the piece looks right.'),
+      jobStep('manufacturing', 'measure-piece', 'Measure length and width', 'Measure the SAMPLE piece length and width. Real EB dimensions, tolerances, and spacing are UNVERIFIED and never guessed here.', ['First: read the SAMPLE drawing or list.', 'Second: measure the sample length and width.', 'Third: tap the mark when both are recorded.'], 'Measure before you mark so the piece matches the SAMPLE list.', 'mark', 'Using a remembered tolerance or scaling the drawing.'),
+      jobStep('manufacturing', 'mark-piece', 'Mark the piece identity', 'Mark the sample piece with its piece mark so the next person knows what it is. Exact EB marking detail is UNVERIFIED.', ['First: confirm the piece is right.', 'Second: mark the sample piece identity.', 'Third: tap the mark box.'], 'Identity comes first: the mark ties the piece to the EPL row.', 'mark', 'Guessing which EB marking detail applies.'),
+      jobStep('manufacturing', 'mark-reference', 'Mark the reference / datum', 'Mark the SAMPLE reference line or datum point. The BAJ / datum term, format, and placement are UNVERIFIED until the blueprint or instructor confirms them.', ['First: find the reference on the SAMPLE drawing.', 'Second: mark the sample reference or datum.', 'Third: tap the mark box.'], 'The reference fixes where every other mark is measured from.', 'mark', 'Inventing a BAJ or datum format.'),
+      jobStep('manufacturing', 'mark-weld', 'Mark the weld joint', 'Mark the SAMPLE joint number, WS letter, and weld symbol. Exact EB marking detail is UNVERIFIED.', ['First: read the SAMPLE joint row.', 'Second: mark the joint and weld symbol.', 'Third: tap the mark box.'], 'The joint number and weld symbol tell the next station what weld is called out.', 'mark', 'Mixing up joint number, WS letter, and piece mark.'),
+      jobStep('manufacturing', 'mark-arrow', 'Mark the arrow place and direction', 'Mark the SAMPLE arrow place and direction on the piece. Exact EB arrow place and direction are UNVERIFIED.', ['First: look at the SAMPLE joint.', 'Second: place the sample arrow.', 'Third: tap the mark box.'], 'The arrow must point to the joint the callout belongs to.', 'mark', 'Putting the arrow on the wrong edge or pointing away.'),
+      jobStep('manufacturing', 'check-marks', 'Teacher check the marks', 'Check the marks against the SAMPLE drawing and get the teacher check before release.', ['First: open the Blueprint drawer.', 'Second: compare the sample marks.', 'Third: tap the check box.'], 'A wrong mark caught here never reaches installation.', 'mark', 'Skipping the check because the piece looks right.'),
     ],
     twin_id: null,
     calculator_key_sequence: null,
@@ -590,29 +601,35 @@ export const DOORS: readonly DoorEntry[] = [
     install_gate: false,
     prerequisite: null,
     mistake_ledger_key: 'manufacturing',
-    source: 'UNVERIFIED: order manufacturing-before-installation is from Will’s brief; detail steps are placeholders.',
+    source: 'UNVERIFIED: book Ch. 2 blueprint format, Ch. 12 fabrication/assembly/installation, and the classroom marking sequence; sample scenes only. EB marking procedure, tolerances, and page ranges await the book, blueprint, or instructor.',
   },
   {
     id: 'installation',
     title: 'Installation',
-    desc: 'Opens only after the Manufacturing checklist is done in order.',
-    aliases: ['installation', 'install', 'work', 'fit up', 'install the piece'],
+    desc: 'Opens after Manufacturing. Orient, sample offset math, fit to centerline, check tolerance, weld points, teacher check.',
+    aliases: ['installation', 'install', 'work', 'fit up', 'install the piece', 'fit weld'],
     door_type: 'installation',
     section: 'job',
     engine: 'job',
     source_status: 'UNVERIFIED',
     scored: false,
-    status_note: JOB_NOTE,
+    status_note: BOOK_JOB_NOTE,
     steps: [
       jobStep('installation', 'orient', 'Orient first', 'Which way is forward in this sample space?', ORIENT_ORDER, 'You place the piece by frame lines, so direction comes first (direction rule from Will’s brief).', 'choice', 'Assuming the door you came in is forward.'),
-      jobStep('installation', 'offset-total', 'Add the two sample offsets', 'The SAMPLE layout gives two offsets as fractions. Do the math, then write the total.', ['First: tap “Do the math”.', 'Second: finish Adding Fractions.', 'Third: come back and write the total.'], 'The sample needs one total distance (generic practice numbers).', 'num', 'Adding tops and bottoms straight across.', {
+      jobStep('installation', 'offset-total', 'Add the two sample offsets', 'The SAMPLE layout gives two offsets as fractions. Do the math, then write the total.', ['First: tap “Do the math”.', 'Second: finish Adding Fractions (generic practice only).', 'Third: come back and write the total.'], 'The sample needs one total distance (generic practice numbers; Adding Fractions book method UNVERIFIED).', 'num', 'Adding tops and bottoms straight across.', {
         blank_fields: [
           { id: 'top', label: 'Total top', kind: 'num' },
           { id: 'bot', label: 'Total bottom', kind: 'num' },
         ],
         check: 'Top/bottom equals the exact sum in lowest terms (integer check).',
       }),
-      jobStep('installation', 'fit-weld', 'Fit and weld detail', 'CANNOT DETERMINE: fit-up, tolerance, and weld detail are not confirmed. Placeholder only.', ['First: follow the instructor.', 'Second: follow the real drawing.', 'Third: this step stays unscored.'], 'Tolerances and weld rules must come from the real source.', 'mark', 'Using a remembered tolerance.'),
+      jobStep('installation', 'fit-centerline', 'Fit to the centerline / main axis', 'Which reference do you use to set the SAMPLE piece?', ['First: look at the SAMPLE drawing.', 'Second: find the marked centerline or main axis.', 'Third: choose it.'], 'Install uses the marked centerline or main axis; spacing comes from the real drawing or instructor (sample only).', 'choice', 'Setting the piece from the bench edge or the door.'),
+      jobStep('installation', 'fit-tolerance', 'Check fit-up to the drawing', 'Check the SAMPLE fit-up. Do not use a remembered tolerance: real tolerances are UNVERIFIED until the drawing or instructor gives them.', ['First: open the real drawing or ask the instructor.', 'Second: compare the SAMPLE fit-up.', 'Third: tap the mark only when checked.'], 'Tolerances, spacing, and fit-up rules must come from the real drawing or instructor.', 'mark', 'Using a remembered tolerance.'),
+      jobStep('installation', 'weld-points', 'Check the weld points', 'Where do you confirm the joint and weld for the SAMPLE piece?', ['First: find the piece in the SAMPLE EPL.', 'Second: find the joint row in the JSI and its weld symbol.', 'Third: choose the source.'], 'The JSI row and weld symbol are the joint callout (sample only); weld size and procedure stay UNVERIFIED.', 'choice', 'Using a remembered weld rule or the bench edge.'),
+      jobStep('installation', 'weld-check', 'Teacher check fit and weld points', 'Get the teacher or instructor check after fit and weld points. This door never authorizes live work.', ['First: show the fit-up.', 'Second: show the weld points and callouts.', 'Third: tap the mark after the check.'], 'A teacher check catches a wrong fit or callout before any live work.', 'mark', 'Skipping the teacher check.'),
+      jobStep('installation', 'fit-weld', 'Flagged: exact fit / weld detail', 'CANNOT DETERMINE: exact fit-up, tolerance, weld size, and weld procedure are not confirmed. The steps above are sample recognition only; nothing here authorizes live work.', ['First: follow the instructor and the real drawing.', 'Second: follow the real JSI / welding callout.', 'Third: tap the mark to acknowledge the flag.'], 'Tolerances and weld rules must come from the real source.', 'mark', 'Treating the sample steps as a real work procedure.', {
+        coach_broken_step: 'Flagged: acknowledge that exact fit and weld detail awaits the book, blueprint, or instructor.',
+      }),
     ],
     twin_id: null,
     calculator_key_sequence: null,
@@ -620,7 +637,7 @@ export const DOORS: readonly DoorEntry[] = [
     install_gate: true,
     prerequisite: 'manufacturing',
     mistake_ledger_key: 'installation',
-    source: 'UNVERIFIED: gate order from Will’s brief; detail steps are placeholders.',
+    source: 'UNVERIFIED: book Ch. 12 fabrication/assembly/installation and the classroom sequence (packet + EPL + blueprint, teacher checks, centerline / main axis, tolerance, weld points); gate order from Will’s brief. Exact tolerances, spacing, procedure, and page ranges await the book, blueprint, or instructor.',
   },
   {
     id: 'spots-dots',
@@ -695,54 +712,80 @@ export const DOORS: readonly DoorEntry[] = [
   {
     id: 'safety',
     title: 'Safety / PPE',
-    desc: 'Placeholder. Recognition only, never work authorization.',
-    aliases: ['safety', 'ppe', 'gloves', 'safety glasses', 'jha'],
+    desc: 'Book-traced checklist: JHA, clothing, boots, eye/face/head, hearing, gloves, hot work, PPE Matrix, stop work.',
+    aliases: ['safety', 'ppe', 'gloves', 'safety glasses', 'jha', 'boots', 'hearing'],
     door_type: 'safety',
     section: 'job',
     engine: 'job',
     source_status: 'UNVERIFIED',
     scored: false,
-    status_note: WAITS_NOTE,
-    steps: [placeholderStep('safety', 'the PPE and safety rules')],
+    status_note: SAFETY_NOTE,
+    steps: [
+      jobStep('safety', 'jha', 'Start-of-shift JHA', 'At the start of every shift, what do you complete for your work area?', ['First: look at the book safety requirements.', 'Second: name the start-of-shift analysis.', 'Third: choose it.'], 'The book requires a JHA at the start of every shift (sample recognition only).', 'choice', 'Skipping the JHA because the job looks the same.'),
+      jobStep('safety', 'clothing', 'Wear natural-fiber clothing', 'Which clothing meets the book shop requirements for the training lab?', ['First: check the fabric and sleeves.', 'Second: check the jacket rule.', 'Third: choose the set that matches.'], 'Synthetics melt and cause burns; the lab requires natural fibers and a welding jacket.', 'choice', 'Wearing shorts, a hoodie, or synthetic clothing in the lab.'),
+      jobStep('safety', 'boots', 'Steel-toe boots', 'What is the minimum boot height in the book shop requirements?', ['First: look at the boot rule.', 'Second: read the minimum height.', 'Third: choose it.'], 'Book requirement: all-leather steel/composite toe, minimum 5 inches high, heel between 3/8 and 1-1/2 inches.', 'choice', 'Wearing low shoes or leaving the tongue uncovered.'),
+      jobStep('safety', 'eyes', 'Eye, face, and head protection', 'What can ultraviolet light from an electric arc cause?', ['First: think about the arc.', 'Second: name the eye injury.', 'Third: choose it.'], 'UV light causes arc burn to skin and flash burn to the eyes; never view an arc without a helmet and face shield.', 'choice', 'Viewing an arc directly or indirectly.'),
+      jobStep('safety', 'hearing', 'Hearing protection', 'Which hearing protection is acceptable in the lab?', ['First: check the hearing rule.', 'Second: rule out what the book forbids.', 'Third: choose it.'], 'Earplugs are required and provided; ear buds are not acceptable hearing protection.', 'choice', 'Using ear buds instead of earplugs.'),
+      jobStep('safety', 'grinding', 'Grinding PPE', 'What PPE does the book list for grinding?', ['First: think about grit and debris.', 'Second: check the grinding requirement.', 'Third: choose it.'], 'Grinding requires goggles with a face shield and shroud; the long side of the shroud goes across the face shield.', 'choice', 'Grinding with safety glasses only.'),
+      jobStep('safety', 'hotwork', 'Hot work and sparks', 'What protects nearby flammable material during hot work?', ['First: think where sparks travel.', 'Second: check the blanket rule.', 'Third: choose it.'], 'Molten sparks travel and can start fires; cover nearby flammables with nonflammable blankets and tell the instructor if overheated.', 'choice', 'Leaving flammables uncovered near sparks.'),
+      jobStep('safety', 'ppe-matrix', 'PPE Matrix: safety shoes', 'The book PPE Matrix marks safety shoes as required in every task column. Which four columns?', ['First: read the four column headings.', 'Second: find the safety shoes row.', 'Third: choose the set.'], 'PPE Matrix row safety shoes = X in all four columns; verify the matrix with the printed book because it is scanned at an angle.', 'choice', 'Reading only one task column.', {
+        coach_broken_step: 'PPE Matrix: safety shoes are marked X for welding/tacking, burning, grinding, and sanding. Verify with the printed book.',
+      }),
+      jobStep('safety', 'stop-work', 'Replace damaged PPE and stop work', 'I will replace damaged PPE before any task, ask the instructor when unsure, and never use this app as work authorization.', ['First: check PPE before the task.', 'Second: replace anything damaged.', 'Third: ask the instructor when unsure.'], 'The book says replace any damaged PPE before a task; safety recognition here never authorizes work.', 'mark', 'Using damaged PPE or treating the app as permission to work.', {
+        coach_broken_step: 'Stop: replace damaged PPE, ask the instructor, and never treat this reference as work authorization.',
+      }),
+    ],
     twin_id: null,
     calculator_key_sequence: null,
     scene_mode: 'safety',
     install_gate: false,
     prerequisite: null,
     mistake_ledger_key: 'safety',
-    source: 'UNVERIFIED: book front section not transcribed here.',
+    source: 'UNVERIFIED / book-traced recognition: Shipfitting Fundamentals front matter safety and PPE sections (shop requirements, JHA, PPE Matrix, glove matrix, CLEAR and SAFE, lab clean up). EB site PPE details and the printed PPE Matrix override this study reference. Never work authorization.',
   },
   {
     id: 'tools',
     title: 'Tools / Torch',
-    desc: 'Placeholder. Simulation only, never work authorization.',
-    aliases: ['tools', 'torch', 'cutting', 'oxy fuel', 'grinder'],
+    desc: 'Book Ch. 4 torch recognition: set up, drop test, light, cut, secure, backfire vs flashback, oxygen safety.',
+    aliases: ['tools', 'torch', 'cutting', 'oxy fuel', 'grinder', 'flashback', 'backfire'],
     door_type: 'tools',
     section: 'job',
     engine: 'job',
     source_status: 'UNVERIFIED',
     scored: false,
-    status_note: WAITS_NOTE,
-    steps: [placeholderStep('tools', 'the tool and torch procedures')],
+    status_note: 'book-traced recognition (Ch. 4 torch operations) · unscored · simulation only, never work authorization',
+    steps: [
+      jobStep('tools', 'setup', 'Set up the torch', 'When you crack a cylinder valve, where do you stand?', ['First: check the set-up rule.', 'Second: think about where the gas can go.', 'Third: choose it.'], 'Stand to the side when cracking a valve; inspect, trace the lines, and keep fittings clean and tight.', 'choice', 'Standing in front of the valve or overtightening fittings.'),
+      jobStep('tools', 'adjust', 'Adjust settings and drop-test', 'In training, which regulator settings are used before the mandatory drop test?', ['First: check the training settings.', 'Second: check the other way round.', 'Third: choose it.'], 'Training uses 35 PSI oxygen and 5 PSI propane. Close both supply valves and watch the gauges: steady needles pass, a drop means a leak.', 'choice', 'Skipping the drop test or swapping oxygen and fuel pressures.'),
+      jobStep('tools', 'light', 'Light and set a neutral flame', 'What is the only safe way to light the torch?', ['First: check the ignition rule.', 'Second: rule out open flame and lighters.', 'Third: choose it.'], 'Light with a striker. Adjust to a neutral flame (clear blue), then press the cutting lever and trim the feather with the torch oxygen.', 'choice', 'Using a lighter or match.'),
+      jobStep('tools', 'cut', 'Preheat and cut', 'What colour shows kindling temperature at the cut line?', ['First: think of hot steel.', 'Second: check the cutting step.', 'Third: choose the colour.'], 'Heat the soapstone line to bright cherry red, then squeeze the cutting oxygen trigger and move the tip vertically at a uniform speed.', 'choice', 'Cutting before kindling temperature or wavering the tip.'),
+      jobStep('tools', 'secure', 'Secure the torch', 'What is the normal securing order for the torch?', ['First: check the normal order.', 'Second: remember the one exception comes later.', 'Third: choose it.'], 'Normal order: fuel off first, then oxygen; turn off the supply, bleed the lines, back off the regulators, and disconnect.', 'choice', 'Turning oxygen off first in normal securing.'),
+      jobStep('tools', 'backfire', 'Backfire', 'A rapid popping sound; the flame goes out and re-ignites. What do you do?', ['First: name the event.', 'Second: check its response order.', 'Third: choose it.'], 'Backfire response: close the fuel valve first, then oxygen; find and fix the cause before relighting.', 'choice', 'Relighting without fixing the cause.'),
+      jobStep('tools', 'flashback', 'Flashback', 'A loud whistle or shrill hissing means flashback. Which valve closes first?', ['First: name the event.', 'Second: check the one exception to the securing order.', 'Third: choose it.'], 'Flashback is the only exception: close the oxygen valve first, then fuel. It can burn back through the hoses into the supply lines; check valves help stop it.', 'choice', 'Using the normal fuel-first order during flashback.'),
+      jobStep('tools', 'oxygen', 'Oxygen safety', 'Which rule is a major safety rule for oxygen?', ['First: think how oxygen makes fire behave.', 'Second: check the oxygen safety rules.', 'Third: choose it.'], 'Never use oxygen for cleaning or ventilation; oxygen under pressure can make a fire burn violently.', 'choice', 'Using oxygen to blow off dust or ventilate a tank.'),
+      jobStep('tools', 'stop', 'Recognition only', 'I will treat this torch door as recognition only and never use it as live-work authorization.', ['First: treat the torch as training recognition.', 'Second: use the real procedure and instructor for live work.', 'Third: tap the mark.'], 'Simulation and recognition only: this door never authorizes live torch work.', 'mark', 'Treating the app as permission to light or cut.', {
+        coach_broken_step: 'Stop: this is recognition only, never live-work authorization.',
+      }),
+    ],
     twin_id: null,
     calculator_key_sequence: null,
     scene_mode: 'tools',
     install_gate: false,
     prerequisite: null,
     mistake_ledger_key: 'tools',
-    source: 'UNVERIFIED: book chapters not transcribed here.',
+    source: 'UNVERIFIED / book-traced recognition: Shipfitting Fundamentals Ch. 4 Torch Operations (4a equipment, 4b set-up, 4c adjust and drop test, 4d lighting, 4e securing, 4g use, 4h safety, 4i words). Exact settings and tip charts must be checked with the printed book and instructor. Never live-work authorization.',
   },
   {
     id: 'test',
     title: 'Test Readiness',
-    desc: 'Mixed random reps, open-book style. VERIFIED scored only.',
+    desc: 'Open-book mixed reps. VERIFIED scored topics only; real GAP format, syllabus and date UNKNOWN.',
     aliases: ['test', 'test readiness', 'mixed', 'practice test', 'quiz', 'exam'],
     door_type: 'test',
     section: 'test',
     engine: 'test',
     source_status: 'UNVERIFIED',
     scored: false,
-    status_note: 'real test format (GAP date, format, coverage) not confirmed; only VERIFIED doors are scored inside it',
+    status_note: 'real GAP test format, syllabus and date UNKNOWN; no pass score is set here; only VERIFIED doors count clean reps',
     steps: [
       {
         ...placeholderStep('test', 'the real test format'),
@@ -759,7 +802,7 @@ export const DOORS: readonly DoorEntry[] = [
     install_gate: false,
     prerequisite: null,
     mistake_ledger_key: 'test',
-    source: 'Open book + notes + regular calculator allowed (Will 2026-12-23). Format otherwise UNVERIFIED.',
+    source: 'Open book + notes + regular calculator allowed (Will 2026-12-23). GAP test format, syllabus, coverage, date, grading and pass score are UNVERIFIED / unknown — confirm with the instructor.'
   },
 ];
 

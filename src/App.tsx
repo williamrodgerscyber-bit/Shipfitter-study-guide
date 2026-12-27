@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { HomeScreen } from './components/HomeScreen';
 import { JobCockpit, type GateInfo } from './components/JobCockpit';
 import { MathCockpit } from './components/MathCockpit';
@@ -6,9 +6,61 @@ import { MixedRunner, PrintScreen, TestScreen } from './components/TestScreen';
 import { buildJobProblem } from './engine/jobDoors';
 import { buildProblem } from './engine/mathDoors';
 import { getDoor } from './engine/registry';
-import { exportSave, importSave, loadSave, resetSave, writeSave, type DoorSave, type Draft, type SaveData } from './engine/storage';
+import { exportSave, importSave, loadSave, resetSave, writeSave, type DoorSave, type Draft, type SaveData, type Stage } from './engine/storage';
 
 type View = { kind: 'home' } | { kind: 'door'; id: string; jump: boolean } | { kind: 'test' } | { kind: 'mixed' } | { kind: 'print' };
+export interface CockpitRoute {
+  stage?: Stage;
+  step?: number;
+}
+
+function parseLocation(save: SaveData): { view: View; route: CockpitRoute | null; doorId: string | null } {
+  const sp = new URLSearchParams(window.location.search);
+  if (sp.get('view') === 'print') return { view: { kind: 'print' }, route: null, doorId: null };
+  const raw = sp.get('door') ?? window.location.hash.replace(/^#\/?/, '');
+  const door = raw ? getDoor(raw) : null;
+  if (!door) return { view: { kind: 'home' }, route: null, doorId: null };
+  if (door.engine === 'test') {
+    return { view: sp.get('mixed') === '1' ? { kind: 'mixed' } : { kind: 'test' }, route: null, doorId: door.id };
+  }
+  const stageRaw = sp.get('stage');
+  const stage: Stage | undefined = stageRaw === 'twin' || stageRaw === 'guided' || stageRaw === 'solo' ? stageRaw : undefined;
+  const stepNum = Number(sp.get('step'));
+  const step = Number.isInteger(stepNum) && stepNum > 0 ? stepNum : undefined;
+  const jumpFromUrl = sp.get('jump') === '1' && !!save.jump && save.jump.mathDoor === door.id;
+  const jump = jumpFromUrl || (save.last === door.id && save.lastJump && !!save.jump);
+  return {
+    view: { kind: 'door', id: door.id, jump },
+    route: stage || step ? { stage, step } : null,
+    doorId: door.id,
+  };
+}
+
+type UrlMode = 'jump' | 'mixed' | 'print';
+
+function urlFor(doorId: string | null, route?: CockpitRoute | null, mode?: UrlMode): string {
+  const sp = new URLSearchParams();
+  if (mode === 'print') sp.set('view', 'print');
+  else if (mode === 'mixed') {
+    sp.set('door', 'test');
+    sp.set('mixed', '1');
+  } else if (doorId) {
+    sp.set('door', doorId);
+    if (route?.stage) sp.set('stage', route.stage);
+    if (route?.step) sp.set('step', String(route.step));
+    if (mode === 'jump') sp.set('jump', '1');
+  }
+  const q = sp.toString();
+  return `${window.location.pathname}${q ? `?${q}` : ''}`;
+}
+
+function currentUrl(): string {
+  return `${window.location.pathname}${window.location.search}`;
+}
+
+function pushUrl(url: string): void {
+  if (currentUrl() !== url) window.history.pushState({}, '', url);
+}
 
 function resumeText(save: SaveData): string {
   const door = getDoor(save.last) ?? getDoor('dec-add')!;
@@ -30,25 +82,32 @@ function resumeText(save: SaveData): string {
     const j = save.jobs[door.id];
     return j ? `Step ${j.step + 1} of ${j.done.length}` : 'Step 1';
   }
+  if (door.engine === 'test') return 'Open-book test mode';
   return 'Open';
 }
 
-/** Proof/deep link: ?door=dec-add or #dec-add opens that door first. */
-function startView(): View {
-  const raw = new URLSearchParams(window.location.search).get('door') ?? window.location.hash.replace(/^#\/?/, '');
-  const door = raw ? getDoor(raw) : undefined;
-  return door && door.engine !== 'test' ? { kind: 'door', id: door.id, jump: false } : { kind: 'home' };
+function initApp(): { save: SaveData; view: View; route: CockpitRoute | null } {
+  const save = loadSave();
+  const parsed = parseLocation(save);
+  let nextSave = save;
+  if (parsed.view.kind === 'door' && save.last !== parsed.view.id) {
+    nextSave = { ...save, last: parsed.view.id, lastJump: parsed.view.jump };
+    writeSave(nextSave);
+  }
+  return { save: nextSave, view: parsed.view, route: parsed.route };
 }
 
 export default function App() {
-  const [save, setSave] = useState<SaveData>(() => {
-    const loaded = loadSave();
-    const start = startView();
-    return start.kind === 'door' && loaded.last !== start.id ? { ...loaded, last: start.id, lastJump: false } : loaded;
-  });
-  const [view, setView] = useState<View>(() => startView());
+  const [boot] = useState(initApp);
+  const [save, setSave] = useState<SaveData>(boot.save);
+  const [view, setView] = useState<View>(boot.view);
+  const [route, setRoute] = useState<CockpitRoute | null>(boot.route);
   const [nonce, setNonce] = useState(0);
   const [dataMsg, setDataMsg] = useState<string | null>(null);
+  const viewRef = useRef(view);
+  viewRef.current = view;
+  const saveRef = useRef(save);
+  saveRef.current = save;
 
   const update = useCallback((fn: (s: SaveData) => SaveData) => {
     setSave((prev) => {
@@ -63,13 +122,72 @@ export default function App() {
     if (!door) return;
     if (door.engine === 'test') {
       setView({ kind: 'test' });
+      setRoute(null);
+      pushUrl(urlFor('test'));
+      window.scrollTo(0, 0);
       return;
     }
-    update((s) => ({ ...s, last: door.id, lastJump: jump }));
+    const canJump = jump && !!saveRef.current.jump && saveRef.current.jump.mathDoor === door.id;
+    update((s) => ({ ...s, last: door.id, lastJump: canJump }));
     setNonce((n) => n + 1);
-    setView({ kind: 'door', id: door.id, jump });
+    setRoute(null);
+    setView({ kind: 'door', id: door.id, jump: canJump });
+    pushUrl(urlFor(door.id, null, canJump ? 'jump' : undefined));
     window.scrollTo(0, 0);
   };
+
+  const home = () => {
+    setView({ kind: 'home' });
+    setRoute(null);
+    pushUrl(urlFor(null));
+    window.scrollTo(0, 0);
+  };
+
+  const showTest = () => {
+    setView({ kind: 'test' });
+    setRoute(null);
+    pushUrl(urlFor('test'));
+    window.scrollTo(0, 0);
+  };
+
+  const showPrint = () => {
+    setView({ kind: 'print' });
+    setRoute(null);
+    pushUrl(urlFor(null, null, 'print'));
+    window.scrollTo(0, 0);
+  };
+
+  const startMixed = () => {
+    setView({ kind: 'mixed' });
+    setRoute(null);
+    pushUrl(urlFor(null, null, 'mixed'));
+    window.scrollTo(0, 0);
+  };
+
+  /** A cockpit reports its exact stage and step so the URL is shareable and survives refresh. */
+  const onRoute = useCallback((r: CockpitRoute) => {
+    const v = viewRef.current;
+    if (v.kind !== 'door') return;
+    const url = urlFor(v.id, r, v.jump ? 'jump' : undefined);
+    if (currentUrl() !== url) window.history.replaceState({}, '', url);
+  }, []);
+
+  // Browser Back/Forward follows the URL: same door, stage and step.
+  useEffect(() => {
+    const onPop = () => {
+      const parsed = parseLocation(saveRef.current);
+      const pv = parsed.view;
+      if (pv.kind === 'door' && saveRef.current.last !== pv.id) {
+        update((s) => ({ ...s, last: pv.id, lastJump: pv.jump }));
+      }
+      setView(parsed.view);
+      setRoute(parsed.route);
+      setNonce((n) => n + 1);
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, [update]);
 
   const onIssue = useCallback((key: string) => update((s) => ({ ...s, ledger: { ...s.ledger, [key]: (s.ledger[key] ?? 0) + 1 } })), [update]);
 
@@ -84,11 +202,6 @@ export default function App() {
       };
     });
 
-  const home = () => {
-    setView({ kind: 'home' });
-    window.scrollTo(0, 0);
-  };
-
   let main;
   if (view.kind === 'door') {
     const door = getDoor(view.id)!;
@@ -100,6 +213,8 @@ export default function App() {
           door={door}
           mode={jump ? 'jump' : 'study'}
           save={save.doors[door.id] ?? null}
+          initialRoute={route}
+          onRoute={onRoute}
           fixedParams={jump?.params}
           jumpDraft={jump?.draft ?? null}
           jumpLabel={jump ? `Math for ${getDoor(jump.jobId)?.title} · Step ${jump.step + 1}. Your job step is saved.` : undefined}
@@ -130,6 +245,8 @@ export default function App() {
           key={`${door.id}:${nonce}`}
           door={door}
           draft={save.jobs[door.id] ?? null}
+          initialRoute={route}
+          onRoute={onRoute}
           gate={gate}
           mathResult={mathResult}
           onSave={(d) => update((s) => ({ ...s, jobs: { ...s.jobs, [door.id]: d } }))}
@@ -149,7 +266,7 @@ export default function App() {
       );
     }
   } else if (view.kind === 'test') {
-    main = <TestScreen onHome={home} onMixed={() => setView({ kind: 'mixed' })} onOpen={(id) => open(id)} />;
+    main = <TestScreen onHome={home} onMixed={startMixed} onOpen={(id) => open(id)} />;
   } else if (view.kind === 'mixed') {
     main = <MixedRunner onHome={home} onIssue={onIssue} />;
   } else if (view.kind === 'print') {
@@ -195,7 +312,10 @@ export default function App() {
   const homeShell = view.kind === 'home';
 
   return (
-    <div className={`sf-shell${decAddCockpit ? ' sf-dec-cockpit-shell' : ''}${homeShell ? ' sf-home-shell' : ''}`}>
+    <div
+      className={`sf-shell${decAddCockpit ? ' sf-dec-cockpit-shell' : ''}${homeShell ? ' sf-home-shell' : ''}`}
+      data-build="cockpit-v4"
+    >
       <div className="sf-wrap">
         <header className="sf-header">
           <div className="sf-brand">
@@ -210,10 +330,10 @@ export default function App() {
             <button type="button" className="sf-nav-btn" aria-current={view.kind === 'home' ? 'page' : undefined} onClick={home}>
               Home
             </button>
-            <button type="button" className="sf-nav-btn" aria-current={view.kind === 'test' || view.kind === 'mixed' ? 'page' : undefined} onClick={() => setView({ kind: 'test' })}>
+            <button type="button" className="sf-nav-btn" aria-current={view.kind === 'test' || view.kind === 'mixed' ? 'page' : undefined} onClick={showTest}>
               Test
             </button>
-            <button type="button" className="sf-nav-btn" aria-current={view.kind === 'print' ? 'page' : undefined} onClick={() => setView({ kind: 'print' })}>
+            <button type="button" className="sf-nav-btn" aria-current={view.kind === 'print' ? 'page' : undefined} onClick={showPrint}>
               One-page sheet
             </button>
           </nav>

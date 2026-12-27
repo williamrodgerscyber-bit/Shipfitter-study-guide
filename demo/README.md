@@ -1,6 +1,6 @@
 # Shipfitter Trainer — demo (Slice 2 cockpit)
 
-Static `npm run build` output from the head of PR #10 (`workbench/cockpit-slice2`). Same build as `/preview-slice2/`.
+Static `npm run build` output from the head of PR #10 (`workbench/cockpit-slice2`). Same build as `/preview-slice2/` and the public preview proof site.
 Replaces the old phone game (app.js / problems.js / shopMath.js) that lived here before.
 
 - Offline: `sw.js` caches only under `sf-trainer:/…/demo/:<version>` and deletes only this folder's older caches

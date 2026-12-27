@@ -71,6 +71,10 @@ export function TestScreen({ onHome, onMixed, onOpen }: { onHome: () => void; on
         START MIXED DRILL →
       </button>
       <p className="tr-hint">Mixed random problems. Numbers change every time. Open book, notes and a regular calculator are allowed.</p>
+      <div className="tr-gap" data-testid="gap-unknown">
+        <b>REAL GAP TEST — UNKNOWN</b>
+        <span>Format, syllabus / coverage and date are not confirmed. Ask the instructor. No pass score is set or invented here.</span>
+      </div>
     </div>
   );
 
@@ -91,7 +95,7 @@ export function TestScreen({ onHome, onMixed, onOpen }: { onHome: () => void; on
   } else {
     sheetContent = (
       <div className="ad-teach-panel tr-breakdown">
-        <div className="ad-teach-kicker">SCORING BREAKDOWN</div>
+        <div className="ad-teach-kicker">CLEAN-REP BREAKDOWN</div>
         <div className="ad-checklist-card">
           <div className="ad-checklist-head">
             <span aria-hidden="true">✓</span> VERIFIED TOPICS · SCORED
@@ -121,6 +125,7 @@ export function TestScreen({ onHome, onMixed, onOpen }: { onHome: () => void; on
               </li>
             ))}
           </ul>
+          <p className="tr-wait">Playable generic practice only: Adding Fractions — book method UNVERIFIED, unscored.</p>
           <p className="tr-wait">Waits on the book (not in Test): {waiting.map((d) => d.title).join(' · ')}</p>
         </div>
       </div>
@@ -142,13 +147,13 @@ export function TestScreen({ onHome, onMixed, onOpen }: { onHome: () => void; on
       statusTone="amber"
       eyebrow="SHIPFITTER TRAINER"
       title="Test Readiness"
-      subtitle="Open-book test mode. Numbers change every time."
+      subtitle="Open-book test mode. Real GAP format, syllabus and date UNKNOWN."
       chips={[
-        { label: 'SCORED', value: 'VERIFIED doors only' },
+        { label: 'VERIFIED', value: 'Clean reps only' },
         { label: 'UNSCORED', value: 'Practice doors' },
-        { label: 'FORMAT', value: 'Mixed random reps' },
+        { label: 'GAP FORMAT', value: 'UNKNOWN · no pass score' },
       ]}
-      leadText="Open-book test mode. Numbers change every time. Find the right door first, then the procedure, then the check."
+      leadText="Open-book test mode. Numbers change every time. Real GAP test format, syllabus and date are unknown; no pass score is set here. Find the right door first, then the procedure, then the check."
       panel={panel}
       panelHead="MIXED DRILL — OPEN BOOK"
       spotlight="MIXED DRILL"
@@ -297,10 +302,14 @@ export function PrintScreen({ onHome }: { onHome: () => void }) {
           ))}
         </ol>
         <p>Twin: 0.625 → 625/1000 → ÷125 → 5/8. Check: 5 ÷ 8 = 0.625.</p>
-        <h2>Adding Fractions — UNVERIFIED (generic practice, method not yet verified against the book)</h2>
-        <p>Common bottom → rename each top → add tops → divisor → cross out → reduced top/bottom → top ÷ bottom = check.</p>
-        <h2>Adding Decimals — UNVERIFIED (generic practice, method not yet verified against the book)</h2>
-        <p>Line up points → add columns right to left with carries → place the point → first + second = check.</p>
+        <h2>Adding Fractions — UNVERIFIED (book method not checked; generic practice only)</h2>
+        <p>Playable generic practice. The Adding Fractions book method is UNVERIFIED and unscored.</p>
+        <h2>Adding Decimals — VERIFIED · scored</h2>
+        <p>Line up points → fill zeros → add columns right to left → each carry → drop the point → reverse-check (answer − second number = first number).</p>
+        <h2>Test Readiness — GAP test UNKNOWN</h2>
+        <p>Real GAP test format, syllabus / coverage, date and grading are unknown. No pass score is set or invented here. Open book, notes and a regular calculator are allowed (Will 2026-12-23).</p>
+        <h2>Safety / PPE and Tools / Torch</h2>
+        <p>Book-traced recognition checklists (front matter safety, Ch. 4 torch). Unscored. Never work authorization.</p>
         <h2>Calculator</h2>
         <p>Basic keys only: 0–9 . + − × ÷ C ⌫ =. Runs left to right.</p>
         <h2>Orient first</h2>

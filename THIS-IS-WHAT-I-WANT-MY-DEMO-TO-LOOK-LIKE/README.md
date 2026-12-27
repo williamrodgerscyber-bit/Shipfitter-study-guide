@@ -23,7 +23,8 @@ Uploaded: 01, 02, 03, 04, 05, 06, 07, 09, 10, 11.
 ## Missing pictures
 
 - `08` — Classroom Cell picture is missing (not uploaded).
-- `11-test-readiness.jpg` exists, but the Test Readiness screen is not finished.
+- `11-test-readiness.jpg` exists. Test Readiness is built as an open-book mixed drill; real GAP format, syllabus and date are UNKNOWN and no pass score is invented.
+- Classroom Cell is a separate stress-test shell from Boat Scale; no dimensions or spacing are invented while picture 08 is missing.
 
 ## Rules
 

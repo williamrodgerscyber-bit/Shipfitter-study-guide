@@ -35,14 +35,31 @@ function isPlaceholderDoor(door: DoorEntry): boolean {
 function doorTag(door: DoorEntry): { text: string; tone: 'ver' | 'unv' } {
   if (isScored(door)) return { text: 'VERIFIED · scored', tone: 'ver' };
   if (door.engine === 'math') return { text: 'Playable · UNVERIFIED', tone: 'unv' };
-  if (isPlaceholderDoor(door)) return { text: 'Placeholder · UNVERIFIED', tone: 'unv' };
-  if (door.engine === 'job') return { text: 'Shell · UNVERIFIED', tone: 'unv' };
+  if (isPlaceholderDoor(door)) return { text: 'WAITS ON THE BOOK · not built', tone: 'unv' };
+  if (door.engine === 'job') {
+    if (door.status_note.startsWith('book-traced')) return { text: 'Book-traced · UNVERIFIED', tone: 'unv' };
+    return { text: 'Shell · UNVERIFIED', tone: 'unv' };
+  }
   return { text: 'UNVERIFIED · unscored', tone: 'unv' };
 }
 
-function DoorButton({ door, onOpen }: { door: DoorEntry; onOpen: (id: string) => void }) {
+function doorNote(door: DoorEntry): string | null {
+  if (isScored(door)) return null;
+  if (isPlaceholderDoor(door)) return 'Not built. Not scored.';
+  if (door.engine === 'math') return door.status_note;
+  if (door.engine === 'job') {
+    if (door.id === 'classroom') return 'Picture 08 missing — no dimensions or spacing invented.';
+    if (door.status_note.startsWith('book-traced')) return 'EB procedure, tolerances and page ranges UNVERIFIED where flagged.';
+    return 'Sample shell only. Not EB procedure.';
+  }
+  if (door.engine === 'test') return 'Real GAP format, syllabus and date UNKNOWN. No pass score invented.';
+  return null;
+}
+
+function DoorRow({ door, onOpen }: { door: DoorEntry; onOpen: (id: string) => void }) {
   const scored = isScored(door);
   const tag = doorTag(door);
+  const note = doorNote(door);
   return (
     <button
       type="button"
@@ -52,13 +69,16 @@ function DoorButton({ door, onOpen }: { door: DoorEntry; onOpen: (id: string) =>
       onClick={() => onOpen(door.id)}
     >
       <span className="hc-door-text">
-        <span className="hc-door-name">{door.title}</span>
+        <span className="hc-door-name">
+          {door.title}
+          <span className={`hc-tag is-${tag.tone}`}>{tag.text}</span>
+        </span>
         <span className="hc-door-desc">{door.desc}</span>
-        {!scored && !isPlaceholderDoor(door) && door.engine === 'job' && <span className="hc-door-note">Sample shell only. Not EB procedure.</span>}
-        {!scored && door.engine === 'math' && <span className="hc-door-note">{door.status_note}</span>}
-        {isPlaceholderDoor(door) && <span className="hc-door-note">Waits on the book. Not built. Not scored.</span>}
+        {note && <span className="hc-door-note">{note}</span>}
       </span>
-      <span className={`hc-tag is-${tag.tone}`}>{tag.text}</span>
+      <span className="hc-open" aria-hidden="true">
+        OPEN <i>▸</i>
+      </span>
     </button>
   );
 }
@@ -109,10 +129,13 @@ export function HomeScreen({ save, resumeText, onResume, onOpen, onExport, onImp
   const freeze = useMemo(() => findLastFreeze(save), [save.ledger]);
   const sec = (s: DoorEntry['section']) => DOORS.filter((d) => d.section === s);
   const verifiedCount = DOORS.filter((d) => isScored(d)).length;
-  const waitingTitles = sec('math')
-    .filter(isPlaceholderDoor)
-    .map((d) => d.title)
-    .concat(sec('book-math').map((d) => d.title));
+  const mathDoors = sec('math');
+  const bookMath = sec('book-math');
+  const jobDoors = sec('job');
+  const testDoors = sec('test');
+  const builtMath = mathDoors.filter((d) => d.engine === 'math').length;
+  const waitMath = mathDoors.filter(isPlaceholderDoor).length;
+  const placeholderList = [...mathDoors.filter(isPlaceholderDoor), ...bookMath].map((d) => d.title);
 
   const targetMeta =
     target.engine === 'math'
@@ -126,20 +149,29 @@ export function HomeScreen({ save, resumeText, onResume, onOpen, onExport, onImp
               : 'Solo blank in progress'
           : 'Start: Watch Twin → Checklist → Solo blank'
       : target.engine === 'job'
-        ? 'Sample shell · UNVERIFIED'
-        : 'Open-book mixed reps';
+        ? target.status_note.startsWith('book-traced')
+          ? 'Book-traced checklist · UNVERIFIED'
+          : 'Sample shell · UNVERIFIED'
+        : target.engine === 'test'
+          ? 'Open-book mixed reps · GAP format unknown'
+          : 'Open-book mixed reps';
 
   return (
     <div className="sf-home hc-home" data-testid="home-console">
       <div className="hc-console" aria-label="Home map console">
         <div className="hc-console-top">
-          <span className="hc-console-kicker">SHIPYARD TRAINING CONSOLE</span>
-          <span className="hc-console-status">
-            <ShieldCheck size={12} aria-hidden="true" /> {verifiedCount} VERIFIED TOPICS
+          <span className="hc-console-kicker">
+            <span className="hc-console-dot" aria-hidden="true" /> SHIPYARD TRAINING CONSOLE
+          </span>
+          <span className="hc-console-chips">
+            <span className="hc-console-status">
+              <ShieldCheck size={12} aria-hidden="true" /> {verifiedCount} VERIFIED TOPICS
+            </span>
+            <span className="hc-console-chip">OPEN BOOK</span>
           </span>
         </div>
 
-        <div className="hc-tiles">
+        <div className="hc-toprow">
           <div className="hc-tile hc-target" data-testid="home-target">
             <div className="hc-tile-label">
               <Target size={13} aria-hidden="true" /> CURRENT TARGET
@@ -149,7 +181,7 @@ export function HomeScreen({ save, resumeText, onResume, onOpen, onExport, onImp
             <div className="hc-tile-foot">
               <span className={`hc-tag is-${isScored(target) ? 'ver' : 'unv'}`}>{doorTag(target).text}</span>
               <button type="button" className="hc-mini-btn" onClick={() => onOpen(target.id)}>
-                Open
+                OPEN
               </button>
             </div>
           </div>
@@ -167,7 +199,7 @@ export function HomeScreen({ save, resumeText, onResume, onOpen, onExport, onImp
                 <div className="hc-tile-foot">
                   <span className="hc-tag is-unv">TIME-FREEZE</span>
                   <button type="button" className="hc-mini-btn" data-testid="fix-freeze" onClick={() => onOpen(freeze.door.id)}>
-                    Fix Step →
+                    FIX STEP
                   </button>
                 </div>
               </>
@@ -178,22 +210,22 @@ export function HomeScreen({ save, resumeText, onResume, onOpen, onExport, onImp
               </>
             )}
           </div>
-        </div>
 
-        <button type="button" className="hc-resume" onClick={onResume} data-testid="resume">
-          <span className="hc-resume-ic" aria-hidden="true">
-            <Play size={20} />
-          </span>
-          <span className="hc-resume-text">
-            <b>RESUME CHALKBOARD</b>
-            <small>
-              {resumeDoor.title} · {resumeText}
-            </small>
-          </span>
-          <span className="hc-resume-go" aria-hidden="true">
-            ▶
-          </span>
-        </button>
+          <button type="button" className="hc-resume" onClick={onResume} data-testid="resume">
+            <span className="hc-resume-ic" aria-hidden="true">
+              <Play size={20} />
+            </span>
+            <span className="hc-resume-text">
+              <b>RESUME CHALKBOARD</b>
+              <small>
+                {resumeDoor.title} · {resumeText}
+              </small>
+            </span>
+            <span className="hc-resume-go" aria-hidden="true">
+              ▶
+            </span>
+          </button>
+        </div>
       </div>
 
       <section className="hc-search" aria-label="Search">
@@ -221,7 +253,7 @@ export function HomeScreen({ save, resumeText, onResume, onOpen, onExport, onImp
             {hits.length === 0 ? (
               <p className="hc-empty">Nothing matched. Try one word, like “fractions”, “decimals”, or “blueprint”.</p>
             ) : (
-              hits.slice(0, 6).map((d) => <DoorButton key={d.id} door={d} onOpen={onOpen} />)
+              hits.slice(0, 6).map((d) => <DoorRow key={d.id} door={d} onOpen={onOpen} />)
             )}
           </div>
         )}
@@ -229,50 +261,68 @@ export function HomeScreen({ save, resumeText, onResume, onOpen, onExport, onImp
 
       {!q && (
         <>
-          <section className="hc-sec" aria-labelledby="h-math">
-            <SectionHead icon={<GraduationCap size={16} aria-hidden="true" />} title="CORE ARITHMETIC & CONVERSIONS" note={`${sec('math').filter((d) => d.engine === 'math').length} built · ${sec('math').filter(isPlaceholderDoor).length} wait on book`} />
-            {sec('math').map((d) => (
-              <DoorButton key={d.id} door={d} onOpen={onOpen} />
-            ))}
-          </section>
+          <div className="hc-panels">
+            <section className="hc-sec hc-sec-core" aria-labelledby="h-math">
+              <SectionHead
+                icon={<GraduationCap size={16} aria-hidden="true" />}
+                title="CORE ARITHMETIC & CONVERSIONS"
+                note={`${builtMath} built · ${waitMath} wait on book`}
+              />
+              <div className="hc-doorlist">
+                {mathDoors.map((d) => (
+                  <DoorRow key={d.id} door={d} onOpen={onOpen} />
+                ))}
+              </div>
+            </section>
 
-          <section className="hc-sec" aria-labelledby="h-book">
-            <SectionHead icon={<BookOpen size={16} aria-hidden="true" />} title="APPLIED BOOK & BLUEPRINT MATH" note="UNVERIFIED · waits on book" />
-            {sec('book-math').map((d) => (
-              <DoorButton key={d.id} door={d} onOpen={onOpen} />
-            ))}
-          </section>
+            <section className="hc-sec hc-sec-book" aria-labelledby="h-book">
+              <SectionHead icon={<BookOpen size={16} aria-hidden="true" />} title="APPLIED BOOK & BLUEPRINT MATH" note="UNVERIFIED · waits on book" />
+              <div className="hc-doorlist">
+                {bookMath.map((d) => (
+                  <DoorRow key={d.id} door={d} onOpen={onOpen} />
+                ))}
+              </div>
+            </section>
 
-          <section className="hc-sec hc-sec-job" aria-labelledby="h-job">
-            <SectionHead icon={<Wrench size={16} aria-hidden="true" />} title="JOB DOORS — SHELLS" note="Sample scenes · not EB procedure" />
-            {sec('job').map((d) => (
-              <DoorButton key={d.id} door={d} onOpen={onOpen} />
-            ))}
-          </section>
+            <section className="hc-sec hc-sec-job" aria-labelledby="h-job">
+              <SectionHead icon={<Wrench size={16} aria-hidden="true" />} title="JOB DOORS — BOOK-TRACED + SHELLS" note="UNVERIFIED · never work authorization" />
+              <div className="hc-doorlist hc-doorlist-job">
+                {jobDoors.map((d) => (
+                  <DoorRow key={d.id} door={d} onOpen={onOpen} />
+                ))}
+              </div>
+            </section>
 
-          <section className="hc-sec" aria-labelledby="h-test">
-            <SectionHead icon={<FileText size={16} aria-hidden="true" />} title="TEST & QUICK LABS" note="Open book · mixed reps" />
-            {sec('test').map((d) => (
-              <DoorButton key={d.id} door={d} onOpen={onOpen} />
-            ))}
-            <div className="hc-labs">
-              <button type="button" className="hc-lab" onClick={() => onOpen('blueprint')}>
-                <FileText size={14} aria-hidden="true" /> Blueprint (sample shell)
-              </button>
-              <button type="button" className="hc-lab" onClick={() => onOpen('boat')}>
-                <Wrench size={14} aria-hidden="true" /> Boat Scale (shell)
-              </button>
-              <button type="button" className="hc-lab" onClick={() => onOpen('classroom')}>
-                <Wrench size={14} aria-hidden="true" /> Classroom Cell (shell)
-              </button>
-              <button type="button" className="hc-lab" onClick={() => onOpen('dec-add')}>
-                <GraduationCap size={14} aria-hidden="true" /> Adding Decimals drill
-              </button>
-            </div>
-          </section>
+            <section className="hc-sec hc-sec-test" aria-labelledby="h-test">
+              <SectionHead icon={<FileText size={16} aria-hidden="true" />} title="TEST & QUICK LABS" note="Open book · GAP format unknown" />
+              <div className="hc-doorlist">
+                {testDoors.map((d) => (
+                  <DoorRow key={d.id} door={d} onOpen={onOpen} />
+                ))}
+              </div>
+              <div className="hc-labs">
+                <button type="button" className="hc-lab" onClick={() => onOpen('blueprint')}>
+                  <FileText size={14} aria-hidden="true" /> Blueprint chain (sample)
+                </button>
+                <button type="button" className="hc-lab" onClick={() => onOpen('boat')}>
+                  <Wrench size={14} aria-hidden="true" /> Boat Scale (shell)
+                </button>
+                <button type="button" className="hc-lab" onClick={() => onOpen('classroom')}>
+                  <Wrench size={14} aria-hidden="true" /> Classroom Cell (shell · picture 08 missing)
+                </button>
+                <button type="button" className="hc-lab" onClick={() => onOpen('dec-add')}>
+                  <GraduationCap size={14} aria-hidden="true" /> Adding Decimals drill
+                </button>
+              </div>
+            </section>
+          </div>
 
-          <p className="hc-wait">
-            <b>Waits on the book (placeholders, not built):</b> {waitingTitles.join(' · ')}. Tools / Torch and Safety / PPE are placeholder shells. Installation, Boat Scale and Classroom Cell are sample shells. Classroom Cell picture 08 is missing.
+          <p className="hc-wait" data-testid="waits-list">
+            <b>Waits on the book (exact list — placeholders, not built, not scored):</b> {placeholderList.join(' · ')}.{' '}
+            <b>Adding Fractions</b> is playable generic practice; its book method is UNVERIFIED. <b>Safety / PPE</b> and{' '}
+            <b>Tools / Torch</b> are book-traced recognition checklists, unscored and never work authorization. Job-door EB procedure,
+            tolerances and page ranges stay UNVERIFIED until the book, blueprint or instructor confirms them. Classroom Cell picture 08
+            is missing.
           </p>
 
           <section className="hc-sec hc-data" aria-labelledby="h-data">
@@ -306,6 +356,23 @@ export function HomeScreen({ save, resumeText, onResume, onOpen, onExport, onImp
               </p>
             )}
           </section>
+
+          <div className="hc-quicklabs" aria-label="Quick labs">
+            <span className="hc-quicklabs-label">QUICK LABS:</span>
+            <button type="button" className="hc-lab" onClick={() => onOpen('blueprint')}>
+              Blueprint chain
+            </button>
+            <button type="button" className="hc-lab" onClick={() => onOpen('boat')}>
+              Boat Scale
+            </button>
+            <button type="button" className="hc-lab" onClick={() => onOpen('classroom')}>
+              Classroom Cell
+            </button>
+            <button type="button" className="hc-lab" onClick={() => onOpen('dec-add')}>
+              Adding Decimals
+            </button>
+          </div>
+          <p className="hc-foot">Shipfitter Trainer · Shipyard Training Console</p>
         </>
       )}
     </div>

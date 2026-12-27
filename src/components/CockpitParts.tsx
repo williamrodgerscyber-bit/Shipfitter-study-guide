@@ -1,4 +1,4 @@
-import { useId, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { BookOpen, X } from 'lucide-react';
 import { isScored } from '../engine/registry';
 import type { DoorEntry, StepTemplate } from '../engine/types';
@@ -157,20 +157,106 @@ export function CheatPanel({ door }: { door: DoorEntry }) {
   );
 }
 
-export type BpCategory = 'epl' | 'jsj' | 'manufacturing' | 'installation';
+export type BpCategory = 'epl' | 'jsi' | 'manufacturing' | 'installation';
 
 const BP_CATEGORIES: { id: BpCategory; label: string }[] = [
   { id: 'epl', label: 'EPL' },
-  { id: 'jsj', label: 'JSJ' },
+  { id: 'jsi', label: 'JSI' },
   { id: 'manufacturing', label: 'Manufacturing' },
   { id: 'installation', label: 'Installation' },
 ];
 
-/** Blueprint drawer body shared by the cockpit shell. SAMPLE reference only: no EB drawing, no real size. */
+interface BpContent {
+  title: string;
+  columns: string[];
+  rows: string[][];
+  chain: string[];
+  note: string;
+}
+
+const BP_FLAGS = [
+  'RFR 77 vs RFR 65: book pages disagree on the frame line side — do not pick one.',
+  'J0039 J/E (Sheet 19) vs K/F (JSI): paired conflict — stop and ask; no chosen pair is drilled.',
+  'Bevel 6-3 inference; C1V.2 root / angle UNVERIFIED.',
+  'EB procedure, tolerances, and page ranges await the book, blueprint, or instructor.',
+];
+
+/** SAMPLE-only package chain. Real book/blueprint field structure, invented sample values. */
+const BP_CONTENT: Record<BpCategory, BpContent> = {
+  epl: {
+    title: 'EPL — Engineering Parts List (SAMPLE)',
+    columns: ['Piece mark', 'Assembly', 'Sheet', 'Zone', 'Material', 'Thickness', 'Remarks'],
+    rows: [
+      ['SAMPLE-P1', 'SAMPLE-A1', 'Sheet 19', '2C', 'SAMPLE steel', 'SAMPLE 0.375 in', 'sample row'],
+      ['SAMPLE-P2', 'SAMPLE-A1', 'Sheet 19', '3C', 'SAMPLE steel', 'SAMPLE 0.500 in', 'sample row'],
+      ['SAMPLE-P3', 'SAMPLE-A1', 'Sheet 20', '2C', 'SAMPLE steel', 'SAMPLE 0.500 in', 'sample row'],
+    ],
+    chain: [
+      '1. Find the piece mark on the SAMPLE drawing.',
+      '2. Match every character in the EPL and read across that one row only: assembly, sheet, zone, material, thickness.',
+      '3. Check EPL sheet and zone against the drawing and the JSI.',
+    ],
+    note: 'SAMPLE EPL rows. Not an EB parts list. Real EPL values are UNVERIFIED until read in the book / real blueprint.',
+  },
+  jsi: {
+    title: 'JSI — Joint / Surface Index (SAMPLE)',
+    columns: ['Joint no.', 'Sheet', 'Zone', 'Material', 'Thickness', 'WS letter / symbol', 'Inspection', 'Remarks'],
+    rows: [
+      ['SAMPLE-J1', 'Sheet 19', '2C', 'SAMPLE steel', 'SAMPLE 0.375 in', 'SAMPLE-WS · sample symbol', 'SAMPLE VT', 'sample row'],
+      ['SAMPLE-J2', 'Sheet 20', '2C', 'SAMPLE steel', 'SAMPLE 0.500 in', 'SAMPLE-WS · sample symbol', 'SAMPLE VT', 'sample row'],
+      ['SAMPLE-J3', 'Sheet 19', '3C', 'SAMPLE steel', 'SAMPLE 0.375 in', 'SAMPLE-WS · sample symbol', 'SAMPLE VT', 'sample row'],
+    ],
+    chain: [
+      '1. From the EPL row, take the sheet and zone to the JSI.',
+      '2. Match the joint row for the same sheet and zone; read joint no., material, thickness, WS letter / symbol, inspection.',
+      '3. EPL and JSI sheet / zone must agree. Stop on a mismatch.',
+    ],
+    note: 'SAMPLE JSI rows. Joint and material come from the JSI row, never guessed from the weld symbol. EB values UNVERIFIED.',
+  },
+  manufacturing: {
+    title: 'Manufacturing sheet — six sample markings (SAMPLE)',
+    columns: ['Check', 'Sample value', 'Status'],
+    rows: [
+      ['Verify piece mark', 'SAMPLE-P1', 'sample only'],
+      ['Measure length and width', 'SAMPLE drawing / list only', 'EB dimensions UNVERIFIED'],
+      ['Mark identity', 'SAMPLE-P1', 'EB detail UNVERIFIED'],
+      ['Mark reference / datum (BAJ / datum)', 'SAMPLE place only', 'term, format and place UNVERIFIED'],
+      ['Mark weld (joint no. + WS letter + symbol)', 'SAMPLE joint row', 'EB detail UNVERIFIED'],
+      ['Mark arrow place and direction', 'SAMPLE place only', 'EB place and direction UNVERIFIED'],
+      ['Teacher check', 'Required before release', 'sample sequence only'],
+    ],
+    chain: [
+      '1. Verify the piece mark against the list / EPL.',
+      '2. Measure length and width from the real drawing; never invent a tolerance.',
+      '3. Mark identity, reference / datum, weld, then arrow place and direction.',
+      '4. Teacher check before the piece moves on. This is a SAMPLE sequence.',
+    ],
+    note: 'SAMPLE manufacturing sheet. BAJ / datum, six markings, arrow place and direction, EB procedure, tolerances and page ranges are UNVERIFIED until the book, blueprint, or instructor confirms them.',
+  },
+  installation: {
+    title: 'Installation sheet — fit and weld chain (SAMPLE)',
+    columns: ['Step', 'Sample value', 'Status'],
+    rows: [
+      ['Orient', 'Low frame numbers FWD, high AFT', 'direction rule (Will brief)'],
+      ['Fit to centerline / main axis', 'SAMPLE marked line', 'spacing / tolerance UNVERIFIED'],
+      ['Check fit-up', 'Real drawing / instructor only', 'tolerance value UNVERIFIED'],
+      ['Check weld points', 'JSI row + weld symbol', 'sample only; weld size / procedure UNVERIFIED'],
+      ['Teacher check', 'Required after fit and weld points', 'sample sequence only'],
+    ],
+    chain: [
+      '1. Orient from frame numbers, then port / starboard.',
+      '2. Fit to the marked centerline / main axis and check tolerance from the real drawing.',
+      '3. Confirm weld points from the JSI row and weld symbol.',
+      '4. Teacher check. Never a live-work instruction.',
+    ],
+    note: 'SAMPLE installation sheet. Fit / weld procedure, tolerances, spacing, and page ranges are UNVERIFIED until the book, blueprint, or instructor confirms them.',
+  },
+};
+
+/** Blueprint drawer body shared by the cockpit shell. SAMPLE chain and tables only: no EB drawing, no real size. */
 export function BlueprintDrawer({ initial = 'epl', onClose }: { initial?: BpCategory; onClose: () => void }) {
   const [cat, setCat] = useState<BpCategory>(initial);
-  const gridId = useId().replace(/:/g, '');
-  const label = BP_CATEGORIES.find((c) => c.id === cat)!.label;
+  const content = BP_CONTENT[cat];
   return (
     <div className="ad-bp-drawer" data-testid="blueprint-drawer">
       <div className="ad-bp-head">
@@ -178,14 +264,14 @@ export function BlueprintDrawer({ initial = 'epl', onClose }: { initial?: BpCate
           <BookOpen size={18} aria-hidden="true" />
           <span>
             <strong>BLUEPRINT —</strong>
-            <b>REFERENCE ONLY</b>
+            <b>SAMPLE PACKAGE</b>
           </span>
         </span>
-        <button type="button" className="ad-bp-close" onClick={onClose}>
+        <button type="button" className="ad-bp-close" onClick={onClose} data-testid="bp-close">
           <X size={16} aria-hidden="true" />
           <span>
             <b>Close</b>
-            <small>Returns to same step</small>
+            <small>Returns to same tab and step</small>
           </span>
         </button>
       </div>
@@ -197,47 +283,48 @@ export function BlueprintDrawer({ initial = 'epl', onClose }: { initial?: BpCate
         ))}
       </div>
       <div className="ad-bp-sheet">
-        <span className="ad-bp-badge">SAMPLE · REFERENCE ONLY</span>
-        <svg viewBox="0 0 420 240" role="img" aria-label={`Sample ${label} reference drawing. Not an EB drawing.`}>
-          <defs>
-            <pattern id={gridId} width="20" height="20" patternUnits="userSpaceOnUse">
-              <path d="M20 0H0V20" fill="none" stroke="#123056" strokeWidth="1" />
-            </pattern>
-          </defs>
-          <rect x="1" y="1" width="418" height="238" rx="5" fill="#071a33" stroke="#3a6fa8" strokeWidth="2" />
-          <rect x="2" y="2" width="416" height="236" rx="4" fill={`url(#${gridId})`} />
-          <text x="210" y="128" fill="#9fc6ff" opacity="0.14" fontSize="31" fontWeight="900" letterSpacing="3" textAnchor="middle">
-            SAMPLE REFERENCE
-          </text>
-          <g fill="none" stroke="#56c7ff" strokeWidth="2">
-            <rect x="92" y="48" width="196" height="98" rx="6" fill="rgba(22, 70, 122, 0.35)" />
-            <path d="M92 48h34v98H92M254 48h34v98h-34" stroke="#3a86c8" strokeWidth="1.4" />
-            <rect x="128" y="68" width="124" height="58" rx="4" stroke="#7f8cff" strokeWidth="1.5" strokeDasharray="5 4" />
-          </g>
-          <line x1="186" y1="36" x2="186" y2="162" stroke="#b266ff" strokeWidth="2" strokeDasharray="11 4 2 4" />
-          <line x1="186" y1="162" x2="234" y2="162" stroke="#7f8cff" strokeWidth="1.5" />
-          <text x="238" y="166" fill="#c9b6ff" fontSize="9" fontWeight="700">SAMPLE CL</text>
-          {[74, 154, 238, 318].map((x) => (
-            <circle key={x} cx={x} cy="97" r="4.5" fill="#0a2342" stroke="#56c7ff" strokeWidth="1.6" />
-          ))}
-          <g stroke="#8fbce8" strokeWidth="1.2" fill="none">
-            <line x1="92" y1="192" x2="262" y2="192" />
-            <path d="M92 192l7-3v6zM262 192l-7-3v6z" fill="#8fbce8" stroke="none" />
-          </g>
-          <text x="177" y="187" fill="#8fbce8" fontSize="8.5" fontWeight="700" textAnchor="middle">SAMPLE LENGTH</text>
-          <g>
-            <rect x="278" y="166" width="130" height="60" rx="3" fill="#06152b" stroke="#3a6fa8" strokeWidth="1.4" />
-            <line x1="278" y1="186" x2="408" y2="186" stroke="#3a6fa8" strokeWidth="1" />
-            <line x1="278" y1="206" x2="408" y2="206" stroke="#3a6fa8" strokeWidth="1" />
-            <text x="285" y="180" fill="#9dc5ef" fontSize="8" fontWeight="700">DWG TYPE: SAMPLE</text>
-            <text x="285" y="200" fill="#9dc5ef" fontSize="8" fontWeight="700">SCALE: NTS</text>
-            <text x="285" y="220" fill="#9dc5ef" fontSize="8" fontWeight="700">SHEET 1 OF 1</text>
-          </g>
-        </svg>
+        <div className="ad-bp-sheet-head">
+          <span className="ad-bp-badge">SAMPLE · REFERENCE ONLY</span>
+          <strong>{content.title}</strong>
+        </div>
+        <div className="ad-bp-tablewrap">
+          <table className="ad-bp-table" data-testid={`bp-table-${cat}`}>
+            <thead>
+              <tr>
+                {content.columns.map((c) => (
+                  <th key={c}>{c}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {content.rows.map((row, r) => (
+                <tr key={r}>
+                  {row.map((cell, i) => (
+                    <td key={i}>{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="ad-bp-chain" data-testid="bp-chain">
+          <b>SAMPLE CHAIN — PIECE MARK → EPL → JSI → VIEW → DIMENSION</b>
+          <ol>
+            {content.chain.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ol>
+        </div>
+        <div className="ad-bp-flags" data-testid="bp-flags">
+          <b>FLAGGED UNSCORED — CONFIRM WITH BOOK / BLUEPRINT / INSTRUCTOR</b>
+          <ul>
+            {BP_FLAGS.map((flag) => (
+              <li key={flag}>{flag}</li>
+            ))}
+          </ul>
+        </div>
       </div>
-      <p className="ad-bp-note">
-        SAMPLE {label} reference. Not an EB drawing. No real dimensions or tolerances. Close to return to your step.
-      </p>
+      <p className="ad-bp-note">{content.note} Close to return to the same tab and step.</p>
     </div>
   );
 }

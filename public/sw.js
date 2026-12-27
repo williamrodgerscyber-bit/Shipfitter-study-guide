@@ -1,22 +1,35 @@
 /* Shipfitter Trainer - offline app shell. Same-origin requests only. */
-// Every cache this worker owns is named for its own app folder, e.g.
-//   "sf-trainer:/Shipfitter-study-guide/demo/:v3"
-//   "sf-trainer:/Shipfitter-study-guide/preview-slice2/:v3"
-// Cleanup deletes ONLY older caches with this same folder prefix (plus this folder's own legacy names),
-// so updating /demo/ never deletes /preview-slice2/ offline files, and the other way round.
-const VERSION = 'v3';
+// Cache names are owned per app folder, e.g. "sf-trainer:/demo/:v4-cockpit".
+// Version bump + full same-folder wipe: a stale chalkboard shell can never survive an update.
+const VERSION = 'v4-cockpit-2026-12-27-2';
 const SCOPE_PATH = new URL(self.registration.scope).pathname;
 const PREFIX = `sf-trainer:${SCOPE_PATH}:`;
 const CACHE = `${PREFIX}${VERSION}`;
-// Legacy names this same folder used before (never another folder's cache).
+// Old names this app used in this folder or earlier builds. Never another folder's trainer cache.
 const LEGACY = [
   `sf-cockpit-v2:${self.registration.scope}`, // Slice 2 preview before v3
-  ...(SCOPE_PATH.endsWith('/demo/') ? ['sft-v7-atomic-workbench'] : []), // the old /demo/ game
+  'sf-paper-shell-v4', // Slice 1 chalkboard shell (same page, stale UI)
+  ...(SCOPE_PATH.endsWith('/demo/') ? ['sft-v7-atomic-workbench'] : []), // old /demo/ game
 ];
+const isOwnedOld = (key) =>
+  key !== CACHE && (key.startsWith(PREFIX) || LEGACY.includes(key) || key === 'sft-v7-atomic-workbench' || key.startsWith('sf-cockpit-v2:'));
 // Paths resolve against the service worker's own folder, so the app works at / or in a subfolder.
 const BASE = new URL('./', self.location.href).href;
 const at = (p) => new URL(p, BASE).href;
 const HTML_HEADERS = { 'Content-Type': 'text/html; charset=utf-8' };
+// A deploy can briefly answer a new asset path with the SPA index.html (200, text/html).
+// Never store HTML as CSS/JS: that leaves the page unstyled forever offline.
+const looksHtml = (response) => (response.headers.get('content-type') || '').includes('text/html');
+const isAssetUrl = (url) => url.includes('/assets/');
+async function isValidCachedAsset(cache, url) {
+  const hit = await cache.match(url);
+  if (!hit) return false;
+  if (isAssetUrl(url) && looksHtml(hit)) {
+    await cache.delete(url);
+    return false;
+  }
+  return true;
+}
 // Local install files. Same origin only, so the app still makes zero external requests.
 const SHELL_FILES = [
   at('manifest.webmanifest'),
@@ -41,33 +54,46 @@ function assetUrlsOf(html) {
   return Array.from(html.matchAll(/(?:src|href)="((?:\.\/|\/)?[^"]*assets\/[^"]+)"/g)).map((match) => at(match[1].replace(/^\//, '')));
 }
 
+async function dropOldAssets(cache, html) {
+  const keep = new Set([at('index.html'), BASE, ...assetUrlsOf(html), ...SHELL_FILES]);
+  const keys = await cache.keys();
+  await Promise.all(
+    keys.filter((req) => req.url.includes('/assets/') && !keep.has(req.url)).map((req) => cache.delete(req)),
+  );
+}
+
 async function precache() {
   const cache = await caches.open(CACHE);
   const html = await fetchShell();
   await cacheHtml(cache, html);
+  await dropOldAssets(cache, html);
   for (const url of [...assetUrlsOf(html), ...SHELL_FILES]) {
     try {
       const response = await fetch(url, { cache: 'reload' });
-      if (response.ok) await cache.put(url, response.clone());
+      if (response.ok && !(isAssetUrl(url) && looksHtml(response))) await cache.put(url, response.clone());
     } catch {
       // One missing file does not stop the service worker from installing.
     }
   }
 }
 
-/** Another app's worker may have cleared Cache Storage. When online, quietly put our shell back. */
+/** Another app's worker or a wipe may have cleared Cache Storage. When online, quietly put our shell back. */
 async function healIfEmptied() {
   try {
     const cache = await caches.open(CACHE);
     const html = await cache.match(at('index.html'));
     if (!html) return precache();
     const missing = [];
-    for (const url of assetUrlsOf(await html.clone().text())) if (!(await cache.match(url))) missing.push(url);
+    for (const url of assetUrlsOf(await html.clone().text())) if (!(await isValidCachedAsset(cache, url))) missing.push(url);
     if (missing.length) await precache();
   } catch {
     // Offline or blocked: try again on the next visit.
   }
 }
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
+});
 
 self.addEventListener('install', (event) => {
   event.waitUntil(precache().then(() => self.skipWaiting()));
@@ -77,11 +103,21 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
-      // Only this folder's own older caches. Never another folder's.
-      await Promise.all(
-        keys.filter((key) => key !== CACHE && (key.startsWith(PREFIX) || LEGACY.includes(key))).map((key) => caches.delete(key)),
-      );
+      const oldKeys = keys.filter(isOwnedOld);
+      // Wipe every older cache of this app folder (and the old chalkboard shell). Never another folder's trainer cache.
+      await Promise.all(oldKeys.map((key) => caches.delete(key)));
       await self.clients.claim();
+      // First load after a deploy: the old page was served by the old worker and has no new reload code.
+      // Make controlled pages reload once so they show the new UI, not stale chalkboard HTML.
+      if (oldKeys.length) {
+        const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+        await Promise.all(
+          clients.map((client) => {
+            if (!client.url || typeof client.navigate !== 'function') return Promise.resolve();
+            return client.navigate(client.url).catch(() => undefined);
+          }),
+        );
+      }
     })(),
   );
 });
@@ -103,10 +139,11 @@ self.addEventListener('fetch', (event) => {
           if (cachedFirst) return cachedFirst;
         }
         try {
-          const fresh = await fetch(request);
+          const fresh = await fetch(request, { cache: 'no-store' });
           if (fresh && fresh.ok) {
             const html = await fresh.clone().text();
             await cacheHtml(cache, html);
+            await dropOldAssets(cache, html);
             event.waitUntil(healIfEmptied());
           }
           return fresh;
@@ -124,9 +161,12 @@ self.addEventListener('fetch', (event) => {
     (async () => {
       const cache = await caches.open(CACHE);
       const cached = await cache.match(request);
-      if (cached) return cached;
+      if (cached) {
+        if (!(isAssetUrl(url.href) && looksHtml(cached))) return cached;
+        await cache.delete(request);
+      }
       const fresh = await fetch(request);
-      if (fresh && fresh.ok) await cache.put(request, fresh.clone());
+      if (fresh && fresh.ok && !(isAssetUrl(url.href) && looksHtml(fresh))) await cache.put(request, fresh.clone());
       return fresh;
     })(),
   );
