@@ -6,6 +6,7 @@
  */
 
 export type PaperStage = 'twin' | 'guided' | 'solo';
+
 export interface DecimalParts {
   /** Normalised decimal text, for example "0.625". */
   decimal: string;
@@ -338,13 +339,77 @@ export function makeSoloDecimal(seed: number, avoid: string[]): { decimal: strin
 }
 
 /* ------------------------------------------------------------------ */
+/* Coach wording and step mapping (one source for UI and tests)        */
+/* ------------------------------------------------------------------ */
+
+export type PaperField = 'num' | 'den' | 'div' | 'cross' | 'redNum' | 'redDen' | 'verify';
+
+export function fieldStep(field: PaperField): number {
+  if (field === 'num') return 1;
+  if (field === 'den') return 2;
+  if (field === 'verify') return 4;
+  return 3;
+}
+
+/**
+ * Exact Time-Freeze text for one frozen box. The coach title already says
+ * "Time-Freeze", so this text starts with the step name and never repeats it.
+ */
+export function wrongCoachText(problem: DecimalParts, field: PaperField): string {
+  const placeWord = problem.places === 1 ? 'place' : 'places';
+  const zeroWord = problem.places === 1 ? 'zero' : 'zeros';
+  switch (field) {
+    case 'num':
+      return `Step 1 (numerator) is frozen. Write the decimal digits and drop the point. ${problem.decimal} → write ${problem.digits}. Fix this box, then check again.`;
+    case 'den':
+      return `Step 2 (denominator) is frozen. Place value: ${problem.decimal} has ${problem.places} decimal ${placeWord}, so write 1 with ${problem.places} ${zeroWord} = ${problem.denominator}. Fix this box, then check again.`;
+    case 'div':
+      return `Step 3 (common divisor) is frozen. Find the largest number that divides both ${problem.numerator} and ${problem.denominator}. That number is ${problem.divisor}. Fix this box, then check again.`;
+    case 'cross':
+      return `Step 3 (cross-out) is frozen. Cross out the old top (${problem.numerator}) and the old bottom (${problem.denominator}) before you write the reduced stack. Tap both Cross out buttons, then check again.`;
+    case 'redNum':
+      return `Step 3 (reduced numerator) is frozen. Divide ${problem.numerator} by ${problem.divisor}: ${problem.reducedNum}. Write ${problem.reducedNum} on top, then check again.`;
+    case 'redDen':
+      return `Step 3 (reduced denominator) is frozen. Divide ${problem.denominator} by ${problem.divisor}: ${problem.reducedDen}. Write ${problem.reducedDen} on the bottom, then check again.`;
+    case 'verify':
+      return `Step 4 (verify) is frozen. On the calculator press ${problem.reducedNum} ÷ ${problem.reducedDen} =. The result must equal ${problem.verifyDecimal}. Then check again.`;
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /* Saved progress and mistake ledger (this browser only)              */
 /* ------------------------------------------------------------------ */
+
+/** The seven paper boxes for one problem. */
+export interface PaperBoxes {
+  num: string;
+  den: string;
+  div: string;
+  crossNum: boolean;
+  crossDen: boolean;
+  redNum: string;
+  redDen: string;
+}
+
+export function emptyPaperBoxes(): PaperBoxes {
+  return { num: '', den: '', div: '', crossNum: false, crossDen: false, redNum: '', redDen: '' };
+}
+
+/** Exact state of the current Solo paper, so Resume brings back the same work. */
+export interface SoloDraft {
+  decimal: string;
+  seed: number;
+  boxes: PaperBoxes;
+  done: boolean[];
+  /** First step without a verified check: 0-3, or 4 when all four are verified. */
+  step: number;
+}
 
 export interface PaperProgress {
   topicId: string;
   stage: PaperStage;
   step: number;
+  solo?: SoloDraft | null;
 }
 
 export interface PaperLedger {
@@ -359,8 +424,40 @@ function isStage(value: unknown): value is PaperStage {
   return value === 'twin' || value === 'guided' || value === 'solo';
 }
 
+function cleanDigits(value: unknown): string {
+  return typeof value === 'string' ? value.replace(/[^0-9]/g, '').slice(0, 6) : '';
+}
+
+/** Accept only a complete, safe Solo draft from storage. Anything else is dropped. */
+export function sanitizeSoloDraft(value: unknown): SoloDraft | null {
+  if (!value || typeof value !== 'object') return null;
+  const d = value as Partial<SoloDraft>;
+  if (typeof d.decimal !== 'string' || !analyzeDecimal(d.decimal)) return null;
+  if (typeof d.seed !== 'number' || !Number.isInteger(d.seed) || d.seed < 0) return null;
+  const b = d.boxes as Partial<PaperBoxes> | undefined;
+  if (!b || typeof b !== 'object') return null;
+  if (typeof b.crossNum !== 'boolean' || typeof b.crossDen !== 'boolean') return null;
+  if (!Array.isArray(d.done) || d.done.length !== 4 || d.done.some((v) => typeof v !== 'boolean')) return null;
+  const step = typeof d.step === 'number' && Number.isInteger(d.step) && d.step >= 0 && d.step <= 4 ? d.step : 0;
+  return {
+    decimal: d.decimal,
+    seed: d.seed,
+    boxes: {
+      num: cleanDigits(b.num),
+      den: cleanDigits(b.den),
+      div: cleanDigits(b.div),
+      crossNum: b.crossNum,
+      crossDen: b.crossDen,
+      redNum: cleanDigits(b.redNum),
+      redDen: cleanDigits(b.redDen),
+    },
+    done: [...d.done] as boolean[],
+    step,
+  };
+}
+
 export function defaultPaperProgress(): PaperProgress {
-  return { topicId: 'dec-to-frac', stage: 'twin', step: 0 };
+  return { topicId: 'dec-to-frac', stage: 'twin', step: 0, solo: null };
 }
 
 export function loadPaperProgress(): PaperProgress {
@@ -369,10 +466,14 @@ export function loadPaperProgress(): PaperProgress {
     const raw = localStorage.getItem(PROGRESS_KEY);
     if (!raw) return defaultPaperProgress();
     const data = JSON.parse(raw) as Partial<PaperProgress>;
+    const stage = isStage(data.stage) ? data.stage : 'twin';
+    const rawStep = typeof data.step === 'number' && Number.isInteger(data.step) && data.step >= 0 ? data.step : 0;
+    const step = stage === 'solo' ? Math.min(rawStep, 4) : Math.min(rawStep, 3);
     return {
       topicId: typeof data.topicId === 'string' && data.topicId ? data.topicId : 'dec-to-frac',
-      stage: isStage(data.stage) ? data.stage : 'twin',
-      step: typeof data.step === 'number' && Number.isInteger(data.step) && data.step >= 0 ? data.step : 0,
+      stage,
+      step,
+      solo: stage === 'solo' ? sanitizeSoloDraft(data.solo) : null,
     };
   } catch {
     return defaultPaperProgress();
