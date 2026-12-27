@@ -6,7 +6,6 @@
  */
 
 export type PaperStage = 'twin' | 'guided' | 'solo';
-
 export interface DecimalParts {
   /** Normalised decimal text, for example "0.625". */
   decimal: string;
@@ -222,6 +221,19 @@ export function calcMatchesDecimal(result: Rational, decimal: string): boolean {
   const target = ratFromDecimal(decimal);
   if (!target) return false;
   return ratEqual(result, target);
+}
+
+/**
+ * True when the calculator expression is exactly reduced top ÷ reduced bottom.
+ * Accepts ÷ or / with optional spaces. Rejects a bare decimal or other numbers.
+ */
+export function isVerifyExpression(input: string, top: number, bottom: number): boolean {
+  if (!Number.isInteger(top) || !Number.isInteger(bottom)) return false;
+  if (top <= 0 || bottom <= 0) return false;
+  const normalized = input.replace(/\s+/g, '');
+  const m = /^(\d+)(?:÷|\/)(\d+)$/.exec(normalized);
+  if (!m) return false;
+  return Number(m[1]) === top && Number(m[2]) === bottom;
 }
 
 /** True when top / bottom equals the decimal exactly. */
