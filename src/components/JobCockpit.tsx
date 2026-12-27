@@ -117,7 +117,7 @@ const JOB_SHELL_LOOKS: Record<string, JobShellLook> = {
       hearing: 'Earplugs required. Ear buds are not acceptable.',
       grinding: 'Grinding needs goggles with a face shield and shroud.',
       hotwork: 'Cover nearby flammables with nonflammable blankets.',
-      'ppe-matrix': 'PPE Matrix: safety shoes are marked X in all four task columns. Verify the printed book.',
+      'ppe-matrix': 'PPE Matrix safety shoes is UNVERIFIED — no answer is drilled. Check the printed book the printed page / instructor.',
       'stop-work': 'Replace damaged PPE, ask the instructor, and never treat this as work authorization.',
     },
     spotlight: {
@@ -245,7 +245,7 @@ const JOB_SHELL_LOOKS: Record<string, JobShellLook> = {
     ],
     lead: {
       setup: 'Inspect, trace lines, and crack valves standing to the side.',
-      adjust: 'Training settings: 35 PSI oxygen / 5 PSI propane. Drop test every set-up.',
+      adjust: 'Exact PSI settings are UNVERIFIED — no PSI answer is drilled. Use printed book/instructor settings; drop test every set-up.',
       light: 'Striker only. Neutral flame is clear blue; trim the feather with cutting oxygen.',
       cut: 'Soapstone line, bright cherry red, then cutting oxygen. Vertical tip, steady speed.',
       secure: 'Normal order: fuel off first, then oxygen. Supply off, bleed, back off regulators.',
@@ -346,11 +346,27 @@ const JOB_FREEZE: Record<string, Record<string, JobFreeze>> = {
     },
   },
   safety: {
+    'ppe-matrix': {
+      broken: 'PPE Matrix acknowledgement is not set.',
+      method: 'This item is UNVERIFIED: read the printed book the printed page and ask the instructor. No safety-shoe answer is taught or scored.',
+      label: 'SAMPLE safety door',
+      text: 'no safety-shoe task-column answer is taught or scored here.',
+      numbers: false,
+    },
     placeholder: {
       broken: 'Waits on the book: the acknowledge box is not set.',
       method: 'Read the safety reference and ask the instructor. Nothing here is taught or scored.',
       label: 'SAMPLE safety door',
       text: 'no PPE rule is confirmed here; the door stays unscored and never authorizes work.',
+      numbers: false,
+    },
+  },
+  tools: {
+    adjust: {
+      broken: 'Torch settings acknowledgement is not set.',
+      method: 'Exact regulator PSI settings are UNVERIFIED: use the printed book and instructor, then do the drop test with supply valves closed.',
+      label: 'SAMPLE torch set-up',
+      text: 'no PSI answer is taught or scored here; the drop test is mandatory every set-up.',
       numbers: false,
     },
   },
@@ -726,7 +742,7 @@ export function JobCockpit({ door, draft: saved, initialRoute, onRoute, gate, ma
                 </li>
                 <li>
                   <b>PPE Matrix</b>
-                  <span>Safety shoes marked X in all four task columns. Verify the printed book / instructor.</span>
+                  <span>UNVERIFIED — no answer drilled. Check the printed book the printed page / instructor.</span>
                 </li>
                 <li>
                   <b>Damaged PPE and stop work</b>
@@ -746,7 +762,7 @@ export function JobCockpit({ door, draft: saved, initialRoute, onRoute, gate, ma
                 </li>
                 <li>
                   <b>Adjust and drop-test</b>
-                  <span>Torch valves closed; training 35 PSI oxygen / 5 PSI propane; line pressure Drop Test mandatory every set-up.</span>
+                  <span>Regulator PSI settings UNVERIFIED — no PSI answer drilled. Use printed book/instructor; torch valves closed; line pressure Drop Test mandatory every set-up.</span>
                 </li>
                 <li>
                   <b>Light</b>

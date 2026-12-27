@@ -155,7 +155,7 @@ export function Scene({ mode, spot }: { mode: SceneMode; spot: string }) {
         ['hearing', 'Earplugs — no ear buds'],
         ['grinding', 'Goggles + face shield'],
         ['hotwork', 'Nonflammable blankets'],
-        ['ppe-matrix', 'PPE Matrix X all 4'],
+        ['ppe-matrix', 'PPE Matrix UNVERIFIED'],
       ];
       body = (
         <>
@@ -186,7 +186,7 @@ export function Scene({ mode, spot }: { mode: SceneMode; spot: string }) {
           <g className={hi('adjust')}>
             <circle cx="75" cy="104" r="13" fill="#0b1d33" stroke="#35d99a" strokeWidth="2" />
             <circle cx="142" cy="122" r="12" fill="#0b1d33" stroke="#ffb020" strokeWidth="2" />
-            <text x="175" y="110" fill="#a9c2dd" fontSize="13" fontWeight="700">35 PSI OXY / 5 PSI FUEL (training)</text>
+            <text x="175" y="110" fill="#a9c2dd" fontSize="13" fontWeight="700">REGULATOR PSI: UNVERIFIED</text>
             <text x="175" y="128" fill="#ffb020" fontSize="13" fontWeight="700">Drop test every set-up</text>
           </g>
           <path d="M90 104 C 190 70, 260 70, 330 142 M156 122 C 220 108, 280 112, 330 150" fill="none" stroke="#38d6f5" strokeWidth="3" />

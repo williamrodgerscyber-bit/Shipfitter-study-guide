@@ -141,9 +141,7 @@ const DATA: Record<string, Record<string, JobStepData>> = {
       note: 'Book: molten sparks can exceed 9,900°F and travel far; cover nearby flammables with nonflammable blankets and tell the instructor if overheated.',
     },
     'ppe-matrix': {
-      options: ['Welding/tacking, burning, grinding, sanding', 'Burning only', 'Sanding only'],
-      answer: 'Welding/tacking, burning, grinding, sanding',
-      note: 'FLAGGED UNSCORED: PPE Matrix safety shoes row is X in all four task columns. The matrix is scanned at an angle — verify with the printed book / instructor.',
+      note: 'UNVERIFIED — NO ANSWER DRILLED: the PPE Matrix printed page safety shoes row is not verified in this repo. Read the printed book page or ask the instructor; this app does not teach or score which task columns require safety shoes.',
     },
     'stop-work': {
       note: 'Book: replace any and all damaged PPE before a task, ask the instructor when unsure. Safety / PPE reference only; never work authorization. EB / instructor overrides the book.',
@@ -156,9 +154,7 @@ const DATA: Record<string, Record<string, JobStepData>> = {
       note: 'Book set-up: inspect, caps off, crack valves standing to the side, trace lines, regulators on with adjusting screws backed off, hoses to torch with ID tags, do not overtighten. Recognition only.',
     },
     adjust: {
-      options: ['35 PSI oxygen / 5 PSI propane', '5 PSI oxygen / 35 PSI propane', 'Oxygen only, no fuel'],
-      answer: '35 PSI oxygen / 5 PSI propane',
-      note: 'Book training settings: 35 PSI oxygen / 5 PSI propane; propane cylinder about 1-1/2 turns. Line pressure Drop Test is mandatory every time a torch is set up: close supply valves, steady needle passes, drop = leak.',
+      note: 'UNVERIFIED — NO PSI ANSWER DRILLED: exact oxygen/fuel regulator settings are not verified here. Confirm the printed book page and instructor settings, then do the mandatory line-pressure Drop Test with both supply valves closed (steady needle passes; a drop means a leak).',
     },
     light: {
       options: ['Striker', 'Cigarette lighter', 'Match'],

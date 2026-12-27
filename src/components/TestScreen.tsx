@@ -23,10 +23,11 @@ export function TestScreen({ onHome, onMixed, onOpen }: { onHome: () => void; on
   const hits = q ? searchDoors(q).slice(0, 4) : [];
   const tabs: SheetTab[] = ['teach', 'cheat', 'calc', 'blueprint'];
   const activeTab: SheetTab = tabs.includes(tab) ? tab : 'teach';
-  const openBlueprint = () => {
-    if (activeTab !== 'blueprint') prevTabRef.current = activeTab;
-    setTab('blueprint');
+  const openTab = (t: SheetTab) => {
+    if (t === 'blueprint' && activeTab !== 'blueprint') prevTabRef.current = activeTab;
+    setTab(t);
   };
+  const openBlueprint = () => openTab('blueprint');
   const closeBlueprint = () => {
     const prev = prevTabRef.current;
     prevTabRef.current = 'teach';
@@ -160,7 +161,7 @@ export function TestScreen({ onHome, onMixed, onOpen }: { onHome: () => void; on
       note="Practice tool only. No score is recorded against your name."
       tabs={tabs}
       activeTab={activeTab}
-      onTab={setTab}
+      onTab={openTab}
       sheetContent={sheetContent}
       drawer={activeTab === 'blueprint'}
       onBack={onHome}

@@ -502,8 +502,8 @@ export const DOORS: readonly DoorEntry[] = [
     mistake_ledger_key: 'frac-add',
     source: 'UNVERIFIED: generic arithmetic practice. Not checked against the book; no page cited.',
   },
-  mathPlaceholder('frac-sub', 'Subtracting Fractions', 'Same bottom, then subtract the tops.', ['subtracting fractions', 'subtract fractions', 'borrow fractions', 'fraction subtraction']),
-  mathPlaceholder('frac-mult', 'Multiplying Fractions', 'Top times top, bottom times bottom.', ['multiplying fractions', 'multiply fractions', 'times fractions', 'fraction multiplication']),
+  mathPlaceholder('frac-sub', 'Subtracting Fractions', 'Waits on the book — method not confirmed.', ['subtracting fractions', 'subtract fractions', 'borrow fractions', 'fraction subtraction']),
+  mathPlaceholder('frac-mult', 'Multiplying Fractions', 'Waits on the book — method not confirmed.', ['multiplying fractions', 'multiply fractions', 'times fractions', 'fraction multiplication']),
   mathPlaceholder('frac-div', 'Dividing Fractions', 'Divide one fraction by another.', ['dividing fractions', 'divide fractions', 'fraction division']),
   {
     id: 'dec-add',
@@ -525,9 +525,9 @@ export const DOORS: readonly DoorEntry[] = [
     mistake_ledger_key: 'dec-add',
     source: 'Method direction verified by Scout (no page cited here). Integer math only.',
   },
-  mathPlaceholder('dec-sub', 'Subtracting Decimals', 'Line up the points, take away.', ['subtracting decimals', 'subtract decimals', 'minus decimals', 'take away decimals']),
-  mathPlaceholder('dec-mult', 'Multiplying Decimals', 'Multiply, then place the point.', ['multiplying decimals', 'multiply decimals', 'times decimals', 'decimal multiplication']),
-  mathPlaceholder('dec-div', 'Dividing Decimals', 'Divide with decimals.', ['dividing decimals', 'divide decimals', 'decimal division']),
+  mathPlaceholder('dec-sub', 'Subtracting Decimals', 'Waits on the book — method not confirmed.', ['subtracting decimals', 'subtract decimals', 'minus decimals', 'take away decimals']),
+  mathPlaceholder('dec-mult', 'Multiplying Decimals', 'Waits on the book — method not confirmed.', ['multiplying decimals', 'multiply decimals', 'times decimals', 'decimal multiplication']),
+  mathPlaceholder('dec-div', 'Dividing Decimals', 'Waits on the book — method not confirmed.', ['dividing decimals', 'divide decimals', 'decimal division']),
   mathPlaceholder('inches-32nds', 'Inches / Tape / 32nds', 'Read and write inches in 32nds.', ['inches', 'tape', '32nds', 'tape measure', 'read a tape', 'sixteenths'], 'math', 'tape reading and 32nds'),
   mathPlaceholder('feet-inches', 'Feet and Inches', 'Add and subtract feet-inches.', ['feet and inches', 'feet inches', 'borrow 12', 'carry 12'], 'math', 'feet-inches carry and borrow'),
   mathPlaceholder('tenths', 'Tenths of an Inch', 'Tenths of an inch and conversions.', ['tenths', 'tenths of an inch', 'decimal inches'], 'math', 'tenths-of-an-inch work'),
@@ -728,8 +728,9 @@ export const DOORS: readonly DoorEntry[] = [
       jobStep('safety', 'hearing', 'Hearing protection', 'Which hearing protection is acceptable in the lab?', ['First: check the hearing rule.', 'Second: rule out what the book forbids.', 'Third: choose it.'], 'Earplugs are required and provided; ear buds are not acceptable hearing protection.', 'choice', 'Using ear buds instead of earplugs.'),
       jobStep('safety', 'grinding', 'Grinding PPE', 'What PPE does the book list for grinding?', ['First: think about grit and debris.', 'Second: check the grinding requirement.', 'Third: choose it.'], 'Grinding requires goggles with a face shield and shroud; the long side of the shroud goes across the face shield.', 'choice', 'Grinding with safety glasses only.'),
       jobStep('safety', 'hotwork', 'Hot work and sparks', 'What protects nearby flammable material during hot work?', ['First: think where sparks travel.', 'Second: check the blanket rule.', 'Third: choose it.'], 'Molten sparks travel and can start fires; cover nearby flammables with nonflammable blankets and tell the instructor if overheated.', 'choice', 'Leaving flammables uncovered near sparks.'),
-      jobStep('safety', 'ppe-matrix', 'PPE Matrix: safety shoes', 'The book PPE Matrix marks safety shoes as required in every task column. Which four columns?', ['First: read the four column headings.', 'Second: find the safety shoes row.', 'Third: choose the set.'], 'PPE Matrix row safety shoes = X in all four columns; verify the matrix with the printed book because it is scanned at an angle.', 'choice', 'Reading only one task column.', {
-        coach_broken_step: 'PPE Matrix: safety shoes are marked X for welding/tacking, burning, grinding, and sanding. Verify with the printed book.',
+      jobStep('safety', 'ppe-matrix', 'PPE Matrix: UNVERIFIED — printed book only', 'The PPE Matrix printed page safety shoes row is UNVERIFIED in this app. No task-column answer is taught or scored. Tap to acknowledge and check the printed book / instructor.', ['First: leave the answer blank.', 'Second: bring the printed book the printed page or ask the instructor.', 'Third: tap the UNVERIFIED acknowledgement.'], 'PPE Matrix safety shoes is UNVERIFIED; it is flagged, not drilled.', 'mark', 'Guessing which task columns require safety shoes.', {
+        blank_fields: [{ id: 'ppe-matrix', label: 'Acknowledge: PPE Matrix safety shoes is UNVERIFIED — no answer taught or scored.', kind: 'mark' }],
+        coach_broken_step: 'PPE Matrix is UNVERIFIED. Do not choose an answer; check the printed book the printed page with the instructor.',
       }),
       jobStep('safety', 'stop-work', 'Replace damaged PPE and stop work', 'I will replace damaged PPE before any task, ask the instructor when unsure, and never use this app as work authorization.', ['First: check PPE before the task.', 'Second: replace anything damaged.', 'Third: ask the instructor when unsure.'], 'The book says replace any damaged PPE before a task; safety recognition here never authorizes work.', 'mark', 'Using damaged PPE or treating the app as permission to work.', {
         coach_broken_step: 'Stop: replace damaged PPE, ask the instructor, and never treat this reference as work authorization.',
@@ -741,7 +742,7 @@ export const DOORS: readonly DoorEntry[] = [
     install_gate: false,
     prerequisite: null,
     mistake_ledger_key: 'safety',
-    source: 'UNVERIFIED / book-traced recognition: Shipfitting Fundamentals front matter safety and PPE sections (shop requirements, JHA, PPE Matrix, glove matrix, CLEAR and SAFE, lab clean up). EB site PPE details and the printed PPE Matrix override this study reference. Never work authorization.',
+    source: 'UNVERIFIED / book-traced recognition: Shipfitting Fundamentals front matter safety and PPE sections (shop requirements, JHA, PPE Matrix, glove matrix, CLEAR and SAFE, lab clean up). PPE Matrix printed page safety shoes is UNVERIFIED and is flagged, not drilled or scored. EB site PPE details and the printed PPE Matrix override this study reference. Never work authorization.',
   },
   {
     id: 'tools',
@@ -756,7 +757,10 @@ export const DOORS: readonly DoorEntry[] = [
     status_note: 'book-traced recognition (Ch. 4 torch operations) · unscored · simulation only, never work authorization',
     steps: [
       jobStep('tools', 'setup', 'Set up the torch', 'When you crack a cylinder valve, where do you stand?', ['First: check the set-up rule.', 'Second: think about where the gas can go.', 'Third: choose it.'], 'Stand to the side when cracking a valve; inspect, trace the lines, and keep fittings clean and tight.', 'choice', 'Standing in front of the valve or overtightening fittings.'),
-      jobStep('tools', 'adjust', 'Adjust settings and drop-test', 'In training, which regulator settings are used before the mandatory drop test?', ['First: check the training settings.', 'Second: check the other way round.', 'Third: choose it.'], 'Training uses 35 PSI oxygen and 5 PSI propane. Close both supply valves and watch the gauges: steady needles pass, a drop means a leak.', 'choice', 'Skipping the drop test or swapping oxygen and fuel pressures.'),
+      jobStep('tools', 'adjust', 'Adjust settings: UNVERIFIED — drop test only', 'Exact regulator PSI settings are UNVERIFIED in this app. No PSI answer is taught or scored. Tap to acknowledge; use the printed book/instructor settings and do the mandatory drop test.', ['First: leave the PSI answer blank.', 'Second: confirm settings with the printed book and instructor.', 'Third: tap the acknowledgement, then do the drop test with supply valves closed.'], 'Exact regulator settings are UNVERIFIED; the line-pressure drop test is mandatory every set-up.', 'mark', 'Guessing PSI settings or skipping the drop test.', {
+        blank_fields: [{ id: 'adjust', label: 'Acknowledge: regulator PSI settings are UNVERIFIED — no PSI answer taught or scored.', kind: 'mark' }],
+        coach_broken_step: 'Torch regulator PSI settings are UNVERIFIED. Do not choose a PSI answer; check the printed book/instructor and do the drop test.',
+      }),
       jobStep('tools', 'light', 'Light and set a neutral flame', 'What is the only safe way to light the torch?', ['First: check the ignition rule.', 'Second: rule out open flame and lighters.', 'Third: choose it.'], 'Light with a striker. Adjust to a neutral flame (clear blue), then press the cutting lever and trim the feather with the torch oxygen.', 'choice', 'Using a lighter or match.'),
       jobStep('tools', 'cut', 'Preheat and cut', 'What colour shows kindling temperature at the cut line?', ['First: think of hot steel.', 'Second: check the cutting step.', 'Third: choose the colour.'], 'Heat the soapstone line to bright cherry red, then squeeze the cutting oxygen trigger and move the tip vertically at a uniform speed.', 'choice', 'Cutting before kindling temperature or wavering the tip.'),
       jobStep('tools', 'secure', 'Secure the torch', 'What is the normal securing order for the torch?', ['First: check the normal order.', 'Second: remember the one exception comes later.', 'Third: choose it.'], 'Normal order: fuel off first, then oxygen; turn off the supply, bleed the lines, back off the regulators, and disconnect.', 'choice', 'Turning oxygen off first in normal securing.'),
@@ -773,7 +777,7 @@ export const DOORS: readonly DoorEntry[] = [
     install_gate: false,
     prerequisite: null,
     mistake_ledger_key: 'tools',
-    source: 'UNVERIFIED / book-traced recognition: Shipfitting Fundamentals Ch. 4 Torch Operations (4a equipment, 4b set-up, 4c adjust and drop test, 4d lighting, 4e securing, 4g use, 4h safety, 4i words). Exact settings and tip charts must be checked with the printed book and instructor. Never live-work authorization.',
+    source: 'UNVERIFIED / book-traced recognition: Shipfitting Fundamentals Ch. 4 Torch Operations (4a equipment, 4b set-up, 4c adjust and drop test, 4d lighting, 4e securing, 4g use, 4h safety, 4i words). Exact regulator PSI settings and tip charts are UNVERIFIED and are flagged, not drilled or scored; check the printed book and instructor. Never live-work authorization.',
   },
   {
     id: 'test',

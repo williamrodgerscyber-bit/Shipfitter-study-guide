@@ -528,9 +528,13 @@ export function MathCockpit(props: MathCockpitProps) {
             <Coach kind="good" title="Checklist complete">
               {`All ${total} steps done. Answer: ${guidedInst.answer}.`}
             </Coach>
-            {mode === 'jump' && props.onReturn ? (
+            {mode === 'jump' && onJobNumbers && props.onReturn ? (
               <button type="button" className="sf-btn sf-btn-go ck-wide" onClick={props.onReturn}>
                 ↩ Return with {guidedInst.answer}
+              </button>
+            ) : mode === 'jump' ? (
+              <button type="button" className="sf-btn sf-btn-go ck-wide" onClick={backToJobNumbers} data-testid="job-numbers">
+                Fresh rep done. Now the job numbers →
               </button>
             ) : mode === 'study' ? (
               <button type="button" className="sf-btn sf-btn-ghost ck-wide" onClick={newGuided}>
@@ -566,8 +570,10 @@ export function MathCockpit(props: MathCockpitProps) {
           if (mode === 'study') {
             setStage('solo');
             setSheet(null);
-          } else if (mode === 'jump' && props.onReturn) {
+          } else if (mode === 'jump' && onJobNumbers && props.onReturn) {
             props.onReturn();
+          } else if (mode === 'jump') {
+            backToJobNumbers();
           }
           return;
         }
