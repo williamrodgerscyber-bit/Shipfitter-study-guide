@@ -50,6 +50,7 @@ Before substantive task work:
 - Set `verify`/ `done` only when evidence supports it; otherwise record the exact blocker and stop that task. Then rerun `agent-next`.
 
 The current P01 claim is in this app repository, not in the private book/blueprint repository. Do not create an unrelated task or claim a task in repo1.
+P01 is task-control/reconciliation preparation only. Its Agent Check and manually gated Pages workflows do not start Phase A product/proof implementation, do not change app behavior, and do not deploy. Phase A remains blocked until Locks 12 and 13 pass.
 
 ## 7-phase plan — only after the PR #12 gate
 
