@@ -217,7 +217,8 @@ MDN: service workers cache assets and make them available offline, intercepting 
 
 **Acceptance tests**
 - Fresh install → online first load → airplane mode → kill app → cold start: every door, math mode, images/blueprints, search, progress entry works; 0 network-dependent dead ends; offline state communicated.
-- Existing precache, network-first navigation, manifest, theme color, start URL and 192/512/maskable icons are already present. Do not list them as missing work.\n- Update test: vN → vN+1 with existing progress; an explain-before-reload prompt appears; no automatic reload occurs before consent; “Later” keeps the old app usable; “Update now” activates the new worker and reloads once without progress loss; failed/partial update recovers without a white screen. This requires coordinated changes to both `src/main.tsx` and `public/sw.js`, plus a changed cache-upgrade proof.
+- Existing precache, network-first navigation, manifest, theme color, start URL and 192/512/maskable icons are already present. Do not list them as missing work.
+- Update test: vN → vN+1 with existing progress; an explain-before-reload prompt appears; no automatic reload occurs before consent; “Later” keeps the old app usable; “Update now” activates the new worker and reloads once without progress loss; failed/partial update recovers without a white screen. This requires coordinated changes to both `src/main.tsx` and `public/sw.js`, plus a changed cache-upgrade proof.
 - Storage-loss test: clear site data / simulate eviction; app detects, explains, restores from export/backup if available, and does not fabricate progress.
 - Install guidance for iOS home-screen + Android install; test on owner phone class + one low-end Android + Safari iOS. Cache size/storage quota displayed or bounded.
 
@@ -340,3 +341,9 @@ Rule: if a blocker is book/instructor/owner, the correct engineering output is a
 - AERA/APA/NCME Testing Standards (secondary summary) — index — https://www.edgepedia.org/standards-for-educational-and-psychological-testing
 - Trunk-based development / feature flags / DORA (secondary summary) — index — https://sokurenko.dev/practices/trunk-based-development/
 - Nielsen Norman Group, how many test users — index — https://www.nngroup.com/articles/how-many-test-users/
+
+
+### Public-release content decision — Torch/PPE
+
+- **Not approved for public release pending review.** The current Torch and PPE recognition wording paraphrases private textbook content (including the backfire/flashback recognition order). Keep these lessons and source-derived wording in the private source/study environment. Before any public Test Lab, PR preview, or production deployment, either obtain documented release permission for the exact wording or replace it with independently authored public-safe instruction and verify that no protected source expression or sequence is disclosed.
+- This is a content-classification hold, not a finding that the private lessons must be deleted. P14A remains `todo`; no public deployment is authorized by this decision.
