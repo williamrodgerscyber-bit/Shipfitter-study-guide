@@ -4,7 +4,7 @@
     "title": "Reconcile report/gates/repo split/demo subset/prompt template",
     "phase": "demo",
     "depends": [],
-    "status": "verify",
+    "status": "done",
     "claim": {
       "agent": "ChatGPT",
       "branch": "agent/P01-reconcile-app-plan",
@@ -25,9 +25,10 @@
         "GitHub Actions Agent Check pull_request run 52331887231 passed on the same head.",
         "GitHub Actions Agent Check push run 52331882802 passed on the same head.",
         "P01 claim, task graph, prompt paths and acceptance hashes passed agent-check; agent-next ran in the workflow.",
-        "No app behavior, build artifacts, proof screenshots, live preview or public deployment changed."
+        "No app behavior, build artifacts, proof screenshots, live preview or public deployment changed.",
+        "Final task-content head 92fd8c2cc618a20a47e42227e04ecdddd60ed0f1 passed GitHub Actions CI and Agent Check on that exact head."
       ],
-      "commit": "a2cc28f8d8c4f96125db51857f1a469c5dd8ff84",
+      "commit": "92fd8c2cc618a20a47e42227e04ecdddd60ed0f1",
       "pr": 14,
       "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/14",
       "version": "P01 documentation/workflow setup; app version unchanged",
