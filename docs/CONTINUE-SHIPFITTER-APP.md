@@ -10,3 +10,6 @@ When Will says "continue shipfitter app", any AI must:
 7. Report pass/fail/blocker per lock, next exact step. Book/instructor/Will blockers named, never coded around.
 
 Current gate 2026-12-28: PR #12 fix/hark2-main head 6c90605 preview redeployed hashes match, Hark verify + Will phone judgment before merge. Demo still old until merge.
+
+Will exact phrase: "continue shipfitter app for GitHub demo so I can play it on my phone and download to any pc or laptop"
+Meaning: continue locks until GitHub demo live playable phone, downloadable/installable PC/laptop offline, evidence bundle, Will phone judgment. Demo URL + download instructions must be given exact.
