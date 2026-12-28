@@ -49,8 +49,8 @@ Before substantive task work:
 - Evidence is typed: commands, results, commit, PR/URL, version, screenshots, UNVERIFIED count and checker. A task is not done without the required evidence and either green required CI or a checker other than the builder.
 - Set `verify`/ `done` only when evidence supports it; otherwise record the exact blocker and stop that task. Then rerun `agent-next`.
 
-The current P01 claim is in this app repository, not in the private book/blueprint repository. Do not create an unrelated task or claim a task in repo1.
-P01 is task-control/reconciliation preparation only. Its Agent Check and manually gated Pages workflows do not start Phase A product/proof implementation, do not change app behavior, and do not deploy. Phase A remains blocked until Locks 12 and 13 pass.
+P01 was claimed and completed in this app repository on `agent/P01-reconcile-app-plan`, draft PR #14; its `TASKS.json` status is `done` with CI/Agent Check evidence. The PR is not merged. No P01 task was claimed in the private book/blueprint repository.
+P01 was task-control/reconciliation preparation only. Its Agent Check and manually gated Pages workflows do not start Phase A product/proof implementation, do not change app behavior, and do not deploy. Phase A remains blocked until Locks 12 and 13 pass.
 
 ## 7-phase plan — only after the PR #12 gate
 
