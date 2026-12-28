@@ -183,6 +183,9 @@ Doors: Manufacturing; Blueprint EPL-JSI; Installation; Spots; Safety; Torch; Tes
 - Blueprint EPL-JSI specifically: items require reading the drawing (locate, interpret symbol/note, extract dimension) rather than recalling text about drawings; zoom/pan legibility on phone tested with real sheet density.
 - Spots/Installation/Manufacturing: sequence, tolerance, tooling, inspection/accept-reject criteria covered, not only definitions.
 - Coverage report generated from content IDs (not hand-written), showing gaps = 0 against matrix or signed out-of-scope list.
+- **End-to-end job workflow:** demonstrate at least one generic, source-traced path that connects assignment/packet intake → drawing-reference triangulation → required material/part identification and readiness checks → manufacturing/marking → applicable math and dimensional checks → installation/fit-up → final verification. The exact order, checks and handoffs must come from the verified book, drawing package or instructor; do not present a generic sequence as an Electric Boat procedure. If a required source or handoff is missing, show a named UNVERIFIED gap and precise question instead of inventing it.
+- **Drawing ↔ 3D relationship:** where a source-traced drawing mark/view/component has a verified generic 3D counterpart, selecting either side highlights the matching item on the other side. Show the component alone and in assembly context, its orientation, and relevant relationships. Every visual step has a 2D/SVG or text alternative with the same learning objective; label schematic/not-to-scale views and never imply that a generic model is an approved production drawing.
+- **Manufacturing and installation remain distinct but connected:** students can understand what is prepared/manufactured, then where and how the corresponding generic assembly is installed. The app must not collapse these into one vague “assembly” lesson or assume that a visual match proves fit, tolerance or work authorization.
 
 ### 6. Lock 5 — Math cockpit: Watch Twin / Guided / Solo / Time-Freeze
 
@@ -190,6 +193,8 @@ Evidence: Dunlosky et al. (2013) rated practice testing and distributed practice
 
 **Acceptance tests**
 - **Watch Twin:** fully worked twin problem (different numbers, same method), every step shown with rule/why, units carried, final check (reasonableness/tolerance). No step hidden behind tap that a screen reader misses.
+- **Recognition-to-check procedure:** before calculation, the learner identifies the problem type and required inputs; selects the operation(s) and order; follows the displayed procedure; enters the same order on a regular calculator; then checks units, direction/sign and magnitude. By-hand practice may reinforce the same procedure but mental arithmetic or formula memorization is not a completion requirement where open-book/calculator use is allowed.
+- **Diagnostic specificity:** classify and respond separately to recognition, input-selection, operation/order, calculator-entry, arithmetic, blueprint-interpretation and unit/direction errors. A generic “incorrect” response is not sufficient; the next twin/drill targets the actual failed step.
 - **Guided:** fading — steps progressively blanked; hints escalate (nudge → rule → partial step) and hint use is recorded and reduces mastery credit; wrong-step feedback names the misconception, not only “wrong.”
 - **Solo:** fresh numbers/context, unaided, no twin visible; answer checked with stated tolerance + unit requirement; equivalent forms accepted (fractions/decimals/feet-inches) per instructor rules; property tests over generated ranges (edge, zero, negative where valid, rounding boundaries).
 - **Time-Freeze:** define in writing what freezes (timer only? hints? animation?). Tests: freezing cannot reveal answer, extend a timed assessment unfairly, or desync step state on resume/background/kill; elapsed vs frozen time logged honestly.
@@ -255,6 +260,32 @@ NN/g: 5 users for qualitative usability problem-finding, ≥20 for quantitative 
 ### 14. Lock 14 — Freeze, archive, change control
 
 Release bundle archived: source commit, build artifact/hash, content pack + trace matrix, test/audit/UAT reports, release notes, known issues, rollback instructions, flag inventory. Post-freeze change classification: scored-content/safety/math/storage/cache change → rerun affected locks + independent spot-audit; cosmetic-only → regression + owner visual check. Version shown in-app matches bundle.
+
+## Whole-system delivery architecture and privacy boundaries
+
+These environments are separate products/stages and must not be treated as interchangeable:
+
+1. **Development branch:** unfinished work is isolated in the required task branch and draft PR. No branch push is a release.
+2. **Per-PR preview:** used to test an individual change. Treat it as public-facing unless access controls are independently proven; publish only sanitized, public-safe code and content.
+3. **Public Test Lab:** a separate, intentionally public staging site. It may contain only public-safe app code, generic/redrawn visuals and sanitized learning content. It must identify its commit/version, keep test/demo progress separate from production progress, support comparison with the production candidate, and never auto-promote changes.
+4. **Public production demo:** a separately promoted, owner-approved release. Promotion occurs only after the applicable privacy, QA, independent-audit and Will approval gates. Promote the exact tested artifact/commit; do not silently rebuild a different version for production.
+5. **Private desktop ZIP:** a privately distributed, offline personal-use package, not a public download or installer for the first release. It is produced only after P59 final demo approval and P60 freeze/tag, following P61/P62 and Will's P63 laptop acceptance. It must be self-contained and tested offline on the approved target environment.
+
+**Repository and content boundary**
+- `shipfitting-study-system` remains the private textbook/blueprint source repository. It is the authority for source truth, not the app delivery repository.
+- `Shipfitter-study-guide` remains the public app/demo repository. It may contain only code and learning assets approved for public viewing; never place raw textbook pages, blueprint scans, handwritten notes, personal data or secrets there.
+- A “private” ZIP describes controlled distribution, not encryption or a secrecy guarantee: anyone who receives the ZIP may inspect or copy its contents. Therefore the ZIP must also contain only assets safe to disclose.
+- The P14A privacy gate applies before **any public deployment**, including a public Test Lab or per-PR preview. Test Lab success does not approve production; production approval does not make private source content safe to include.
+
+**Promotion and rollback**
+- Keep the last known-good production release available for rollback.
+- Record source commit, build artifact hash, content-pack hash, configuration/feature flags and service-worker version for each candidate.
+- Compare the Test Lab candidate with production and record all differences. Promote the already-tested artifact, not a separately rebuilt approximation.
+- Public Test Lab changes never change production automatically. Public production promotion and private ZIP handoff remain separate, explicitly gated actions.
+
+## Outcome-based definition of complete
+
+Feature count, number of screens, lesson count and successful navigation are not proof of learning. Each in-scope objective must have a traceable teach/practice/assessment path and an observable learner outcome. Completion evidence should show that the learner can find the relevant source, identify the task and inputs, follow the correct procedure, perform a fresh independent attempt, explain or apply the required check, and transfer the skill to a changed or mixed example. For math, use fresh randomized numbers; for blueprint and job-flow objectives, use fresh generic scenarios tied to verified source rules. Report gaps and unverified objectives explicitly rather than inflating a completion percentage.
 
 ## Blocker map: book/instructor/owner vs code
 
