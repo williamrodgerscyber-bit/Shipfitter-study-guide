@@ -1,0 +1,39 @@
+name: Apply HARK 2 bundle
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Push fix/hark2-main
+        run: |
+          set -euo pipefail
+          git config user.name "HARK 2 bundle bot"
+          git config user.email "noreply@users.noreply.github.com"
+          git bundle list-heads hark2-main.bundle
+          git fetch ./hark2-main.bundle refs/heads/fix/hark2-main:refs/heads/fix/hark2-main
+          git checkout fix/hark2-main
+          git merge --no-edit origin/main || true
+          git rm -f --ignore-unmatch hark2-main.bundle hark2-fix.bundle shipfitter-trainer-offline.html .github/workflows/apply-hark2-bundle.yml github/workflows/apply-hark2-bundle.yml
+          if [ -f .git/MERGE_HEAD ]; then git commit --no-edit -m "Merge main into fix/hark2-main"; elif ! git diff --cached --quiet; then git commit -m "fix/hark2-main cleanup"; fi
+          test "$(git rev-parse HEAD^{tree})" = "cc386b4813c3c3eb2c9183abdd387862b09b17ad"
+          git push origin fix/hark2-main
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr create --base main --head fix/hark2-main --title "HARK 2 fixes" --body "HARK 2 fixes. Gates: Will phone judgment, Hark audit, do not merge from automation." || echo "open compare URL"
+      - name: Dispatch CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ci.yml --ref fix/hark2-main || true
