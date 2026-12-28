@@ -282,9 +282,12 @@ Rule: if a blocker is book/instructor/owner, the correct engineering output is a
 10. Owner UAT script results + signed acceptance (or accepted-exceptions list with expiries).
 11. Release notes, known issues, rollback + archive location.
 
-## Could not verify
+## Could not verify / current evidence limits
 
-- The actual app, book, blueprint set, EPL-JSI definition, real test blueprint/cut score, owner phone/OS, and current preview/production state were not in the mission materials; this report defines the gates, it does not certify the current build against them.
+- The app source was inspected at PR #12 head `6c90605` for the current component, engine, service-worker, build, proof and CI state. This plan is an acceptance specification, not certification that all 14 locks pass.
+- Chapter 1's page range is no longer an open gap: private repo1 source trace `quality-control/SOURCE-TRACE-CHAPTER-1-2026-12-25.md` reconciles pp. 44–61, with p. 62 as the Chapter 2 title page. The public coverage register was corrected with that sanitized result. Other book/blueprint gaps remain open unless their own source trace and human decision are recorded.
+- The actual GAP test format/syllabus/date/grading/cut score, the owner phone's exact OS/browser, an iPhone Safari tester/device, and the laptop OS/browser remain unverified. Do not claim those checks passed.
+- The last recorded preview status says asset hashes matched, but this P01 run could not independently fetch GitHub Pages. A fresh live hash report is still required after an explicitly requested preview deployment.
 - WCAG final Recommendation text was reached via index PR snapshot + secondary AA summaries, not live-read in full; ISTQB, AERA/APA/NCME, DORA/Fowler and Safari-storage points rely on secondary summaries of the primary documents (flagged `index` above).
 - No standard mandates the Proposed numeric floors (sample sizes, mastery repetitions, 44px target); they are defensible defaults for owner/instructor ratification, not compliance claims.
 
