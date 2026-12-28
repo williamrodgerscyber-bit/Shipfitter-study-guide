@@ -12,8 +12,6 @@ const DOOR_KIND: Record<DoorEntry['door_type'], string> = {
   'spots-dots': 'Spots and Dots',
   boat: 'Boat Scale',
   classroom: 'Classroom Cell',
-  safety: 'Safety / PPE',
-  tools: 'Tools / Torch',
   test: 'Test Readiness',
 };
 const TAB_NAMES: Record<SheetTab, string> = { teach: 'Teach', cheat: 'Cheat Sheet', calc: 'Calculator', blueprint: 'Blueprint' };

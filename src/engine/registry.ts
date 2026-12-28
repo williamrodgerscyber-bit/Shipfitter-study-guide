@@ -12,7 +12,6 @@ export const GENERIC_NOTE = 'generic practice — Adding Fractions book method U
 const WAITS_NOTE = 'placeholder: waits on the book, blueprint, or instructor; not taught';
 const JOB_NOTE = 'shell: sample scene and placeholder steps only, not EB procedure';
 const BOOK_JOB_NOTE = 'book-traced checklist: sample values only; EB procedure, tolerances and page ranges UNVERIFIED';
-const SAFETY_NOTE = 'book-traced safety checklist · unscored · never work authorization · verify PPE details with printed book/instructor';
 
 /** A single honest placeholder step for doors whose method is not in hand. */
 function placeholderStep(door: string, what: string): StepTemplate {
@@ -708,76 +707,6 @@ export const DOORS: readonly DoorEntry[] = [
     prerequisite: null,
     mistake_ledger_key: 'classroom',
     source: 'Direction rule from Will’s brief. Cell size and layout UNVERIFIED.',
-  },
-  {
-    id: 'safety',
-    title: 'Safety / PPE',
-    desc: 'Book-traced checklist: JHA, clothing, boots, eye/face/head, hearing, gloves, hot work, PPE Matrix, stop work.',
-    aliases: ['safety', 'ppe', 'gloves', 'safety glasses', 'jha', 'boots', 'hearing'],
-    door_type: 'safety',
-    section: 'job',
-    engine: 'job',
-    source_status: 'UNVERIFIED',
-    scored: false,
-    status_note: SAFETY_NOTE,
-    steps: [
-      jobStep('safety', 'jha', 'Start-of-shift JHA', 'At the start of every shift, what do you complete for your work area?', ['First: look at the book safety requirements.', 'Second: name the start-of-shift analysis.', 'Third: choose it.'], 'The book requires a JHA at the start of every shift (sample recognition only).', 'choice', 'Skipping the JHA because the job looks the same.'),
-      jobStep('safety', 'clothing', 'Wear natural-fiber clothing', 'Which clothing meets the book shop requirements for the training lab?', ['First: check the fabric and sleeves.', 'Second: check the jacket rule.', 'Third: choose the set that matches.'], 'Synthetics melt and cause burns; the lab requires natural fibers and a welding jacket.', 'choice', 'Wearing shorts, a hoodie, or synthetic clothing in the lab.'),
-      jobStep('safety', 'boots', 'Steel-toe boots', 'What is the minimum boot height in the book shop requirements?', ['First: look at the boot rule.', 'Second: read the minimum height.', 'Third: choose it.'], 'Book requirement: all-leather steel/composite toe, minimum 5 inches high, heel between 3/8 and 1-1/2 inches.', 'choice', 'Wearing low shoes or leaving the tongue uncovered.'),
-      jobStep('safety', 'eyes', 'Eye, face, and head protection', 'What can ultraviolet light from an electric arc cause?', ['First: think about the arc.', 'Second: name the eye injury.', 'Third: choose it.'], 'UV light causes arc burn to skin and flash burn to the eyes; never view an arc without a helmet and face shield.', 'choice', 'Viewing an arc directly or indirectly.'),
-      jobStep('safety', 'hearing', 'Hearing protection', 'Which hearing protection is acceptable in the lab?', ['First: check the hearing rule.', 'Second: rule out what the book forbids.', 'Third: choose it.'], 'Earplugs are required and provided; ear buds are not acceptable hearing protection.', 'choice', 'Using ear buds instead of earplugs.'),
-      jobStep('safety', 'grinding', 'Grinding PPE', 'What PPE does the book list for grinding?', ['First: think about grit and debris.', 'Second: check the grinding requirement.', 'Third: choose it.'], 'Grinding requires goggles with a face shield and shroud; the long side of the shroud goes across the face shield.', 'choice', 'Grinding with safety glasses only.'),
-      jobStep('safety', 'hotwork', 'Hot work and sparks', 'What protects nearby flammable material during hot work?', ['First: think where sparks travel.', 'Second: check the blanket rule.', 'Third: choose it.'], 'Molten sparks travel and can start fires; cover nearby flammables with nonflammable blankets and tell the instructor if overheated.', 'choice', 'Leaving flammables uncovered near sparks.'),
-      jobStep('safety', 'ppe-matrix', 'PPE Matrix: UNVERIFIED — printed book only', 'The PPE Matrix printed page safety shoes row is UNVERIFIED in this app. No task-column answer is taught or scored. Tap to acknowledge and check the printed book / instructor.', ['First: leave the answer blank.', 'Second: bring the printed book the printed page or ask the instructor.', 'Third: tap the UNVERIFIED acknowledgement.'], 'PPE Matrix safety shoes is UNVERIFIED; it is flagged, not drilled.', 'mark', 'Guessing which task columns require safety shoes.', {
-        blank_fields: [{ id: 'ppe-matrix', label: 'Acknowledge: PPE Matrix safety shoes is UNVERIFIED — no answer taught or scored.', kind: 'mark' }],
-        coach_broken_step: 'PPE Matrix is UNVERIFIED. Do not choose an answer; check the printed book the printed page with the instructor.',
-      }),
-      jobStep('safety', 'stop-work', 'Replace damaged PPE and stop work', 'I will replace damaged PPE before any task, ask the instructor when unsure, and never use this app as work authorization.', ['First: check PPE before the task.', 'Second: replace anything damaged.', 'Third: ask the instructor when unsure.'], 'The book says replace any damaged PPE before a task; safety recognition here never authorizes work.', 'mark', 'Using damaged PPE or treating the app as permission to work.', {
-        coach_broken_step: 'Stop: replace damaged PPE, ask the instructor, and never treat this reference as work authorization.',
-      }),
-    ],
-    twin_id: null,
-    calculator_key_sequence: null,
-    scene_mode: 'safety',
-    install_gate: false,
-    prerequisite: null,
-    mistake_ledger_key: 'safety',
-    source: 'UNVERIFIED / book-traced recognition: Shipfitting Fundamentals front matter safety and PPE sections (shop requirements, JHA, PPE Matrix, glove matrix, CLEAR and SAFE, lab clean up). PPE Matrix printed page safety shoes is UNVERIFIED and is flagged, not drilled or scored. EB site PPE details and the printed PPE Matrix override this study reference. Never work authorization.',
-  },
-  {
-    id: 'tools',
-    title: 'Tools / Torch',
-    desc: 'Book Ch. 4 torch recognition: set up, drop test, light, cut, secure, backfire vs flashback, oxygen safety.',
-    aliases: ['tools', 'torch', 'cutting', 'oxy fuel', 'grinder', 'flashback', 'backfire'],
-    door_type: 'tools',
-    section: 'job',
-    engine: 'job',
-    source_status: 'UNVERIFIED',
-    scored: false,
-    status_note: 'book-traced recognition (Ch. 4 torch operations) · unscored · simulation only, never work authorization',
-    steps: [
-      jobStep('tools', 'setup', 'Set up the torch', 'When you crack a cylinder valve, where do you stand?', ['First: check the set-up rule.', 'Second: think about where the gas can go.', 'Third: choose it.'], 'Stand to the side when cracking a valve; inspect, trace the lines, and keep fittings clean and tight.', 'choice', 'Standing in front of the valve or overtightening fittings.'),
-      jobStep('tools', 'adjust', 'Adjust settings: UNVERIFIED — drop test only', 'Exact regulator PSI settings are UNVERIFIED in this app. No PSI answer is taught or scored. Tap to acknowledge; use the printed book/instructor settings and do the mandatory drop test.', ['First: leave the PSI answer blank.', 'Second: confirm settings with the printed book and instructor.', 'Third: tap the acknowledgement, then do the drop test with supply valves closed.'], 'Exact regulator settings are UNVERIFIED; the line-pressure drop test is mandatory every set-up.', 'mark', 'Guessing PSI settings or skipping the drop test.', {
-        blank_fields: [{ id: 'adjust', label: 'Acknowledge: regulator PSI settings are UNVERIFIED — no PSI answer taught or scored.', kind: 'mark' }],
-        coach_broken_step: 'Torch regulator PSI settings are UNVERIFIED. Do not choose a PSI answer; check the printed book/instructor and do the drop test.',
-      }),
-      jobStep('tools', 'light', 'Light and set a neutral flame', 'What is the only safe way to light the torch?', ['First: check the ignition rule.', 'Second: rule out open flame and lighters.', 'Third: choose it.'], 'Light with a striker. Adjust to a neutral flame (clear blue), then press the cutting lever and trim the feather with the torch oxygen.', 'choice', 'Using a lighter or match.'),
-      jobStep('tools', 'cut', 'Preheat and cut', 'What colour shows kindling temperature at the cut line?', ['First: think of hot steel.', 'Second: check the cutting step.', 'Third: choose the colour.'], 'Heat the soapstone line to bright cherry red, then squeeze the cutting oxygen trigger and move the tip vertically at a uniform speed.', 'choice', 'Cutting before kindling temperature or wavering the tip.'),
-      jobStep('tools', 'secure', 'Secure the torch', 'What is the normal securing order for the torch?', ['First: check the normal order.', 'Second: remember the one exception comes later.', 'Third: choose it.'], 'Normal order: fuel off first, then oxygen; turn off the supply, bleed the lines, back off the regulators, and disconnect.', 'choice', 'Turning oxygen off first in normal securing.'),
-      jobStep('tools', 'backfire', 'Backfire', 'A rapid popping sound; the flame goes out and re-ignites. What do you do?', ['First: name the event.', 'Second: check its response order.', 'Third: choose it.'], 'Backfire response: close the fuel valve first, then oxygen; find and fix the cause before relighting.', 'choice', 'Relighting without fixing the cause.'),
-      jobStep('tools', 'flashback', 'Flashback', 'A loud whistle or shrill hissing means flashback. Which valve closes first?', ['First: name the event.', 'Second: check the one exception to the securing order.', 'Third: choose it.'], 'Flashback is the only exception: close the oxygen valve first, then fuel. It can burn back through the hoses into the supply lines; check valves help stop it.', 'choice', 'Using the normal fuel-first order during flashback.'),
-      jobStep('tools', 'oxygen', 'Oxygen safety', 'Which rule is a major safety rule for oxygen?', ['First: think how oxygen makes fire behave.', 'Second: check the oxygen safety rules.', 'Third: choose it.'], 'Never use oxygen for cleaning or ventilation; oxygen under pressure can make a fire burn violently.', 'choice', 'Using oxygen to blow off dust or ventilate a tank.'),
-      jobStep('tools', 'stop', 'Recognition only', 'I will treat this torch door as recognition only and never use it as live-work authorization.', ['First: treat the torch as training recognition.', 'Second: use the real procedure and instructor for live work.', 'Third: tap the mark.'], 'Simulation and recognition only: this door never authorizes live torch work.', 'mark', 'Treating the app as permission to light or cut.', {
-        coach_broken_step: 'Stop: this is recognition only, never live-work authorization.',
-      }),
-    ],
-    twin_id: null,
-    calculator_key_sequence: null,
-    scene_mode: 'tools',
-    install_gate: false,
-    prerequisite: null,
-    mistake_ledger_key: 'tools',
-    source: 'UNVERIFIED / book-traced recognition: Shipfitting Fundamentals Ch. 4 Torch Operations (4a equipment, 4b set-up, 4c adjust and drop test, 4d lighting, 4e securing, 4g use, 4h safety, 4i words). Exact regulator PSI settings and tip charts are UNVERIFIED and are flagged, not drilled or scored; check the printed book and instructor. Never live-work authorization.',
   },
   {
     id: 'test',

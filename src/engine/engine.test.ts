@@ -346,15 +346,9 @@ describe('job doors use the same step contract', () => {
   it('every job and placeholder door builds', () => {
     for (const d of DOORS) if (d.engine === 'job' || d.engine === 'placeholder') expect(buildJobProblem(d.id).steps.length).toBe(d.steps.length);
   });
-  it('PPE Matrix and Torch regulator settings are flagged marks, not answer drills', () => {
-    for (const [doorId, stepId] of [['safety', 'ppe-matrix'], ['tools', 'adjust']] as const) {
-      const tpl = getDoor(doorId)!.steps.find((s) => s.id === stepId)!;
-      expect(tpl.blank_fields.every((b) => b.kind === 'mark')).toBe(true);
-      const inst = buildJobProblem(doorId).steps.find((s) => s.id === stepId)!;
-      expect(inst.blanks.every((b) => b.kind === 'mark' && !b.options)).toBe(true);
-      expect(inst.show({})).not.toMatch(/Welding|Burning|35 PSI|5 PSI/i);
-      expect(inst.note ?? '').toMatch(/UNVERIFIED/);
-    }
+  it('held Safety/PPE and Tools/Torch doors are not in the public registry', () => {
+    expect(getDoor('safety')).toBeNull();
+    expect(getDoor('tools')).toBeNull();
   });
   it('manufacturing math step matches the Decimals to Fractions result', () => {
     const job = buildJobProblem('manufacturing');

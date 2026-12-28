@@ -3,7 +3,7 @@ import { MATH_IMPLS } from './mathDoors';
 import { buildJobProblem } from './jobDoors';
 import type { DoorEntry, StepTemplate } from './types';
 
-const DOOR_TYPES = ['math', 'blueprint', 'manufacturing', 'installation', 'spots-dots', 'boat', 'classroom', 'safety', 'tools', 'test'];
+const DOOR_TYPES = ['math', 'blueprint', 'manufacturing', 'installation', 'spots-dots', 'boat', 'classroom', 'test'];
 const STEP_STRING_FIELDS: (keyof StepTemplate)[] = [
   'id',
   'title',

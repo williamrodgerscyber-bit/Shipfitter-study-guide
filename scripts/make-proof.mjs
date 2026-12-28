@@ -1,6 +1,6 @@
 /**
  * Proof generator: serves the built demo/ app, drives it with Playwright at 390x844,
- * screenshots every proof screen and all 28 door deep links, checks deep link + refresh +
+ * screenshots every proof screen and all 26 door deep links, checks deep link + refresh +
  * Blueprint flip/close + Resume stage + math jump + offline, and writes:
  *   proof/*.png, proof/doors/*.png, proof/doors/index.html, proof/index.html, proof/evidence.json,
  *   docs/proof-cockpit-v4.md
@@ -54,8 +54,6 @@ const DOORS = [
   ['spots-dots', 'Spots and Dots', 'Sample shell · UNVERIFIED'],
   ['boat', 'Boat Scale', 'Shell · UNVERIFIED · 2D schematic'],
   ['classroom', 'Classroom Cell', 'Shell · UNVERIFIED · picture 08 missing'],
-  ['safety', 'Safety / PPE', 'Book-traced checklist · UNVERIFIED'],
-  ['tools', 'Tools / Torch', 'Book-traced checklist · UNVERIFIED'],
   ['test', 'Test Readiness', 'Open-book · GAP unknown · no pass score'],
 ];
 
@@ -151,7 +149,7 @@ await shot('01-home-390.png');
 screens.push({ file: '01-home-390.png', caption: 'Home 01 map console (phone)', url: '/' });
 if (home.hscroll > 0) fail.push('home: horizontal scroll');
 if (home.small > 0) fail.push(`home: ${home.small} visible buttons under 44px`);
-if (home.doors !== 28) fail.push(`home: ${home.doors} door rows, expected 28`);
+if (home.doors !== 26) fail.push(`home: ${home.doors} door rows, expected 26`);
 evidence.checks.home = home;
 
 // Home search in own words (2 taps excluding typing)
@@ -245,8 +243,6 @@ await snapScreen('/?door=blueprint&stage=guided&step=1', 'blueprint-shell-390.pn
 await snapScreen('/?door=manufacturing&stage=guided&step=1', '07-manufacturing-390.png', 'Manufacturing — book-traced checklist, six sample markings, flags UNVERIFIED', '.ad-cockpit');
 await snapScreen('/?door=classroom&stage=guided&step=1', '08-classroom-shell-390.png', 'Classroom Cell — 2D schematic shell, picture 08 missing, no dimensions invented', '.ad-cockpit');
 await snapScreen('/?door=spots-dots&stage=guided&step=1', '09-spots-dots-390.png', 'Spots and Dots — sample shell, rules wait on the book', '.ad-cockpit');
-await snapScreen('/?door=safety&stage=guided&step=1', '10-safety-ppe-390.png', 'Safety / PPE — book-traced recognition checklist, UNSCORED, never work authorization', '.ad-cockpit');
-await snapScreen('/?door=tools&stage=guided&step=1', 'tools-shell-390.png', 'Tools / Torch — book Ch. 4 recognition, UNSCORED, simulation only', '.ad-cockpit');
 await snapScreen('/?door=boat&stage=guided&step=1', 'boat-shell-390.png', 'Boat Scale — huge curved compartment, LOCAL bulkhead only, no real dimensions', '.ad-cockpit');
 await snapScreen('/?door=test', '11-test-readiness-390.png', 'Test Readiness — open book, GAP format/syllabus/date UNKNOWN, no pass score', '.ad-cockpit');
 
@@ -330,7 +326,7 @@ if (!offlineState.build.startsWith('cockpit-v4') || offlineState.step !== online
 if (!offlineState.font) fail.push('offline: handwritten font not loaded');
 if (offlineErrors.length) fail.push('offline console errors: ' + offlineErrors.join(' | '));
 
-/* ================= 6. All 28 doors: deep link, refresh, Blueprint flip + close ================= */
+/* ================= 6. All 26 doors: deep link, refresh, Blueprint flip + close ================= */
 for (const [id, title, status] of DOORS) {
   const isTest = id === 'test';
   const url = isTest ? '/?door=test' : `/?door=${id}&stage=guided&step=${id === 'manufacturing' ? 1 : 2}`;
@@ -372,33 +368,19 @@ for (const [id, title, status] of DOORS) {
   if (!flipOk) fail.push(`${id}: blueprint flip failed ${JSON.stringify({ cat, rows })}`);
   if (!returnOk) fail.push(`${id}: Blueprint Close did not return to Cheat with the exact step`);
 }
-/* ================= 7. Content truth: unverified PPE/Torch answers are not drilled ================= */
-await resetSave();
-await page.goto(ORIGIN + '/?door=safety&stage=guided&step=8', { waitUntil: 'domcontentloaded' });
-await loaded('[data-testid="guided"]', 350);
-const safetyTruth = await page.evaluate(() => ({
-  step: document.querySelector('[data-testid="guided"]')?.getAttribute('data-step-id'),
-  options: document.querySelectorAll('.ad-opt').length,
-  marks: document.querySelectorAll('.ad-markbtn').length,
-  text: document.querySelector('.ad-feedback')?.innerText || document.body.innerText,
-}));
-await shot('safety-ppe-matrix-390.png');
-screens.push({ file: 'safety-ppe-matrix-390.png', caption: 'PPE Matrix safety shoes — flagged UNVERIFIED acknowledgement, no answer options, unscored', url: '/?door=safety&stage=guided&step=8' });
-await resetSave();
-await page.goto(ORIGIN + '/?door=tools&stage=guided&step=2', { waitUntil: 'domcontentloaded' });
-await loaded('[data-testid="guided"]', 350);
-const torchTruth = await page.evaluate(() => ({
-  step: document.querySelector('[data-testid="guided"]')?.getAttribute('data-step-id'),
-  options: document.querySelectorAll('.ad-opt').length,
-  marks: document.querySelectorAll('.ad-markbtn').length,
-  text: document.querySelector('.ad-feedback')?.innerText || document.body.innerText,
-}));
-await shot('tools-adjust-390.png');
-screens.push({ file: 'tools-adjust-390.png', caption: 'Torch adjust/drop-test — flagged UNVERIFIED PSI acknowledgement, no answer options, unscored', url: '/?door=tools&stage=guided&step=2' });
-evidence.checks.contentTruth = { safety: { ...safetyTruth, text: undefined }, torch: { ...torchTruth, text: undefined } };
-if (safetyTruth.options !== 0 || safetyTruth.marks < 1 || !/UNVERIFIED/i.test(safetyTruth.text) || /Welding\/tacking|Burning only|Sanding only/i.test(safetyTruth.text)) fail.push('PPE Matrix still drills an unverified answer');
-if (torchTruth.options !== 0 || torchTruth.marks < 1 || !/UNVERIFIED/i.test(torchTruth.text) || /35\s*PSI|5\s*PSI/i.test(torchTruth.text)) fail.push('Torch settings still drill an unverified PSI answer');
-
+/* ================= 7. Content hold: Safety/PPE and Tools/Torch withheld from the public demo ================= */
+const heldTruth = {};
+for (const id of ['safety', 'tools']) {
+  await resetSave();
+  await page.goto(ORIGIN + `/?door=${id}&stage=guided&step=1`, { waitUntil: 'domcontentloaded' });
+  await wait(600);
+  heldTruth[id] = await page.evaluate(() => ({
+    guided: !!document.querySelector('[data-testid="guided"]'),
+    heldWords: /flashback|backfire|PPE Matrix|regulator PSI|cherry red/i.test(document.body.innerText),
+  }));
+}
+evidence.checks.contentHold = heldTruth;
+for (const [id, r] of Object.entries(heldTruth)) if (r.guided || r.heldWords) fail.push(`${id}: held door or wording still reachable in the public demo`);
 /* ================= 8. Test Readiness Blueprint TAB returns to exact previous tab ================= */
 await resetSave();
 await page.goto(ORIGIN + '/?door=test', { waitUntil: 'domcontentloaded' });
@@ -523,9 +505,9 @@ const passCount = evidence.doors.filter((d) => d.refreshKeptStep && d.hscroll <=
 const css = `:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0b1424;color:#e7eefc;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}main{max-width:1180px;margin:0 auto;padding:18px 14px 48px}h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:26px 0 8px;color:#7fe1ff}.k{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.k span{border:1px solid #27405f;border-radius:999px;padding:3px 9px;font-size:12px;background:#0f1b2e}.k .ok{border-color:#1f8f6a;color:#7ff0c4}.k .bad{border-color:#a33;color:#ffb3b3}a{color:#7fe1ff}table{border-collapse:collapse;width:100%;font-size:12.5px;margin:8px 0}th,td{border:1px solid #22344e;padding:5px 6px;text-align:left;vertical-align:top}th{background:#122036}code{font-size:11.5px;word-break:break-all}figure{margin:0}figcaption{font-size:12.5px;color:#b8c9e2;margin-top:6px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.grid img{width:100%;height:auto;border:1px solid #22344e;border-radius:8px;display:block}p.note{color:#b8c9e2}.warn{border:1px solid #8a5a12;background:#211708;border-radius:8px;padding:10px 12px;margin:10px 0}`;
 const pageHtml = (title, body) => `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>${css}</style></head><body><main>${body}</main></body></html>\n`;
 
-fs.writeFileSync(path.join(DOORS_DIR, 'index.html'), pageHtml('Proof — all 28 doors', `
+fs.writeFileSync(path.join(DOORS_DIR, 'index.html'), pageHtml('Proof — all 26 doors', `
 <p><a href="../index.html">← Proof index</a></p>
-<h1>All 28 doors — 390×844 phone screenshots</h1>
+<h1>All 26 doors — 390×844 phone screenshots</h1>
 <p class="note">Every door opened from its deep link, refreshed, and checked: door/stage/step kept, no horizontal scroll, Blueprint drawer flips EPL / JSI / Manufacturing / Installation and Close returns to the same tab and step. Build: <code>demo/</code> = <code>preview-slice2/</code>. Unmerged; not book truth.</p>
 <div class="k"><span class="${passCount === DOORS.length ? 'ok' : 'bad'}">${passCount} / ${DOORS.length} doors passed deep link + refresh + Blueprint flip/close</span></div>
 <p><a href="../evidence-doors.json">doors evidence (JSON)</a></p>
@@ -546,7 +528,7 @@ const idx = pageHtml('Shipfitter Trainer — cockpit v4 phone proof', `
 <span class="${evidence.checks.cacheUpgrade?.step ? 'ok' : 'bad'}">cache upgrade: no deadlock, own-scope cleanup</span>
 <span class="${evidence.checks.testBlueprintTab?.tab === 'cheat' ? 'ok' : 'bad'}">Test Blueprint tab returns to Cheat</span>
 <span class="${evidence.checks.soloTimeFreeze?.freeze ? 'ok' : 'bad'}">05 Solo + Time-Freeze</span>
-<span class="${evidence.checks.contentTruth?.safety?.options === 0 && evidence.checks.contentTruth?.torch?.options === 0 ? 'ok' : 'bad'}">PPE Matrix / Torch answers not drilled</span>
+<span class="${Object.values(evidence.checks.contentHold || {}).every((r) => !r.guided && !r.heldWords) ? 'ok' : 'bad'}">Safety / Torch lessons withheld</span>
 <span class="${home.hscroll <= 0 && home.small === 0 ? 'ok' : 'bad'}">Home: no h-scroll, buttons ≥ 44px</span>
 <span class="${fail.length === 0 ? 'ok' : 'bad'}">checks failed: ${fail.length}</span>
 </div>
@@ -554,8 +536,8 @@ ${fail.length ? `<div class="warn"><b>Failures:</b><ul>${fail.map((f) => `<li>${
 ${process.env.PROOF_LOCAL_CHECKS === '1' ? `<div class="k"><span class="ok">npm run typecheck: exit 0</span><span class="ok">npm test: ${TEST_COUNT ? `${esc(TEST_COUNT)} / ${esc(TEST_COUNT)} passed` : 'passed'}</span><span class="ok">npm run build: exit 0</span></div>` : ''}
 <h2>Build hashes (SHA-256) — demo/ = preview-slice2/ = dist/</h2>
 <table><thead><tr><th>File</th><th>SHA-256</th><th>Bytes</th></tr></thead><tbody>${hashes}</tbody></table>
-<h2>All 28 doors</h2>
-<p><a href="./doors/index.html"><b>Open the all-28-doors proof page →</b></a></p>
+<h2>All 26 doors</h2>
+<p><a href="./doors/index.html"><b>Open the all-26-doors proof page →</b></a></p>
 <h2>Phone screens (390×844)</h2>
 <div class="grid">${screenFigs}</div>
 <h2>Checks observed in this run</h2>
@@ -573,13 +555,12 @@ ${process.env.PROOF_LOCAL_CHECKS === '1' ? `<div class="k"><span class="ok">npm 
 <li>Test Readiness: Cheat → Blueprint <b>tab</b> → flip JSI → Close returns to Cheat (exact previous tab).</li>
 <li>Job math jump after a second miss + Fresh rep: the fresh rep gates back to the job numbers before returning; the job step shows the original job answer only after the job numbers are solved.</li>
 <li>Cache upgrade with an owned old cache present: page loads the requested dec-add step (no deadlock); old own-scope cache deleted; <code>sf-paper-shell-v4</code>, other-folder <code>sf-trainer</code> and other-scope <code>sf-cockpit-v2</code> caches preserved.</li>
-<li>Content truth: PPE Matrix safety shoes and Torch regulator PSI steps render as flagged UNVERIFIED acknowledgements with 0 choice options and no answer text.</li>
+<li>Content hold: Safety / PPE and Tools / Torch doors are withheld from the public demo; their deep links open no lesson and show no held wording.</li>
 </ul>
 <h2>Look fidelity — reference vs current shell (honest limits)</h2>
 <ul>
 <li><b>07 Manufacturing:</b> reference is a 3D bench with perspective, floating callouts and a vertical checklist overlay; current is a flat 2D bench schematic in the shared cockpit shell with a checklist tab. Same station/step concept, not a 3D render.</li>
 <li><b>09 Spots &amp; Dots:</b> reference is a 3D compartment with lit panel, callouts, bottom freeze banner and tool dock; current is a flat 2D plate schematic with a choice card and checklist tab. No 3D, lighting, tool dock or bottom 5-tab nav.</li>
-<li><b>10 Safety / PPE:</b> reference is a full-height compartment-door landing with search, resume bar, warning banner, five icon cards and bottom nav; current is the shared cockpit shell with a 2D safety checklist scene and checklist tab. No door photo/3D and no bottom 5-tab nav.</li>
 <li><b>11 Test Readiness:</b> reference is a dashboard with resume bar, scoring breakdown, weak-step review and calculator/one-page buttons; current is the shared cockpit shell with search, mixed-drill start, GAP-unknown warning and a tabbed breakdown. No weak-step review, score history or bottom 5-tab nav.</li>
 <li><b>05 Solo + Time-Freeze:</b> both states are now captured; reference shows the Time-Freeze state over Solo paper. Current proof has separate Solo and Time-Freeze screenshots.</li>
 <li><b>08 Classroom Cell:</b> reference picture is absent from the folder; current is a 2D schematic shell with no invented dimensions.</li>
@@ -589,13 +570,13 @@ ${process.env.PROOF_LOCAL_CHECKS === '1' ? `<div class="k"><span class="ok">npm 
 <li>EB job procedures, tolerances, spacing and page ranges (all job doors).</li>
 <li>BAJ / datum meaning, format, placement; six-marking EB detail; arrow place and direction.</li>
 <li>RFR 77 vs RFR 65; J0039 J/E vs K/F; bevel 6-3; C1V.2 root/angle.</li>
-<li>PPE Matrix printed-book check (answer drill removed); exact Torch regulator PSI settings (answer drill removed); Safety / Torch book-trace confirmation (instructor / Will).</li>
+<li>Safety / PPE and Tools / Torch lessons are withheld from the public demo pending public-release review.</li>
 <li>Real GAP test format, syllabus, date, grading; no pass score.</li>
 <li>Adding Fractions book method.</li>
 <li>Classroom Cell picture 08; real Boat Scale / Classroom Cell dimensions and spacing.</li>
 <li>The 16 placeholder math doors (listed on Home).</li>
 </ul>
-<p class="note"><a href="./evidence.json">Full machine-readable evidence (JSON)</a> · <a href="./doors/index.html">All 28 doors</a></p>`);
+<p class="note"><a href="./evidence.json">Full machine-readable evidence (JSON)</a> · <a href="./doors/index.html">All 26 doors</a></p>`);
 fs.writeFileSync(path.join(PROOF, 'index.html'), idx);
 
 const mdHashes = Object.entries(evidence.build).map(([f, v]) => `| \`${f}\` | \`${v.sha256}\` |`).join('\n');
@@ -603,7 +584,7 @@ const mdDoors = evidence.doors.map((d) => `| ${d.id} | ${d.title} | ${d.status} 
 const doc = `# Cockpit v4 phone proof (${DATE}, unmerged)
 
 Proof index (browsable after merge on GitHub Pages): https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/
-All 28 doors: https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/doors/
+All 26 doors: https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/doors/
 
 Source commit built: \`${SOURCE_SHA}\`. \`demo/\`, \`preview-slice2/\` and \`dist/\` are the same \`npm run build\` output (SHA-256 below).
 
@@ -628,10 +609,10 @@ ${mdHashes}
 - Test Readiness: Cheat → Blueprint tab → flip JSI → Close returns to Cheat (exact previous tab).
 - Job math jump after a second miss + Fresh rep: the fresh rep gates back to the job numbers before returning; the job step shows the original job answer only after the job numbers are solved.
 - Cache upgrade with an owned old cache present: page loads the requested dec-add guided step (no deadlock); old own-scope cache deleted; \`sf-paper-shell-v4\`, other-folder \`sf-trainer\` and other-scope \`sf-cockpit-v2\` caches preserved.
-- Content truth: PPE Matrix safety shoes and Torch regulator PSI steps render as flagged UNVERIFIED acknowledgements with 0 choice options and no answer text.
+- Content hold: Safety / PPE and Tools / Torch doors are withheld from the public demo; their deep links open no lesson and show no held wording.
 - Local checks run before screenshots: \`npm run typecheck\`, \`npm test\` (${TEST_COUNT || 'passed'}), \`npm run build\` — all exit 0. CI on the exact head is recorded on the pull request.
 
-## All 28 doors
+## All 26 doors
 
 | Door | Title | Status shown | Deep link + refresh | No h-scroll | Blueprint Close returns |
 |---|---|---|---|---|---|
@@ -642,7 +623,7 @@ ${mdDoors}
 - EB job procedures, tolerances, spacing and page ranges.
 - BAJ / datum meaning, format and placement; six-marking EB detail; arrow place and direction.
 - RFR 77 vs RFR 65; J0039 J/E vs K/F; bevel 6-3; C1V.2 root/angle.
-- PPE Matrix printed-book verification (answer drill removed); exact Torch regulator PSI settings (answer drill removed); Safety / Torch book-trace confirmation by instructor / Will.
+- Safety / PPE and Tools / Torch lessons are withheld from the public demo pending public-release review.
 - Real GAP test format, syllabus, date and grading; no pass score.
 - Adding Fractions book method.
 - Classroom Cell picture 08; real Boat Scale / Classroom Cell dimensions and spacing.
@@ -652,7 +633,6 @@ ${mdDoors}
 
 - **07 Manufacturing:** reference is a 3D bench with perspective, floating callouts and a vertical checklist overlay; current is a flat 2D bench schematic in the shared cockpit shell with a checklist tab. Same station/step concept, not a 3D render.
 - **09 Spots & Dots:** reference is a 3D compartment with lit panel, callouts, bottom freeze banner and tool dock; current is a flat 2D plate schematic with a choice card and checklist tab. No 3D, lighting, tool dock or bottom 5-tab nav.
-- **10 Safety / PPE:** reference is a full-height compartment-door landing with search, resume bar, warning banner, five icon cards and bottom nav; current is the shared cockpit shell with a 2D safety checklist scene and checklist tab. No door photo/3D and no bottom 5-tab nav.
 - **11 Test Readiness:** reference is a dashboard with resume bar, scoring breakdown, weak-step review and calculator/one-page buttons; current is the shared cockpit shell with search, mixed-drill start, GAP-unknown warning and a tabbed breakdown. No weak-step review, score history or bottom 5-tab nav.
 - **05 Solo + Time-Freeze:** both states are now captured; reference shows the Time-Freeze state over Solo paper. Current proof has separate Solo and Time-Freeze screenshots.
 - **08 Classroom Cell:** reference picture is absent from the folder; current is a 2D schematic shell with no invented dimensions.

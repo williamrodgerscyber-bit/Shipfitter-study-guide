@@ -1,6 +1,5 @@
 /**
  * Job doors and placeholder doors use the same step contract as math doors.
- * Safety and Tools/Torch content is traced from the book (front matter safety, Ch. 4 torch).
  * Every worked value is SAMPLE / generic. Every door is UNVERIFIED + unscored.
  */
 import { intOf } from './rational';
@@ -103,92 +102,6 @@ const DATA: Record<string, Record<string, JobStepData>> = {
   classroom: {
     walls: { options: ['3', '4', '6'], answer: '4', note: 'SAMPLE schematic. Picture 08 is missing; no cell dimensions or spacing are invented.' },
     forward: { options: [LOW, 'Toward the high frame numbers'], answer: LOW, note: 'SAMPLE schematic. Whole real cell layout awaits the book/blueprint/instructor.' },
-  },
-  safety: {
-    jha: {
-      options: ['Job Hazard Analysis (JHA)', 'No analysis needed', 'Only a tool list'],
-      answer: 'Job Hazard Analysis (JHA)',
-      note: 'Book safety requirement: complete a JHA at the start of every shift for your work area. Recognition only.',
-    },
-    clothing: {
-      options: ['Long pants + long-sleeve natural-fiber shirt + welding jacket', 'Shorts + synthetic shirt', 'Sweatpants + hoodie'],
-      answer: 'Long pants + long-sleeve natural-fiber shirt + welding jacket',
-      note: 'Book shop requirements: natural cotton/wool, no shorts, no synthetics, dark long-sleeve shirt in the lab, welding jacket in lab and production.',
-    },
-    boots: {
-      options: ['5 inches minimum', '3 inches minimum', 'No minimum'],
-      answer: '5 inches minimum',
-      note: 'Book shop requirements: all-leather steel/composite toe, minimum 5 inches high, heel between 3/8 and 1-1/2 inches; pant leg covers tongue and laces.',
-    },
-    eyes: {
-      options: ['Flash burn to the eyes', 'Only a sunburn on the arm', 'No effect'],
-      answer: 'Flash burn to the eyes',
-      note: 'Book: arc UV causes arc burn to skin and flash burn to eyes. Never view an arc directly or indirectly without a helmet and face shield; helmet lens minimum shade 10.',
-    },
-    hearing: {
-      options: ['Earplugs', 'Ear buds', 'No protection'],
-      answer: 'Earplugs',
-      note: 'Book: earplugs are required and provided in the lab. Ear buds are not acceptable hearing protection and shall not be worn.',
-    },
-    grinding: {
-      options: ['Goggles + face shield + shroud', 'Safety glasses only', 'Gloves only'],
-      answer: 'Goggles + face shield + shroud',
-      note: 'Book: grinding requires goggles with a face shield and shroud. Shroud: long side across the face shield, short side hangs down (sample recognition; follow the figure and instructor).',
-    },
-    hotwork: {
-      options: ['Nonflammable blankets over nearby flammables', 'Nothing; sparks stay nearby', 'A paper towel'],
-      answer: 'Nonflammable blankets over nearby flammables',
-      note: 'Book: molten sparks can exceed 9,900°F and travel far; cover nearby flammables with nonflammable blankets and tell the instructor if overheated.',
-    },
-    'ppe-matrix': {
-      note: 'UNVERIFIED — NO ANSWER DRILLED: the PPE Matrix printed page safety shoes row is not verified in this repo. Read the printed book page or ask the instructor; this app does not teach or score which task columns require safety shoes.',
-    },
-    'stop-work': {
-      note: 'Book: replace any and all damaged PPE before a task, ask the instructor when unsure. Safety / PPE reference only; never work authorization. EB / instructor overrides the book.',
-    },
-  },
-  tools: {
-    setup: {
-      options: ['To the side of the valve', 'Directly in front of the valve', 'Behind the torch tip'],
-      answer: 'To the side of the valve',
-      note: 'Book set-up: inspect, caps off, crack valves standing to the side, trace lines, regulators on with adjusting screws backed off, hoses to torch with ID tags, do not overtighten. Recognition only.',
-    },
-    adjust: {
-      note: 'UNVERIFIED — NO PSI ANSWER DRILLED: exact oxygen/fuel regulator settings are not verified here. Confirm the printed book page and instructor settings, then do the mandatory line-pressure Drop Test with both supply valves closed (steady needle passes; a drop means a leak).',
-    },
-    light: {
-      options: ['Striker', 'Cigarette lighter', 'Match'],
-      answer: 'Striker',
-      note: 'Book: striker is the only safe way to light a torch. Open fuel about 1/4 turn, light with striker, adjust to neutral flame (clear blue), then trim the feather with cutting oxygen.',
-    },
-    cut: {
-      options: ['Bright cherry red', 'Dull grey', 'Blue'],
-      answer: 'Bright cherry red',
-      note: 'Book cutting: draw a soapstone line, preheat to kindling temperature (bright cherry red), squeeze cutting oxygen, hold tip vertically at an even distance, advance at uniform speed.',
-    },
-    secure: {
-      options: ['Fuel off first, then oxygen', 'Oxygen off first, then fuel (normal)', 'Leave both open to bleed'],
-      answer: 'Fuel off first, then oxygen',
-      note: 'Book normal securing: fuel off first, then oxygen; supply off; bleed lines; back off regulators; disconnect.',
-    },
-    backfire: {
-      options: ['Close fuel valve, then oxygen; find the cause', 'Close oxygen first, then fuel', 'Ignore it and relight'],
-      answer: 'Close fuel valve, then oxygen; find the cause',
-      note: 'Book: backfire = rapid popping, flame goes out and re-ignites. Close fuel valve, then oxygen; find and fix the cause before relighting.',
-    },
-    flashback: {
-      options: ['Oxygen valve first, then fuel', 'Fuel valve first, then oxygen', 'Neither; keep cutting'],
-      answer: 'Oxygen valve first, then fuel',
-      note: 'Book: flashback = loud whistle or shrill hissing; fire burns back into the mixing chamber and hoses. Close OXYGEN valve first, then fuel — the only exception to normal securing. Cause: improper gas pressure. Check valves help prevent it.',
-    },
-    oxygen: {
-      options: ['Never use oxygen for cleaning or ventilation', 'Use oxygen to blow off dust', 'Use oxygen to ventilate a tank'],
-      answer: 'Never use oxygen for cleaning or ventilation',
-      note: 'Book general safety: never use oxygen for cleaning or ventilation; oxygen under pressure accumulates and makes any flame burn violently. Never heat concrete directly.',
-    },
-    stop: {
-      note: 'Simulation / recognition only. This door never authorizes live torch work. Exact settings, tip charts, and procedures must be checked with the printed book and instructor.',
-    },
   },
 };
 

@@ -98,40 +98,6 @@ const JOB_SHELL_LOOKS: Record<string, JobShellLook> = {
       rules: 'RULES WAIT ON BOOK',
     },
   },
-  safety: {
-    title: 'Safety & PPE',
-    eyebrow: 'SHIPFITTER TRAINER · BOOK-TRACED',
-    subtitle: 'Book safety checklist. Reference only. Never work authorization.',
-    leadAlert: 'BOOK-TRACED · UNSCORED — VERIFY PPE MATRIX WITH PRINTED BOOK',
-    panelHead: 'SAFETY / PPE — BOOK CHECKLIST',
-    chips: [
-      { label: 'SOURCE', value: 'Book front matter' },
-      { label: 'STATUS', value: 'UNVERIFIED · unscored' },
-      { label: 'USAGE', value: 'Never work authorization' },
-    ],
-    lead: {
-      jha: 'Start every shift with a JHA of your work area.',
-      clothing: 'Natural fibers only: long pants, long-sleeve shirt, welding jacket in the lab.',
-      boots: 'Steel/composite toe, all leather, minimum 5 inches high.',
-      eyes: 'Arc UV causes arc burn and flash burn. Helmet and face shield.',
-      hearing: 'Earplugs required. Ear buds are not acceptable.',
-      grinding: 'Grinding needs goggles with a face shield and shroud.',
-      hotwork: 'Cover nearby flammables with nonflammable blankets.',
-      'ppe-matrix': 'PPE Matrix safety shoes is UNVERIFIED — no answer is drilled. Check the printed book the printed page / instructor.',
-      'stop-work': 'Replace damaged PPE, ask the instructor, and never treat this as work authorization.',
-    },
-    spotlight: {
-      jha: 'JHA',
-      clothing: 'CLOTHING',
-      boots: 'BOOTS',
-      eyes: 'EYE / FACE',
-      hearing: 'HEARING',
-      grinding: 'GRINDING PPE',
-      hotwork: 'HOT WORK',
-      'ppe-matrix': 'PPE MATRIX',
-      'stop-work': 'STOP + ASK',
-    },
-  },
   blueprint: {
     title: 'Blueprint',
     eyebrow: 'SHIPFITTER TRAINER · SAMPLE PACKAGE',
@@ -232,40 +198,6 @@ const JOB_SHELL_LOOKS: Record<string, JobShellLook> = {
       forward: 'FORWARD',
     },
   },
-  tools: {
-    title: 'Tools / Torch',
-    eyebrow: 'SHIPFITTER TRAINER · BOOK CH. 4',
-    subtitle: 'Torch recognition: set up, drop test, light, cut, secure, backfire vs flashback.',
-    leadAlert: 'BOOK-TRACED · UNSCORED — SIMULATION ONLY, NEVER LIVE WORK',
-    panelHead: 'WORKBENCH — OXY-FUEL CUTTING (Ch. 4)',
-    chips: [
-      { label: 'SOURCE', value: 'Book Ch. 4' },
-      { label: 'STATUS', value: 'UNVERIFIED · unscored' },
-      { label: 'USAGE', value: 'Recognition only' },
-    ],
-    lead: {
-      setup: 'Inspect, trace lines, and crack valves standing to the side.',
-      adjust: 'Exact PSI settings are UNVERIFIED — no PSI answer is drilled. Use printed book/instructor settings; drop test every set-up.',
-      light: 'Striker only. Neutral flame is clear blue; trim the feather with cutting oxygen.',
-      cut: 'Soapstone line, bright cherry red, then cutting oxygen. Vertical tip, steady speed.',
-      secure: 'Normal order: fuel off first, then oxygen. Supply off, bleed, back off regulators.',
-      backfire: 'Rapid popping, flame out and re-ignites: close fuel first, then oxygen. Fix the cause.',
-      flashback: 'Loud whistle or hissing: close OXYGEN first, then fuel. Flashback burns back into hoses.',
-      oxygen: 'Never use oxygen for cleaning or ventilation.',
-      stop: 'Recognition only. Never live-work authorization.',
-    },
-    spotlight: {
-      setup: 'SET-UP',
-      adjust: 'DROP TEST',
-      light: 'STRIKER / NEUTRAL',
-      cut: 'CHERRY RED',
-      secure: 'FUEL OFF FIRST',
-      backfire: 'BACKFIRE',
-      flashback: 'FLASHBACK',
-      oxygen: 'OXYGEN SAFETY',
-      stop: 'RECOGNITION ONLY',
-    },
-  },
 };
 
 /** Every non-math door renders in the same cockpit shell. Unknown topics are honest shells. */
@@ -343,31 +275,6 @@ const JOB_FREEZE: Record<string, Record<string, JobFreeze>> = {
       label: 'SAMPLE plate 12',
       text: 'no tolerance is guessed until the book page is brought.',
       numbers: true,
-    },
-  },
-  safety: {
-    'ppe-matrix': {
-      broken: 'PPE Matrix acknowledgement is not set.',
-      method: 'This item is UNVERIFIED: read the printed book the printed page and ask the instructor. No safety-shoe answer is taught or scored.',
-      label: 'SAMPLE safety door',
-      text: 'no safety-shoe task-column answer is taught or scored here.',
-      numbers: false,
-    },
-    placeholder: {
-      broken: 'Waits on the book: the acknowledge box is not set.',
-      method: 'Read the safety reference and ask the instructor. Nothing here is taught or scored.',
-      label: 'SAMPLE safety door',
-      text: 'no PPE rule is confirmed here; the door stays unscored and never authorizes work.',
-      numbers: false,
-    },
-  },
-  tools: {
-    adjust: {
-      broken: 'Torch settings acknowledgement is not set.',
-      method: 'Exact regulator PSI settings are UNVERIFIED: use the printed book and instructor, then do the drop test with supply valves closed.',
-      label: 'SAMPLE torch set-up',
-      text: 'no PSI answer is taught or scored here; the drop test is mandatory every set-up.',
-      numbers: false,
     },
   },
 };
@@ -669,12 +576,10 @@ export function JobCockpit({ door, draft: saved, initialRoute, onRoute, gate, ma
         ? 'MARKING CHECKLIST'
         : door.id === 'spots-dots'
           ? 'SPOT CHECKLIST'
-          : door.id === 'safety'
-            ? 'SAFETY CHECKLIST'
-            : placeholderDoor
-              ? 'WAITS ON THE BOOK'
-              : `${door.title.toUpperCase()} CHECKLIST`;
-    const listKicker = door.id === 'safety' ? 'SAFETY REFERENCE' : listLabel;
+          : placeholderDoor
+            ? 'WAITS ON THE BOOK'
+            : `${door.title.toUpperCase()} CHECKLIST`;
+    const listKicker = listLabel;
 
     let sheetContent: ReactNode;
     if (activeTab === 'calc') {
@@ -712,82 +617,6 @@ export function JobCockpit({ door, draft: saved, initialRoute, onRoute, gate, ma
               })}
             </ol>
           </div>
-          {door.id === 'safety' && (
-            <div className="ad-ref-card" data-testid="safety-checklist">
-              <div className="ad-ref-head">SAFETY / PPE BOOK CHECKLIST — UNSCORED REFERENCE</div>
-              <ul className="ad-ref-list">
-                <li>
-                  <b>Start of every shift</b>
-                  <span>Complete a JHA (Job Hazard Analysis) of your work area.</span>
-                </li>
-                <li>
-                  <b>Clothing</b>
-                  <span>Long pants and long-sleeve natural-fiber shirt; welding jacket in the lab; no shorts, hoodies, or synthetics.</span>
-                </li>
-                <li>
-                  <b>Steel-toe boots</b>
-                  <span>All leather, steel/composite toe, minimum 5 inches high; heel 3/8 to 1-1/2 inches.</span>
-                </li>
-                <li>
-                  <b>Eye, face, head</b>
-                  <span>Safety glasses, goggles, face shield; helmet lens minimum shade 10. Arc UV causes arc burn and flash burn.</span>
-                </li>
-                <li>
-                  <b>Hearing and gloves</b>
-                  <span>Earplugs required — ear buds are not acceptable. Gloves when burning and welding.</span>
-                </li>
-                <li>
-                  <b>Grinding and hot work</b>
-                  <span>Grinding: goggles + face shield + shroud. Cover nearby flammables with nonflammable blankets.</span>
-                </li>
-                <li>
-                  <b>PPE Matrix</b>
-                  <span>UNVERIFIED — no answer drilled. Check the printed book the printed page / instructor.</span>
-                </li>
-                <li>
-                  <b>Damaged PPE and stop work</b>
-                  <span>Replace damaged PPE before any task. Ask the instructor when unsure.</span>
-                </li>
-              </ul>
-              <p className="ad-ref-warn">BOOK-TRACED REFERENCE ONLY — NEVER WORK AUTHORIZATION. EB / INSTRUCTOR AND THE PRINTED PPE MATRIX OVERRIDE.</p>
-            </div>
-          )}
-          {door.id === 'tools' && (
-            <div className="ad-ref-card" data-testid="tools-checklist">
-              <div className="ad-ref-head">TORCH RECOGNITION — BOOK CH. 4 (UNSCORED)</div>
-              <ul className="ad-ref-list">
-                <li>
-                  <b>Set up</b>
-                  <span>Inspect, caps off, crack valves standing to the side, trace lines, regulators on with screws backed off, ID tags on hoses.</span>
-                </li>
-                <li>
-                  <b>Adjust and drop-test</b>
-                  <span>Regulator PSI settings UNVERIFIED — no PSI answer drilled. Use printed book/instructor; torch valves closed; line pressure Drop Test mandatory every set-up.</span>
-                </li>
-                <li>
-                  <b>Light</b>
-                  <span>Striker only. Neutral flame is clear blue; trim the feather with cutting oxygen.</span>
-                </li>
-                <li>
-                  <b>Cut</b>
-                  <span>Soapstone line, preheat to bright cherry red, cutting oxygen trigger, vertical tip, uniform speed.</span>
-                </li>
-                <li>
-                  <b>Secure</b>
-                  <span>Normal order: fuel off first, then oxygen; supply off; bleed lines; back off regulators; disconnect.</span>
-                </li>
-                <li>
-                  <b>Backfire vs flashback</b>
-                  <span>Backfire: popping, flame out — close fuel first, then oxygen. Flashback: loud whistle/hissing — close OXYGEN first, then fuel (only exception).</span>
-                </li>
-                <li>
-                  <b>Oxygen safety</b>
-                  <span>Never use oxygen for cleaning or ventilation. Check valves help prevent flashback to the hoses.</span>
-                </li>
-              </ul>
-              <p className="ad-ref-warn">SIMULATION / RECOGNITION ONLY — NEVER LIVE TORCH WORK. CONFIRM SETTINGS AND CHARTS WITH THE PRINTED BOOK AND INSTRUCTOR.</p>
-            </div>
-          )}
           {placeholderDoor && (
             <div className="ad-ref-card" data-testid="placeholder-list">
               <div className="ad-ref-head">WAITS ON THE BOOK — EXACT LIST (NOT BUILT, NOT SCORED)</div>
