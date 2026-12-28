@@ -55,7 +55,7 @@ Current CI (`.github/workflows/ci.yml`) runs Node 22, `npm ci`, typecheck, `npm 
 - Keep `npm run proof` as the explicit evidence-generation command; review and commit regenerated screenshots/evidence with the corresponding source commit.
 - Add the separate live-preview verifier described in Phase G; do not make CI pretend a remote deploy happened when preview deployment was not requested.
 
-The GitHub `main` branch is currently unprotected (required status checks are off). “Make CI required” is an owner-side GitHub ruleset/branch-protection setting, not a source-code edit. Will must configure the required `CI / check` and `Agent Check` contexts after those workflows exist.
+The GitHub `main` branch is currently unprotected (required status checks are off). “Make CI required” is an owner-side GitHub ruleset/branch-protection setting, not a source-code edit. Will must configure the required status contexts in GitHub's branch-protection/ruleset settings after the first successful runs expose their exact labels (the existing job is `CI / check`; the new workflow's job/check is `agent-check`). Do not guess a context label.
 
 Use `.github/PULL_REQUEST_TEMPLATE.md` for each PR's evidence/change record: Summary; task/lock scope; exact base and head commit; files/screens changed; commands and exact results; proof artifacts; open UNVERIFIED/blockers; Hark findings; Will approval status. Do not create an undefined “CHANGELOG-style” section.
 
