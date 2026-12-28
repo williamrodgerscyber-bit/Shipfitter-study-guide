@@ -4,7 +4,7 @@
     "title": "Reconcile report/gates/repo split/demo subset/prompt template",
     "phase": "demo",
     "depends": [],
-    "status": "done",
+    "status": "verify",
     "claim": {
       "agent": "ChatGPT",
       "branch": "agent/P01-reconcile-app-plan",
