@@ -1,0 +1,22 @@
+name: Agent Check
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  agent-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate task state and prompt hashes
+        run: node scripts/agent-check.mjs
+      - name: Report computed next task
+        run: node scripts/agent-next.mjs
