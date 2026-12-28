@@ -308,8 +308,6 @@ export function PrintScreen({ onHome }: { onHome: () => void }) {
         <p>Line up points → fill zeros → add columns right to left → each carry → drop the point → reverse-check (answer − second number = first number).</p>
         <h2>Test Readiness — GAP test UNKNOWN</h2>
         <p>Real GAP test format, syllabus / coverage, date and grading are unknown. No pass score is set or invented here. Open book, notes and a regular calculator are allowed (Will 2026-12-23).</p>
-        <h2>Safety / PPE and Tools / Torch</h2>
-        <p>Book-traced recognition checklists (front matter safety, Ch. 4 torch). Unscored. Never work authorization.</p>
         <h2>Calculator</h2>
         <p>Basic keys only: 0–9 . + − × ÷ C ⌫ =. Runs left to right.</p>
         <h2>Orient first</h2>

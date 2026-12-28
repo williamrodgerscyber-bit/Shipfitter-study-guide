@@ -1,6 +1,6 @@
 /**
  * Proof generator: serves the built demo/ app, drives it with Playwright at 390x844,
- * screenshots every proof screen and all 28 door deep links, checks deep link + refresh +
+ * screenshots every proof screen and all 26 door deep links, checks deep link + refresh +
  * Blueprint flip/close + Resume stage + math jump + offline, and writes:
  *   proof/*.png, proof/doors/*.png, proof/doors/index.html, proof/index.html, proof/evidence.json,
  *   docs/proof-cockpit-v4.md
@@ -50,8 +50,6 @@ const DOORS = [
   ['spots-dots', 'Spots and Dots', 'Sample shell · UNVERIFIED'],
   ['boat', 'Boat Scale', 'Shell · UNVERIFIED · 2D schematic'],
   ['classroom', 'Classroom Cell', 'Shell · UNVERIFIED · picture 08 missing'],
-  ['safety', 'Safety / PPE', 'Book-traced checklist · UNVERIFIED'],
-  ['tools', 'Tools / Torch', 'Book-traced checklist · UNVERIFIED'],
   ['test', 'Test Readiness', 'Open-book · GAP unknown · no pass score'],
 ];
 
@@ -125,7 +123,7 @@ await shot('01-home-390.png');
 screens.push({ file: '01-home-390.png', caption: 'Home 01 map console (phone)', url: '/' });
 if (home.hscroll > 0) fail.push('home: horizontal scroll');
 if (home.small > 0) fail.push(`home: ${home.small} visible buttons under 44px`);
-if (home.doors !== 28) fail.push(`home: ${home.doors} door rows, expected 28`);
+if (home.doors !== 26) fail.push(`home: ${home.doors} door rows, expected 26`);
 evidence.checks.home = home;
 
 // Home search in own words (2 taps excluding typing)
@@ -201,8 +199,6 @@ await snapScreen('/?door=blueprint&stage=guided&step=1', 'blueprint-shell-390.pn
 await snapScreen('/?door=manufacturing&stage=guided&step=1', '07-manufacturing-390.png', 'Manufacturing — book-traced checklist, six sample markings, flags UNVERIFIED', '.ad-cockpit');
 await snapScreen('/?door=classroom&stage=guided&step=1', '08-classroom-shell-390.png', 'Classroom Cell — 2D schematic shell, picture 08 missing, no dimensions invented', '.ad-cockpit');
 await snapScreen('/?door=spots-dots&stage=guided&step=1', '09-spots-dots-390.png', 'Spots and Dots — sample shell, rules wait on the book', '.ad-cockpit');
-await snapScreen('/?door=safety&stage=guided&step=1', '10-safety-ppe-390.png', 'Safety / PPE — book-traced recognition checklist, UNSCORED, never work authorization', '.ad-cockpit');
-await snapScreen('/?door=tools&stage=guided&step=1', 'tools-shell-390.png', 'Tools / Torch — book Ch. 4 recognition, UNSCORED, simulation only', '.ad-cockpit');
 await snapScreen('/?door=boat&stage=guided&step=1', 'boat-shell-390.png', 'Boat Scale — huge curved compartment, LOCAL bulkhead only, no real dimensions', '.ad-cockpit');
 await snapScreen('/?door=test', '11-test-readiness-390.png', 'Test Readiness — open book, GAP format/syllabus/date UNKNOWN, no pass score', '.ad-cockpit');
 
@@ -286,7 +282,7 @@ if (!offlineState.build.startsWith('cockpit-v4') || offlineState.step !== online
 if (!offlineState.font) fail.push('offline: handwritten font not loaded');
 if (offlineErrors.length) fail.push('offline console errors: ' + offlineErrors.join(' | '));
 
-/* ================= 6. All 28 doors: deep link, refresh, Blueprint flip + close ================= */
+/* ================= 6. All 26 doors: deep link, refresh, Blueprint flip + close ================= */
 for (const [id, title, status] of DOORS) {
   const isTest = id === 'test';
   const url = isTest ? '/?door=test' : `/?door=${id}&stage=guided&step=${id === 'manufacturing' ? 1 : 2}`;
@@ -341,9 +337,9 @@ const passCount = evidence.doors.filter((d) => d.refreshKeptStep && d.hscroll <=
 const css = `:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0b1424;color:#e7eefc;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}main{max-width:1180px;margin:0 auto;padding:18px 14px 48px}h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:26px 0 8px;color:#7fe1ff}.k{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.k span{border:1px solid #27405f;border-radius:999px;padding:3px 9px;font-size:12px;background:#0f1b2e}.k .ok{border-color:#1f8f6a;color:#7ff0c4}.k .bad{border-color:#a33;color:#ffb3b3}a{color:#7fe1ff}table{border-collapse:collapse;width:100%;font-size:12.5px;margin:8px 0}th,td{border:1px solid #22344e;padding:5px 6px;text-align:left;vertical-align:top}th{background:#122036}code{font-size:11.5px;word-break:break-all}figure{margin:0}figcaption{font-size:12.5px;color:#b8c9e2;margin-top:6px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.grid img{width:100%;height:auto;border:1px solid #22344e;border-radius:8px;display:block}p.note{color:#b8c9e2}.warn{border:1px solid #8a5a12;background:#211708;border-radius:8px;padding:10px 12px;margin:10px 0}`;
 const pageHtml = (title, body) => `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>${css}</style></head><body><main>${body}</main></body></html>\n`;
 
-fs.writeFileSync(path.join(DOORS_DIR, 'index.html'), pageHtml('Proof — all 28 doors', `
+fs.writeFileSync(path.join(DOORS_DIR, 'index.html'), pageHtml('Proof — all 26 doors', `
 <p><a href="../index.html">← Proof index</a></p>
-<h1>All 28 doors — 390×844 phone screenshots</h1>
+<h1>All 26 doors — 390×844 phone screenshots</h1>
 <p class="note">Every door opened from its deep link, refreshed, and checked: door/stage/step kept, no horizontal scroll, Blueprint drawer flips EPL / JSI / Manufacturing / Installation and Close returns to the same tab and step. Build: <code>demo/</code> = <code>preview-slice2/</code>. Unmerged; not book truth.</p>
 <div class="k"><span class="${passCount === DOORS.length ? 'ok' : 'bad'}">${passCount} / ${DOORS.length} doors passed deep link + refresh + Blueprint flip/close</span></div>
 <p><a href="./evidence-doors.json">doors evidence (JSON)</a></p>
@@ -368,8 +364,8 @@ ${fail.length ? `<div class="warn"><b>Failures:</b><ul>${fail.map((f) => `<li>${
 ${process.env.PROOF_LOCAL_CHECKS === '1' ? '<div class="k"><span class="ok">npm run typecheck: exit 0</span><span class="ok">npm test: 46 / 46 passed</span><span class="ok">npm run build: exit 0</span></div>' : ''}
 <h2>Build hashes (SHA-256) — demo/ = preview-slice2/ = dist/</h2>
 <table><thead><tr><th>File</th><th>SHA-256</th><th>Bytes</th></tr></thead><tbody>${hashes}</tbody></table>
-<h2>All 28 doors</h2>
-<p><a href="./doors/index.html"><b>Open the all-28-doors proof page →</b></a></p>
+<h2>All 26 doors</h2>
+<p><a href="./doors/index.html"><b>Open the all-26-doors proof page →</b></a></p>
 <h2>Phone screens (390×844)</h2>
 <div class="grid">${screenFigs}</div>
 <h2>Checks observed in this run</h2>
@@ -389,13 +385,13 @@ ${process.env.PROOF_LOCAL_CHECKS === '1' ? '<div class="k"><span class="ok">npm 
 <li>EB job procedures, tolerances, spacing and page ranges (all job doors).</li>
 <li>BAJ / datum meaning, format, placement; six-marking EB detail; arrow place and direction.</li>
 <li>RFR 77 vs RFR 65; J0039 J/E vs K/F; bevel 6-3; C1V.2 root/angle.</li>
-<li>PPE Matrix printed-book check; Safety / Torch book-trace confirmation (instructor / Will).</li>
+<li>Safety / PPE and Tools / Torch lessons are withheld from the public demo pending public-release review.</li>
 <li>Real GAP test format, syllabus, date, grading; no pass score.</li>
 <li>Adding Fractions book method.</li>
 <li>Classroom Cell picture 08; real Boat Scale / Classroom Cell dimensions and spacing.</li>
 <li>The 16 placeholder math doors (listed on Home).</li>
 </ul>
-<p class="note"><a href="./evidence.json">Full machine-readable evidence (JSON)</a> · <a href="./doors/index.html">All 28 doors</a></p>`);
+<p class="note"><a href="./evidence.json">Full machine-readable evidence (JSON)</a> · <a href="./doors/index.html">All 26 doors</a></p>`);
 fs.writeFileSync(path.join(PROOF, 'index.html'), idx);
 
 const mdHashes = Object.entries(evidence.build).map(([f, v]) => `| \`${f}\` | \`${v.sha256}\` |`).join('\n');
@@ -403,7 +399,7 @@ const mdDoors = evidence.doors.map((d) => `| ${d.id} | ${d.title} | ${d.status} 
 const doc = `# Cockpit v4 phone proof (${DATE}, unmerged)
 
 Proof index (browsable after merge on GitHub Pages): https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/
-All 28 doors: https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/doors/
+All 26 doors: https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/doors/
 
 Source commit before this rebuild: \`${SOURCE_SHA}\`. \`demo/\`, \`preview-slice2/\` and \`dist/\` are the same \`npm run build\` output (SHA-256 below).
 
@@ -426,7 +422,7 @@ ${mdHashes}
 - Offline reload at \`${evidence.checks.offline.offlineState.url}\`: build \`${evidence.checks.offline.offlineState.build}\`, step \`${evidence.checks.offline.offlineState.step}\`, handwritten font loaded, console errors: ${evidence.checks.offline.consoleErrors.length}.
 - Local checks run before screenshots: \`npm run typecheck\`, \`npm test\` (46 / 46), \`npm run build\` — all exit 0. CI on the exact head is recorded on PR #10.
 
-## All 28 doors
+## All 26 doors
 
 | Door | Title | Status shown | Deep link + refresh | No h-scroll | Blueprint Close returns |
 |---|---|---|---|---|---|
@@ -437,7 +433,7 @@ ${mdDoors}
 - EB job procedures, tolerances, spacing and page ranges.
 - BAJ / datum meaning, format and placement; six-marking EB detail; arrow place and direction.
 - RFR 77 vs RFR 65; J0039 J/E vs K/F; bevel 6-3; C1V.2 root/angle.
-- PPE Matrix printed-book verification; Safety / Torch book-trace confirmation by instructor / Will.
+- Safety / PPE and Tools / Torch lessons are withheld from the public demo pending public-release review.
 - Real GAP test format, syllabus, date and grading; no pass score.
 - Adding Fractions book method.
 - Classroom Cell picture 08; real Boat Scale / Classroom Cell dimensions and spacing.

@@ -319,8 +319,7 @@ export function HomeScreen({ save, resumeText, onResume, onOpen, onExport, onImp
 
           <p className="hc-wait" data-testid="waits-list">
             <b>Waits on the book (exact list — placeholders, not built, not scored):</b> {placeholderList.join(' · ')}.{' '}
-            <b>Adding Fractions</b> is playable generic practice; its book method is UNVERIFIED. <b>Safety / PPE</b> and{' '}
-            <b>Tools / Torch</b> are book-traced recognition checklists, unscored and never work authorization. Job-door EB procedure,
+            <b>Adding Fractions</b> is playable generic practice; its book method is UNVERIFIED. Job-door EB procedure,
             tolerances and page ranges stay UNVERIFIED until the book, blueprint or instructor confirms them. Classroom Cell picture 08
             is missing.
           </p>
