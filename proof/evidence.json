@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-28T00:22:28.470Z",
-  "sourceCommit": "bf29774e6b9e6f52423af6d959ec8b028309a015",
+  "generatedAt": "2026-12-28T17:28:13.585Z",
+  "sourceCommit": "9032062e4ec37746418c60027e5f932abbe171fa",
   "viewport": "390x844",
   "build": {
+    "assets/index-B5m3RKYK.js": {
+      "sha256": "dcb64de4297ef4c4a9922068581135cf74dfddd5cd3ef3c51b813b5c4669c4d6",
+      "bytes": 409476
+    },
     "assets/index-CL75ZI9I.css": {
       "sha256": "4ddc6d39221342867f8636e70a4fb53bf1d483558a4d2b9ee7321e5b3218e7bb",
       "bytes": 177597
-    },
-    "assets/index-GumZCTRD.js": {
-      "sha256": "24732be76b467a6f7c6feb614229d01c7d087eaadef718343256f86fe9bd45ff",
-      "bytes": 435939
     },
     "icons/apple-touch-icon.png": {
       "sha256": "0c9425c83290c3746a9cf6b39330e558042101c4c688ae17f3ee0212859f6422",
@@ -28,8 +28,8 @@
       "bytes": 2127
     },
     "index.html": {
-      "sha256": "66a55ddf7555fb1cb9dcfb8e6e629cb5de3dadb2fb832ccf2320058957df745b",
-      "bytes": 1438
+      "sha256": "25e9597d6d53d533a15c8aa7905f8f2d03ae9b29652bcfe788a394ac478fda88",
+      "bytes": 1440
     },
     "manifest.webmanifest": {
       "sha256": "1c1ca5548babb652df62ffbd3419a9eda66a235b4d11bd213ab70dff03525fc4",
@@ -40,13 +40,13 @@
       "bytes": 74932
     },
     "sw.js": {
-      "sha256": "0c075e494874a4d94fefcba9539200ab912ff4048a411439df9e0cb50d532fbf",
+      "sha256": "42b32c0de4ef4b676cfc5b7f35c2104971546c801cb2180c3041428153101ffa",
       "bytes": 7266
     }
   },
   "checks": {
     "home": {
-      "doors": 28,
+      "doors": 26,
       "hscroll": 0,
       "small": 0
     },
@@ -59,10 +59,8 @@
       "taps": 2
     },
     "addingDecimals04": {
-      "paper": "7.4 + 6.89 = ?\n.\n+\n.\nSPOTLIGHT:\nPOINT COLUMN",
+      "paper": "7.6 + 9.4 = ?\n.\n+\n.\nSPOTLIGHT:\nPOINT COLUMN",
       "boxes": [
-        "",
-        "",
         "",
         "",
         "",
@@ -134,28 +132,26 @@
     },
     "offline": {
       "onlineStep": {
-        "step": "add-0",
-        "build": "cockpit-v4-2026-12-27"
+        "step": "carry-0",
+        "build": "cockpit-v4-2026-12-28-3"
       },
       "offlineState": {
-        "step": "add-0",
-        "build": "cockpit-v4-2026-12-27",
+        "step": "carry-0",
+        "build": "cockpit-v4-2026-12-28-3",
         "font": true,
         "hscroll": 0,
         "url": "?door=dec-add&stage=guided&step=3"
       },
       "consoleErrors": []
     },
-    "contentTruth": {
+    "contentHold": {
       "safety": {
-        "step": "ppe-matrix",
-        "options": 0,
-        "marks": 1
+        "guided": false,
+        "heldWords": false
       },
-      "torch": {
-        "step": "adjust",
-        "options": 0,
-        "marks": 1
+      "tools": {
+        "guided": false,
+        "heldWords": false
       }
     },
     "testBlueprintTab": {
@@ -187,7 +183,7 @@
         "other-app-cache",
         "sf-trainer:/preview-slice2/:keep",
         "sf-cockpit-v2:http://127.0.0.1:4173/preview-slice1/",
-        "sf-trainer:/:v4-cockpit-2026-12-27-3"
+        "sf-trainer:/:v4-cockpit-2026-12-28-4"
       ],
       "step": "add-0",
       "controller": true,
@@ -610,40 +606,6 @@
       "deepLink": "?door=classroom&stage=guided&step=2",
       "door": "classroom",
       "step": "forward",
-      "refreshKeptStep": true,
-      "hscroll": 0,
-      "blueprintTabs": {
-        "EPL": 3,
-        "JSI": 3,
-        "Manufacturing": 7,
-        "Installation": 5
-      },
-      "closeReturned": true
-    },
-    {
-      "id": "safety",
-      "title": "Safety / PPE",
-      "status": "Book-traced checklist · UNVERIFIED",
-      "deepLink": "?door=safety&stage=guided&step=2",
-      "door": "safety",
-      "step": "clothing",
-      "refreshKeptStep": true,
-      "hscroll": 0,
-      "blueprintTabs": {
-        "EPL": 3,
-        "JSI": 3,
-        "Manufacturing": 7,
-        "Installation": 5
-      },
-      "closeReturned": true
-    },
-    {
-      "id": "tools",
-      "title": "Tools / Torch",
-      "status": "Book-traced checklist · UNVERIFIED",
-      "deepLink": "?door=tools&stage=guided&step=2",
-      "door": "tools",
-      "step": "adjust",
       "refreshKeptStep": true,
       "hscroll": 0,
       "blueprintTabs": {
