@@ -2,6 +2,35 @@
 
 Read date for all sources: 2026-12-28. Flags: `verified live` = read in research browser; `index` = search-index extract, not live-verified.
 
+## Current gate (2026-12-28)
+
+- PR #12 `fix/hark2-main`, head `6c90605`, base `main` `166b962`. CI green on that head (CodeQL, Analyze js/ts, Analyze actions, check).
+- Preview must be redeployed from that exact head and its hashes must match the PR build.
+- Before merge: Hark verify (second auditor, not the builder) + Will phone judgment + Will's merge word.
+- The GitHub demo stays on the old build until PR #12 merges. Push branch ≠ merge ≠ demo live.
+- No Phase A work starts until this gate passes.
+
+## 7-phase execution plan (A–G, after the gate)
+
+Each phase: branch from current `main`, small PR, CI green on exact head, screenshot proof phone (390×844) + desktop, Hark audit, Will phone judgment, merge commit (never squash), verify live demo. One phase at a time.
+
+| Phase | Name | Locks | Exit evidence |
+|---|---|---|---|
+| A | CI tighten + pin preview to exact commit | 10, 11 | CI runs registry validate, UNVERIFIED injection, Playwright E2E 390×844, offline/update, axe, proof screenshots, and `dist` = `demo` = `preview-slice2` hash compare; `docs/preview-pin.json` + drift check fails CI on mismatch |
+| B | Truth / traceability + UNVERIFIED register | 1, 3 | Every scored item has source ID + page; generated UNVERIFIED register; injection tests prove exclusion from score/mastery/readiness |
+| C | Job doors + Safety/Torch sign-off | 2, 4 | Door × objective coverage matrix with gaps = 0 or signed out-of-scope; Safety/Torch content flagged for instructor sign-off (never self-certified) |
+| D | Math doors + mastery rule | 5 | Watch Twin → Guided → Solo → delayed retrieval; Time-Freeze cannot leak; math property tests; mastery rule written for instructor ratification |
+| E | Test Readiness + data integrity | 6, 9 | Blueprint/cut rationale shown (owner/instructor blocker named if missing); export/import round-trip, migration, corruption recovery tests |
+| F | Offline PWA + accessibility + device matrix | 7, 8 | Airplane-mode cold start, update without progress loss, storage-loss recovery; WCAG 2.2 AA manual + automated; device matrix logged |
+| G | Audit, UAT, parity, freeze/release | 10–14 | Independent audit report, Will UAT script signed against build hash, preview→production parity diff, release bundle archived and tagged |
+
+### Phase A detail
+
+1. Add CI jobs: registry validate; UNVERIFIED injection test; Playwright E2E at 390×844; offline + service-worker update test; axe accessibility scan; proof screenshots uploaded as artifacts.
+2. Add a hash compare step: built `dist` must equal committed `demo/` and `preview-slice2/`.
+3. Add `docs/preview-pin.json` (commit SHA + asset hashes for the preview) and a drift check that fails CI when the preview no longer matches the pin.
+4. No app behavior changes in Phase A.
+
 ## Summary
 
 **Complete is not “all screens exist.” Complete = every lock below passes, on the exact build the owner will use, with evidence bound to that build (version + commit/hash + content-pack version), and zero unowned exceptions.** Any later change to scored content, math logic, safety text, offline cache, or progress storage reopens the affected locks.
@@ -14,22 +43,22 @@ Thresholds marked **Proposed** are recommended acceptance bars for this app, not
 
 ### 1. Ranked complete locks (the gate list)
 
-| Rank | Lock | Pass condition (all must hold) | Primary blocker if failing |
-|---|---|---|---|
-| 1 | **Truth / traceability** | 100% of scored content traces to book/blueprint source; 0 orphan/invented scored items | Book / instructor |
-| 2 | **Safety & Torch correctness** | 100% safety/hot-work items instructor-reviewed against current authority; hazard/stop-work framing present | Instructor / book |
-| 3 | **UNVERIFIED quarantine** | UNVERIFIED = visibly labelled, unscored, excluded from mastery/readiness/unlocks/denominators | Code (+ instructor to clear) |
-| 4 | **Job-door coverage** | Manufacturing, Blueprint EPL-JSI, Installation, Spots, Safety, Torch, Test Readiness each meet predeclared depth matrix; no empty/thin door passed off as complete | Book/instructor for scope; code for delivery |
-| 5 | **Math cockpit mastery** | Watch Twin → Guided (faded) → Solo (fresh, unaided) → delayed retrieval; Time-Freeze cannot leak/cheat; units/tolerance/step logic verified | Code + instructor (cut/tolerance) |
-| 6 | **Test Readiness validity** | Readiness score interpretation is defensible: test blueprint, fresh items, stated cut rationale, uncertainty shown; no “guaranteed pass” claim | Instructor / owner |
-| 7 | **Offline PWA** | Airplane-mode cold start after install; every door/asset works; update + rollback + storage-loss recovery proven on owner-class phones | Code |
-| 8 | **Phone-first accessibility/UX** | WCAG 2.2 AA over complete processes; 44–48px targets; reflow, contrast, screen-reader, reduced-motion, one-hand/glare usability | Code |
-| 9 | **Progress/data integrity** | Migration, backup/export/restore, corruption/clock/reset handling proven; no silent progress loss | Code |
-| 10 | **QA / release exit gate** | Predeclared exit criteria met on final build; 0 Sev-1/Sev-2 open; regression + content-lint + device matrix green | Code |
-| 11 | **Preview/demo merge parity** | Preview/demo promoted = same artifact/config/content as production; demo data cannot pollute real progress; flags cleaned or owned | Code / owner (promote decision) |
-| 12 | **Independent audit** | Auditor ≠ builder reproduces from clean install, samples traceability/math/safety, adversarially tests UNVERIFIED/offline; findings closed or owner-accepted in writing | Owner to commission; code/instructor to fix |
-| 13 | **Owner phone judgment (UAT)** | Owner passes predeclared scripted tasks on own phone, offline, unaided; sign-off recorded against build hash | Owner |
-| 14 | **Freeze, archive & change control** | Release notes, known issues, rollback path, archived source+content snapshot; post-freeze change reopens locks | Owner / code |
+| Rank | Lock | Pass condition (all must hold) | Primary blocker if failing | Phase |
+|---|---|---|---|---|
+| 1 | **Truth / traceability** | 100% of scored content traces to book/blueprint source; 0 orphan/invented scored items | Book / instructor | B |
+| 2 | **Safety & Torch correctness** | 100% safety/hot-work items instructor-reviewed against current authority; hazard/stop-work framing present | Instructor / book | C |
+| 3 | **UNVERIFIED quarantine** | UNVERIFIED = visibly labelled, unscored, excluded from mastery/readiness/unlocks/denominators | Code (+ instructor to clear) | B |
+| 4 | **Job-door coverage** | Manufacturing, Blueprint EPL-JSI, Installation, Spots, Safety, Torch, Test Readiness each meet predeclared depth matrix; no empty/thin door passed off as complete | Book/instructor for scope; code for delivery | C |
+| 5 | **Math cockpit mastery** | Watch Twin → Guided (faded) → Solo (fresh, unaided) → delayed retrieval; Time-Freeze cannot leak/cheat; units/tolerance/step logic verified | Code + instructor (cut/tolerance) | D |
+| 6 | **Test Readiness validity** | Readiness score interpretation is defensible: test blueprint, fresh items, stated cut rationale, uncertainty shown; no “guaranteed pass” claim | Instructor / owner | E |
+| 7 | **Offline PWA** | Airplane-mode cold start after install; every door/asset works; update + rollback + storage-loss recovery proven on owner-class phones | Code | F |
+| 8 | **Phone-first accessibility/UX** | WCAG 2.2 AA over complete processes; 44–48px targets; reflow, contrast, screen-reader, reduced-motion, one-hand/glare usability | Code | F |
+| 9 | **Progress/data integrity** | Migration, backup/export/restore, corruption/clock/reset handling proven; no silent progress loss | Code | E |
+| 10 | **QA / release exit gate** | Predeclared exit criteria met on final build; 0 Sev-1/Sev-2 open; regression + content-lint + device matrix green | Code | A, G |
+| 11 | **Preview/demo merge parity** | Preview/demo promoted = same artifact/config/content as production; demo data cannot pollute real progress; flags cleaned or owned | Code / owner (promote decision) | A, G |
+| 12 | **Independent audit** | Auditor ≠ builder reproduces from clean install, samples traceability/math/safety, adversarially tests UNVERIFIED/offline; findings closed or owner-accepted in writing | Owner to commission; code/instructor to fix | G |
+| 13 | **Owner phone judgment (UAT)** | Owner passes predeclared scripted tasks on own phone, offline, unaided; sign-off recorded against build hash | Owner | G (PR #12 gate now) |
+| 14 | **Freeze, archive & change control** | Release notes, known issues, rollback path, archived source+content snapshot; post-freeze change reopens locks | Owner / code | G |
 
 Locks 1–3 are **non-waivable for “complete.”** A waiver there means the honest label is “preview / study aid with unverified content,” not finished. Locks 4–14 may have owner-accepted exceptions only if named, dated, risk-stated and expiry-dated — and then the label is “complete with accepted exceptions,” listing them.
 
