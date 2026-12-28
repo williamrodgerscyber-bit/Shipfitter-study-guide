@@ -15,4 +15,7 @@ Scope: public app repository `williamrodgerscyber-bit/Shipfitter-study-guide`. T
 9. **Source verification:** a human verifier must inspect the exact book page or blueprint revision. Corrections go through private repo1 first; only sanitized public-safe results may be ported to repo2. Preserve all open items in `docs/agent/COVERAGE.md`.
 10. **Human gates:** current PR #12 remains at Lock 12 Hark audit, followed by Lock 13 Will phone judgment. No merge until both are recorded and Will gives the merge word. P14A→P14→P15, P58→P59 and P62→P63→P64 dependencies remain unchanged.
 
-No book fact, blueprint fact, instructor clarification, safety value, tolerance or test pass standard was promoted by this documentation reconciliation.
+No other book fact, blueprint fact, instructor clarification, safety value, tolerance or test pass standard was promoted by this documentation reconciliation.
+
+11. **Resolved Chapter 1 page-range flag:** public `docs/agent/COVERAGE.md` previously marked the Chapter 1 range UNVERIFIED because two summaries conflicted. The private repo1 source trace `quality-control/SOURCE-TRACE-CHAPTER-1-2026-12-25.md` reconciles the range as pp. 44–61, with p. 62 identified as the Chapter 2 title page. The public coverage line now records only that sanitized result and its private trace path. No page content, exercise answers or source images were copied. All other open gates remain in `COVERAGE.md` until their own source/instructor evidence closes them.
+
