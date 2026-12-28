@@ -4,7 +4,7 @@
     "title": "Reconcile report/gates/repo split/demo subset/prompt template",
     "phase": "demo",
     "depends": [],
-    "status": "in_progress",
+    "status": "verify",
     "claim": {
       "agent": "ChatGPT",
       "branch": "agent/P01-reconcile-app-plan",
@@ -12,7 +12,29 @@
       "expires_at": "2026-12-30T15:53:22.686Z",
       "pr": 14
     },
-    "evidence": null,
+    "evidence": {
+      "commands": [
+        "npm run typecheck",
+        "npm test",
+        "npm run build",
+        "node scripts/agent-check.mjs",
+        "node scripts/agent-next.mjs"
+      ],
+      "results": [
+        "GitHub Actions CI run 52331889982 passed on exact change head a2cc28f8d8c4f96125db51857f1a469c5dd8ff84.",
+        "GitHub Actions Agent Check pull_request run 52331887231 passed on the same head.",
+        "GitHub Actions Agent Check push run 52331882802 passed on the same head.",
+        "P01 claim, task graph, prompt paths and acceptance hashes passed agent-check; agent-next ran in the workflow.",
+        "No app behavior, build artifacts, proof screenshots, live preview or public deployment changed."
+      ],
+      "commit": "a2cc28f8d8c4f96125db51857f1a469c5dd8ff84",
+      "pr": 14,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/14",
+      "version": "P01 documentation/workflow setup; app version unchanged",
+      "screenshots": [],
+      "unverified_count": 11,
+      "checker": "GitHub Actions CI + Agent Check"
+    },
     "acceptance": "No stale resolved UNVERIFIED; decision log",
     "prompt": "prompts/P01.md",
     "acceptance_sha256": "6d587ba410a1dd10"
