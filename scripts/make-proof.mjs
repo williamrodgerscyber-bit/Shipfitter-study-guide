@@ -629,7 +629,7 @@ ${mdHashes}
 - Job math jump after a second miss + Fresh rep: the fresh rep gates back to the job numbers before returning; the job step shows the original job answer only after the job numbers are solved.
 - Cache upgrade with an owned old cache present: page loads the requested dec-add guided step (no deadlock); old own-scope cache deleted; \`sf-paper-shell-v4\`, other-folder \`sf-trainer\` and other-scope \`sf-cockpit-v2\` caches preserved.
 - Content truth: PPE Matrix safety shoes and Torch regulator PSI steps render as flagged UNVERIFIED acknowledgements with 0 choice options and no answer text.
-- Local checks run before screenshots: \`npm run typecheck\`, \`npm test\` (${TEST_COUNT || 'passed'}), \`npm run build\` — all exit 0. CI on the exact head is recorded on PR #10.
+- Local checks run before screenshots: \`npm run typecheck\`, \`npm test\` (${TEST_COUNT || 'passed'}), \`npm run build\` — all exit 0. CI on the exact head is recorded on the pull request.
 
 ## All 28 doors
 

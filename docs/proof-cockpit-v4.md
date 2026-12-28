@@ -1,9 +1,9 @@
-# Cockpit v4 phone proof (2026-12-27, unmerged)
+# Cockpit v4 phone proof (2026-12-28, unmerged)
 
 Proof index (browsable after merge on GitHub Pages): https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/
 All 28 doors: https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/doors/
 
-Source commit built: `d0f1c6f198515bb059f3226f5b61d63b14b44666`. `demo/`, `preview-slice2/` and `dist/` are the same `npm run build` output (SHA-256 below).
+Source commit built: `bf29774e6b9e6f52423af6d959ec8b028309a015`. `demo/`, `preview-slice2/` and `dist/` are the same `npm run build` output (SHA-256 below).
 
 ## SHA-256 — demo/ = preview-slice2/ = dist/
 
@@ -30,13 +30,13 @@ Source commit built: `d0f1c6f198515bb059f3226f5b61d63b14b44666`. `demo/`, `previ
 - Math jump from Manufacturing step 2: `/?door=dec-to-frac&stage=guided&step=1&jump=1` (keeps `jump=1`); refresh and Resume stay in the jump; finishing returns to Manufacturing step 2 with “Your math answer: 3/8. Now write it here.”.
 - Job Resume keeps the stage and step: `RESUME CHALKBOARD Blueprint · Watch Twin · Step 2 of 6 ▶` → stage `twin`, step `find-mark` (and Solo Blank stays Solo Blank).
 - Installation opens only after the Manufacturing checklist (gate seed); fit/weld tolerances stay UNVERIFIED.
-- Offline reload at `?door=dec-add&stage=guided&step=3`: build `cockpit-v4-2026-12-27`, step `carry-0`, handwritten font loaded, console errors: 0.
+- Offline reload at `?door=dec-add&stage=guided&step=3`: build `cockpit-v4-2026-12-27`, step `add-0`, handwritten font loaded, console errors: 0.
 - 05 proof captures both Solo Blank and Time-Freeze (first miss: broken step, method, different-numbers example, Retry).
 - Test Readiness: Cheat → Blueprint tab → flip JSI → Close returns to Cheat (exact previous tab).
 - Job math jump after a second miss + Fresh rep: the fresh rep gates back to the job numbers before returning; the job step shows the original job answer only after the job numbers are solved.
 - Cache upgrade with an owned old cache present: page loads the requested dec-add guided step (no deadlock); old own-scope cache deleted; `sf-paper-shell-v4`, other-folder `sf-trainer` and other-scope `sf-cockpit-v2` caches preserved.
 - Content truth: PPE Matrix safety shoes and Torch regulator PSI steps render as flagged UNVERIFIED acknowledgements with 0 choice options and no answer text.
-- Local checks run before screenshots: `npm run typecheck`, `npm test` (47), `npm run build` — all exit 0. CI on the exact head is recorded on PR #10.
+- Local checks run before screenshots: `npm run typecheck`, `npm test` (47), `npm run build` — all exit 0. CI on the exact head is recorded on the pull request.
 
 ## All 28 doors
 

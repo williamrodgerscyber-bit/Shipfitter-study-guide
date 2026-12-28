@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-27T21:34:24.781Z",
-  "sourceCommit": "d0f1c6f198515bb059f3226f5b61d63b14b44666",
+  "generatedAt": "2026-12-28T00:22:28.470Z",
+  "sourceCommit": "bf29774e6b9e6f52423af6d959ec8b028309a015",
   "viewport": "390x844",
   "build": {
     "assets/index-CL75ZI9I.css": {
@@ -59,8 +59,10 @@
       "taps": 2
     },
     "addingDecimals04": {
-      "paper": "4.9 + 5.6 = ?\n.\n+\n.\nSPOTLIGHT:\nPOINT COLUMN",
+      "paper": "7.4 + 6.89 = ?\n.\n+\n.\nSPOTLIGHT:\nPOINT COLUMN",
       "boxes": [
+        "",
+        "",
         "",
         "",
         "",
@@ -132,11 +134,11 @@
     },
     "offline": {
       "onlineStep": {
-        "step": "carry-0",
+        "step": "add-0",
         "build": "cockpit-v4-2026-12-27"
       },
       "offlineState": {
-        "step": "carry-0",
+        "step": "add-0",
         "build": "cockpit-v4-2026-12-27",
         "font": true,
         "hscroll": 0,
@@ -187,7 +189,7 @@
         "sf-cockpit-v2:http://127.0.0.1:4173/preview-slice1/",
         "sf-trainer:/:v4-cockpit-2026-12-27-3"
       ],
-      "step": "carry-0",
+      "step": "add-0",
       "controller": true,
       "url": "?door=dec-add&stage=guided&step=3"
     }
