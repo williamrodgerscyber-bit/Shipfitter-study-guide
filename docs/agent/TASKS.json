@@ -4,7 +4,7 @@
     "title": "Reconcile report/gates/repo split/demo subset/prompt template",
     "phase": "demo",
     "depends": [],
-    "status": "verify",
+    "status": "done",
     "claim": {
       "agent": "ChatGPT",
       "branch": "agent/P01-reconcile-app-plan",
@@ -26,15 +26,18 @@
         "GitHub Actions Agent Check push run 52331882802 passed on the same head.",
         "P01 claim, task graph, prompt paths and acceptance hashes passed agent-check; agent-next ran in the workflow.",
         "No app behavior, build artifacts, proof screenshots, live preview or public deployment changed.",
-        "Final task-content head 92fd8c2cc618a20a47e42227e04ecdddd60ed0f1 passed GitHub Actions CI and Agent Check on that exact head."
+        "Final task-content head 92fd8c2cc618a20a47e42227e04ecdddd60ed0f1 passed GitHub Actions CI and Agent Check on that exact head.",
+        "Owner approved the whole-system specification addendum on 2026-12-28; no merge authorization was given.",
+        "Latest exact PR head e5d328ca334dac71314ae8f6dfbfdf5b5c228ccc: GitHub Actions CI run 52335236324 passed; Agent Check pull_request run 52335236222 passed; Agent Check push run 52335224962 passed.",
+        "P01 completion is documentation/task-governance only. PR remains unmerged; no deployment, app behavior change, or private repo1 edit."
       ],
-      "commit": "92fd8c2cc618a20a47e42227e04ecdddd60ed0f1",
+      "commit": "e5d328ca334dac71314ae8f6dfbfdf5b5c228ccc",
       "pr": 14,
       "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/14",
       "version": "P01 documentation/workflow setup; app version unchanged",
       "screenshots": [],
       "unverified_count": 11,
-      "checker": "GitHub Actions CI + Agent Check"
+      "checker": "GitHub Actions CI + Agent Check (exact PR head)"
     },
     "acceptance": "No stale resolved UNVERIFIED; decision log",
     "prompt": "prompts/P01.md",
