@@ -55,6 +55,7 @@ P01 was task-control/reconciliation preparation only. Its Agent Check and manual
 ## 7-phase plan — only after the PR #12 gate
 
 The detailed phase definitions, acceptance evidence, task crosswalk and full open-gate register are in `docs/shipfitter-complete-locks.md`. The complete topic/source gap list remains `docs/agent/COVERAGE.md`; this continuation page does not replace or shorten it.
+The complete-locks specification is also the authority for end-to-end job workflow, drawing-to-3D learning, outcome-based completion, and the separate public Test Lab / public production demo / private offline desktop ZIP boundaries. Do not create competing copies of those requirements here.
 
 | Phase | Scope | Locks | Existing task links |
 |---|---|---|---|
