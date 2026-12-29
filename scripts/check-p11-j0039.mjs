@@ -34,8 +34,9 @@ async function checkViewport(viewport) {
   try {
     const context = await browser.newContext({ viewport });
     const page = await context.newPage();
-    for (let step = 1; step <= 4; step += 1) {
-      await page.goto(base + '/?door=j0039-test&step=' + step, { waitUntil: 'networkidle' });
+    for (const stage of ['guided', 'twin']) {
+      for (let step = 1; step <= 4; step += 1) {
+      await page.goto(base + '/?door=j0039-test&stage=' + stage + '&step=' + step, { waitUntil: 'networkidle' });
       const stepbar = page.locator('.ck-stepbar');
       await stepbar.waitFor({ state: 'visible' });
       assert.equal(await stepbar.getAttribute('data-total'), '4', 'lesson has exactly four extent review steps');
@@ -69,6 +70,7 @@ async function checkViewport(viewport) {
       await axeClean(page, 'J0039 step ' + step + ' at ' + viewport.width + 'x' + viewport.height);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
       assert.equal(overflow, false, 'no horizontal overflow at ' + viewport.width + 'px');
+      }
     }
     await context.close();
   } finally {
@@ -80,7 +82,7 @@ try {
   await waitForServer();
   await checkViewport({ width: 1280, height: 800 });
   await checkViewport({ width: 390, height: 844 });
-  process.stdout.write('OK P11: four-step extent lesson; three highlighted weld runs; flat fourth edge remains dark/unwelded; J0039 J/E vs K/F conflict visible and unresolved; axe WCAG 2.2 AA; desktop and phone-sized viewports.\\n');
+  process.stdout.write('OK P11: guided and twin four-step lesson; three highlighted weld runs; flat fourth edge remains dark/unwelded; J0039 J/E vs K/F conflict visible and unresolved; axe WCAG 2.2 AA; desktop and phone-sized viewports.\\n');
 } finally {
   server.kill('SIGTERM');
 }
