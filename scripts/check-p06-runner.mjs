@@ -39,6 +39,7 @@ async function checkViewport(viewport) {
 
     await hint.locator('summary').click();
     assert.equal(await hint.evaluate((node) => node.open), true, 'learner can open the hint ladder');
+    await hint.locator('.ck-hint-list').waitFor({ state: 'visible' });
     const hintText = await hint.innerText();
     for (const label of ['Clue', 'First step', 'Parallel example']) {
       assert.ok(hintText.includes(label), `hint ladder includes ${label}`);
