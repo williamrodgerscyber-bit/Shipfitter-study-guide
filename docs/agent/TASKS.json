@@ -513,23 +513,27 @@
       "pr": 31
     },
     "evidence": {
-      "commands": [],
-      "results": [
-        "Read-only source audit completed against private repo1 Chapter 1 page-by-page trace and math references; source scans, exercise answers, and private assets were not copied.",
-        "Confirmed Chapter 1 procedures and page ranges: 1b decimal add/subtract pp.48-49; 1c decimal inches p.50; 1d feet/inches pp.50-52; 1e tenths ruler pp.53-54; 1f fraction-to-decimal pp.55-59; 1g Dissect the Decimal pp.60-61.",
-        "Captured exact key decimal table: 1/2=.500, 1/4=.250, 3/4=.750, 1/8=.125, 1/16=.0625, 1/32=.03125, 1/64=.015625.",
-        "Confirmed 1f by-hand methods are key-decimal multiplication or adding/subtracting key decimals; numerator divided by denominator is a separate calculator supplement only.",
-        "Confirmed 1d distinct operations: 12 inches regroup/borrow per foot; 10-based borrowing occurs only within decimal inches. Calculator supplement converts to total inches first.",
-        "Found public app dec-to-frac is marked VERIFIED but teaches place-value denominator/GCD reduction instead of the source-checked Dissect the Decimal method. Current lesson must be replaced before it is used as book-faithful practice.",
-        "Updated docs/agent/progress/P12.md with source procedures and exact key decimal table. No app code changed yet; no deployment or release."
+      "commands": [
+        "GitHub Actions CI: npm ci",
+        "GitHub Actions CI: npm run typecheck",
+        "GitHub Actions CI: npm test"
       ],
-      "commit": "9e606de9fa9c6e34e4ca8e847c67ecf1e49001a2",
+      "results": [
+        "Private repo1 source audit remains read-only; no scans, exercise answers, private assets, or secrets copied to repo2.",
+        "Implemented frac-to-dec from Chapter 1 pp.55–59: source-table unit-fraction key decimal, remove point, multiply digits by numerator, restore the original decimal places, calculator division as a separate check; seeded denominator set is 2,4,8,16,32,64.",
+        "Implemented add-ft-in from Chapter 1 pp.50–51: add tenths, carry each 10 tenths as 1 inch, add whole inches, carry each 12 inches as 1 foot, then add feet; calculator checks convert each measure separately to total inches.",
+        "Implemented sub-ft-in from Chapter 1 p.52: 10-tenths borrow and 12-inch foot borrow are separate conditional steps; calculator checks convert each measure separately to total inches.",
+        "Improved dec-to-frac Dissect step so every key-decimal row checks both piece selection and the resulting remainder.",
+        "Added seeded fresh-problem generation, worked twins using random illustrative values, registry templates, topic metadata, search aliases, and unit coverage for all three lessons.",
+        "Initial CI on commit 106aa0be407c20d412967e68415bf7406c05abb7: npm ci and typecheck passed; unit tests reported 108 passed and 2 failed. Both failures were repaired (neutral blank labels; legacy title-only alias). A regression assertion was added for each dissection remainder; final CI rerun is pending."
+      ],
+      "commit": "436a832260ebaec888cabeaf7b3cd37723e96cca",
       "pr": 31,
       "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/31",
-      "version": "P12 source audit; public demo unchanged",
+      "version": null,
       "screenshots": [],
-      "unverified_count": null,
-      "checker": "Source review only; no independent app implementation verification yet"
+      "unverified_count": 447,
+      "checker": null
     },
     "acceptance": "Random blank seed match",
     "prompt": "prompts/P12.md",
