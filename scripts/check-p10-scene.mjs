@@ -18,7 +18,7 @@ assert.equal(lock.packages['node_modules/three']?.integrity, 'sha512-o+qycAMZrh+
 assert.ok(sceneSource.includes("import('three')"), 'Three.js must be lazy-loaded from the local npm dependency');
 assert.ok(sceneSource.includes("webglcontextlost"), 'WebGL context loss listener must exist');
 assert.ok(sceneSource.includes("onFallback('webgl-context-lost')"), 'context loss must switch to SVG fallback');
-assert.ok(!/https?:\\/\\/(?:cdn\\.|unpkg\\.|cdnjs\\.)/i.test(sceneSource), 'scene must not use a remote CDN');
+assert.ok(!/https?:\/\/(?:cdn\.|unpkg\.|cdnjs\.)/i.test(sceneSource), 'scene must not use a remote CDN');
 
 const server = spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], {
   stdio: 'ignore',
@@ -81,7 +81,7 @@ async function checkViewport(viewport) {
     assert.equal(await viewer.getAttribute('data-zoom'), '1');
 
     const resources = await page.evaluate(() => performance.getEntriesByType('resource').map((entry) => entry.name));
-    assert.ok(!resources.some((url) => /three[^/]*\\.js(?:$|\\?)/i.test(url)), 'Three chunk is not requested when WebGL is disabled');
+    assert.ok(!resources.some((url) => /three[^/]*\.js(?:$|\?)/i.test(url)), 'Three chunk is not requested when WebGL is disabled');
     await axeClean(page, 'boat SVG fallback ' + viewport.width + 'x' + viewport.height);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     assert.equal(overflow, false, 'no horizontal overflow at ' + viewport.width + 'px');
@@ -95,7 +95,7 @@ try {
   await waitForServer();
   await checkViewport({ width: 1280, height: 800 });
   await checkViewport({ width: 390, height: 844 });
-  process.stdout.write('OK P10: exact local Three.js pin and integrity, lazy import, WebGL-disabled same-step SVG fallback, keyboard part list, rotate/zoom/reset, context-loss fallback hook, axe WCAG 2.2 AA, desktop and phone viewports.\\n');
+  process.stdout.write('OK P10: exact local Three.js pin and integrity, lazy import, WebGL-disabled same-step SVG fallback, keyboard part list, rotate/zoom/reset, context-loss fallback hook, axe WCAG 2.2 AA, desktop and phone viewports.\n');
 } finally {
   server.kill('SIGTERM');
 }
