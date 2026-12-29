@@ -47,8 +47,9 @@ export function classifyErrorKind(
     template?.before_state ?? '',
     template?.instruction ?? '',
     template?.check ?? '',
+    step.note ?? '',
   ].join(' ');
-  if (/\b(unit|feet|foot|inch|inches|ruler|tenths|sixteenth|convert|conversion|offset|diameter|radius|circumference|measurement)\b/i.test(sourceWords)) {
+  if (/\b(unit|feet|foot|inch|inches|ruler|tenths|sixteenth|convert|conversion|offset|diameter|radius|circumference|measurement)\b/i.test(sourceWords) || /\b\d+(?:\.\d+)?\s*(?:in|ft|mm)\b/i.test(sourceWords)) {
     return 'unit';
   }
 
