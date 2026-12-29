@@ -76,16 +76,6 @@ async function checkKind(browser, viewport, url, doorId, inputSelector, wrongVal
     assert.ok((await diagnostic.innerText()).includes(expected), `expected ${expected} error kind`);
 
     if (expected === 'Arithmetic') {
-      const geometry = await page.evaluate(() => {
-        const rect = (selector) => {
-          const node = document.querySelector(selector);
-          if (!node) return null;
-          const r = node.getBoundingClientRect();
-          return { top: r.top, bottom: r.bottom, height: r.height, position: getComputedStyle(node).position, zIndex: getComputedStyle(node).zIndex };
-        };
-        return { viewport: { height: innerHeight, scrollHeight: document.documentElement.scrollHeight }, cockpit: rect('.ad-cockpit'), sheet: rect('.ad-sheet'), tabs: rect('.ad-tabbar'), body: rect('.ad-sheet-body'), nav: rect('.ad-bottom-nav') };
-      });
-      process.stdout.write('P07 geometry ' + viewport.width + ' ' + JSON.stringify(geometry) + '\\n');
       const axe = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
         .analyze();
@@ -126,16 +116,6 @@ async function checkViewport(viewport) {
     await hint.locator('.ck-hint-list').waitFor({ state: 'visible' });
     assert.deepEqual(await hint.locator('.ck-hint-list strong').allInnerTexts(), ['Clue', 'First step', 'Parallel example']);
 
-    const geometry = await page.evaluate(() => {
-      const rect = (selector) => {
-        const node = document.querySelector(selector);
-        if (!node) return null;
-        const r = node.getBoundingClientRect();
-        return { top: r.top, bottom: r.bottom, height: r.height, position: getComputedStyle(node).position, zIndex: getComputedStyle(node).zIndex };
-      };
-      return { viewport: { height: innerHeight, scrollHeight: document.documentElement.scrollHeight }, cockpit: rect('.ad-cockpit'), sheet: rect('.ad-sheet'), tabs: rect('.ad-tabbar'), body: rect('.ad-sheet-body'), nav: rect('.ad-bottom-nav') };
-    });
-    process.stdout.write('P07 geometry ' + viewport.width + ' ' + JSON.stringify(geometry) + '\\n');
     const axe = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
@@ -155,7 +135,7 @@ async function checkViewport(viewport) {
 
     await context.close();
 
-    await checkKind(browser, viewport, '/?door=dec-to-frac&stage=guided&step=1', 'dec-to-frac', '[data-blank="num"]', '999', 'Arithmetic', 'arithmetic');
+    await checkKind(browser, viewport, '/?door=dec-to-frac&stage=guided&step=1', 'dec-to-frac', '[data-blank="den"]', '999', 'Arithmetic', 'arithmetic');
     await checkKind(browser, viewport, '/?door=dec-to-frac&stage=guided&step=7', 'dec-to-frac', null, '', 'Calculator', 'calculator');
     await checkKind(browser, viewport, '/?door=dec-to-frac&stage=solo', 'dec-to-frac', '[data-blank="rt"]', '3', 'Order', 'order');
     await checkKind(browser, viewport, '/?door=manufacturing&stage=guided&step=2', 'manufacturing', '.ad-num-in', '99', 'Unit', 'unit');
