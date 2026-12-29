@@ -120,6 +120,13 @@ async function checkViewport(viewport) {
     assert.equal(JSON.parse(raw.__backup).last, 'frac-add', 'the replaced record becomes the next backup');
 
     await page.reload({ waitUntil: 'networkidle' });
+    const reloadDebug = await page.evaluate((key) => {
+      const saved = JSON.parse(localStorage.getItem(key) || 'null');
+      let backup = null;
+      try { backup = saved?.__backup ? JSON.parse(saved.__backup) : null; } catch {}
+      return { keys: Object.keys(localStorage), last: saved?.last, backupLast: backup?.last, hasBackup: typeof saved?.__backup === 'string' };
+    }, storeKey);
+    process.stdout.write(`P08 reload debug: ${JSON.stringify(reloadDebug)}\\n`);
     assert.equal(await page.getByTestId('restore-backup').isEnabled(), true, 'backup remains available after reload');
     raw = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), storeKey);
     assert.equal(raw.last, 'dec-add', 'restored record survives reload');
