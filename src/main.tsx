@@ -7,6 +7,7 @@ import './cockpit.css';
 import './adding-decimals.css';
 import './cockpit-v4.css';
 import './topic-list.css';
+import './app-shell.css';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Root element #root was not found.');
