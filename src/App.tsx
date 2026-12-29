@@ -13,6 +13,7 @@ import { buildJobProblem } from './engine/jobDoors';
 import { buildProblem } from './engine/mathDoors';
 import { getDoor } from './engine/registry';
 import { exportSave, hasBackup, importSave, loadSave, resetSave, restoreBackup, writeSave, type DoorSave, type Draft, type SaveData, type Stage } from './engine/storage';
+import { APP_VERSION } from './version';
 
 type View =
   | { kind: 'home' }
@@ -529,7 +530,7 @@ export default function App() {
   return (
     <div
       className={`sf-shell${decAddCockpit ? ' sf-dec-cockpit-shell' : ''}${homeShell ? ' sf-home-shell' : ''}${appShell ? ' sf-p05-shell' : ''}`}
-      data-build="app-shell-p05"
+      data-build={APP_VERSION}
     >
       <div className="sf-wrap">
         <header className="sf-header sf-no-print">
