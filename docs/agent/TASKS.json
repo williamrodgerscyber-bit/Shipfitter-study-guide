@@ -192,7 +192,7 @@
       "branch": "agent/P05-app-shell",
       "claimed_at": "2026-12-29T14:42:00.000Z",
       "expires_at": "2026-12-31T14:42:00.000Z",
-      "pr": null
+      "pr": 23
     },
     "evidence": null,
     "acceptance": "All open fresh",
