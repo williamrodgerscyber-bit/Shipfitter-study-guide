@@ -26,5 +26,7 @@ jobs:
         run: npm run typecheck
       - name: Unit tests
         run: npm test
+      - name: Validate coverage ledger
+        run: npm run validate:coverage
       - name: Build
         run: npm run build
