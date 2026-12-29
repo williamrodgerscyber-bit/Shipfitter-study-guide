@@ -60,7 +60,11 @@ async function checkViewport(viewport) {
   try {
     const exportContext = await browser.newContext({ viewport, acceptDownloads: true });
     const exportPage = await exportContext.newPage();
-    await exportPage.addInitScript((initial) => localStorage.setItem('sf-trainer-v2', JSON.stringify(initial)), seed('frac-add', { 'frac-add.denominator': 5 }));
+    await exportPage.addInitScript((initial) => {
+      if (sessionStorage.getItem('__p08_seeded') === '1') return;
+      localStorage.setItem('sf-trainer-v2', JSON.stringify(initial));
+      sessionStorage.setItem('__p08_seeded', '1');
+    }, seed('frac-add', { 'frac-add.denominator': 5 }));
     await exportPage.goto(`${base}/?view=settings`, { waitUntil: 'networkidle' });
 
     assert.equal(await exportPage.getByTestId('p05-settings').count(), 1);
@@ -92,7 +96,11 @@ async function checkViewport(viewport) {
 
     const importContext = await browser.newContext({ viewport });
     const page = await importContext.newPage();
-    await page.addInitScript((initial) => localStorage.setItem('sf-trainer-v2', JSON.stringify(initial)), seed('dec-add', { 'dec-add.carry': 9 }));
+    await page.addInitScript((initial) => {
+      if (sessionStorage.getItem('__p08_seeded') === '1') return;
+      localStorage.setItem('sf-trainer-v2', JSON.stringify(initial));
+      sessionStorage.setItem('__p08_seeded', '1');
+    }, seed('dec-add', { 'dec-add.carry': 9 }));
     await page.goto(`${base}/?view=settings`, { waitUntil: 'networkidle' });
     assert.equal(await page.getByTestId('restore-backup').isDisabled(), true);
 
@@ -120,13 +128,6 @@ async function checkViewport(viewport) {
     assert.equal(JSON.parse(raw.__backup).last, 'frac-add', 'the replaced record becomes the next backup');
 
     await page.reload({ waitUntil: 'networkidle' });
-    const reloadDebug = await page.evaluate((key) => {
-      const saved = JSON.parse(localStorage.getItem(key) || 'null');
-      let backup = null;
-      try { backup = saved?.__backup ? JSON.parse(saved.__backup) : null; } catch {}
-      return { keys: Object.keys(localStorage), last: saved?.last, backupLast: backup?.last, hasBackup: typeof saved?.__backup === 'string' };
-    }, storeKey);
-    process.stdout.write(`P08 reload debug: ${JSON.stringify(reloadDebug)}\\n`);
     assert.equal(await page.getByTestId('restore-backup').isEnabled(), true, 'backup remains available after reload');
     raw = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), storeKey);
     assert.equal(raw.last, 'dec-add', 'restored record survives reload');
