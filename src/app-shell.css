@@ -503,3 +503,80 @@
     animation: none !important;
   }
 }
+
+/* P09 reference search */
+.p09-search-page { display: grid; gap: 1.1rem; }
+.p09-search-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.p09-search-head h1 { margin: .15rem 0 .45rem; }
+.p09-search-head p { max-width: 48rem; }
+.p09-search-label { display: block; font-weight: 700; }
+.p09-search-page input[type="search"] { width: 100%; min-height: 48px; padding: .75rem .9rem; border: 1px solid var(--line, #cbd5e1); border-radius: .65rem; font: inherit; }
+.p09-search-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.p09-search-filters label { display: grid; gap: .35rem; font-weight: 700; }
+.p09-search-filters select { min-height: 44px; width: 100%; padding: .55rem .7rem; border: 1px solid var(--line, #cbd5e1); border-radius: .6rem; background: white; color: #172033; font: inherit; }
+.p09-search-results { display: grid; gap: .7rem; }
+.p09-search-empty { padding: 1rem; border: 1px dashed var(--line, #cbd5e1); border-radius: .75rem; }
+.p09-search-count { font-weight: 700; margin: 0; }
+.p09-search-result { border: 1px solid var(--line, #cbd5e1); border-radius: .8rem; padding: 1rem; background: var(--card, #fff); }
+.p09-search-result-head { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; }
+.p09-search-result h2 { margin: 0; font-size: 1.05rem; }
+.p09-search-result-head p, .p09-search-source, .p09-search-warning { margin: .35rem 0; font-size: .9rem; }
+.p09-search-source { overflow-wrap: anywhere; }
+.p09-search-warning { color: var(--muted, #475569); }
+.p09-status { flex: 0 0 auto; padding: .2rem .5rem; border: 1px solid var(--line, #cbd5e1); border-radius: 999px; font-size: .72rem; font-weight: 800; letter-spacing: .04em; }
+.p09-status-verified { color: #14532d; }
+.p09-status-unverified, .p09-status-gap { color: #475569; }
+.p09-search-actions { display: flex; justify-content: space-between; align-items: center; gap: .8rem; margin-top: .7rem; }
+.p09-search-score { color: var(--muted, #475569); font-size: .8rem; }
+.p09-print-page { display: grid; gap: 1rem; }
+.p09-print-controls { display: grid; gap: .6rem; }
+.p09-print-controls h1 { margin: .1rem 0; }
+.p09-print-meta { margin: 0; }
+.p09-print-doc { color: #111827; background: white; border: 1px solid #cbd5e1; border-radius: .8rem; padding: 1.25rem; box-shadow: 0 1px 4px #0f172a12; }
+.p09-print-doc-head { border-bottom: 2px solid #111827; padding-bottom: .6rem; margin-bottom: .8rem; }
+.p09-print-doc-head h1 { margin: 0 0 .3rem; font-size: 1.35rem; }
+.p09-print-doc-head p { margin: .2rem 0; font-size: .9rem; }
+.p09-print-questions { padding-left: 1.5rem; display: grid; gap: .75rem; }
+.p09-print-question { padding: .35rem 0 .6rem; border-bottom: 1px solid #cbd5e1; break-inside: avoid; }
+.p09-print-question h2 { font-size: 1rem; margin: 0 0 .3rem; }
+.p09-print-prompt { font-size: 1.05rem; font-weight: 700; margin: .3rem 0; }
+.p09-print-answer-line { height: .45in; border-bottom: 1px solid #475569; }
+.p09-print-source { font-size: .72rem; color: #475569; margin: .3rem 0 0; }
+.p09-print-key-answer { font-size: 1.05rem; margin: .45rem 0; }
+.p09-print-footer { margin-top: .8rem; padding-top: .5rem; border-top: 1px solid #cbd5e1; font-size: .75rem; }
+
+@media (max-width: 720px) {
+  .p09-search-head { align-items: stretch; flex-direction: column; }
+  .p09-search-filters { grid-template-columns: 1fr; }
+  .p09-search-result-head { flex-direction: column; }
+}
+
+@page { size: letter portrait; margin: 0.5in; }
+@media print {
+  body * { visibility: hidden !important; }
+  .p09-print-doc[data-active="true"],
+  .p09-print-doc[data-active="true"] * { visibility: visible !important; }
+  .p09-print-doc[data-active="false"] { display: none !important; }
+  .p09-print-doc[data-active="true"] {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: #111827 !important;
+    background: #fff !important;
+  }
+  .p09-print-doc[data-active="true"] * {
+    color: #111827 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .sf-no-print { display: none !important; }
+  .p09-print-question { break-inside: avoid; page-break-inside: avoid; }
+}
+.p09-print-doc h1, .p09-print-doc h2, .p09-print-doc p, .p09-print-doc li { color: #111827 !important; }

@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import type { SaveData } from '../engine/storage';
 import {
   TRACKS,
@@ -21,10 +21,12 @@ import { getDoor } from '../engine/registry';
 import { ERROR_KIND_LABELS } from '../engine/errorKinds';
 import { ERROR_KINDS } from '../engine/types';
 import { APP_VERSION } from '../version';
+import { searchReference, type SearchStatus } from '../engine/search';
 
 export type ShellTarget =
   | 'home'
   | 'today'
+  | 'search'
   | 'tracks'
   | 'mistakes'
   | 'progress'
@@ -363,6 +365,106 @@ export function TracksScreen({ onGo, onOpenTrack }: TracksProps) {
 }
 
 /* ---------------- One track ---------------- */
+
+export interface SearchScreenProps {
+  onGo: (target: ShellTarget) => void;
+  onOpenDoor: (id: string) => void;
+  onOpenTrack: (id: string) => void;
+}
+
+export function SearchScreen({ onGo, onOpenDoor, onOpenTrack }: SearchScreenProps) {
+  const [query, setQuery] = useState('');
+  const [trackId, setTrackId] = useState('');
+  const [chapter, setChapter] = useState('');
+  const [status, setStatus] = useState<SearchStatus | 'all'>('all');
+  const chapters = useMemo(() => Array.from(new Set(TRACKS.map((track) => track.chapter).filter((value): value is string => Boolean(value))).values()).sort(), []);
+  const results = useMemo(
+    () => searchReference(query, { trackId: trackId || undefined, chapter: chapter || undefined, status }),
+    [query, trackId, chapter, status],
+  );
+
+  return (
+    <div className="sf-page p09-search-page" data-testid="search-screen">
+      <div className="p09-search-head">
+        <div>
+          <p className="sf-kicker">REFERENCE FINDER</p>
+          <h1>Search</h1>
+          <p>Search titles, synonyms, clues, and lesson steps. Prefix matching is supported; results rank title first, then synonym, clue, and step.</p>
+        </div>
+        <button type="button" className="p05-btn p05-btn-primary" data-testid="search-print" onClick={() => onGo('print')}>
+          Print practice sheet
+        </button>
+      </div>
+
+      <label className="p09-search-label" htmlFor="p09-search-query">Search the study reference</label>
+      <input
+        id="p09-search-query"
+        data-testid="search-query"
+        type="search"
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+        placeholder="Try: decimal, frame, title block…"
+        autoComplete="off"
+      />
+
+      <div className="p09-search-filters">
+        <label>
+          <span>Track</span>
+          <select data-testid="search-track-filter" value={trackId} onChange={(event) => setTrackId(event.target.value)}>
+            <option value="">All tracks</option>
+            {TRACKS.map((track) => <option key={track.id} value={track.id}>{track.title}</option>)}
+          </select>
+        </label>
+        <label>
+          <span>Chapter</span>
+          <select data-testid="search-chapter-filter" value={chapter} onChange={(event) => setChapter(event.target.value)}>
+            <option value="">All chapters</option>
+            {chapters.map((value) => <option key={value} value={value}>{value}</option>)}
+          </select>
+        </label>
+        <label>
+          <span>Source status</span>
+          <select data-testid="search-status-filter" value={status} onChange={(event) => setStatus(event.target.value as SearchStatus | 'all')}>
+            <option value="all">All statuses</option>
+            <option value="verified">Verified</option>
+            <option value="unverified">Unverified</option>
+            <option value="gap">Gap</option>
+          </select>
+        </label>
+      </div>
+
+      <section className="p09-search-results" data-testid="search-results" aria-live="polite">
+        {!query.trim() ? (
+          <p className="p09-search-empty">Enter a word or phrase to find a track or lesson reference.</p>
+        ) : results.length === 0 ? (
+          <p className="p09-search-empty">No matching references. Try a shorter prefix or clear a filter.</p>
+        ) : (
+          <>
+            <p className="p09-search-count">{results.length} matching reference{results.length === 1 ? '' : 's'}</p>
+            {results.map(({ entry }) => (
+              <article className="p09-search-result" key={entry.id} data-testid={`search-result-${entry.kind}-${entry.targetId}`}>
+                <div className="p09-search-result-head">
+                  <div>
+                    <h2>{entry.title}</h2>
+                    <p>{entry.kind === 'track' ? 'Track' : 'Lesson'} · {entry.chapter ?? entry.group ?? 'Reference'}</p>
+                  </div>
+                  <span className={`p09-status p09-status-${entry.status}`}>{entry.status.toUpperCase()}</span>
+                </div>
+                <p className="p09-search-source">{entry.trace ? `Source: ${entry.trace.kind} · ${entry.trace.ref} · ${entry.trace.status}` : `Source: ${entry.sourceText}`}</p>
+                {entry.status !== 'verified' && <p className="p09-search-warning">Placeholder only. Source or method is not verified; this result is not used to generate practice.</p>}
+                <div className="p09-search-actions">
+                  <button type="button" className="p05-btn" onClick={() => entry.kind === 'track' ? onOpenTrack(entry.targetId) : onOpenDoor(entry.targetId)}>
+                    Open {entry.kind === 'track' ? 'track' : 'lesson'}
+                  </button>
+                </div>
+              </article>
+            ))}
+          </>
+        )}
+      </section>
+    </div>
+  );
+}
 
 export interface TrackProps {
   track: Track;

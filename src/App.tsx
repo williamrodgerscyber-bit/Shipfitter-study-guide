@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { HomeScreen } from './components/HomeScreen';
-import { ProgressScreen, SettingsScreen, ShellHome, TodayScreen, TrackScreen, TracksScreen, MistakesScreen, type ShellTarget } from './components/AppShellScreens';
+import { ProgressScreen, SearchScreen, SettingsScreen, ShellHome, TodayScreen, TrackScreen, TracksScreen, MistakesScreen, type ShellTarget } from './components/AppShellScreens';
 import { getTrack } from './engine/shell';
 import { TopicList } from './components/TopicList';
 import { TopicPlaceholder } from './components/TopicPlaceholder';
@@ -13,10 +13,12 @@ import { buildJobProblem } from './engine/jobDoors';
 import { buildProblem } from './engine/mathDoors';
 import { getDoor } from './engine/registry';
 import { exportSave, hasBackup, importSave, loadSave, resetSave, restoreBackup, writeSave, type DoorSave, type Draft, type SaveData, type Stage } from './engine/storage';
+import { APP_VERSION } from './version';
 
 type View =
   | { kind: 'home' }
   | { kind: 'today' }
+  | { kind: 'search' }
   | { kind: 'tracks' }
   | { kind: 'track'; id: string }
   | { kind: 'mistakes' }
@@ -38,6 +40,7 @@ function parseLocation(save: SaveData): { view: View; route: CockpitRoute | null
   const sp = new URLSearchParams(window.location.search);
   const viewParam = sp.get('view');
   if (viewParam === 'today') return { view: { kind: 'today' }, route: null, doorId: null };
+  if (viewParam === 'search') return { view: { kind: 'search' }, route: null, doorId: null };
   if (viewParam === 'tracks') return { view: { kind: 'tracks' }, route: null, doorId: null };
   if (viewParam === 'track') {
     const track = getTrack(sp.get('track'));
@@ -74,7 +77,7 @@ function parseLocation(save: SaveData): { view: View; route: CockpitRoute | null
   };
 }
 
-type UrlMode = 'jump' | 'mixed' | 'print' | 'topics' | 'today' | 'tracks' | 'mistakes' | 'progress' | 'settings' | 'lessons';
+type UrlMode = 'jump' | 'mixed' | 'print' | 'topics' | 'today' | 'search' | 'tracks' | 'mistakes' | 'progress' | 'settings' | 'lessons';
 
 function urlFor(doorId: string | null, route?: CockpitRoute | null, mode?: UrlMode): string {
   const sp = new URLSearchParams();
@@ -82,6 +85,7 @@ function urlFor(doorId: string | null, route?: CockpitRoute | null, mode?: UrlMo
     mode === 'print' ||
     mode === 'topics' ||
     mode === 'today' ||
+    mode === 'search' ||
     mode === 'tracks' ||
     mode === 'mistakes' ||
     mode === 'progress' ||
@@ -468,6 +472,8 @@ export default function App() {
     );
   } else if (view.kind === 'tracks') {
     main = <TracksScreen onGo={go} onOpenTrack={showTrack} />;
+  } else if (view.kind === 'search') {
+    main = <SearchScreen onGo={go} onOpenDoor={(id) => open(id)} onOpenTrack={showTrack} />;
   } else if (view.kind === 'track') {
     const track = getTrack(view.id);
     main = track ? (
@@ -513,6 +519,8 @@ export default function App() {
   const appShell =
     view.kind === 'home' ||
     view.kind === 'today' ||
+    view.kind === 'search' ||
+    view.kind === 'print' ||
     view.kind === 'tracks' ||
     view.kind === 'track' ||
     view.kind === 'mistakes' ||
@@ -522,10 +530,10 @@ export default function App() {
   return (
     <div
       className={`sf-shell${decAddCockpit ? ' sf-dec-cockpit-shell' : ''}${homeShell ? ' sf-home-shell' : ''}${appShell ? ' sf-p05-shell' : ''}`}
-      data-build="app-shell-p05"
+      data-build={APP_VERSION}
     >
       <div className="sf-wrap">
-        <header className="sf-header">
+        <header className="sf-header sf-no-print">
           <div className="sf-brand">
             <span className="sf-brand-mark" aria-hidden="true">
               SF
@@ -556,6 +564,15 @@ export default function App() {
             <button
               type="button"
               className="sf-nav-btn"
+              data-testid="nav-search"
+              aria-current={view.kind === 'search' ? 'page' : undefined}
+              onClick={() => go('search')}
+            >
+              Search
+            </button>
+            <button
+              type="button"
+              className="sf-nav-btn"
               data-testid="nav-tracks"
               aria-current={view.kind === 'tracks' || view.kind === 'track' ? 'page' : undefined}
               onClick={() => go('tracks')}
@@ -579,6 +596,15 @@ export default function App() {
               onClick={() => go('progress')}
             >
               Progress
+            </button>
+            <button
+              type="button"
+              className="sf-nav-btn"
+              data-testid="nav-print"
+              aria-current={view.kind === 'print' ? 'page' : undefined}
+              onClick={() => go('print')}
+            >
+              Print
             </button>
             <button
               type="button"

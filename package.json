@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build",
+    "build": "npm run build:search-index && npm run validate:search-index && vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
@@ -20,7 +20,14 @@
     "check:p05": "node scripts/check-p05-shell.mjs",
     "check:p06": "node scripts/check-p06-runner.mjs",
     "check:p07": "node scripts/check-p07-feedback.mjs",
-    "check:p08": "node scripts/check-p08-storage.mjs"
+    "check:p08": "node scripts/check-p08-storage.mjs",
+    "build:search-index": "tsx scripts/build-search-index.ts",
+    "validate:search-index": "node scripts/validate-search-index.mjs",
+    "predev": "npm run build:search-index && npm run validate:search-index",
+    "pretypecheck": "npm run build:search-index && npm run validate:search-index",
+    "pretest": "npm run build:search-index && npm run validate:search-index",
+    "check:p09": "node scripts/check-p09-search-print.mjs",
+    "prelint": "npm run build:search-index && npm run validate:search-index"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

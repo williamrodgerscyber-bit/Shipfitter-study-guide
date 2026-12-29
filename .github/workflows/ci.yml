@@ -40,3 +40,5 @@ jobs:
         run: npm run check:p07
       - name: Check checksummed export, backup-first import, and restore
         run: npm run check:p08
+      - name: Check ranked search and separate print jobs
+        run: npm run check:p09
