@@ -162,7 +162,7 @@ describe('shell mistakes and progress use plain words', () => {
     const math = trackPracticeDoors(getTrack('ch1-math')!);
     expect(math.filter(isScored).map((d) => d.id).sort()).toEqual(['dec-add', 'dec-to-frac']);
     expect(trackPracticeDoors(getTrack('front-safety-ppe')!)).toEqual([]);
-    expect(trackPracticeDoors(getTrack('blueprint-packet')!).map((d) => d.id)).toEqual(['blueprint']);
+    expect(trackPracticeDoors(getTrack('blueprint-packet')!).map((d) => d.id)).toEqual(['blueprint', 'j0039-test']);
     expect(trackPracticeDoors(getTrack('blueprint-manufacturing')!).map((d) => d.id)).toEqual(['manufacturing']);
     expect(trackPracticeDoors(getTrack('blueprint-installation')!).map((d) => d.id)).toEqual(['installation']);
     expect(trackPracticeDoors(getTrack('classroom-build')!).map((d) => d.id)).toEqual(['classroom']);
