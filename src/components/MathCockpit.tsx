@@ -505,6 +505,7 @@ export function MathCockpit(props: MathCockpitProps) {
         </div>
       );
       const fb: ReactNode[] = [];
+      fb.push(<HintLadder key="hint-ladder" door={door} inst={guidedInst} stepIndex={i} entries={g.entries} />);
       if (g.frozen) fb.push(<FreezeView key="freeze" door={door} inst={guidedInst} frozen={g.frozen} entries={g.entries} />);
       if (gStep.calc && !g.done[i]) {
         fb.push(
@@ -981,7 +982,6 @@ export function MathCockpit(props: MathCockpitProps) {
           testId="paper-live"
         />
         <InstructionCard tpl={tpl} collapsed={help <= 1} />
-        <HintLadder door={door} inst={guidedInst} stepIndex={i} entries={g.entries} />
         {gStep.calc && !g.done[i] && (
           <div className="ck-calcstep">
             <KeySequence expected={gStep.calc.keys(g.entries)} pressed={calc.keys} />
