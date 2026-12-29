@@ -1,0 +1,59 @@
+name: tmp-p05-claim
+
+on:
+  push:
+    paths:
+      - .github/workflows/tmp-p05-claim.yml
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  claim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: agent/P05-app-shell
+          fetch-depth: 0
+      - name: Record P05 claim in TASKS.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          p = 'docs/agent/TASKS.json'
+          tasks = json.load(open(p))
+          pr = None
+          try:
+              req = urllib.request.Request(
+                  'https://api.github.com/repos/williamrodgerscyber-bit/Shipfitter-study-guide/pulls?head=williamrodgerscyber-bit:agent/P05-app-shell&state=open',
+                  headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json'})
+              pulls = json.load(urllib.request.urlopen(req))
+              if pulls:
+                  pr = pulls[0]['number']
+          except Exception as e:
+              print('PR lookup skipped:', e)
+          for t in tasks:
+              if t['id'] == 'P05':
+                  t['status'] = 'in_progress'
+                  t['claim'] = {
+                      'agent': 'Freebuff',
+                      'branch': 'agent/P05-app-shell',
+                      'claimed_at': '2026-12-29T14:42:00.000Z',
+                      'expires_at': '2026-12-31T14:42:00.000Z',
+                      'pr': pr,
+                  }
+          with open(p, 'w') as f:
+              json.dump(tasks, f, indent=2)
+              f.write('\n')
+          print('claim pr=', pr)
+          PY
+          git config user.name 'Freebuff'
+          git config user.email 'freebuff@local'
+          git add docs/agent/TASKS.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Claim P05: record in-progress claim in TASKS.json'
+            git push origin HEAD:agent/P05-app-shell
+          fi
