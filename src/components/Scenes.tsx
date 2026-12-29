@@ -375,6 +375,7 @@ function BoatSceneCanvas({ selectedSpot, rotation, zoom, ready, onReady, onFallb
 
 export function SceneViewer({ mode, spot }: { mode: SceneMode; spot: string }) {
   const [rendererMode, setRendererMode] = useState<'svg' | 'three'>('svg');
+  const [use3D, setUse3D] = useState(true);
   const [selectedSpot, setSelectedSpot] = useState(spot);
   const [rotation, setRotation] = useState(0);
   const [zoom, setZoom] = useState(1);
@@ -382,7 +383,7 @@ export function SceneViewer({ mode, spot }: { mode: SceneMode; spot: string }) {
 
   useEffect(() => setSelectedSpot(spot), [spot]);
   const handleReady = useCallback(() => setRendererMode('three'), []);
-  const handleFallback = useCallback(() => setRendererMode('svg'), []);
+  const handleFallback = useCallback(() => { setRendererMode('svg'); setUse3D(false); }, []);
 
   if (mode !== 'boat') return <Scene mode={mode} spot={spot} />;
 
@@ -413,9 +414,11 @@ export function SceneViewer({ mode, spot }: { mode: SceneMode; spot: string }) {
         <div className={'sc3d-svg-fallback' + (rendererMode === 'three' ? ' is-hidden' : '')} data-testid="scene-svg-fallback" style={{ transform: fallbackTransform }}>
           <Scene mode="boat" spot={selectedSpot} />
         </div>
-        <div className={'sc3d-canvas-layer' + (rendererMode === 'three' ? ' is-visible' : '')} aria-hidden="true">
-          <BoatSceneCanvas selectedSpot={selectedSpot} rotation={rotation} zoom={zoom} ready={rendererMode === 'three'} onReady={handleReady} onFallback={handleFallback} />
-        </div>
+        {use3D && (
+          <div className={'sc3d-canvas-layer' + (rendererMode === 'three' ? ' is-visible' : '')} aria-hidden="true">
+            <BoatSceneCanvas selectedSpot={selectedSpot} rotation={rotation} zoom={zoom} ready={rendererMode === 'three'} onReady={handleReady} onFallback={handleFallback} />
+          </div>
+        )}
       </div>
 
       <div className="sc3d-toolbar" role="group" aria-label="Schematic view controls">
@@ -424,7 +427,7 @@ export function SceneViewer({ mode, spot }: { mode: SceneMode; spot: string }) {
         <button type="button" data-testid="scene-zoom-in" aria-label="Zoom in" onClick={() => setZoom((value) => Math.min(1.6, Number((value + 0.1).toFixed(2))))}>Zoom in</button>
         <button type="button" data-testid="scene-zoom-out" aria-label="Zoom out" onClick={() => setZoom((value) => Math.max(0.7, Number((value - 0.1).toFixed(2))))}>Zoom out</button>
         <button type="button" data-testid="scene-reset-view" onClick={() => { setRotation(0); setZoom(1); }}>Reset view</button>
-        {rendererMode === 'three' && <button type="button" data-testid="scene-use-2d" onClick={() => setRendererMode('svg')}>Use 2D view</button>}
+        {rendererMode === 'three' && <button type="button" data-testid="scene-use-2d" onClick={() => { setRendererMode('svg'); setUse3D(false); }}>Use 2D view</button>}
         <span className="sc3d-renderer-label">{rendererMode === 'three' ? 'Local 3D' : '2D fallback'}</span>
       </div>
 
