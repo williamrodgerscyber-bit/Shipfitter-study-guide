@@ -61,7 +61,7 @@ async function checkWebGLWhenAvailable() {
     if (await viewer.getAttribute('data-renderer') === 'three') {
       const canvas = page.locator('[data-testid="boat-3d-canvas"] canvas');
       await canvas.waitFor({ state: 'visible' });
-      const threeResources = await page.evaluate(() => performance.getEntriesByType('resource').map((entry) => entry.name).filter((url) => /three[^/]*\\.js(?:$|\\?)/i.test(url)));
+      const threeResources = await page.evaluate(() => performance.getEntriesByType('resource').map((entry) => entry.name).filter((url) => /three[^/]*\.js(?:$|\?)/i.test(url)));
       assert.ok(threeResources.length > 0, 'WebGL path loads the bundled Three.js chunk');
       assert.ok(threeResources.every((url) => new URL(url).origin === location.origin), 'Three.js chunk is served locally');
       await canvas.evaluate((element) => element.dispatchEvent(new Event('webglcontextlost', { cancelable: true })));
@@ -69,11 +69,11 @@ async function checkWebGLWhenAvailable() {
       assert.equal(await viewer.getAttribute('data-step-id'), 'find-bulkhead', 'context-loss fallback preserves the same step');
       await page.getByTestId('scene-svg-fallback').waitFor({ state: 'visible' });
       await axeClean(page, 'context-loss SVG fallback');
-      process.stdout.write('P10 optional WebGL runtime: Three chunk loaded locally; context-loss returned to same-step SVG.\\n');
+      process.stdout.write('P10 optional WebGL runtime: Three chunk loaded locally; context-loss returned to same-step SVG.\n');
     } else {
       assert.equal(await viewer.getAttribute('data-step-id'), 'find-bulkhead');
       await page.getByTestId('scene-svg-fallback').waitFor({ state: 'visible' });
-      process.stdout.write('P10 optional WebGL runtime: browser has no usable WebGL; same-step SVG fallback remains active.\\n');
+      process.stdout.write('P10 optional WebGL runtime: browser has no usable WebGL; same-step SVG fallback remains active.\n');
     }
   } finally {
     await browser.close();
