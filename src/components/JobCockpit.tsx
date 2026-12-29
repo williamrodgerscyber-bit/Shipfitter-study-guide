@@ -80,7 +80,7 @@ const JOB_SHELL_LOOKS: Record<string, JobShellLook> = {
     },
   },
   'j0039-test': {
-    title: 'J0039J — Three-side weld extent',
+    title: 'J0039 reference conflict — three-side extent sample',
     eyebrow: 'SHIPFITTER TRAINER · SAMPLE EXTENT VIEW',
     subtitle: 'Three highlighted runs; the flat fourth edge stays dark. This does not resolve the J0039 reference conflict.',
     leadAlert: 'J0039 J/E vs K/F — UNVERIFIED · STOP AND ASK',
@@ -93,7 +93,7 @@ const JOB_SHELL_LOOKS: Record<string, JobShellLook> = {
     lead: {
       'j0039-run-1': 'Review the first highlighted run. The extent sketch does not identify the correct J0039 reference pair.',
       'j0039-run-2': 'Review the second highlighted run. Keep weld extent separate from the unresolved joint-reference conflict.',
-      'j0039-run-3': 'Review the third highlighted run. No weld size, bevel, root, angle, or procedure is supplied here.',
+      'j0039-run-3': 'Review the third highlighted run. Bevel is edge preparation, separate from weld extent; no J0039 bevel, root, angle, or procedure is supplied here.',
       'j0039-flat-edge': 'The flat fourth edge stays dark and unwelded in this three-side extent example.',
     },
     spotlight: {
