@@ -1,18 +1,17 @@
 /* Shipfitter Trainer - offline app shell. Same-origin requests only. */
 // Cache names are owned per app folder, e.g. "sf-trainer:/demo/:v4-cockpit".
 // Version bump + full same-folder wipe: a stale chalkboard shell can never survive an update.
-const VERSION = 'v4-cockpit-2026-12-29-1';
+const VERSION = 'v4-cockpit-2026-12-29-2';
 const SCOPE_PATH = new URL(self.registration.scope).pathname;
 const PREFIX = `sf-trainer:${SCOPE_PATH}:`;
 const CACHE = `${PREFIX}${VERSION}`;
-// Old names this app used in this folder or earlier builds. Never another folder's trainer cache.
-const LEGACY = [
-  `sf-cockpit-v2:${self.registration.scope}`, // Slice 2 preview before v3
-  'sf-paper-shell-v4', // Slice 1 chalkboard shell (same page, stale UI)
-  ...(SCOPE_PATH.endsWith('/demo/') ? ['sft-v7-atomic-workbench'] : []), // old /demo/ game
+// Legacy names that belong to THIS exact app folder only. Never delete another folder's cache:
+// /preview-slice1/ owns sf-paper-shell-v4, and other folders own their own sf-trainer/sf-cockpit caches.
+const OWNED_LEGACY = [
+  `sf-cockpit-v2:${self.registration.scope}`, // Slice 2 preview in this exact scope before v3
+  ...(SCOPE_PATH.endsWith('/demo/') ? ['sft-v7-atomic-workbench'] : []), // old /demo/ game only
 ];
-const isOwnedOld = (key) =>
-  key !== CACHE && (key.startsWith(PREFIX) || LEGACY.includes(key) || key === 'sft-v7-atomic-workbench' || key.startsWith('sf-cockpit-v2:'));
+const isOwnedOld = (key) => key !== CACHE && (key.startsWith(PREFIX) || OWNED_LEGACY.includes(key));
 // Paths resolve against the service worker's own folder, so the app works at / or in a subfolder.
 const BASE = new URL('./', self.location.href).href;
 const at = (p) => new URL(p, BASE).href;
@@ -104,19 +103,27 @@ self.addEventListener('activate', (event) => {
     (async () => {
       const keys = await caches.keys();
       const oldKeys = keys.filter(isOwnedOld);
-      // Wipe every older cache of this app folder (and the old chalkboard shell). Never another folder's trainer cache.
+      // Wipe only this app folder's older caches. Never another folder's trainer cache.
       await Promise.all(oldKeys.map((key) => caches.delete(key)));
       await self.clients.claim();
       // First load after a deploy: the old page was served by the old worker and has no new reload code.
-      // Make controlled pages reload once so they show the new UI, not stale chalkboard HTML.
+      // Do NOT await client.navigate() inside activate: navigation waits for activation to finish and deadlocks.
+      // Let activate resolve first, then reload controlled pages from a macrotask.
       if (oldKeys.length) {
         const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-        await Promise.all(
-          clients.map((client) => {
-            if (!client.url || typeof client.navigate !== 'function') return Promise.resolve();
-            return client.navigate(client.url).catch(() => undefined);
-          }),
-        );
+        setTimeout(() => {
+          clients.forEach((client) => {
+            if (!client.url) return;
+            try {
+              client.postMessage({ type: 'SW_UPDATED' });
+            } catch {
+              // Old pages may not listen; navigation below still handles them.
+            }
+            if (typeof client.navigate === 'function') {
+              client.navigate(client.url).catch(() => undefined);
+            }
+          });
+        }, 0);
       }
     })(),
   );

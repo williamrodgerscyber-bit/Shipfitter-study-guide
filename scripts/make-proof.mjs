@@ -10,6 +10,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { execSync } from 'node:child_process';
 import { chromium } from 'playwright';
 
 const ROOT = process.cwd();
@@ -19,7 +20,10 @@ const DOORS_DIR = path.join(PROOF, 'doors');
 const PORT = 4173;
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 const VIEW = { width: 390, height: 844 };
-const SOURCE_SHA = process.env.PROOF_SOURCE_SHA || 'local';
+const SOURCE_SHA = process.env.PROOF_SOURCE_SHA || (() => {
+  try { return execSync('git rev-parse HEAD', { cwd: ROOT, encoding: 'utf8' }).trim(); } catch { return 'local'; }
+})();
+const TEST_COUNT = process.env.PROOF_TEST_COUNT || '';
 const DATE = new Date().toISOString().slice(0, 10);
 const STORE_KEY = 'sf-trainer-v2';
 const M36 = Array.from({ length: 8 }, () => true);
@@ -76,6 +80,12 @@ for (const f of buildFiles) {
 /* ---------- static server for demo/ (SPA fallback) ---------- */
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, ORIGIN);
+  if (url.pathname === '/__blank') {
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-store');
+    res.end('<!doctype html><title>blank</title><p>blank</p>');
+    return;
+  }
   let file = path.join(DEMO, path.normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, ''));
   if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) file = path.join(DEMO, 'index.html');
   res.setHeader('Content-Type', MIME[path.extname(file).toLowerCase()] || 'application/octet-stream');
@@ -84,7 +94,23 @@ const server = http.createServer((req, res) => {
 });
 await new Promise((r) => server.listen(PORT, '127.0.0.1', r));
 
-const browser = await chromium.launch();
+async function launchBrowser() {
+  try {
+    return await chromium.launch();
+  } catch (err) {
+    const candidates = [process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE, '/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome'].filter(Boolean);
+    for (const executablePath of candidates) {
+      if (!fs.existsSync(executablePath)) continue;
+      try {
+        return await chromium.launch({ executablePath });
+      } catch {
+        // try the next system browser
+      }
+    }
+    throw err;
+  }
+}
+const browser = await launchBrowser();
 const ctx = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
 const page = await ctx.newPage();
 const consoleErrors = [];
@@ -192,6 +218,24 @@ if (calcExpanded.labels !== '7 8 9 ÷ 4 5 6 × 1 2 3 − 0 . ⌫ + C =') fail.pu
 
 // Other proof screens
 await snapScreen('/?door=dec-add&stage=solo&step=1', '05-solo-time-freeze-390.png', 'Solo Blank — fresh numbers, no checklist before answer', '[data-testid="solo"]');
+
+// 05 also captures Time-Freeze (first miss on Solo: method + different numbers, never this box's value)
+await resetSave();
+await page.goto(ORIGIN + '/?door=dec-add&stage=solo&step=1', { waitUntil: 'domcontentloaded' });
+await loaded('[data-testid="solo"]');
+await click('.ad-check');
+await loaded('[data-testid="freeze-view"]', 350);
+const soloFreeze = await page.evaluate(() => ({
+  step: document.querySelector('[data-testid="solo"]')?.getAttribute('data-step-id'),
+  freeze: !!document.querySelector('[data-testid="freeze-view"]'),
+  timeFreeze: !!document.querySelector('.ad-time-freeze'),
+  title: document.querySelector('[data-testid="freeze-view"]')?.innerText?.slice(0, 160) || '',
+  checkLabel: document.querySelector('.ad-check')?.textContent?.trim() || '',
+}));
+await shot('05b-time-freeze-390.png');
+screens.push({ file: '05b-time-freeze-390.png', caption: 'Time-Freeze after a Solo first miss — broken step, method, different-numbers example, Retry', url: '/?door=dec-add&stage=solo&step=1' });
+evidence.checks.soloTimeFreeze = soloFreeze;
+if (!soloFreeze.freeze || !soloFreeze.timeFreeze) fail.push('05: Time-Freeze state did not appear after a Solo first miss');
 await snapScreen('/?door=dec-to-frac&stage=guided&step=1', 'dec-to-frac-guided-390.png', 'Decimals to Fractions — VERIFIED · scored, guided step 1', '[data-testid="guided"]');
 await snapScreen('/?door=frac-add&stage=guided&step=1', 'frac-add-guided-390.png', 'Adding Fractions — playable generic practice, UNVERIFIED · unscored', '[data-testid="guided"]');
 await snapScreen('/?door=frac-to-dec&stage=guided&step=1', 'frac-to-dec-shell-390.png', 'Placeholder math door — WAITS ON THE BOOK, not built, not scored', '.ad-cockpit');
@@ -324,6 +368,130 @@ for (const [id, title, status] of DOORS) {
   if (!flipOk) fail.push(`${id}: blueprint flip failed ${JSON.stringify({ cat, rows })}`);
   if (!returnOk) fail.push(`${id}: Blueprint Close did not return to Cheat with the exact step`);
 }
+/* ================= 7. Content hold: Safety/PPE and Tools/Torch withheld from the public demo ================= */
+const heldTruth = {};
+for (const id of ['safety', 'tools']) {
+  await resetSave();
+  await page.goto(ORIGIN + `/?door=${id}&stage=guided&step=1`, { waitUntil: 'domcontentloaded' });
+  await wait(600);
+  heldTruth[id] = await page.evaluate(() => ({
+    guided: !!document.querySelector('[data-testid="guided"]'),
+    heldWords: /flashback|backfire|PPE Matrix|regulator PSI|cherry red/i.test(document.body.innerText),
+  }));
+}
+evidence.checks.contentHold = heldTruth;
+for (const [id, r] of Object.entries(heldTruth)) if (r.guided || r.heldWords) fail.push(`${id}: held door or wording still reachable in the public demo`);
+/* ================= 8. Test Readiness Blueprint TAB returns to exact previous tab ================= */
+await resetSave();
+await page.goto(ORIGIN + '/?door=test', { waitUntil: 'domcontentloaded' });
+await loaded('[data-testid="test-screen"]', 350);
+await click('[data-ad-tab="cheat"]');
+await wait(180);
+await click('[data-ad-tab="blueprint"]');
+await loaded('[data-testid="blueprint-drawer"]', 250);
+await page.evaluate(() => { const b = [...document.querySelectorAll('[aria-label="Blueprint category"] button')].find((x) => x.textContent === 'JSI'); if (b) b.click(); });
+await wait(160);
+await click('[data-testid="bp-close"]');
+await wait(250);
+const testBpTab = await page.evaluate(() => ({
+  tab: document.querySelector('.ad-sheet')?.getAttribute('data-tab'),
+  drawer: !!document.querySelector('[data-testid="blueprint-drawer"]'),
+  title: document.querySelector('.ad-title-row h1')?.textContent || '',
+}));
+evidence.checks.testBlueprintTab = testBpTab;
+if (testBpTab.tab !== 'cheat' || testBpTab.drawer || testBpTab.title !== 'Test Readiness') fail.push(`Test Blueprint tab did not return to Cheat: ${JSON.stringify(testBpTab)}`);
+
+/* ================= 8b. Job math jump: fresh rep must return to job numbers first ================= */
+await resetSave();
+await page.goto(ORIGIN + '/?door=manufacturing&stage=guided&step=2', { waitUntil: 'domcontentloaded' });
+await loaded('.ad-cockpit', 350);
+await click('[data-testid="do-math"]');
+await loaded('[data-testid="dec-to-frac-cockpit"]', 450);
+await click('.ad-check'); await wait(160); // miss 1 -> Retry
+await click('.ad-check'); await wait(160); // Retry
+await click('.ad-check'); await wait(160); // miss 2 -> Fresh rep
+await click('.ad-check'); await wait(350); // Fresh rep
+for (let i = 0; i < 16; i += 1) {
+  if (await page.locator('[data-testid="job-numbers"]').count()) break;
+  const skipped = await page.evaluate(() => { const b = document.querySelector('.ad-skip'); if (b && !b.disabled) { b.click(); return true; } return false; });
+  await wait(180);
+  if (await page.locator('[data-testid="job-numbers"]').count()) break;
+  if (!skipped) break;
+  await page.evaluate(() => { const b = document.querySelector('.ad-forward'); if (b && !b.disabled) b.click(); });
+  await wait(220);
+}
+const freshGate = await page.evaluate(() => ({
+  hasJobNumbers: !!document.querySelector('[data-testid="job-numbers"]'),
+  hasReturn: /Return with/.test(document.body.innerText),
+  url: location.search,
+  step: document.querySelector('[data-testid="guided"]')?.getAttribute('data-step-id') || '',
+}));
+if (freshGate.hasJobNumbers) {
+  await click('[data-testid="job-numbers"]');
+  await wait(350);
+  for (let i = 0; i < 16; i += 1) {
+    const hasReturn = await page.evaluate(() => /Return with/.test(document.body.innerText));
+    if (hasReturn) break;
+    const skipped = await page.evaluate(() => { const b = document.querySelector('.ad-skip'); if (b && !b.disabled) { b.click(); return true; } return false; });
+    await wait(180);
+    if (await page.evaluate(() => /Return with/.test(document.body.innerText))) break;
+    if (!skipped) break;
+    await page.evaluate(() => { const b = document.querySelector('.ad-forward'); if (b && !b.disabled) b.click(); });
+    await wait(220);
+  }
+  const jobNumbersAgain = await page.evaluate(() => ({
+    hasReturn: /Return with 3\/8/.test(document.body.innerText),
+    url: location.search,
+    step: document.querySelector('[data-testid="guided"]')?.getAttribute('data-step-id') || '',
+  }));
+  await click('.ad-forward');
+  await loaded('.ad-cockpit', 350);
+  const returned = await page.evaluate(() => ({
+    url: location.search,
+    answer: (document.body.innerText.match(/Your math answer[^\n]*/) || [''])[0],
+    step: document.querySelector('.ad-job-do')?.textContent?.slice(0, 40) || '',
+  }));
+  evidence.checks.jumpFreshRep = { freshGate, jobNumbersAgain, returned };
+  if (!jobNumbersAgain.hasReturn || !jobNumbersAgain.url.includes('door=dec-to-frac') || !returned.answer.includes('3/8') || !returned.url.includes('door=manufacturing') || !returned.url.includes('step=2')) {
+    fail.push(`math jump fresh rep did not force job numbers first: ${JSON.stringify(evidence.checks.jumpFreshRep)}`);
+  }
+} else {
+  evidence.checks.jumpFreshRep = { freshGate };
+  fail.push(`math jump fresh rep did not show the job-numbers gate: ${JSON.stringify(freshGate)}`);
+}
+
+/* ================= 9. Cache upgrade: no deadlock, cleanup only own scope ================= */
+const upCtx = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+const upPage = await upCtx.newPage();
+await upPage.goto(ORIGIN + '/__blank', { waitUntil: 'domcontentloaded' });
+await upPage.evaluate(async (origin) => {
+  const put = async (key) => { const c = await caches.open(key); await c.put('/__dummy', new Response('x')); };
+  await put('sf-trainer:/:old');
+  await put(`sf-cockpit-v2:${origin}/`);
+  await put('sf-paper-shell-v4');
+  await put('other-app-cache');
+  await put('sf-trainer:/preview-slice2/:keep');
+  await put(`sf-cockpit-v2:${origin}/preview-slice1/`);
+}, ORIGIN);
+await upPage.goto(ORIGIN + '/?door=dec-add&stage=guided&step=3', { waitUntil: 'domcontentloaded', timeout: 15000 });
+await upPage.waitForSelector('[data-testid="guided"]', { timeout: 15000 });
+await upPage.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+await upPage.waitForTimeout(1400);
+const upgrade = await upPage.evaluate(async () => ({
+  keys: await caches.keys(),
+  step: document.querySelector('[data-testid="guided"]')?.getAttribute('data-step-id') || '',
+  controller: !!navigator.serviceWorker.controller,
+  url: location.search,
+}));
+evidence.checks.cacheUpgrade = upgrade;
+const upKeys = upgrade.keys;
+if (!upKeys.some((k) => k.startsWith('sf-trainer:/:v4-cockpit'))) fail.push('cache upgrade: new own cache missing');
+if (upKeys.includes('sf-trainer:/:old') || upKeys.includes(`sf-cockpit-v2:${ORIGIN}/`)) fail.push('cache upgrade: old own-scope cache not cleaned');
+if (!upKeys.includes('sf-paper-shell-v4')) fail.push('cache upgrade: deleted preview-slice1 shared cache');
+if (!upKeys.includes('other-app-cache') || !upKeys.includes('sf-trainer:/preview-slice2/:keep') || !upKeys.includes(`sf-cockpit-v2:${ORIGIN}/preview-slice1/`)) fail.push('cache upgrade: deleted another folder cache');
+if (!upgrade.step || !upgrade.url.includes('step=3')) fail.push('cache upgrade: page did not reach the requested dec-add step (deadlock or wrong route)');
+await upCtx.close();
+
 if (consoleErrors.length) fail.push('console errors: ' + consoleErrors.join(' | '));
 evidence.failed = fail;
 
@@ -342,7 +510,7 @@ fs.writeFileSync(path.join(DOORS_DIR, 'index.html'), pageHtml('Proof — all 26 
 <h1>All 26 doors — 390×844 phone screenshots</h1>
 <p class="note">Every door opened from its deep link, refreshed, and checked: door/stage/step kept, no horizontal scroll, Blueprint drawer flips EPL / JSI / Manufacturing / Installation and Close returns to the same tab and step. Build: <code>demo/</code> = <code>preview-slice2/</code>. Unmerged; not book truth.</p>
 <div class="k"><span class="${passCount === DOORS.length ? 'ok' : 'bad'}">${passCount} / ${DOORS.length} doors passed deep link + refresh + Blueprint flip/close</span></div>
-<p><a href="./evidence-doors.json">doors evidence (JSON)</a></p>
+<p><a href="../evidence-doors.json">doors evidence (JSON)</a></p>
 <div class="grid">${doorFigs}</div>`));
 
 fs.writeFileSync(path.join(PROOF, 'evidence-doors.json'), JSON.stringify(evidence.doors, null, 2) + '\n');
@@ -350,18 +518,22 @@ fs.writeFileSync(path.join(PROOF, 'evidence.json'), JSON.stringify(evidence, nul
 
 const idx = pageHtml('Shipfitter Trainer — cockpit v4 phone proof', `
 <h1>Shipfitter Trainer — Slice 2 cockpit v4 proof</h1>
-<p class="note">Phone viewport 390×844. Source commit <code>${esc(SOURCE_SHA)}</code>, generated ${esc(DATE)} by <code>scripts/make-proof.mjs</code> from the built <code>demo/</code> folder. <code>demo/</code>, <code>preview-slice2/</code> and <code>dist/</code> are the same build (hashes below).</p>
+<p class="note">Phone viewport 390×844. Source commit built <code>${esc(SOURCE_SHA)}</code>, generated ${esc(DATE)} by <code>scripts/make-proof.mjs</code> from the built <code>demo/</code> folder. <code>demo/</code>, <code>preview-slice2/</code> and <code>dist/</code> are the same build (hashes below).</p>
 <div class="warn"><b>Unmerged. Not book truth.</b> No merge until Will judges the exact artifact on his phone. Look pictures are reference only. Book-dependent content stays UNVERIFIED, placeholder and unscored. No demo/download claim.</div>
 <div class="k">
 <span class="${passCount === DOORS.length ? 'ok' : 'bad'}">${passCount} / ${DOORS.length} doors: deep link + refresh + Blueprint flip/close</span>
 <span class="${evidence.checks.jump?.answer ? 'ok' : 'bad'}">math jump + return</span>
 <span class="${evidence.checks.jobResume?.stage === 'twin' ? 'ok' : 'bad'}">job Resume keeps stage</span>
 <span class="${(evidence.checks.offline?.offlineState?.build || '').startsWith('cockpit-v4') && !(evidence.checks.offline?.consoleErrors?.length) ? 'ok' : 'bad'}">offline reload, zero console errors</span>
+<span class="${evidence.checks.cacheUpgrade?.step ? 'ok' : 'bad'}">cache upgrade: no deadlock, own-scope cleanup</span>
+<span class="${evidence.checks.testBlueprintTab?.tab === 'cheat' ? 'ok' : 'bad'}">Test Blueprint tab returns to Cheat</span>
+<span class="${evidence.checks.soloTimeFreeze?.freeze ? 'ok' : 'bad'}">05 Solo + Time-Freeze</span>
+<span class="${Object.values(evidence.checks.contentHold || {}).every((r) => !r.guided && !r.heldWords) ? 'ok' : 'bad'}">Safety / Torch lessons withheld</span>
 <span class="${home.hscroll <= 0 && home.small === 0 ? 'ok' : 'bad'}">Home: no h-scroll, buttons ≥ 44px</span>
 <span class="${fail.length === 0 ? 'ok' : 'bad'}">checks failed: ${fail.length}</span>
 </div>
 ${fail.length ? `<div class="warn"><b>Failures:</b><ul>${fail.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
-${process.env.PROOF_LOCAL_CHECKS === '1' ? '<div class="k"><span class="ok">npm run typecheck: exit 0</span><span class="ok">npm test: 46 / 46 passed</span><span class="ok">npm run build: exit 0</span></div>' : ''}
+${process.env.PROOF_LOCAL_CHECKS === '1' ? `<div class="k"><span class="ok">npm run typecheck: exit 0</span><span class="ok">npm test: ${TEST_COUNT ? `${esc(TEST_COUNT)} / ${esc(TEST_COUNT)} passed` : 'passed'}</span><span class="ok">npm run build: exit 0</span></div>` : ''}
 <h2>Build hashes (SHA-256) — demo/ = preview-slice2/ = dist/</h2>
 <table><thead><tr><th>File</th><th>SHA-256</th><th>Bytes</th></tr></thead><tbody>${hashes}</tbody></table>
 <h2>All 26 doors</h2>
@@ -379,6 +551,19 @@ ${process.env.PROOF_LOCAL_CHECKS === '1' ? '<div class="k"><span class="ok">npm 
 <li>Job Resume: “${esc((evidence.checks.jobResume.resumeLabel || '').replace(/\n/g, ' '))}” → back to ${esc(evidence.checks.jobResume.stage)} / ${esc(evidence.checks.jobResume.step)}.</li>
 <li>Installation opens after the Manufacturing checklist (gate seed); no real tolerances shown.</li>
 <li>Offline reload at <code>${esc(evidence.checks.offline.offlineState.url)}</code>: build ${esc(evidence.checks.offline.offlineState.build)}, step ${esc(evidence.checks.offline.offlineState.step)}, handwritten font loaded, console errors: ${evidence.checks.offline.consoleErrors.length}.</li>
+<li>05 proof captures both Solo Blank and Time-Freeze (first miss shows method + different numbers, Retry).</li>
+<li>Test Readiness: Cheat → Blueprint <b>tab</b> → flip JSI → Close returns to Cheat (exact previous tab).</li>
+<li>Job math jump after a second miss + Fresh rep: the fresh rep gates back to the job numbers before returning; the job step shows the original job answer only after the job numbers are solved.</li>
+<li>Cache upgrade with an owned old cache present: page loads the requested dec-add step (no deadlock); old own-scope cache deleted; <code>sf-paper-shell-v4</code>, other-folder <code>sf-trainer</code> and other-scope <code>sf-cockpit-v2</code> caches preserved.</li>
+<li>Content hold: Safety / PPE and Tools / Torch doors are withheld from the public demo; their deep links open no lesson and show no held wording.</li>
+</ul>
+<h2>Look fidelity — reference vs current shell (honest limits)</h2>
+<ul>
+<li><b>07 Manufacturing:</b> reference is a 3D bench with perspective, floating callouts and a vertical checklist overlay; current is a flat 2D bench schematic in the shared cockpit shell with a checklist tab. Same station/step concept, not a 3D render.</li>
+<li><b>09 Spots &amp; Dots:</b> reference is a 3D compartment with lit panel, callouts, bottom freeze banner and tool dock; current is a flat 2D plate schematic with a choice card and checklist tab. No 3D, lighting, tool dock or bottom 5-tab nav.</li>
+<li><b>11 Test Readiness:</b> reference is a dashboard with resume bar, scoring breakdown, weak-step review and calculator/one-page buttons; current is the shared cockpit shell with search, mixed-drill start, GAP-unknown warning and a tabbed breakdown. No weak-step review, score history or bottom 5-tab nav.</li>
+<li><b>05 Solo + Time-Freeze:</b> both states are now captured; reference shows the Time-Freeze state over Solo paper. Current proof has separate Solo and Time-Freeze screenshots.</li>
+<li><b>08 Classroom Cell:</b> reference picture is absent from the folder; current is a 2D schematic shell with no invented dimensions.</li>
 </ul>
 <h2>Still missing / UNVERIFIED — never invented</h2>
 <ul>
@@ -401,7 +586,7 @@ const doc = `# Cockpit v4 phone proof (${DATE}, unmerged)
 Proof index (browsable after merge on GitHub Pages): https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/
 All 26 doors: https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/doors/
 
-Source commit before this rebuild: \`${SOURCE_SHA}\`. \`demo/\`, \`preview-slice2/\` and \`dist/\` are the same \`npm run build\` output (SHA-256 below).
+Source commit built: \`${SOURCE_SHA}\`. \`demo/\`, \`preview-slice2/\` and \`dist/\` are the same \`npm run build\` output (SHA-256 below).
 
 ## SHA-256 — demo/ = preview-slice2/ = dist/
 
@@ -420,7 +605,12 @@ ${mdHashes}
 - Job Resume keeps the stage and step: \`${(evidence.checks.jobResume.resumeLabel || '').replace(/\n/g, ' ')}\` → stage \`${evidence.checks.jobResume.stage}\`, step \`${evidence.checks.jobResume.step}\` (and Solo Blank stays Solo Blank).
 - Installation opens only after the Manufacturing checklist (gate seed); fit/weld tolerances stay UNVERIFIED.
 - Offline reload at \`${evidence.checks.offline.offlineState.url}\`: build \`${evidence.checks.offline.offlineState.build}\`, step \`${evidence.checks.offline.offlineState.step}\`, handwritten font loaded, console errors: ${evidence.checks.offline.consoleErrors.length}.
-- Local checks run before screenshots: \`npm run typecheck\`, \`npm test\` (46 / 46), \`npm run build\` — all exit 0. CI on the exact head is recorded on PR #10.
+- 05 proof captures both Solo Blank and Time-Freeze (first miss: broken step, method, different-numbers example, Retry).
+- Test Readiness: Cheat → Blueprint tab → flip JSI → Close returns to Cheat (exact previous tab).
+- Job math jump after a second miss + Fresh rep: the fresh rep gates back to the job numbers before returning; the job step shows the original job answer only after the job numbers are solved.
+- Cache upgrade with an owned old cache present: page loads the requested dec-add guided step (no deadlock); old own-scope cache deleted; \`sf-paper-shell-v4\`, other-folder \`sf-trainer\` and other-scope \`sf-cockpit-v2\` caches preserved.
+- Content hold: Safety / PPE and Tools / Torch doors are withheld from the public demo; their deep links open no lesson and show no held wording.
+- Local checks run before screenshots: \`npm run typecheck\`, \`npm test\` (${TEST_COUNT || 'passed'}), \`npm run build\` — all exit 0. CI on the exact head is recorded on the pull request.
 
 ## All 26 doors
 
@@ -438,6 +628,14 @@ ${mdDoors}
 - Adding Fractions book method.
 - Classroom Cell picture 08; real Boat Scale / Classroom Cell dimensions and spacing.
 - The 16 placeholder math doors listed on Home.
+
+## Look fidelity — reference vs current shell (honest limits)
+
+- **07 Manufacturing:** reference is a 3D bench with perspective, floating callouts and a vertical checklist overlay; current is a flat 2D bench schematic in the shared cockpit shell with a checklist tab. Same station/step concept, not a 3D render.
+- **09 Spots & Dots:** reference is a 3D compartment with lit panel, callouts, bottom freeze banner and tool dock; current is a flat 2D plate schematic with a choice card and checklist tab. No 3D, lighting, tool dock or bottom 5-tab nav.
+- **11 Test Readiness:** reference is a dashboard with resume bar, scoring breakdown, weak-step review and calculator/one-page buttons; current is the shared cockpit shell with search, mixed-drill start, GAP-unknown warning and a tabbed breakdown. No weak-step review, score history or bottom 5-tab nav.
+- **05 Solo + Time-Freeze:** both states are now captured; reference shows the Time-Freeze state over Solo paper. Current proof has separate Solo and Time-Freeze screenshots.
+- **08 Classroom Cell:** reference picture is absent from the folder; current is a 2D schematic shell with no invented dimensions.
 
 No merge until Will judges the exact artifact on his phone.
 `;

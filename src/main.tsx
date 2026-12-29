@@ -29,6 +29,12 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
       window.location.reload();
     }
   });
+  navigator.serviceWorker.addEventListener('message', (event) => {
+    if (event.data?.type === 'SW_UPDATED' && !reloaded) {
+      reloaded = true;
+      window.location.reload();
+    }
+  });
   window.addEventListener('load', () => {
     navigator.serviceWorker
       .register(`${import.meta.env.BASE_URL}sw.js`, { updateViaCache: 'none' })

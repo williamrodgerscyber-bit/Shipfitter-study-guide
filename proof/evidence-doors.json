@@ -425,40 +425,6 @@
     "closeReturned": true
   },
   {
-    "id": "safety",
-    "title": "Safety / PPE",
-    "status": "Book-traced checklist · UNVERIFIED",
-    "deepLink": "?door=safety&stage=guided&step=2",
-    "door": "safety",
-    "step": "clothing",
-    "refreshKeptStep": true,
-    "hscroll": 0,
-    "blueprintTabs": {
-      "EPL": 3,
-      "JSI": 3,
-      "Manufacturing": 7,
-      "Installation": 5
-    },
-    "closeReturned": true
-  },
-  {
-    "id": "tools",
-    "title": "Tools / Torch",
-    "status": "Book-traced checklist · UNVERIFIED",
-    "deepLink": "?door=tools&stage=guided&step=2",
-    "door": "tools",
-    "step": "adjust",
-    "refreshKeptStep": true,
-    "hscroll": 0,
-    "blueprintTabs": {
-      "EPL": 3,
-      "JSI": 3,
-      "Manufacturing": 7,
-      "Installation": 5
-    },
-    "closeReturned": true
-  },
-  {
     "id": "test",
     "title": "Test Readiness",
     "status": "Open-book · GAP unknown · no pass score",

@@ -1,5 +1,10 @@
-/* Shipfitter Trainer - offline app shell. Same-origin requests only. */
-const CACHE = 'sf-paper-shell-v4';
+/* Shipfitter Trainer Slice 1 - offline app shell. Same-origin requests only. */
+// Cache ownership is scoped to this exact app folder. Never delete another folder's caches
+// (including /demo/, /preview-slice2/ or any shared legacy cache).
+const SCOPE_PATH = new URL(self.registration.scope).pathname;
+const PREFIX = `sf-trainer:${SCOPE_PATH}:`;
+const CACHE = `${PREFIX}v4-slice1`;
+const isOwnedOld = (key) => key !== CACHE && key.startsWith(PREFIX);
 // Paths resolve against the service worker's own folder, so the app works at / or in a subfolder.
 const BASE = new URL('./', self.location.href).href;
 const at = (p) => new URL(p, BASE).href;
@@ -47,7 +52,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
-      await Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)));
+      await Promise.all(keys.filter(isOwnedOld).map((key) => caches.delete(key)));
       await self.clients.claim();
     })(),
   );

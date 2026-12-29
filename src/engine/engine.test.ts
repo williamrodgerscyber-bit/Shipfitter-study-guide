@@ -346,6 +346,10 @@ describe('job doors use the same step contract', () => {
   it('every job and placeholder door builds', () => {
     for (const d of DOORS) if (d.engine === 'job' || d.engine === 'placeholder') expect(buildJobProblem(d.id).steps.length).toBe(d.steps.length);
   });
+  it('held Safety/PPE and Tools/Torch doors are not in the public registry', () => {
+    expect(getDoor('safety')).toBeNull();
+    expect(getDoor('tools')).toBeNull();
+  });
   it('manufacturing math step matches the Decimals to Fractions result', () => {
     const job = buildJobProblem('manufacturing');
     const step = job.steps[1];

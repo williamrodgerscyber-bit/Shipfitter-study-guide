@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-27T20:19:09.801Z",
-  "sourceCommit": "deca1063dd89e865655566a16d3daa3ac267d318",
+  "generatedAt": "2026-12-28T17:28:13.585Z",
+  "sourceCommit": "9032062e4ec37746418c60027e5f932abbe171fa",
   "viewport": "390x844",
   "build": {
+    "assets/index-B5m3RKYK.js": {
+      "sha256": "dcb64de4297ef4c4a9922068581135cf74dfddd5cd3ef3c51b813b5c4669c4d6",
+      "bytes": 409476
+    },
     "assets/index-CL75ZI9I.css": {
       "sha256": "4ddc6d39221342867f8636e70a4fb53bf1d483558a4d2b9ee7321e5b3218e7bb",
       "bytes": 177597
-    },
-    "assets/index-D8ChVUJi.js": {
-      "sha256": "ab5118a665d8ae3ecc5114821d10f332fb113867284cf12ee2c024c25016753c",
-      "bytes": 434062
     },
     "icons/apple-touch-icon.png": {
       "sha256": "0c9425c83290c3746a9cf6b39330e558042101c4c688ae17f3ee0212859f6422",
@@ -28,21 +28,25 @@
       "bytes": 2127
     },
     "index.html": {
-      "sha256": "e647f41d2691d8756a89b3f06ce4acbe6e300124cd30abdcff7ced72ec8bd22c",
-      "bytes": 1438
+      "sha256": "25e9597d6d53d533a15c8aa7905f8f2d03ae9b29652bcfe788a394ac478fda88",
+      "bytes": 1440
     },
     "manifest.webmanifest": {
       "sha256": "1c1ca5548babb652df62ffbd3419a9eda66a235b4d11bd213ab70dff03525fc4",
       "bytes": 776
     },
+    "src/assets/fonts/caveat-latin.woff2": {
+      "sha256": "891951df5e8b5b0f0bc760d31375405e795c666b5add70437de12d4a6482b33f",
+      "bytes": 74932
+    },
     "sw.js": {
-      "sha256": "b970757ed471f914467242010d6f272b11ab54d2e385cd472e2167608f1786cf",
-      "bytes": 6996
+      "sha256": "42b32c0de4ef4b676cfc5b7f35c2104971546c801cb2180c3041428153101ffa",
+      "bytes": 7266
     }
   },
   "checks": {
     "home": {
-      "doors": 28,
+      "doors": 26,
       "hscroll": 0,
       "small": 0
     },
@@ -55,10 +59,8 @@
       "taps": 2
     },
     "addingDecimals04": {
-      "paper": "12.4 + 3.8 = ?\n.\n+\n.\nSPOTLIGHT:\nPOINT COLUMN",
+      "paper": "7.6 + 9.4 = ?\n.\n+\n.\nSPOTLIGHT:\nPOINT COLUMN",
       "boxes": [
-        "",
-        "",
         "",
         "",
         "",
@@ -99,6 +101,13 @@
         "labels": "7 8 9 ÷ 4 5 6 × 1 2 3 − 0 . ⌫ + C ="
       }
     },
+    "soloTimeFreeze": {
+      "step": null,
+      "freeze": true,
+      "timeFreeze": true,
+      "title": "TIME-FREEZE DIAGNOSTIC\nBroken Step:\nLine up the points: a digit is in the wrong place column.\nExample method:\nLine the points up first. Ones under ones. Tenths ",
+      "checkLabel": "Retry"
+    },
     "jump": {
       "jumpUrl": "/?door=dec-to-frac&stage=guided&step=1&jump=1",
       "url": "?door=manufacturing&stage=guided&step=2",
@@ -124,16 +133,61 @@
     "offline": {
       "onlineStep": {
         "step": "carry-0",
-        "build": "cockpit-v4-2026-12-27"
+        "build": "cockpit-v4-2026-12-28-3"
       },
       "offlineState": {
         "step": "carry-0",
-        "build": "cockpit-v4-2026-12-27",
+        "build": "cockpit-v4-2026-12-28-3",
         "font": true,
         "hscroll": 0,
         "url": "?door=dec-add&stage=guided&step=3"
       },
       "consoleErrors": []
+    },
+    "contentHold": {
+      "safety": {
+        "guided": false,
+        "heldWords": false
+      },
+      "tools": {
+        "guided": false,
+        "heldWords": false
+      }
+    },
+    "testBlueprintTab": {
+      "tab": "cheat",
+      "drawer": false,
+      "title": "Test Readiness"
+    },
+    "jumpFreshRep": {
+      "freshGate": {
+        "hasJobNumbers": true,
+        "hasReturn": false,
+        "url": "?door=dec-to-frac&stage=guided&step=7&jump=1",
+        "step": "calc"
+      },
+      "jobNumbersAgain": {
+        "hasReturn": true,
+        "url": "?door=dec-to-frac&stage=guided&step=7&jump=1",
+        "step": "calc"
+      },
+      "returned": {
+        "url": "?door=manufacturing&stage=guided&step=2",
+        "answer": "Your math answer: 3/8. Now write it here.",
+        "step": "The SAMPLE list gives the size as a deci"
+      }
+    },
+    "cacheUpgrade": {
+      "keys": [
+        "sf-paper-shell-v4",
+        "other-app-cache",
+        "sf-trainer:/preview-slice2/:keep",
+        "sf-cockpit-v2:http://127.0.0.1:4173/preview-slice1/",
+        "sf-trainer:/:v4-cockpit-2026-12-28-4"
+      ],
+      "step": "add-0",
+      "controller": true,
+      "url": "?door=dec-add&stage=guided&step=3"
     }
   },
   "doors": [
@@ -552,40 +606,6 @@
       "deepLink": "?door=classroom&stage=guided&step=2",
       "door": "classroom",
       "step": "forward",
-      "refreshKeptStep": true,
-      "hscroll": 0,
-      "blueprintTabs": {
-        "EPL": 3,
-        "JSI": 3,
-        "Manufacturing": 7,
-        "Installation": 5
-      },
-      "closeReturned": true
-    },
-    {
-      "id": "safety",
-      "title": "Safety / PPE",
-      "status": "Book-traced checklist · UNVERIFIED",
-      "deepLink": "?door=safety&stage=guided&step=2",
-      "door": "safety",
-      "step": "clothing",
-      "refreshKeptStep": true,
-      "hscroll": 0,
-      "blueprintTabs": {
-        "EPL": 3,
-        "JSI": 3,
-        "Manufacturing": 7,
-        "Installation": 5
-      },
-      "closeReturned": true
-    },
-    {
-      "id": "tools",
-      "title": "Tools / Torch",
-      "status": "Book-traced checklist · UNVERIFIED",
-      "deepLink": "?door=tools&stage=guided&step=2",
-      "door": "tools",
-      "step": "adjust",
       "refreshKeptStep": true,
       "hscroll": 0,
       "blueprintTabs": {

@@ -270,7 +270,10 @@ export default function App() {
       }
       const j = save.jump;
       let mathResult: { step: number; answer: string } | null = null;
-      if (j && j.jobId === door.id && j.draft?.solved) mathResult = { step: j.step, answer: buildProblem(j.mathDoor, j.params).answer };
+      if (j && j.jobId === door.id && j.draft?.solved) {
+        // Use the params actually solved in the jump draft, never stale job params.
+        mathResult = { step: j.step, answer: buildProblem(j.mathDoor, j.draft.params ?? j.params).answer };
+      }
       main = (
         <JobCockpit
           key={`${door.id}:${nonce}`}
