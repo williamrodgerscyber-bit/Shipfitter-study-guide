@@ -1,76 +1,110 @@
-import { getDoorForTopic, getTopic, getTopicGroup, isTopicBuilt, isTopicLocked, topicTag } from '../data/topics';
+import { ArrowLeft, BookOpen, FileText, Home } from 'lucide-react';
+import { getTopic, getTopicGroup, isTopicBuilt, isTopicLocked, topicTag } from '../data/topics';
+import { getDoor } from '../engine/registry';
 
-type Props = {
+export interface TopicPlaceholderProps {
   topicId: string;
   onTopics: () => void;
   onHome: () => void;
   onOpenDoor: (id: string) => void;
-};
+}
 
-export function TopicPlaceholder({ topicId, onTopics, onHome, onOpenDoor }: Props) {
+export function TopicPlaceholder({ topicId, onTopics, onHome, onOpenDoor }: TopicPlaceholderProps) {
   const topic = getTopic(topicId);
-  const group = topic ? getTopicGroup(topic) : undefined;
-  const tag = topic ? topicTag(topic) : null;
-  const door = topic instanceof Object ? getDoorForTopic(topic) : undefined;
-  const built = topic ? isTopicBuilt(topic) : false;
 
   if (!topic) {
     return (
-      <div className="screen" data-testid="topic-placeholder" data-topic-id={topicId}>
+      <div className="sf-home hc-home tl-screen tph-screen" data-testid="topic-placeholder">
         <div className="tl-top">
-          <button type="button" className="tl-back" onClick={onTopics}>← All topics</button>
-          <span className="tl-count">Topic not found</span>
+          <button type="button" className="tl-back" onClick={onTopics} data-testid="topic-placeholder-back">
+            <ArrowLeft size={15} aria-hidden="true" /> All topics
+          </button>
         </div>
-        <section className="tl-hero tph-hero">
-          <p className="tl-kicker">Shipfitter</p>
-          <h1>Topic not found</h1>
-          <p>That topic ID is not in the topic list. Go back and pick a topic.</p>
-        </section>
-        <div className="tph-actions">
-          <button type="button" className="sf-btn sf-btn-primary" onClick={onTopics}>All topics</button>
-          <button type="button" className="sf-btn" onClick={onHome}>Home</button>
-        </div>
+        <p className="hc-empty">Topic not found. Go back to the topic list.</p>
       </div>
     );
   }
 
+  // A verified topic must open its lesson, never a placeholder page.
+  if (isTopicBuilt(topic)) {
+    const door = getDoor(topic.registry_id!);
+    if (door) {
+      return (
+        <div className="sf-home hc-home tl-screen tph-screen" data-testid="topic-placeholder" data-topic-id={topic.id}>
+          <div className="tl-top">
+            <button type="button" className="tl-back" onClick={onTopics}>
+              <ArrowLeft size={15} aria-hidden="true" /> All topics
+            </button>
+          </div>
+          <p className="hc-empty">This topic has a full lesson.</p>
+          <div className="tph-actions">
+            <button type="button" className="sf-btn sf-btn-go" onClick={() => onOpenDoor(door.id)}>
+              Open {door.title}
+            </button>
+            <button type="button" className="sf-btn sf-btn-ghost" onClick={onHome}>
+              <Home size={15} aria-hidden="true" /> Home
+            </button>
+          </div>
+        </div>
+      );
+    }
+  }
+
+  const group = getTopicGroup(topic);
+  const tag = topicTag(topic);
+  const locked = isTopicLocked(topic);
+
   return (
-    <div className="screen" data-testid="topic-placeholder" data-topic-id={topic.id}>
+    <div
+      className="sf-home hc-home tl-screen tph-screen"
+      data-testid="topic-placeholder"
+      data-topic-id={topic.id}
+    >
       <div className="tl-top">
-        <button type="button" className="tl-back" onClick={onTopics}>← All topics</button>
-        <span className="tl-count">{group ? `Group ${group.number}` : 'Topic'}</span>
+        <button type="button" className="tl-back" onClick={onTopics} data-testid="topic-placeholder-back">
+          <ArrowLeft size={15} aria-hidden="true" /> All topics
+        </button>
+        <span className="tl-count-pill">
+          <FileText size={12} aria-hidden="true" /> TITLE ONLY
+        </span>
       </div>
-      <section className="tl-hero tph-hero">
-        <p className="tl-kicker">{group?.title ?? 'Shipfitter'}</p>
-        <h1>{topic.title}</h1>
-        {tag && <p className="tl-tag">{tag.text}</p>}
+
+      <section className="tl-hero tph-hero" aria-labelledby="tph-title">
+        <span className="tl-kicker">
+          <BookOpen size={13} aria-hidden="true" /> {group?.title ?? 'Math & blueprint topics'}
+        </span>
+        <h1 id="tph-title">{topic.title}</h1>
+        <p>
+          <span className={`hc-tag is-${tag.tone === 'lock' ? 'unv' : tag.tone}`}>{tag.text}</span>
+        </p>
       </section>
 
-      <div className="tph-card">
-        <h2>{topic.title}</h2>
-        {built ? (
-          <p>The lesson is built. Use OPEN to start it.</p>
-        ) : isTopicLocked(topic) ? (
-          <p>This page has the title only. Do not teach or score this topic until Hark and Will mark it ready.</p>
+      <section className="tph-card" aria-labelledby="tph-card-title">
+        <h2 id="tph-card-title">This page has the title only.</h2>
+        {locked ? (
+          <p>
+            Do not teach or score this as fact until the book or blueprint confirms it. No method, values, or answers
+            are shown here yet.
+          </p>
         ) : (
-          <p>This page has the title only. The lesson is not built yet. No method, questions, values or answers are shown here yet.</p>
+          <p>
+            The lesson is not built yet. Nothing here is taught as fact, and nothing here is scored. The title stays in
+            the list so this topic is easy to find.
+          </p>
         )}
-        <p>Nothing on this page is scored. Study progress and readiness do not change.</p>
-        <p className="tph-small">Topic ID: {topic.id}</p>
-      </div>
+        <p className="tph-small">A full lesson is added after the method is checked against the book or blueprint.</p>
+      </section>
 
       <div className="tph-actions">
-        {built && topic.registry_id && door ? (
-          <button type="button" className="sf-btn sf-btn-primary" onClick={() => onOpenDoor(topic.registry_id!)}>
-            OPEN LESSON
-          </button>
-        ) : (
-          <button type="button" className="sf-btn sf-btn-primary" onClick={onTopics}>
-            BACK TO ALL TOPICS
-          </button>
-        )}
-        <button type="button" className="sf-btn" onClick={onHome}>Home</button>
+        <button type="button" className="sf-btn sf-btn-go" onClick={onTopics}>
+          <ArrowLeft size={15} aria-hidden="true" /> Back to all topics
+        </button>
+        <button type="button" className="sf-btn sf-btn-ghost" onClick={onHome}>
+          <Home size={15} aria-hidden="true" /> Home
+        </button>
       </div>
+
+      <p className="hc-foot">Shipfitter Trainer · Math &amp; Blueprint Topic Map</p>
     </div>
   );
 }

@@ -1,93 +1,147 @@
-import { ALL_TOPICS, TOPIC_GROUPS, getTopicGroup, isTopicBuilt, topicNote, topicTag, type Topic } from '../data/topics';
-import { DOORS, isScored } from '../engine/registry';
+import { useMemo, useState } from 'react';
+import { ArrowLeft, BookOpen, Lock, Search, ShieldCheck } from 'lucide-react';
+import {
+  ALL_TOPICS,
+  TOPIC_GROUPS,
+  getDoorForTopic,
+  isTopicBuilt,
+  isTopicLocked,
+  normTopic,
+  topicNote,
+  topicTag,
+} from '../data/topics';
 
-type Props = {
+export interface TopicListProps {
   onHome: () => void;
   onOpen: (id: string) => void;
-  onOpenTopic: (topicId: string) => void;
-};
-
-function doorFor(topic: Topic) {
-  if (!topic.registry_id) return undefined;
-  return DOORS.find((d) => d.id === topic.registry_id && isScored(d));
+  onOpenTopic: (id: string) => void;
 }
 
-export function TopicList({ onHome, onOpen, onOpenTopic }: Props) {
+export function TopicList({ onHome, onOpen, onOpenTopic }: TopicListProps) {
+  const [query, setQuery] = useState('');
+  const q = normTopic(query);
   const total = ALL_TOPICS.length;
   const built = ALL_TOPICS.filter(isTopicBuilt).length;
+  const waiting = total - built;
+
+  const filtered = useMemo(() => {
+    if (!q) return TOPIC_GROUPS;
+    const words = q.split(' ');
+    return TOPIC_GROUPS.map((g) => ({
+      ...g,
+      topics: g.topics.filter((t) => {
+        const hay = normTopic(`${t.title} ${g.title} ${t.id} ${t.note.replace('LOCKED:', '')}`);
+        return words.every((w) => hay.includes(w));
+      }),
+    })).filter((g) => g.topics.length > 0);
+  }, [q]);
+
+  const shown = filtered.reduce((n, g) => n + g.topics.length, 0);
 
   return (
-    <div className="screen tl-screen" data-testid="topic-list">
+    <div className="sf-home hc-home tl-screen" data-testid="topic-list">
       <div className="tl-top">
-        <button type="button" className="tl-back" onClick={onHome}>← Home</button>
-        <span className="tl-count" data-testid="topic-count">
-          {total} topics · {built} built · {total - built} title only
+        <button type="button" className="tl-back" onClick={onHome}>
+          <ArrowLeft size={15} aria-hidden="true" /> Home
+        </button>
+        <span className="tl-count-pill">
+          <ShieldCheck size={12} aria-hidden="true" /> {built} built · {waiting} title only
         </span>
       </div>
 
-      <section className="tl-hero">
-        <p className="tl-kicker">Math & blueprint</p>
-        <h1>All topics</h1>
-        <p>Every topic has a page. If the lesson is built, OPEN starts it. If not, TITLE opens a title-only page with the topic name. No guessing, no score for title-only topics.</p>
+      <section className="tl-hero" aria-labelledby="tl-title">
+        <span className="tl-kicker">
+          <BookOpen size={13} aria-hidden="true" /> MATH &amp; BLUEPRINT TOPIC MAP
+        </span>
+        <h1 id="tl-title">Every math topic in the book &amp; blueprint</h1>
+        <p>
+          {total} topics in {TOPIC_GROUPS.length} groups. Every topic opens a page. Only a topic checked against your
+          textbook or blueprint is taught and scored. The rest show the title only and are not scored.
+        </p>
       </section>
 
-      <div className="tl-pills">
-        <span className="tl-pill">OPEN = lesson ready</span>
-        <span className="tl-pill">TITLE = title only · not scored</span>
-      </div>
+      <section className="hc-search tl-search" aria-label="Search topics">
+        <label htmlFor="tl-search-input">
+          <Search size={14} aria-hidden="true" /> Search all topics
+        </label>
+        <div className="hc-search-row">
+          <input
+            id="tl-search-input"
+            type="search"
+            autoComplete="off"
+            spellCheck={false}
+            placeholder="Try: heat input, centerline, weld, feet"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          {q && (
+            <button type="button" onClick={() => setQuery('')}>
+              Clear
+            </button>
+          )}
+        </div>
+        {q && <p className="tl-shown">{shown === 1 ? '1 topic matches' : `${shown} topics match`}</p>}
+      </section>
 
-      {TOPIC_GROUPS.map((group) => {
-        const groupBuilt = group.topics.filter(isTopicBuilt).length;
-        return (
-          <section key={group.number} className="tl-group" data-testid={`topic-group-${group.number}`}>
-            <div className="tl-group-head">
-              <h2>{group.title}</h2>
-              <span>{groupBuilt > 0 ? `${groupBuilt} built` : 'title only'}</span>
-            </div>
+      {filtered.length === 0 ? (
+        <p className="hc-empty">Nothing matched. Try one word, like “decimals”, “centerline”, or “weld”.</p>
+      ) : (
+        filtered.map((g) => {
+          const gBuilt = g.topics.filter(isTopicBuilt).length;
+          return (
+            <section className="hc-sec tl-group" key={g.id} aria-labelledby={`tl-${g.id}`}>
+              <div className="hc-sec-head tl-group-head">
+                <h2 id={`tl-${g.id}`}>{g.title}</h2>
+                <span className="hc-sec-note tl-group-note">
+                  {g.topics.length} {g.topics.length === 1 ? 'topic' : 'topics'}
+                  {gBuilt > 0 ? ` · ${gBuilt} built` : ''}
+                </span>
+              </div>
+              <div className="tl-list">
+                {g.topics.map((t) => {
+                  const tag = topicTag(t);
+                  const door = getDoorForTopic(t);
+                  return (
+                    <div className={`tl-row${tag.tone === 'ver' ? ' is-ver' : ''}`} key={t.id} data-topic-id={t.id}>
+                      <span className="tl-row-text">
+                        <span className="tl-row-name">
+                          {t.title}
+                          <span className={`hc-tag is-${tag.tone === 'lock' ? 'unv' : tag.tone}`}>
+                            {tag.tone === 'lock' && <Lock size={8} aria-hidden="true" />}
+                            {tag.text}
+                          </span>
+                        </span>
+                        <span className="tl-row-note">{topicNote(t)}</span>
+                      </span>
+                      {door ? (
+                        <button
+                          type="button"
+                          className="hc-open tl-open"
+                          data-testid={`open-topic-${t.id}`}
+                          onClick={() => onOpen(door.id)}
+                        >
+                          OPEN <i aria-hidden="true">▸</i>
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          className="hc-open tl-open"
+                          data-testid={`open-topic-${t.id}`}
+                          onClick={() => onOpenTopic(t.id)}
+                        >
+                          TITLE <i aria-hidden="true">▸</i>
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })
+      )}
 
-            {group.topics.map((topic) => {
-              const tag = topicTag(topic);
-              const builtTopic = isTopicBuilt(topic);
-              const door = builtTopic ? doorFor(topic) : undefined;
-              return (
-                <article key={topic.id} className="tl-row" data-testid={`topic-row-${topic.id}`}>
-                  <div className="tl-main">
-                    <h3>{topic.title}</h3>
-                    <p>{topicNote(topic)}</p>
-                    {topic.book_ref && <span className="tl-ref">{topic.book_ref}</span>}
-                  </div>
-                  <div className="tl-side">
-                    <span className={`tl-tag tl-tag-${tag.tone}`}>{tag.text}</span>
-                    {builtTopic && door ? (
-                      <button
-                        type="button"
-                        className="tl-open"
-                        data-testid={`open-topic-${topic.id}`}
-                        onClick={() => onOpen(door.id)}
-                      >
-                        OPEN
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        className="tl-open"
-                        data-testid={`open-topic-${topic.id}`}
-                        onClick={() => onOpenTopic(topic.id)}
-                      >
-                        TITLE
-                      </button>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </section>
-        );
-      })}
-
-      <div className="tl-foot">
-        <button type="button" className="sf-btn" onClick={onHome}>Home</button>
-      </div>
+      <p className="hc-foot">Shipfitter Trainer · Math &amp; Blueprint Topic Map</p>
     </div>
   );
 }

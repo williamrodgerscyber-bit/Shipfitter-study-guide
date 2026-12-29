@@ -4,71 +4,61 @@ import { getDoor } from '../engine/registry';
 export type Topic = {
   id: string;
   title: string;
-  group?: string;
-  status?: string;
-  book_ref?: string;
-  registry_id?: string | null;
-  scored?: boolean;
-  wave?: number;
-  lesson_id?: string | null;
-  notes?: string | null;
+  group: string;
+  source_status: string;
+  scored: boolean;
+  note: string;
+  registry_id?: string;
 };
+export type TopicGroup = { id: string; title: string; topics: Topic[] };
+type TopicFile = { meta: { title: string; scoringRule: string }; groups: TopicGroup[] };
 
-export type TopicGroup = {
-  number: number;
-  title: string;
-  shell?: boolean;
-  scored?: boolean;
-  topics: Topic[];
-};
+const DATA = topicsData as unknown as TopicFile;
+export const TOPIC_GROUPS: TopicGroup[] = DATA.groups;
+export const ALL_TOPICS: Topic[] = TOPIC_GROUPS.flatMap((g) => g.topics);
 
-const DATA = topicsData as {
-  title?: string;
-  total?: number;
-  groups: TopicGroup[];
-  topics?: Topic[];
-};
+const LOCK_PREFIX = 'LOCKED:';
+const REFERENCE_GROUP = 'unverified-do-not-score';
+const byId = new Map(ALL_TOPICS.map((t) => [t.id, t]));
+const groupById = new Map(TOPIC_GROUPS.map((g) => [g.id, g]));
 
-export const TOPIC_GROUPS: TopicGroup[] = DATA.groups ?? [];
-
-export const ALL_TOPICS: Topic[] = TOPIC_GROUPS.flatMap((g) => g.topics.map((t) => ({ ...t, group: g.title })));
-
-export function normTopic(id: string): string {
-  return id.trim().toLowerCase();
+export function getTopic(id: string): Topic | null {
+  return byId.get(id) ?? null;
 }
 
-export function getTopic(id: string): Topic | undefined {
-  const key = normTopic(id);
-  if (!key) return undefined;
-  return ALL_TOPICS.find((t) => normTopic(t.id) === key);
-}
-
-export function getTopicGroup(topic: Topic): TopicGroup | undefined {
-  return TOPIC_GROUPS.find((g) => g.topics.some((t) => t.id === topic.id));
+export function getTopicGroup(topic: Topic): TopicGroup | null {
+  return groupById.get(topic.group) ?? null;
 }
 
 export function isTopicLocked(topic: Topic): boolean {
-  return (topic.status ?? '').toUpperCase() === 'LOCKED';
+  return topic.note.startsWith(LOCK_PREFIX) || topic.group === REFERENCE_GROUP;
 }
 
 export function isTopicBuilt(topic: Topic): boolean {
-  if (!topic.registry_id || topic.scored !== true) return false;
-  const door = getDoor(topic.registry_id);
-  return !!door && door.scored === true;
+  return topic.scored && !!topic.registry_id && !!getDoor(topic.registry_id);
 }
 
-export function getDoorForTopic(topic: Topic) {
-  return topic.registry_id ? getDoor(topic.registry_id) : undefined;
+export function getDoorForTopic(topic: Topic): ReturnType<typeof getDoor> {
+  return isTopicBuilt(topic) ? getDoor(topic.registry_id!) : null;
 }
 
-export function topicTag(topic: Topic): { text: string; tone: 'ok' | 'wait' | 'lock' } {
-  if (isTopicBuilt(topic)) return { text: 'VERIFIED · scored', tone: 'ok' };
+export type TopicTone = 'ver' | 'unv' | 'lock';
+
+export function topicTag(topic: Topic): { text: string; tone: TopicTone } {
+  if (isTopicBuilt(topic)) return { text: 'VERIFIED · scored', tone: 'ver' };
   if (isTopicLocked(topic)) return { text: 'LOCKED · reference only', tone: 'lock' };
-  return { text: 'TITLE ONLY · not scored', tone: 'wait' };
+  return { text: 'TITLE ONLY · not scored', tone: 'unv' };
 }
 
 export function topicNote(topic: Topic): string {
-  if (isTopicBuilt(topic)) return 'Open the lesson. Progress counts.';
-  if (isTopicLocked(topic)) return 'Locked: do not teach or score. This topic opens a title-only page.';
-  return 'Title only. The lesson is not built yet and is not scored.';
+  if (isTopicBuilt(topic)) {
+    const door = getDoor(topic.registry_id!);
+    return `Built and verified. Opens the ${door?.title ?? 'lesson'} lesson.`;
+  }
+  if (isTopicLocked(topic)) return 'Title only. Do not teach or score as fact until the book or blueprint confirms it.';
+  return 'Title only for now. The lesson is not built yet. Not scored.';
+}
+
+export function normTopic(s: string): string {
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 }
