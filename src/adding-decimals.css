@@ -2799,3 +2799,9 @@
     bottom: auto;
   }
 }
+
+@media (max-width: 600px) {
+  .ad-cockpit[data-frozen="true"] .ad-sheet-body {
+    max-height: 128px;
+  }
+}
