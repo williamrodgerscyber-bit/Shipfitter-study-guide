@@ -2,8 +2,8 @@
  * THE registry. One list drives Home, Search, doors, steps, twins, blanks,
  * coaching, scenes, gates, Test and the one-page sheet.
  *
- * Truth lock: only Decimals to Fractions and Adding Decimals are VERIFIED and
- * scored. Everything else is UNVERIFIED and unscored. Nothing book-dependent
+ * Truth lock: only Adding Decimals is VERIFIED and scored. Everything else is
+ * UNVERIFIED and unscored. Nothing book-dependent
  * is invented here.
  */
 import type { DoorEntry, StepTemplate } from './types';
