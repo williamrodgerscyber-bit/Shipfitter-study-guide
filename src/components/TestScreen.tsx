@@ -325,7 +325,7 @@ export function PrintScreen({ onHome }: { onHome: () => void }) {
         </header>
         <ol className="p09-print-questions">
           {sheet.questions.map((question) => (
-            <li className="p09-print-question" key={question.number}>
+            <li className="p09-print-question" key={question.number} data-door-id={question.doorId}>
               <h2>{question.number}. {question.title}</h2>
               <p className="p09-print-prompt">{question.prompt}</p>
               <div className="p09-print-answer-line" aria-label="Space for your answer" />
