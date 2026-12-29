@@ -20,7 +20,7 @@ if (!Array.isArray(index.entries)) {
     ids.add(entry.id);
     if (entry.kind === 'track') {
       if (entry.targetId !== entry.trackId) errors.push(`track ${entry.id}: targetId and trackId differ`);
-      if (entry.status !== 'unverified' || entry.trace?.status !== 'unverified') errors.push(`track ${entry.id}: track content must remain unverified`);
+      if (!entry.trace || entry.trace.status !== entry.status) errors.push(`track ${entry.id}: source status must match its trace`);
     }
     if (entry.trace && entry.trace.status !== entry.status) errors.push(`${entry.id}: trace status must match entry status`);
     if (entry.kind === 'door' && entry.status === 'verified' && !entry.sourceText.trim()) errors.push(`${entry.id}: verified door has no source text`);
