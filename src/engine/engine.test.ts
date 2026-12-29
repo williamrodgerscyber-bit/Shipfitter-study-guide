@@ -4,8 +4,10 @@ import { rat, ratEqual, ratFromDecimal, rationalToDecimal } from './rational';
 import {
   analyzeDecAdd,
   analyzeDecimal,
+  analyzeFracToDec,
   buildDecAdd,
   buildDecToFrac,
+  buildFracToDec,
   buildFracAdd,
   freshParams,
   MATH_IMPLS,
@@ -108,6 +110,41 @@ describe('Decimals to Fractions — Dissect the Decimal (VERIFIED) engine steps'
       expect(p.rt * p.den).toBe(p.num * p.rb);
       expect(p.parts.length).toBeGreaterThan(0);
       prev = d;
+    }
+  });
+});
+
+describe('Fractions to Decimals — key-decimal multiplication (VERIFIED)', () => {
+  it('7/32 uses the 0.03125 key decimal, multiplies 3125 by 7, and restores five places', () => {
+    const p = analyzeFracToDec({ numerator: 7, denominator: 32 })!;
+    expect([p.keyDecimal, p.digits, p.places, p.product, p.decimal]).toEqual(['0.03125', '03125', 5, 21875, '0.21875']);
+    expect(buildFracToDec({ numerator: 7, denominator: 32 }).answer).toBe('0.21875');
+  });
+  it('has five source-ordered steps and every step checks the correct entries', () => {
+    const inst = buildFracToDec({ numerator: 7, denominator: 32 });
+    expect(inst.steps.map((s) => s.id)).toEqual(['key-decimal', 'remove-point', 'multiply-numerator', 'restore-point', 'calculator-check']);
+    const e = solveAll(inst);
+    inst.steps.forEach((s) => expect(s.firstWrong(e)).toBeNull());
+    expect(inst.steps[1].firstWrong({ ...e, digits: '312' })).toBe('digits');
+    expect(inst.steps[2].firstWrong({ ...e, product: '2187' })).toBe('product');
+    expect(inst.steps[3].firstWrong({ ...e, result: '0.2187' })).toBe('result');
+  });
+  it('calculator division is a separate exact check', () => {
+    const inst = buildFracToDec({ numerator: 7, denominator: 32 });
+    const e = solveAll(inst);
+    const calc = inst.steps[4].calc!;
+    expect(calc.keys(e)).toEqual(['7', '÷', '3', '2', '=']);
+    expect(runMatches(press(calc.keys(e)).last, calc.keys(e), calc.target(e))).toBe(true);
+  });
+  it('generated problems use only source-table denominators, stay exact, and avoid the twin/recent item', () => {
+    let prev = '';
+    for (let seed = 1; seed <= 200; seed += 1) {
+      const params = freshParams('frac-to-dec', seed * 7919, prev ? [prev] : []);
+      const key = String(params.numerator) + '/' + String(params.denominator);
+      expect(key).not.toBe('7/32');
+      expect(key).not.toBe(prev);
+      expect(analyzeFracToDec(params)).not.toBeNull();
+      prev = key;
     }
   });
 });
@@ -304,7 +341,7 @@ describe('registry validation', () => {
   });
   it('UNVERIFIED => unscored; only source-verified math lessons are exposed as VERIFIED and scored', () => {
     for (const d of DOORS) if (d.source_status === 'UNVERIFIED') expect(d.scored).toBe(false);
-    expect(DOORS.filter((d) => d.scored).map((d) => d.id)).toEqual(['dec-to-frac', 'dec-add']);
+    expect(DOORS.filter((d) => d.scored).map((d) => d.id)).toEqual(['dec-to-frac', 'frac-to-dec', 'dec-add']);
     expect(DOORS.filter((d) => d.source_status === 'VERIFIED').map((d) => d.id)).toEqual(['dec-to-frac', 'dec-add']);
     const lockedDecimal = getDoor('dec-to-frac')!;
     expect(lockedDecimal.engine).toBe('math');
