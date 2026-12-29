@@ -420,18 +420,22 @@ export function analyzeFeetInches(params: Params): FeetInchesParts | null {
   };
 }
 
-export const FEET_INCHES_TWIN: Params = {
+export const FEET_INCHES_ADD_TWIN: Params = {
   operation: '+', topFeet: 6, topInches: 7, topTenths: 4,
   bottomFeet: 2, bottomInches: 6, bottomTenths: 8,
+};
+export const FEET_INCHES_SUB_TWIN: Params = {
+  operation: '-', topFeet: 6, topInches: 2, topTenths: 3,
+  bottomFeet: 2, bottomInches: 7, bottomTenths: 8,
 };
 
 function feetInchesParamsKey(p: Params): string {
   return [p.operation, p.topFeet, p.topInches, p.topTenths, p.bottomFeet, p.bottomInches, p.bottomTenths].join('|');
 }
 
-export function genFeetInches(rnd: () => number, avoid: string[]): Params {
+export function genFeetInches(rnd: () => number, avoid: string[], operationFilter?: '+' | '-'): Params {
   for (let i = 0; i < 500; i += 1) {
-    const operation = pick(rnd, ['+', '-'] as const);
+    const operation = operationFilter ?? pick(rnd, ['+', '-'] as const);
     let top = {
       feet: intBetween(rnd, 1, 8),
       inches: intBetween(rnd, 0, 11),
@@ -456,7 +460,7 @@ export function genFeetInches(rnd: () => number, avoid: string[]): Params {
     if (!analyzeFeetInches(params)) continue;
     return params;
   }
-  return { ...FEET_INCHES_TWIN };
+  return { ...(operationFilter === '-' ? FEET_INCHES_SUB_TWIN : FEET_INCHES_ADD_TWIN) };
 }
 
 function inchesDecimal(inches: number, tenths: number): string {
@@ -475,7 +479,8 @@ function calculatorLengthKeys(feet: number, inches: number, tenths: number): str
 }
 
 export function buildFeetInches(params: Params): ProblemInst {
-  const p = analyzeFeetInches(params) ?? analyzeFeetInches(FEET_INCHES_TWIN)!;
+  const fallback = String(params.operation) === '-' ? FEET_INCHES_SUB_TWIN : FEET_INCHES_ADD_TWIN;
+  const p = analyzeFeetInches(params) ?? analyzeFeetInches(fallback)!;
   const topDecimal = inchesDecimal(p.topInches, p.topTenths);
   const bottomDecimal = inchesDecimal(p.bottomInches, p.bottomTenths);
   const resultDecimal = inchesDecimal(p.inchesResult, p.tenthsResult);
@@ -501,8 +506,11 @@ export function buildFeetInches(params: Params): ProblemInst {
     });
     steps.push({
       id: 'carry-tenths', tpl: 'carry-tenths', title: 'Regroup every 10 tenths as 1 inch',
-      blanks: [{ id: 'tenthsCarry', label: 'Whole-inch carry', kind: 'num', answer: () => String(p.tenthsCarry) }],
-      firstWrong: (e) => (eqInt(e.tenthsCarry, p.tenthsCarry) ? null : 'tenthsCarry'),
+      blanks: [
+        { id: 'tenthsCarry', label: 'Whole-inch carry', kind: 'num', answer: () => String(p.tenthsCarry) },
+        { id: 'tenthsResult', label: 'Tenths left', kind: 'num', answer: () => String(p.tenthsResult) },
+      ],
+      firstWrong: (e) => (!eqInt(e.tenthsCarry, p.tenthsCarry) ? 'tenthsCarry' : !eqInt(e.tenthsResult, p.tenthsResult) ? 'tenthsResult' : null),
       show: () => p.tenthsSum + ' tenths = ' + p.tenthsCarry + ' whole inch' + (p.tenthsCarry === 1 ? '' : 'es') + ' and ' + p.tenthsResult + ' tenths.',
       fix: () => 'Trade each full group of 10 tenths for 1 whole inch. Keep the leftover tenths: ' + p.tenthsResult + '.',
       spot: ['r-result'],
@@ -613,7 +621,7 @@ export function buildFeetInches(params: Params): ProblemInst {
   ];
   steps.push(...calcSteps);
   return {
-    doorId: 'feet-inches',
+    doorId: p.operation === '+' ? 'add-ft-in' : 'sub-ft-in',
     params: { ...params },
     prompt: feetInchesLabel(p.topFeet, p.topInches, p.topTenths) + ' ' + operator + ' ' + feetInchesLabel(p.bottomFeet, p.bottomInches, p.bottomTenths),
     paper,
@@ -1055,6 +1063,8 @@ export const MATH_IMPLS: Record<string, MathDoorImpl> = {
     key: (p) => String(p.decimal),
   },
   'frac-to-dec': { twin: FRAC_TO_DEC_TWIN, build: buildFracToDec, gen: genFracToDec, key: fracToDecKey },
+  'add-ft-in': { twin: FEET_INCHES_ADD_TWIN, build: (p) => buildFeetInches({ ...p, operation: '+' }), gen: (rnd, avoid) => genFeetInches(rnd, avoid, '+'), key: feetInchesParamsKey },
+  'sub-ft-in': { twin: FEET_INCHES_SUB_TWIN, build: (p) => buildFeetInches({ ...p, operation: '-' }), gen: (rnd, avoid) => genFeetInches(rnd, avoid, '-'), key: feetInchesParamsKey },
   'frac-add': { twin: FRAC_ADD_TWIN, build: buildFracAdd, gen: (rnd, avoid) => genFracAdd(rnd, avoid), key: fracAddKey },
   'dec-add': { twin: DEC_ADD_TWIN, build: buildDecAdd, gen: genDecAdd, key: decAddKey },
 };
