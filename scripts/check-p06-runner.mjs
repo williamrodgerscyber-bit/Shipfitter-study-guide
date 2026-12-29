@@ -33,6 +33,7 @@ async function checkViewport(viewport) {
     const hint = page.getByTestId('hint-ladder');
     assert.equal(await hint.count(), 1, 'verified math lesson exposes one hint disclosure');
     assert.equal(await hint.evaluate((node) => node.open), false, 'hint ladder starts closed');
+    assert.equal(await hint.locator('.ck-hint-list').count(), 0, 'hint content is not rendered before the learner asks');
     assert.equal(await hint.locator('summary').innerText(), 'Need a hint? Show the hint ladder');
 
     await hint.locator('summary').click();
