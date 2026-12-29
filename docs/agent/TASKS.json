@@ -370,7 +370,7 @@
     "depends": [
       "P05"
     ],
-    "status": "verify",
+    "status": "done",
     "claim": {
       "agent": "ChatGPT",
       "branch": "agent/P09-search-print-reference",
@@ -400,7 +400,8 @@
         "CI 52568846485 passed on exact evidence head; 8 test files and 102 tests passed; typecheck, coverage, tracks validation, and build passed.",
         "Generated and validated public search index: 43 entries (17 tracks, 26 doors), 2 verified, 41 unverified, 0 gaps; no answer/solution fields.",
         "Playwright passed at 1280x800 and 390x844: ranked prefix search, track/chapter/status filters, unverified placeholders, track and lesson navigation, verified-only seeded worksheet, separate answer-key print job, seed/version, US Letter portrait 0.5in, axe WCAG 2.2 AA zero violations, no horizontal overflow.",
-        "Agent Check 52568846450 passed on exact evidence head; P09 claim and prompt hash validated."
+        "Agent Check 52568846450 passed on exact evidence head; P09 claim and prompt hash validated.",
+        "Final status/evidence commit also passed CI 52569240408 and Agent Check 52569240405 on its exact head; Agent Check computed P10 next."
       ],
       "commit": "88d26b3b4143c1520c4fed5570ab9c9b710c1a28",
       "pr": 27,
