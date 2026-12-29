@@ -50,6 +50,10 @@ async function clearDoorDraft(page, doorId) {
     if (!saved) return;
     if (saved.doors) delete saved.doors[id];
     if (saved.jobs) delete saved.jobs[id];
+    if (id === 'dec-to-frac') {
+      const draft = { params: { decimal: '0.375' }, step: 0, entries: {}, done: Array(7).fill(false), frozen: null, freezes: 0, misses: {}, skipped: false, helped: false, solved: false, revealed: false };
+      saved.doors = { ...(saved.doors || {}), [id]: { stage: 'guided', twinStep: 0, guided: { ...draft }, solo: { ...draft }, recent: [], seed: 1 } };
+    }
     localStorage.setItem(key, JSON.stringify(saved));
   }, doorId);
 }
