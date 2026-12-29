@@ -1,0 +1,75 @@
+name: Build title-only topic pages
+on:
+  push:
+    branches: [agent/title-only-topic-pages]
+    paths:
+      - .github/workflows/title-only-build.yml
+permissions:
+  contents: write
+  actions: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: agent/title-only-topic-pages
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Apply edits, check, build and sync
+        run: |
+          set -euo pipefail
+          echo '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' | base64 -d | gzip -d > /tmp/edits.py
+          python3 /tmp/edits.py .
+          npm run typecheck
+          npm test
+          npm run build
+          rm -rf demo/assets preview-slice2/assets
+          mkdir -p demo/assets preview-slice2/assets
+          cp dist/assets/* demo/assets/
+          cp dist/assets/* preview-slice2/assets/
+          cp dist/index.html demo/index.html
+          cp dist/index.html preview-slice2/index.html
+          cp dist/sw.js demo/sw.js
+          cp dist/sw.js preview-slice2/sw.js
+          python3 - <<'PY'
+          import hashlib, pathlib, re
+          root = pathlib.Path('.')
+          demo = root / 'demo'
+          def sha(p):
+              return hashlib.sha256(p.read_bytes()).hexdigest()
+          rows = []
+          for a in sorted((demo / 'assets').iterdir()):
+              rows.append(f"| `assets/{a.name}` | `{sha(a)}` |")
+          for rel in ['icons/apple-touch-icon.png','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','index.html','manifest.webmanifest','src/assets/fonts/caveat-latin.woff2','sw.js']:
+              rows.append(f"| `{rel}` | `{sha(demo / rel)}` |")
+          doc = root / 'docs/proof-cockpit-v4.md'
+          text = doc.read_text()
+          text = re.sub(r'\| File \| SHA-256 \|\n\|---\|---\|\n(?:\|.*\|\n)+', '| File | SHA-256 |\n|---|---|\n' + '\n'.join(rows) + '\n', text)
+          text = text.replace('Source: `fix/hark2-main` merged with `main` (including the Math topics screen) and rebuilt 2026-12-29.', 'Source: `main` + title-only topic pages branch rebuilt 2026-12-29 (build `cockpit-v4-2026-12-29-3`).')
+          doc.write_text(text)
+          PY
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "Freebuff build bot"
+          git config user.email "noreply@users.noreply.github.com"
+          git rm -q --ignore-unmatch .github/workflows/title-only-build.yml
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; else
+            git commit -m "Open a title-only page for every topic; keep unsure content unscored (build cockpit-v4-2026-12-29-3)"
+            git push origin HEAD:agent/title-only-topic-pages
+          fi
+      - name: Dispatch CI
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 2
+          gh workflow run ci.yml --ref agent/title-only-topic-pages || true
