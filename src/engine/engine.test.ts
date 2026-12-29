@@ -402,7 +402,7 @@ describe('registry validation', () => {
   it('UNVERIFIED => unscored; only source-verified math lessons are exposed as VERIFIED and scored', () => {
     for (const d of DOORS) if (d.source_status === 'UNVERIFIED') expect(d.scored).toBe(false);
     expect(DOORS.filter((d) => d.scored).map((d) => d.id)).toEqual(['dec-to-frac', 'frac-to-dec', 'dec-add', 'add-ft-in', 'sub-ft-in']);
-    expect(DOORS.filter((d) => d.source_status === 'VERIFIED').map((d) => d.id)).toEqual(['dec-to-frac', 'dec-add']);
+    expect(DOORS.filter((d) => d.source_status === 'VERIFIED').map((d) => d.id)).toEqual(['dec-to-frac', 'frac-to-dec', 'dec-add', 'add-ft-in', 'sub-ft-in']);
     const lockedDecimal = getDoor('dec-to-frac')!;
     expect(lockedDecimal.engine).toBe('math');
     expect(lockedDecimal.scored).toBe(true);
@@ -418,6 +418,9 @@ describe('registry validation', () => {
   it('source page ranges appear only on source-traced doors', () => {
     expect(getDoor('dec-add')!.source).toMatch(/verified by Scout/i);
     expect(getDoor('dec-to-frac')!.source).toMatch(/pp\. 60–61/);
+    expect(getDoor('frac-to-dec')!.source).toMatch(/pp\. 55–59/);
+    expect(getDoor('add-ft-in')!.source).toMatch(/pp\. 50–51/);
+    expect(getDoor('sub-ft-in')!.source).toMatch(/p\. 52/);
   });
   it('catches a broken entry', () => {
     const bad = { ...getDoor('frac-add')!, scored: true };
@@ -436,6 +439,9 @@ describe('own-words search', () => {
   const first = (q: string) => searchDoors(q)[0]?.id;
   it('reaches the right door first', () => {
     expect(first('decimals into fractions')).toBe('dec-to-frac');
+    expect(first('fractions into decimals')).toBe('frac-to-dec');
+    expect(first('adding feet and inches')).toBe('add-ft-in');
+    expect(first('subtracting feet and inches')).toBe('sub-ft-in');
     expect(first('adding fractions')).toBe('frac-add');
     expect(first('adding decimals')).toBe('dec-add');
     expect(first('spots and dots')).toBe('spots-dots');
