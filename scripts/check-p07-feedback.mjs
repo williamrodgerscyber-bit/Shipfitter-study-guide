@@ -6,6 +6,7 @@ import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 
 const base = 'http://127.0.0.1:4173';
+const STORE_KEY = 'sf-trainer-v2';
 const server = spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], {
   stdio: 'ignore',
   env: process.env,
@@ -23,56 +24,76 @@ async function waitForServer() {
 }
 
 async function setHelp(page, amount) {
-  await page.evaluate((value) => {
-    const key = 'sf-trainer-v2';
-    const baseSave = {
-      schemaVersion: 2,
-      last: 'dec-to-frac',
-      lastJump: false,
-      doors: {},
-      jobs: {},
-      ledger: {},
-      mastery: {},
-      help: {},
-      jump: null,
+  await page.evaluate(({ key, value }) => {
+    const current = JSON.parse(localStorage.getItem(key) || 'null') || {
+      schemaVersion: 2, last: 'dec-to-frac', lastJump: false,
+      doors: {}, jobs: {}, ledger: {}, mastery: {}, help: {}, jump: null,
     };
-    const current = JSON.parse(localStorage.getItem(key) || 'null') || baseSave;
     current.help = { ...(current.help || {}), 'dec-to-frac': value };
     localStorage.setItem(key, JSON.stringify(current));
-  }, amount);
+  }, { key: STORE_KEY, value: amount });
   await page.reload({ waitUntil: 'networkidle' });
 }
 
-async function clearDoorDraft(page, doorId) {
-  await page.evaluate((id) => {
-    const key = 'sf-trainer-v2';
-    const saved = JSON.parse(localStorage.getItem(key) || 'null');
-    if (!saved) return;
-    if (saved.doors) delete saved.doors[id];
-    if (saved.jobs) delete saved.jobs[id];
+async function seedErrorPage(page, doorId) {
+  await page.addInitScript(({ key, id }) => {
+    const save = {
+      schemaVersion: 2, last: id, lastJump: false,
+      doors: {}, jobs: {}, ledger: {}, mastery: {}, help: {}, jump: null,
+    };
     if (id === 'dec-to-frac') {
-      const draft = { params: { decimal: '0.375' }, step: 0, entries: {}, done: Array(7).fill(false), frozen: null, freezes: 0, misses: {}, skipped: false, helped: false, solved: false, revealed: false };
-      saved.doors = { ...(saved.doors || {}), [id]: { stage: 'guided', twinStep: 0, guided: { ...draft }, solo: { ...draft }, recent: [], seed: 1 } };
+      const draft = {
+        params: { decimal: '0.375' }, step: 0, entries: {},
+        done: Array(7).fill(false), frozen: null, freezes: 0,
+        misses: {}, skipped: false, helped: false, solved: false, revealed: false,
+      };
+      save.doors[id] = {
+        stage: 'guided', twinStep: 0, guided: { ...draft }, solo: { ...draft }, recent: [], seed: 1,
+      };
+      save.help[id] = 0;
     }
-    localStorage.setItem(key, JSON.stringify(saved));
-  }, doorId);
+    localStorage.setItem(key, JSON.stringify(save));
+  }, { key: STORE_KEY, id: doorId });
 }
 
-async function checkKind(page, url, doorId, inputSelector, wrongValue, expected) {
-  await clearDoorDraft(page, doorId);
-  await page.goto(`${base}${url}`, { waitUntil: 'networkidle' });
-  if (inputSelector === 'choice') await page.locator('.ad-opt').nth(1).click();
-  else if (inputSelector) await page.locator(inputSelector).first().fill(wrongValue);
-  if (expected === 'Calculator') {
-    assert.equal(await page.getByTestId('guided').getAttribute('data-step-id'), 'calc', 'calculator test is on the calculator step');
-  }
-  await page.locator('.ad-check').click();
-  const kind = page.getByTestId('error-kind');
-  await kind.waitFor({ state: 'visible' });
-  assert.ok((await kind.innerText()).includes(expected), `expected ${expected} error kind`);
-  if (expected === 'Arithmetic') {
-    const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
-    assert.deepEqual(axe.violations, [], `axe violations on arithmetic feedback at ${page.viewportSize()?.width}px`);
+async function checkKind(browser, viewport, url, doorId, inputSelector, wrongValue, expected, kind) {
+  const context = await browser.newContext({ viewport });
+  try {
+    const page = await context.newPage();
+    await seedErrorPage(page, doorId);
+    await page.goto(`${base}${url}`, { waitUntil: 'networkidle' });
+
+    if (inputSelector === 'choice') await page.locator('.ad-opt').nth(1).click();
+    else if (inputSelector) await page.locator(inputSelector).first().fill(wrongValue);
+
+    if (expected === 'Calculator') {
+      assert.equal(await page.getByTestId('guided').getAttribute('data-step-id'), 'calc', 'calculator test is on the calculator step');
+    }
+
+    await page.locator('.ad-check').click();
+    const diagnostic = page.getByTestId('error-kind');
+    await diagnostic.waitFor({ state: 'visible' });
+    assert.ok((await diagnostic.innerText()).includes(expected), `expected ${expected} error kind`);
+
+    if (expected === 'Arithmetic') {
+      const axe = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      assert.deepEqual(axe.violations, [], `axe violations on arithmetic feedback at ${viewport.width}px`);
+    }
+
+    await page.waitForFunction(({ key, kindName }) => {
+      const saved = JSON.parse(localStorage.getItem(key) || 'null');
+      return (saved?.ledger?.[`error-kind.${kindName}`] ?? 0) > 0;
+    }, { key: STORE_KEY, kindName: kind });
+
+    await page.goto(`${base}/?view=mistakes`, { waitUntil: 'networkidle' });
+    await page.getByTestId('error-patterns').waitFor({ state: 'visible' });
+    assert.equal(await page.getByTestId(`error-pattern-${kind}`).count(), 1, `Mistakes records ${kind}`);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    assert.equal(overflow, false, `no horizontal overflow for ${kind} at ${viewport.width}px`);
+  } finally {
+    await context.close();
   }
 }
 
@@ -89,10 +110,7 @@ async function checkViewport(viewport) {
     assert.equal(await hint.evaluate((node) => node.open), false);
     await hint.locator('summary').click();
     await hint.locator('.ck-hint-list').waitFor({ state: 'visible' });
-    assert.deepEqual(
-      await hint.locator('.ck-hint-list strong').allInnerTexts(),
-      ['Clue', 'First step', 'Parallel example'],
-    );
+    assert.deepEqual(await hint.locator('.ck-hint-list strong').allInnerTexts(), ['Clue', 'First step', 'Parallel example']);
 
     const axe = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
@@ -108,27 +126,17 @@ async function checkViewport(viewport) {
 
     await setHelp(page, 0);
     assert.equal(await page.getByTestId('hint-ladder').count(), 0, 'hints fade out after clean practice');
-
-    await checkKind(page, '/?door=dec-to-frac&stage=guided&step=1', 'dec-to-frac', '[data-blank="num"]', '999', 'Arithmetic');
-    await checkKind(page, '/?door=dec-to-frac&stage=guided&step=7', 'dec-to-frac', null, '', 'Calculator');
-    await checkKind(page, '/?door=dec-to-frac&stage=solo', 'dec-to-frac', '[data-blank="rt"]', '3', 'Order');
-    await checkKind(page, '/?door=manufacturing&stage=guided&step=2', 'manufacturing', '.ad-num-in', '99', 'Unit');
-    await checkKind(page, '/?door=blueprint&stage=guided', 'blueprint', 'choice', '', 'Blueprint');
-    await checkKind(page, '/?door=manufacturing&stage=guided', 'manufacturing', 'choice', '', 'Recognition');
-
-    await page.waitForFunction(() => {
-      const saved = JSON.parse(localStorage.getItem('sf-trainer-v2') || 'null');
-      return ['arithmetic', 'calculator', 'order', 'unit', 'blueprint', 'recognition'].every((kind) => (saved?.ledger?.[`error-kind.${kind}`] ?? 0) > 0);
-    });
-    await page.goto(`${base}/?view=mistakes`, { waitUntil: 'networkidle' });
-    const patterns = page.getByTestId('error-patterns');
-    await patterns.waitFor({ state: 'visible' });
-    for (const kind of ['arithmetic', 'calculator', 'order', 'unit', 'blueprint', 'recognition']) {
-      assert.equal(await page.getByTestId(`error-pattern-${kind}`).count(), 1, `Mistakes records ${kind}`);
-    }
-
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     assert.equal(overflow, false, `no horizontal overflow at ${viewport.width}px`);
+
+    await context.close();
+
+    await checkKind(browser, viewport, '/?door=dec-to-frac&stage=guided&step=1', 'dec-to-frac', '[data-blank="num"]', '999', 'Arithmetic', 'arithmetic');
+    await checkKind(browser, viewport, '/?door=dec-to-frac&stage=guided&step=7', 'dec-to-frac', null, '', 'Calculator', 'calculator');
+    await checkKind(browser, viewport, '/?door=dec-to-frac&stage=solo', 'dec-to-frac', '[data-blank="rt"]', '3', 'Order', 'order');
+    await checkKind(browser, viewport, '/?door=manufacturing&stage=guided&step=2', 'manufacturing', '.ad-num-in', '99', 'Unit', 'unit');
+    await checkKind(browser, viewport, '/?door=blueprint&stage=guided', 'blueprint', 'choice', '', 'Blueprint', 'blueprint');
+    await checkKind(browser, viewport, '/?door=manufacturing&stage=guided', 'manufacturing', 'choice', '', 'Recognition', 'recognition');
   } finally {
     await browser.close();
   }
@@ -138,7 +146,7 @@ try {
   await waitForServer();
   await checkViewport({ width: 1280, height: 800 });
   await checkViewport({ width: 390, height: 844 });
-  process.stdout.write('OK P07: six distinct error kinds, saved error patterns, progressive hint fade, axe WCAG 2.2 AA, desktop and phone viewports.\\n');
+  process.stdout.write('OK P07: six distinct error kinds, persistent error patterns, progressive hint fade, axe WCAG 2.2 AA, desktop and phone viewports.\\n');
 } finally {
   server.kill('SIGTERM');
 }
