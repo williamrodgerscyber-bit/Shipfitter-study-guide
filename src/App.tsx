@@ -12,7 +12,7 @@ import { MixedRunner, PrintScreen, TestScreen } from './components/TestScreen';
 import { buildJobProblem } from './engine/jobDoors';
 import { buildProblem } from './engine/mathDoors';
 import { getDoor } from './engine/registry';
-import { exportSave, importSave, loadSave, resetSave, writeSave, type DoorSave, type Draft, type SaveData, type Stage } from './engine/storage';
+import { exportSave, hasBackup, importSave, loadSave, resetSave, restoreBackup, writeSave, type DoorSave, type Draft, type SaveData, type Stage } from './engine/storage';
 
 type View =
   | { kind: 'home' }
@@ -294,25 +294,43 @@ export default function App() {
     else open(id);
   };
 
-  const doExport = () => {
-    const blob = new Blob([exportSave(save)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `shipfitter-trainer-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setDataMsg('Exported. Keep the file to bring your progress back.');
+  const doExport = async () => {
+    try {
+      const text = await exportSave(save);
+      const blob = new Blob([text], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `shipfitter-trainer-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setDataMsg('Exported with SHA-256 integrity check. Keep the file to bring your progress back.');
+    } catch (error) {
+      setDataMsg(`Export failed: ${error instanceof Error ? error.message : 'Could not create the export file.'}`);
+    }
   };
 
-  const doImport = (file: File) => {
-    file.text().then((text) => {
-      const r = importSave(text);
-      if (r.ok) {
-        setSave(r.data);
-        setDataMsg('Imported. Your old data was backed up first.');
-      } else setDataMsg(`Import refused: ${r.reason}`);
-    });
+  const doImport = async (file: File) => {
+    try {
+      const text = await file.text();
+      const result = await importSave(text);
+      if (result.ok) {
+        setSave(result.data);
+        setDataMsg(result.legacy
+          ? 'Imported an older schema-v2 file. Its structure was validated, but it did not include a SHA-256 checksum. Your previous record was backed up first.'
+          : 'Imported after SHA-256 verification. Your previous record was backed up first.');
+      } else setDataMsg(`Import refused: ${result.reason}`);
+    } catch (error) {
+      setDataMsg(`Import refused: ${error instanceof Error ? error.message : 'The file could not be read.'}`);
+    }
+  };
+
+  const doRestore = () => {
+    const result = restoreBackup();
+    if (result.ok) {
+      setSave(result.data);
+      setDataMsg('Restored the last on-device backup. The record you replaced is now the backup.');
+    } else setDataMsg(`Restore refused: ${result.reason}`);
   };
 
   const doReset = () => {
@@ -462,7 +480,7 @@ export default function App() {
   } else if (view.kind === 'progress') {
     main = <ProgressScreen save={save} onGo={go} onOpenDoor={(id) => open(id)} />;
   } else if (view.kind === 'settings') {
-    main = <SettingsScreen dataMsg={dataMsg} onExport={doExport} onImport={doImport} onReset={doReset} onGo={go} />;
+    main = <SettingsScreen dataMsg={dataMsg} hasBackup={hasBackup()} onExport={doExport} onImport={doImport} onRestore={doRestore} onReset={doReset} onGo={go} />;
   } else if (view.kind === 'lessons') {
     main = (
       <HomeScreen
