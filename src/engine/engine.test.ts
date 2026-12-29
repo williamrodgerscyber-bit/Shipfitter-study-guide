@@ -264,10 +264,10 @@ describe('Time-Freeze: first miss never gives the answer', () => {
     }
     expect(checked).toBeGreaterThan(500);
   });
-  it('the value box answer itself is never in the first-miss text (num boxes, explicit)', () => {
+  it('the value box answer itself is never in the first-miss text (decimal conversion boxes, explicit)', () => {
     const inst = buildDecToFrac({ decimal: '0.375' });
     const door = getDoor('dec-to-frac')!;
-    for (const [si, bid, ans] of [[0, 'num', '375'], [1, 'den', '1000'], [2, 'div', '125'], [4, 'rt', '3'], [5, 'rb', '8']] as const) {
+    for (const [si, bid, ans] of [[0, 'den', '8'], [1, 'p1', '1'], [2, 'sumTop', '3'], [3, 'div', '1'], [4, 'rt', '3'], [5, 'rb', '8']] as const) {
       const e = { ...solvedEntries(inst, si), [bid]: '1' };
       const text = firstMissText(firstMissFreeze(door, inst, si, bid, e));
       expect(numberTokens(text)).not.toContain(ans);
@@ -282,8 +282,8 @@ describe('Time-Freeze: first miss never gives the answer', () => {
   });
   it('second miss on the same box reveals the value', () => {
     const inst = buildDecToFrac({ decimal: '0.375' });
-    expect(revealValue(inst.steps[2], 'div', {})).toBe('125');
-    expect(inst.steps[2].fix({})).toContain('125');
+    expect(revealValue(inst.steps[3], 'div', {})).toBe('1');
+    expect(inst.steps[3].fix({})).toContain('1');
   });
 });
 
@@ -402,7 +402,7 @@ describe('saved data schema v2', () => {
     const m = migrateV1(v1, JSON.stringify({ weak: { '2': 3, '9': 1 }, cleanStreak: 0 }))!;
     expect(m.last).toBe('dec-to-frac');
     expect(m.doors['dec-to-frac'].stage).toBe('solo');
-    expect(m.doors['dec-to-frac'].solo?.entries.num).toBe('25');
+    expect(m.doors['dec-to-frac'].solo?.entries.num).toBe('25'); // Legacy v1 fields are preserved for migration compatibility.
     expect(m.doors['dec-to-frac'].solo?.done.slice(0, 3)).toEqual([true, true, false]);
     expect(m.ledger).toEqual({ 'dec-to-frac.denominator': 3 });
   });
