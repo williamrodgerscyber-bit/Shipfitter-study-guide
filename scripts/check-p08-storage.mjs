@@ -74,6 +74,8 @@ async function checkViewport(viewport) {
     const exportedPath = await download.path();
     assert.ok(exportedPath, 'export download has a readable path');
     const exportedText = readFileSync(exportedPath, 'utf8');
+    const exportedCopy = join(temp, `exported-${viewport.width}.json`);
+    writeFileSync(exportedCopy, exportedText);
     const envelope = JSON.parse(exportedText);
     assert.deepEqual(Object.keys(envelope).sort(), ['data', 'exported_at', 'schemaVersion', 'sha256']);
     assert.equal(envelope.schemaVersion, 2);
@@ -94,7 +96,7 @@ async function checkViewport(viewport) {
     await page.goto(`${base}/?view=settings`, { waitUntil: 'networkidle' });
     assert.equal(await page.getByTestId('restore-backup').isDisabled(), true);
 
-    await page.locator('input[type="file"]').setInputFiles(exportedPath);
+    await page.locator('input[type="file"]').setInputFiles(exportedCopy);
     await page.getByRole('status').filter({ hasText: 'Imported after SHA-256 verification' }).waitFor({ state: 'visible' });
     assert.equal(await page.getByTestId('restore-backup').isEnabled(), true);
 
