@@ -515,15 +515,18 @@
     "evidence": {
       "commands": [],
       "results": [
-        "Claim opened; implementation and verification in progress."
+        "Read-only source audit completed against private repo1 Chapter 1 page-by-page trace and math references; source scans, exercise answers, and private assets were not copied.",
+        "Confirmed Chapter 1 procedures: 1b decimal add/subtract; 1c decimal inches; 1d feet/inches; 1e tenths; 1f key-decimal fraction-to-decimal; 1g Dissect the Decimal.",
+        "Found a correctness defect: current public dec-to-frac engine is marked VERIFIED but teaches place-value denominator/GCD reduction instead of the source-checked Dissect the Decimal procedure. P12 must replace it before release.",
+        "Created docs/agent/progress/P12.md with source trace findings and implementation/test requirements. No unverified procedure added; no deployment."
       ],
-      "commit": null,
+      "commit": "91efd99a570f6fe8b39f5712316bb5aee4fddce9",
       "pr": 31,
       "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/31",
-      "version": "P12 math lesson — not released",
+      "version": "P12 source audit only; app behavior unchanged",
       "screenshots": [],
       "unverified_count": null,
-      "checker": null
+      "checker": "Not yet verified; implementation remains in progress"
     },
     "acceptance": "Random blank seed match",
     "prompt": "prompts/P12.md",
