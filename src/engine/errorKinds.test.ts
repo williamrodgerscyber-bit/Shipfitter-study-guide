@@ -3,7 +3,6 @@ import { getDoor } from './registry';
 import { buildProblem } from './mathDoors';
 import { buildJobProblem } from './jobDoors';
 import { classifyErrorKind, ERROR_KIND_DESCRIPTIONS, ERROR_KIND_LABELS } from './errorKinds';
-import type { DoorEntry } from './types';
 
 describe('distinct blank-check error kinds', () => {
   it('distinguishes arithmetic from calculator errors', () => {
@@ -31,14 +30,12 @@ describe('distinct blank-check error kinds', () => {
     expect(classifyErrorKind(manufacturing, manufacturingInst, manufacturingInst.steps.indexOf(choiceStep!), choiceStep!.blanks.find((blank) => blank.kind === 'choice')!.id, {})).toBe('recognition');
   });
 
-  it('distinguishes unit errors using the traced step language', () => {
-    const door = getDoor('dec-to-frac')!;
-    const inst = buildProblem(door.id, { decimal: '0.375' });
-    const unitDoor: DoorEntry = {
-      ...door,
-      steps: door.steps.map((step, index) => index === 0 ? { ...step, instruction: 'Convert the measurement from inches to feet.' } : step),
-    };
-    expect(classifyErrorKind(unitDoor, inst, 0, 'num', { num: '999' })).toBe('unit');
+  it('distinguishes unit errors from a measured sample size', () => {
+    const door = getDoor('manufacturing')!;
+    const inst = buildJobProblem(door.id);
+    const index = inst.steps.findIndex((step) => step.id === 'size-fraction');
+    expect(index).toBeGreaterThanOrEqual(0);
+    expect(classifyErrorKind(door, inst, index, 'top', { top: '4' })).toBe('unit');
   });
 
   it('provides a distinct plain-language label and diagnosis for every kind', () => {
