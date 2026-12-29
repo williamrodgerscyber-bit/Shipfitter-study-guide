@@ -186,7 +186,7 @@
       "P03",
       "P04"
     ],
-    "status": "in_progress",
+    "status": "done",
     "claim": {
       "agent": "Freebuff",
       "branch": "agent/P05-app-shell",
@@ -194,7 +194,33 @@
       "expires_at": "2026-12-31T14:42:00.000Z",
       "pr": 23
     },
-    "evidence": null,
+    "evidence": {
+      "commands": [
+        "node scripts/agent-check.mjs",
+        "node scripts/agent-next.mjs",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "node scripts/check-p05-shell.mjs"
+      ],
+      "results": [
+        "agent-check: OK tasks=66 demo=61 app=5 cycles=no phase=demo",
+        "typecheck passed; vitest run src passed 5 files and 83 tests; validate:coverage OK; validate:packs OK tracks=17 book=13 blueprint=3 classroom=1 all_open=yes",
+        "build passed with label app-shell-p05 and version app-shell-p05-2026-12-29-1; demo/ and preview-slice2/ not rebuilt",
+        "check-p05-shell: OK P05 shell check: 132 checks passed at 1280x800 and 390x844 (axe WCAG 2.2 AA zero violations on all shell screens, 44px targets, no forbidden words, no overflow, all 17 tracks open, old routes reachable)",
+        "GitHub Actions CI and Agent Check passed on exact PR head (see PR #23 checks)",
+        "All 447 coverage rows stay unverified placeholders; no value, method, tolerance, or answer invented; no merge, deploy, branch delete, or private repo1 edit"
+      ],
+      "commit": "7bf04f8af4c6efed7581fea166daa07859091c2b",
+      "pr": 23,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/23",
+      "version": "app-shell-p05-2026-12-29-1",
+      "screenshots": [],
+      "unverified_count": 447,
+      "checker": "GitHub Actions CI + Agent Check on exact PR head; local Playwright + axe builder check"
+    },
     "acceptance": "All open fresh",
     "prompt": "prompts/P05.md",
     "acceptance_sha256": "5975aef3bb6567a6"

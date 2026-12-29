@@ -42,3 +42,11 @@ Will's decision: "Anything that he is not sure of just make a title. Not sure in
 2. Corrections still happen in private repo1 only. No source value, tolerance, method, answer, or safety rule was changed or promoted in repo2 by P02.
 3. Every open item keeps its topic title-only and unscored under Will's 2026-12-29 rule. An open answer does not block P02, P03, P04, or later build tasks.
 4. P02 is claimed on branch `agent/P02-repo1-corrections`, draft PR #20.
+
+## 2026-12-29 — P05 app shell
+
+1. New app shell screens are Home, Today, Tracks, Mistakes, Progress, and Settings (`src/components/AppShellScreens.tsx`, `src/app-shell.css`). The app version and build label are `app-shell-p05-2026-12-29-1`.
+2. Tracks use a new pack `data/packs/tracks.json` (17 open title-only tracks: 13 book chapters, 3 blueprint groups, 1 classroom routine) built from the P04 coverage ledger. Schema and validator: `data/schema/tracks.schema.json`, `npm run validate:packs` (CI step). All 447 rows remain unverified placeholders; nothing is invented or drilled as an answer.
+3. New shell screens do not use or show points, levels, locks, scores, streaks, pass/fail, or grades. Every track is open; new-save counts are zero.
+4. Old screens and routes stay reachable: old home at `?view=lessons`, tests, mixed practice, print, topics, and topic pages are linked from Home and Today.
+5. `demo/` and `preview-slice2/` are not rebuilt by P05. P05 is claimed on `agent/P05-app-shell`, draft PR #23.
