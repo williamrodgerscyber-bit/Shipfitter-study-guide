@@ -179,11 +179,12 @@ type BoatCanvasProps = {
   selectedSpot: string;
   rotation: number;
   zoom: number;
+  ready: boolean;
   onReady: () => void;
   onFallback: (reason: string) => void;
 };
 
-function BoatSceneCanvas({ selectedSpot, rotation, zoom, onReady, onFallback }: BoatCanvasProps) {
+function BoatSceneCanvas({ selectedSpot, rotation, zoom, ready, onReady, onFallback }: BoatCanvasProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const runtimeRef = useRef<any>(null);
 
@@ -361,7 +362,7 @@ function BoatSceneCanvas({ selectedSpot, rotation, zoom, onReady, onFallback }: 
       }
     }
     runtime.render();
-  }, [selectedSpot, rotation, zoom]);
+  }, [selectedSpot, rotation, zoom, ready]);
 
   return <div ref={hostRef} className="sc3d-canvas-host" data-testid="boat-3d-canvas" aria-hidden="true" />;
 }
@@ -407,7 +408,7 @@ export function SceneViewer({ mode, spot }: { mode: SceneMode; spot: string }) {
           <Scene mode="boat" spot={selectedSpot} />
         </div>
         <div className={'sc3d-canvas-layer' + (rendererMode === 'three' ? ' is-visible' : '')} aria-hidden="true">
-          <BoatSceneCanvas selectedSpot={selectedSpot} rotation={rotation} zoom={zoom} onReady={handleReady} onFallback={handleFallback} />
+          <BoatSceneCanvas selectedSpot={selectedSpot} rotation={rotation} zoom={zoom} ready={rendererMode === 'three'} onReady={handleReady} onFallback={handleFallback} />
         </div>
       </div>
 
