@@ -88,6 +88,9 @@ async function checkKind(browser, viewport, url, doorId, inputSelector, wrongVal
     }, { key: STORE_KEY, kindName: kind });
 
     await page.goto(`${base}/?view=mistakes`, { waitUntil: 'networkidle' });
+    await page.getByTestId('p05-mistakes').waitFor({ state: 'visible' });
+    const debug = await page.evaluate((key) => ({ ledger: JSON.parse(localStorage.getItem(key) || 'null')?.ledger, text: document.body.innerText.slice(0, 500) }), STORE_KEY);
+    process.stdout.write(`P07 mistakes debug: ${JSON.stringify(debug)}\\n`);
     await page.getByTestId('error-patterns').waitFor({ state: 'visible' });
     assert.equal(await page.getByTestId(`error-pattern-${kind}`).count(), 1, `Mistakes records ${kind}`);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
