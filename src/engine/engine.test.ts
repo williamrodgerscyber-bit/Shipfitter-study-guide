@@ -68,26 +68,27 @@ describe('basic calculator: keys only, left-to-right like a desk calculator', ()
   });
 });
 
-describe('Decimals to Fractions (VERIFIED) engine steps', () => {
-  it('0.375 -> 375/1000, divisor 125, 3/8', () => {
+describe('Decimals to Fractions — Dissect the Decimal (VERIFIED) engine steps', () => {
+  it('0.375 -> 1/4 + 1/8 -> 3/8', () => {
     const p = analyzeDecimal('0.375')!;
-    expect([p.num, p.den, p.div, p.rt, p.rb]).toEqual([375, 1000, 125, 3, 8]);
+    expect([p.num, p.den, p.div, p.rt, p.rb]).toEqual([3, 8, 1, 3, 8]);
+    expect(p.parts.map((part) => part.fraction)).toEqual(['1/4', '1/8']);
   });
   it('has 7 atomic steps in order and every one passes with correct entries', () => {
     const inst = buildDecToFrac({ decimal: '0.375' });
-    expect(inst.steps.map((s) => s.id)).toEqual(['numerator', 'denominator', 'divisor', 'cross', 'reduced-top', 'reduced-bottom', 'calc']);
+    expect(inst.steps.map((s) => s.id)).toEqual(['denominator', 'dissect', 'add-pieces', 'reduce-divisor', 'reduced-top', 'reduced-bottom', 'calc']);
     const e = solveAll(inst);
     inst.steps.forEach((s) => expect(s.firstWrong(e)).toBeNull());
   });
   it('freezes the exact broken box', () => {
     const inst = buildDecToFrac({ decimal: '0.375' });
     const e = solveAll(inst);
-    expect(inst.steps[0].firstWrong({ ...e, num: '0375.' })).toBe('num');
-    expect(inst.steps[1].firstWrong({ ...e, den: '100' })).toBe('den');
-    expect(inst.steps[2].firstWrong({ ...e, div: '5' })).toBe('div');
-    expect(inst.steps[3].firstWrong({ ...e, xDen: '' })).toBe('xDen');
+    expect(inst.steps[0].firstWrong({ ...e, den: '16' })).toBe('den');
+    expect(inst.steps[1].firstWrong({ ...e, p1: '' })).toBe('p1');
+    expect(inst.steps[2].firstWrong({ ...e, sumTop: '4' })).toBe('sumTop');
+    expect(inst.steps[3].firstWrong({ ...e, div: '2' })).toBe('div');
     expect(inst.steps[6].firstWrong({ ...e, calc: '' })).toBe('calc');
-    expect(inst.steps[2].fix(e)).toContain('125');
+    expect(inst.steps[2].fix(e)).toContain('common bottom 8');
   });
   it('calculator check uses new top ÷ new bottom', () => {
     const inst = buildDecToFrac({ decimal: '0.375' });
@@ -104,8 +105,8 @@ describe('Decimals to Fractions (VERIFIED) engine steps', () => {
       expect(d).not.toBe('0.625');
       expect(d).not.toBe(prev);
       const p = analyzeDecimal(d)!;
-      expect(p.div).toBeGreaterThan(1);
       expect(p.rt * p.den).toBe(p.num * p.rb);
+      expect(p.parts.length).toBeGreaterThan(0);
       prev = d;
     }
   });
@@ -306,9 +307,9 @@ describe('registry validation', () => {
     expect(DOORS.filter((d) => d.scored).map((d) => d.id)).toEqual(['dec-add']);
     expect(DOORS.filter((d) => d.source_status === 'VERIFIED').map((d) => d.id)).toEqual(['dec-add']);
     const lockedDecimal = getDoor('dec-to-frac')!;
-    expect(lockedDecimal.engine).toBe('placeholder');
-    expect(lockedDecimal.scored).toBe(false);
-    expect(lockedDecimal.steps).toHaveLength(1);
+    expect(lockedDecimal.engine).toBe('math');
+    expect(lockedDecimal.scored).toBe(true);
+    expect(lockedDecimal.steps.map((step) => step.id)).toEqual(['denominator', 'dissect', 'add-pieces', 'reduce-divisor', 'reduced-top', 'reduced-bottom', 'calc']);
     expect(lockedDecimal.source).toContain('pp. 60–61');
   });
   it('Adding Fractions stays playable generic practice, UNVERIFIED, labelled', () => {
