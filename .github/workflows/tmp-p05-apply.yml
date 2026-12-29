@@ -61,6 +61,7 @@ jobs:
           git add src/main.tsx index.html public/sw.js package.json package-lock.json data/packs/tracks.json
           if ! git diff --cached --quiet; then
             git commit -m 'P05: wire shell build version, tracks pack and package lock'
+            git pull --rebase origin agent/P05-app-shell
             git push origin HEAD:agent/P05-app-shell
           else
             echo 'nothing to commit'
