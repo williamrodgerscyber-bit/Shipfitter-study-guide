@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shipfitter Trainer — cockpit v4 phone proof</title><style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0b1424;color:#e7eefc;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}main{max-width:1180px;margin:0 auto;padding:18px 14px 48px}h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:26px 0 8px;color:#7fe1ff}.k{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.k span{border:1px solid #27405f;border-radius:999px;padding:3px 9px;font-size:12px;background:#0f1b2e}.k .ok{border-color:#1f8f6a;color:#7ff0c4}.k .bad{border-color:#a33;color:#ffb3b3}a{color:#7fe1ff}table{border-collapse:collapse;width:100%;font-size:12.5px;margin:8px 0}th,td{border:1px solid #22344e;padding:5px 6px;text-align:left;vertical-align:top}th{background:#122036}code{font-size:11.5px;word-break:break-all}figure{margin:0}figcaption{font-size:12.5px;color:#b8c9e2;margin-top:6px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.grid img{width:100%;height:auto;border:1px solid #22344e;border-radius:8px;display:block}p.note{color:#b8c9e2}.warn{border:1px solid #8a5a12;background:#211708;border-radius:8px;padding:10px 12px;margin:10px 0}</style></head><body><main>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shipfitter Trainer — cockpit v4 phone proof</title><style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0b1424;color:#e7eefc;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}main{max-width:1180px;margin:0 auto;padding:18px 14px 48px}h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:26px 0 8px;color:#7fe1ff}.k{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.k span{border:1px solid #27405f;border-radius:999px;padding:3px 9px;font-size:12px;background:#0f1b2e}.k .ok{border-color:#1f8f6a;color:#7ff0c4}.k .bad{border-color:#a33;color:#ffb3b3}a{color:#7fe1ff}table{border-collapse:collapse;width:100%;font-size:12.5px;margin:8px 0}th,td{border:1px solid #22344e;padding:5px 6px;text-align:left;vertical-align:top}th{background:#122036}code{font-size:11.5px;word-break:break-all}figure{margin:0}figcaption{font-size:12.5px;color:#b8c9e2;margin-top:6px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.grid img{width:100%;height:auto;border:1px solid #22344e;border-radius:8px;display:block}p.note{color:#b8c9e2}.warn{border:1px solid #8a5a12;background:#211708;border-radius:8px;padding:10px 12px;margin:10px 0}.grid a{display:block;cursor:zoom-in}.grid a:focus-visible{outline:3px solid #7fe1ff;outline-offset:3px;border-radius:8px}.shot-view{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:#0b1424;color:#e7eefc;overflow:hidden}.shot-view::backdrop{background:#0b1424}.shot-view[open]{display:flex;flex-direction:column}.shot-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#0f1b2e;border-bottom:1px solid #22344e;flex:none}.shot-bar b{font-size:13px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.shot-close{min-height:44px;min-width:44px;border:1px solid #27405f;border-radius:999px;background:#122036;color:#e7eefc;font:inherit;font-size:14px;padding:0 14px;cursor:pointer}.shot-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 0 24px;text-align:center;background:#0b1424}.shot-scroll img{display:block;width:100%;max-width:720px;height:auto;margin:0 auto}</style></head><body><main>
 <h1>Shipfitter Trainer — Slice 2 cockpit v4 proof</h1>
 <p class="note">Phone viewport 390×844. Source commit built <code>9032062e4ec37746418c60027e5f932abbe171fa</code>, generated 2026-12-28 by <code>scripts/make-proof.mjs</code> from the built <code>demo/</code> folder. <code>demo/</code>, <code>preview-slice2/</code> and <code>dist/</code> are the same build (hashes below).</p>
 <div class="warn"><b>Unmerged. Not book truth.</b> No merge until Will judges the exact artifact on his phone. Look pictures are reference only. Book-dependent content stays UNVERIFIED, placeholder and unscored. No demo/download claim.</div>
@@ -87,4 +87,34 @@
 <li>Classroom Cell picture 08; real Boat Scale / Classroom Cell dimensions and spacing.</li>
 <li>The 16 placeholder math doors (listed on Home).</li>
 </ul>
-<p class="note"><a href="./evidence.json">Full machine-readable evidence (JSON)</a> · <a href="./doors/index.html">All 26 doors</a></p></main></body></html>
+<p class="note"><a href="./evidence.json">Full machine-readable evidence (JSON)</a> · <a href="./doors/index.html">All 26 doors</a></p></main><dialog class="shot-view" id="shot-view" aria-label="Screenshot viewer"><div class="shot-bar"><b id="shot-title"></b><button type="button" class="shot-close" id="shot-close">Close</button></div><div class="shot-scroll"><img id="shot-img" alt=""></div></dialog><script>
+(() => {
+  const d = document.getElementById('shot-view');
+  const img = document.getElementById('shot-img');
+  const title = document.getElementById('shot-title');
+  if (!d || !img || !title) return;
+  document.querySelectorAll('.grid').forEach((g) => {
+    const p = document.createElement('p');
+    p.className = 'note';
+    p.textContent = 'Tap a screenshot to open it full width. Scroll inside the viewer to see the full phone screen.';
+    g.parentNode.insertBefore(p, g);
+  });
+  const shut = () => { if (d.open) d.close(); };
+  document.addEventListener('click', (e) => {
+    const a = e.target && e.target.closest ? e.target.closest('.grid a[href$=".png"]') : null;
+    if (!a) return;
+    e.preventDefault();
+    const href = a.getAttribute('href');
+    const pic = a.querySelector('img');
+    const label = (pic && pic.alt) || href || 'Screenshot';
+    img.src = href;
+    img.alt = label;
+    title.textContent = (href || '').replace('./', '') + ' — ' + label;
+    document.documentElement.style.overflow = 'hidden';
+    if (typeof d.showModal === 'function') d.showModal(); else window.location.href = a.href;
+  });
+  document.getElementById('shot-close').addEventListener('click', shut);
+  d.addEventListener('click', (e) => { if (e.target === d) shut(); });
+  d.addEventListener('close', () => { document.documentElement.style.overflow = ''; img.removeAttribute('src'); });
+})();
+</script></body></html>
