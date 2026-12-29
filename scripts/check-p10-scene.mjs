@@ -43,6 +43,43 @@ async function axeClean(page, label) {
   assert.deepEqual(result.violations, [], 'axe violations on ' + label);
 }
 
+async function checkWebGLWhenAvailable() {
+  const browser = await chromium.launch({
+    headless: true,
+    args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'],
+  });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    await page.goto(base + '/?door=boat', { waitUntil: 'networkidle' });
+    const viewer = page.getByTestId('scene-viewer');
+    await viewer.waitFor({ state: 'visible' });
+    await page.waitForFunction(() => {
+      const root = document.querySelector('[data-testid="scene-viewer"]');
+      return root?.getAttribute('data-renderer') === 'three' || !document.querySelector('[data-testid="boat-3d-canvas"]');
+    }, null, { timeout: 12000 });
+
+    if (await viewer.getAttribute('data-renderer') === 'three') {
+      const canvas = page.locator('[data-testid="boat-3d-canvas"] canvas');
+      await canvas.waitFor({ state: 'visible' });
+      const threeResources = await page.evaluate(() => performance.getEntriesByType('resource').map((entry) => entry.name).filter((url) => /three[^/]*\\.js(?:$|\\?)/i.test(url)));
+      assert.ok(threeResources.length > 0, 'WebGL path loads the bundled Three.js chunk');
+      assert.ok(threeResources.every((url) => new URL(url).origin === location.origin), 'Three.js chunk is served locally');
+      await canvas.evaluate((element) => element.dispatchEvent(new Event('webglcontextlost', { cancelable: true })));
+      await page.waitForFunction(() => document.querySelector('[data-testid="scene-viewer"]')?.getAttribute('data-renderer') === 'svg');
+      assert.equal(await viewer.getAttribute('data-step-id'), 'find-bulkhead', 'context-loss fallback preserves the same step');
+      await page.getByTestId('scene-svg-fallback').waitFor({ state: 'visible' });
+      await axeClean(page, 'context-loss SVG fallback');
+      process.stdout.write('P10 optional WebGL runtime: Three chunk loaded locally; context-loss returned to same-step SVG.\\n');
+    } else {
+      assert.equal(await viewer.getAttribute('data-step-id'), 'find-bulkhead');
+      await page.getByTestId('scene-svg-fallback').waitFor({ state: 'visible' });
+      process.stdout.write('P10 optional WebGL runtime: browser has no usable WebGL; same-step SVG fallback remains active.\\n');
+    }
+  } finally {
+    await browser.close();
+  }
+}
+
 async function checkViewport(viewport) {
   const browser = await chromium.launch({ headless: true });
   try {
@@ -95,6 +132,7 @@ try {
   await waitForServer();
   await checkViewport({ width: 1280, height: 800 });
   await checkViewport({ width: 390, height: 844 });
+  await checkWebGLWhenAvailable();
   process.stdout.write('OK P10: exact local Three.js pin and integrity, lazy import, WebGL-disabled same-step SVG fallback, keyboard part list, rotate/zoom/reset, context-loss fallback hook, axe WCAG 2.2 AA, desktop and phone viewports.\n');
 } finally {
   server.kill('SIGTERM');
