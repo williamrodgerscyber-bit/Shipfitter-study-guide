@@ -6,20 +6,24 @@ import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 
 const base = 'http://127.0.0.1:4174';
-const server = spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--port', '4174', '--strictPort'], {
-  stdio: 'ignore',
+const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', '4174', '--strictPort'], {
+  stdio: ['ignore', 'pipe', 'pipe'],
   env: process.env,
 });
+let serverOutput = '';
+server.stdout.on('data', (chunk) => { serverOutput += chunk.toString(); });
+server.stderr.on('data', (chunk) => { serverOutput += chunk.toString(); });
 
 async function waitForServer() {
-  for (let i = 0; i < 40; i += 1) {
+  for (let i = 0; i < 60; i += 1) {
+    if (server.exitCode !== null) throw new Error('Vite preview exited before ready: ' + serverOutput);
     try {
       const response = await fetch(base);
       if (response.ok) return;
     } catch {}
     await delay(500);
   }
-  throw new Error('Vite preview did not become ready on port 4174.');
+  throw new Error('Vite preview did not become ready on port 4174. ' + serverOutput);
 }
 
 async function axeClean(page, label) {
