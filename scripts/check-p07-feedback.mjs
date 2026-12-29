@@ -43,7 +43,19 @@ async function setHelp(page, amount) {
   await page.reload({ waitUntil: 'networkidle' });
 }
 
-async function checkKind(page, url, inputSelector, wrongValue, expected) {
+async function clearDoorDraft(page, doorId) {
+  await page.evaluate((id) => {
+    const key = 'sf-trainer-v2';
+    const saved = JSON.parse(localStorage.getItem(key) || 'null');
+    if (!saved) return;
+    if (saved.doors) delete saved.doors[id];
+    if (saved.jobs) delete saved.jobs[id];
+    localStorage.setItem(key, JSON.stringify(saved));
+  }, doorId);
+}
+
+async function checkKind(page, url, doorId, inputSelector, wrongValue, expected) {
+  await clearDoorDraft(page, doorId);
   await page.goto(`${base}${url}`, { waitUntil: 'networkidle' });
   if (inputSelector === 'choice') await page.locator('.ad-opt').nth(1).click();
   else if (inputSelector) await page.locator(inputSelector).first().fill(wrongValue);
@@ -94,12 +106,12 @@ async function checkViewport(viewport) {
     await setHelp(page, 0);
     assert.equal(await page.getByTestId('hint-ladder').count(), 0, 'hints fade out after clean practice');
 
-    await checkKind(page, '/?door=dec-to-frac&stage=guided&step=1', '[data-blank="num"]', '999', 'Arithmetic');
-    await checkKind(page, '/?door=dec-to-frac&stage=guided&step=7', null, '', 'Calculator');
-    await checkKind(page, '/?door=dec-to-frac&stage=solo', '[data-blank="rt"]', '3', 'Order');
-    await checkKind(page, '/?door=manufacturing&stage=guided&step=2', '.ad-num-in', '99', 'Unit');
-    await checkKind(page, '/?door=blueprint&stage=guided', 'choice', '', 'Blueprint');
-    await checkKind(page, '/?door=manufacturing&stage=guided', 'choice', '', 'Recognition');
+    await checkKind(page, '/?door=dec-to-frac&stage=guided&step=1', 'dec-to-frac', '[data-blank="num"]', '999', 'Arithmetic');
+    await checkKind(page, '/?door=dec-to-frac&stage=guided&step=7', 'dec-to-frac', null, '', 'Calculator');
+    await checkKind(page, '/?door=dec-to-frac&stage=solo', 'dec-to-frac', '[data-blank="rt"]', '3', 'Order');
+    await checkKind(page, '/?door=manufacturing&stage=guided&step=2', 'manufacturing', '.ad-num-in', '99', 'Unit');
+    await checkKind(page, '/?door=blueprint&stage=guided', 'blueprint', 'choice', '', 'Blueprint');
+    await checkKind(page, '/?door=manufacturing&stage=guided', 'manufacturing', 'choice', '', 'Recognition');
 
     await page.waitForFunction(() => {
       const saved = JSON.parse(localStorage.getItem('sf-trainer-v2') || 'null');
