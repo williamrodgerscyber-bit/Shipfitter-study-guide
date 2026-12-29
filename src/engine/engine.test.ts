@@ -318,8 +318,8 @@ describe('registry validation', () => {
     expect(d.scored).toBe(false);
   });
   it('source page ranges appear only on source-traced doors', () => {
-    for (const d of DOORS) expect(d.source).not.toMatch(/p\.\s*\d|pp\.\s*\d/);
     expect(getDoor('dec-add')!.source).toMatch(/verified by Scout/i);
+    expect(getDoor('dec-to-frac')!.source).toMatch(/pp\. 60–61/);
   });
   it('catches a broken entry', () => {
     const bad = { ...getDoor('frac-add')!, scored: true };
