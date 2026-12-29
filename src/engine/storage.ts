@@ -15,7 +15,6 @@ export const SCHEMA_VERSION = 2;
 const APP_FOLDER = typeof location === 'undefined' ? '/' : location.pathname.replace(/[^/]*$/, '') || '/';
 const FOLDER_SUFFIX = APP_FOLDER === '/' ? '' : `@${APP_FOLDER}`;
 export const STORE_KEY = `sf-trainer-v2${FOLDER_SUFFIX}`;
-export const BACKUP_KEY = `sf-trainer-v2-backup${FOLDER_SUFFIX}`;
 const V1_PROGRESS = 'sf-paper-progress-v1';
 const V1_LEDGER = 'sf-paper-ledger-v1';
 
@@ -324,54 +323,186 @@ export function loadSave(): SaveData {
   return emptySave();
 }
 
-export function writeSave(data: SaveData): void {
-  const s = ls();
-  if (!s) return;
+function readEmbeddedBackup(raw: string | null): string | null {
+  if (!raw) return null;
   try {
-    s.setItem(STORE_KEY, JSON.stringify(data));
+    const parsed: unknown = JSON.parse(raw);
+    return isObj(parsed) && typeof parsed.__backup === 'string' ? parsed.__backup : null;
   } catch {
-    // storage blocked or full: the app still works for this session
+    return null;
   }
 }
 
-export function exportSave(data: SaveData, now = new Date()): string {
-  return JSON.stringify({ app: 'shipfitter-trainer', schemaVersion: SCHEMA_VERSION, exported_at: now.toISOString(), data }, null, 2);
+export function writeSave(data: SaveData, backupRaw?: string | null): boolean {
+  const s = ls();
+  if (!s) return false;
+  try {
+    const backup = backupRaw === undefined ? readEmbeddedBackup(s.getItem(STORE_KEY)) : backupRaw;
+    const stored = backup ? { ...data, __backup: backup } : data;
+    s.setItem(STORE_KEY, JSON.stringify(stored));
+    return true;
+  } catch {
+    // storage blocked or full: the app still works for this session
+    return false;
+  }
 }
 
-export function importSave(text: string): { ok: true; data: SaveData } | { ok: false; reason: string } {
+function stableStringify(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map((item) => stableStringify(item)).join(',')}]`;
+  if (isObj(value)) {
+    return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(',')}}`;
+  }
+  return JSON.stringify(value) ?? 'null';
+}
+
+async function sha256Hex(value: string): Promise<string> {
+  const subtle = globalThis.crypto?.subtle;
+  if (!subtle) throw new Error('SHA-256 verification is unavailable in this browser.');
+  const digest = await subtle.digest('SHA-256', new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+export async function exportSave(data: SaveData, now = new Date()): Promise<string> {
+  const clean = cleanSave(data);
+  if (!clean) throw new Error('The current saved data is not valid and cannot be exported.');
+  const envelope = {
+    schemaVersion: SCHEMA_VERSION,
+    exported_at: now.toISOString(),
+    data: clean,
+    sha256: await sha256Hex(stableStringify(clean)),
+  };
+  return JSON.stringify(envelope, null, 2);
+}
+
+export type ImportSaveResult =
+  | { ok: true; data: SaveData; legacy: boolean }
+  | { ok: false; reason: string };
+
+export async function importSave(text: string): Promise<ImportSaveResult> {
   let parsed: unknown;
   try {
     parsed = JSON.parse(text);
   } catch {
     return { ok: false, reason: 'That file is not readable JSON.' };
   }
-  if (!isObj(parsed) || parsed.app !== 'shipfitter-trainer') return { ok: false, reason: 'That file is not a Shipfitter Trainer export.' };
+  if (!isObj(parsed)) return { ok: false, reason: 'That file is not a Shipfitter Trainer export.' };
   if (parsed.schemaVersion !== SCHEMA_VERSION) return { ok: false, reason: `Export version ${String(parsed.schemaVersion)} is not supported.` };
+  if (typeof parsed.exported_at !== 'string' || Number.isNaN(Date.parse(parsed.exported_at))) {
+    return { ok: false, reason: 'The export timestamp is missing or invalid.' };
+  }
+
+  let legacy = false;
+  if (typeof parsed.sha256 === 'string') {
+    if (!/^[a-f0-9]{64}$/i.test(parsed.sha256)) return { ok: false, reason: 'The SHA-256 checksum is malformed.' };
+    let actual: string;
+    try {
+      actual = await sha256Hex(stableStringify(parsed.data));
+    } catch (error) {
+      return { ok: false, reason: error instanceof Error ? error.message : 'SHA-256 verification is unavailable.' };
+    }
+    if (actual !== parsed.sha256.toLowerCase()) return { ok: false, reason: 'The SHA-256 checksum does not match. Nothing was changed.' };
+  } else if (parsed.app === 'shipfitter-trainer') {
+    // Compatibility for earlier schema-v2 exports created before checksum support.
+    legacy = true;
+  } else {
+    return { ok: false, reason: 'This export is missing its SHA-256 checksum.' };
+  }
+
   const data = cleanSave(parsed.data);
   if (!data) return { ok: false, reason: 'The saved data inside the file is damaged.' };
   const s = ls();
-  try {
-    const current = s?.getItem(STORE_KEY);
-    if (current) s?.setItem(BACKUP_KEY, current);
-  } catch {
-    // backup is best-effort
+  if (!s) return { ok: false, reason: 'Local storage is unavailable; nothing was changed.' };
+
+  let backupRaw: string | null = null;
+  const currentRaw = s.getItem(STORE_KEY);
+  if (currentRaw) {
+    let current: SaveData | null = null;
+    try {
+      current = cleanSave(JSON.parse(currentRaw));
+    } catch {
+      current = null;
+    }
+    if (!current) return { ok: false, reason: 'Current device data could not be backed up safely. Import was cancelled.' };
+    backupRaw = JSON.stringify(current);
+    try {
+      // First write: preserve the current data and its backup in the single app-folder key.
+      s.setItem(STORE_KEY, JSON.stringify({ ...current, __backup: backupRaw }));
+    } catch {
+      return { ok: false, reason: 'A backup could not be created. Import was cancelled; current data is unchanged.' };
+    }
   }
-  writeSave(data);
-  return { ok: true, data };
+
+  try {
+    // Second write: only after the backup write succeeds do we replace the active record.
+    const stored = backupRaw ? { ...data, __backup: backupRaw } : data;
+    s.setItem(STORE_KEY, JSON.stringify(stored));
+  } catch {
+    return { ok: false, reason: 'The restore could not be saved. Your previous data and backup remain in place.' };
+  }
+  return { ok: true, data, legacy };
+}
+
+export function hasBackup(): boolean {
+  const s = ls();
+  const backupRaw = readEmbeddedBackup(s?.getItem(STORE_KEY) ?? null);
+  if (!backupRaw) return false;
+  try {
+    return cleanSave(JSON.parse(backupRaw)) !== null;
+  } catch {
+    return false;
+  }
+}
+
+export function restoreBackup(): ImportSaveResult {
+  const s = ls();
+  if (!s) return { ok: false, reason: 'Local storage is unavailable; nothing was changed.' };
+  const currentRaw = s.getItem(STORE_KEY);
+  const backupRaw = readEmbeddedBackup(currentRaw);
+  if (!backupRaw) return { ok: false, reason: 'There is no valid on-device backup to restore.' };
+
+  let data: SaveData | null = null;
+  try {
+    data = cleanSave(JSON.parse(backupRaw));
+  } catch {
+    data = null;
+  }
+  if (!data) return { ok: false, reason: 'The on-device backup is damaged and cannot be restored.' };
+
+  let current: SaveData | null = null;
+  try {
+    current = currentRaw ? cleanSave(JSON.parse(currentRaw)) : null;
+  } catch {
+    current = null;
+  }
+  const nextBackup = current ? JSON.stringify(current) : backupRaw;
+  try {
+    // Keep the current record as the new backup before restoring the prior snapshot.
+    if (current && !s.setItem(STORE_KEY, JSON.stringify({ ...current, __backup: nextBackup }))) {
+      return { ok: false, reason: 'The current record could not be backed up; restore was cancelled.' };
+    }
+    s.setItem(STORE_KEY, JSON.stringify({ ...data, __backup: nextBackup }));
+  } catch {
+    return { ok: false, reason: 'The backup could not be restored; current data remains in place.' };
+  }
+  return { ok: true, data, legacy: false };
 }
 
 export function resetSave(): SaveData {
   const s = ls();
-  try {
-    const current = s?.getItem(STORE_KEY);
-    if (current) s?.setItem(BACKUP_KEY, current);
-    s?.removeItem(STORE_KEY);
-    // Slice 1 keys are left alone: /preview-slice1/ still reads them. The fresh v2 save written below
-    // stops them from being migrated again here.
-  } catch {
-    // ignore
+  let backupRaw: string | null = null;
+  if (s) {
+    const currentRaw = s.getItem(STORE_KEY);
+    if (currentRaw) {
+      try {
+        const current = cleanSave(JSON.parse(currentRaw));
+        backupRaw = current ? JSON.stringify(current) : currentRaw;
+      } catch {
+        backupRaw = currentRaw;
+      }
+    }
   }
   const fresh = emptySave();
-  writeSave(fresh);
+  // Reset and its backup remain inside the single app-folder save key.
+  writeSave(fresh, backupRaw);
   return fresh;
 }
