@@ -29,7 +29,7 @@
         "Final task-content head 92fd8c2cc618a20a47e42227e04ecdddd60ed0f1 passed GitHub Actions CI and Agent Check on that exact head.",
         "Latest exact PR head e5d328ca334dac71314ae8f6dfbfdf5b5c228ccc: GitHub Actions CI run 52335236324 passed; Agent Check pull_request run 52335236222 passed; Agent Check push run 52335224962 passed.",
         "P01 completion is documentation/task-governance only. PR remains unmerged; no deployment, app behavior change, or private repo1 edit.",
-        "Specification approval: Will's exact words were \u201cI approve.\u201d on 2026-12-28, approving the whole-system specification addendum only; this was not merge or deployment authorization.",
+        "Specification approval: Will's exact words were “I approve.” on 2026-12-28, approving the whole-system specification addendum only; this was not merge or deployment authorization.",
         "Evidence commit for the owner-approved specification addendum: e5d328ca334dac71314ae8f6dfbfdf5b5c228ccc. Final documentation/task-record PR head at audit review: 158ecdcaf4900778eb0a3b4cf54afb7075ed8f6d; do not conflate the evidence commit with the final PR head.",
         "Hark audit follow-up: corrected Lock 7 line break; recorded Torch/PPE source-derived recognition wording as not approved for public release pending P14A review or independently authored replacement."
       ],
@@ -232,8 +232,14 @@
     "depends": [
       "P05"
     ],
-    "status": "todo",
-    "claim": null,
+    "status": "in_progress",
+    "claim": {
+      "agent": "ChatGPT",
+      "branch": "agent/P06-lesson-runner",
+      "claimed_at": "2026-12-29T15:31:16.730Z",
+      "expires_at": "2026-12-31T15:31:16.730Z",
+      "pr": 24
+    },
     "evidence": null,
     "acceptance": "One question hints closed",
     "prompt": "prompts/P06.md",
