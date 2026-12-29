@@ -80,7 +80,7 @@
     "depends": [
       "P01"
     ],
-    "status": "in_progress",
+    "status": "done",
     "claim": {
       "agent": "Freebuff",
       "branch": "agent/P04-coverage-ledger",
@@ -88,7 +88,34 @@
       "expires_at": "2026-12-31T04:22:12.000Z",
       "pr": 22
     },
-    "evidence": null,
+    "evidence": {
+      "commands": [
+        "node scripts/agent-check.mjs",
+        "node scripts/agent-next.mjs",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run build"
+      ],
+      "results": [
+        "agent-check: OK tasks=66 demo=61 app=5 cycles=no phase=demo",
+        "agent-next after completion on this branch reports NEXT P02 because PR #20 (P02) is not merged; P04 depends only on P01 and also waits for P03 only at P05",
+        "typecheck passed; vitest run src passed 3 files and 68 tests (58 existing + 10 P04 coverage tests); build passed with unchanged -4 assets",
+        "validate:coverage: OK book=416 existing=412 gap=4 blueprint_faces=31 blueprint_sheets=21 source_missing=fail",
+        "Book ledger data/coverage/book-ledger.json has 416 rows: 412 existing pages pp.1-39 and 44-416 plus 4 gap rows pp.40-43; chapter counts and prompt column match COVERAGE.md",
+        "Blueprint ledger data/coverage/blueprint-ledger.json has 31 sheet-face rows under 21 numbered sheets (6-1..6-3, 7-1..7-5, 8-1..8-5); sheets 3 and 4 are marked absent/heading UNVERIFIED in trace refs",
+        "JSON Schema data/schema/coverage.schema.json is checked with Ajv; validator rejects missing/empty source trace and wrong counts; CI runs npm run validate:coverage",
+        "All 447 rows are placeholders with sanitized traces: 412 existing pages unverified, 4 gap pages gap, 31 blueprint faces unverified; none verified, drilled or answer key",
+        "No app behavior changed; demo/ and preview-slice2/ not rebuilt; no private source copied; no deploy or merge"
+      ],
+      "commit": "b24d57340f375977a73bccfed19b610299563721",
+      "pr": 22,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/22",
+      "version": "P04 data/validator only; app build cockpit-v4-2026-12-29-4 unchanged",
+      "screenshots": [],
+      "unverified_count": 447,
+      "checker": "GitHub Actions CI + Agent Check on exact PR head"
+    },
     "acceptance": "412+4+31; no source=fail",
     "prompt": "prompts/P04.md",
     "acceptance_sha256": "641de1e937012b5a"
