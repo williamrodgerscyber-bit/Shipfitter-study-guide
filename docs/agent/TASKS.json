@@ -323,7 +323,7 @@
     "depends": [
       "P06"
     ],
-    "status": "in_progress",
+    "status": "verify",
     "claim": {
       "agent": "ChatGPT",
       "branch": "agent/P08-storage-export-import",
@@ -331,7 +331,34 @@
       "expires_at": "2026-12-31T16:14:15.093Z",
       "pr": 26
     },
-    "evidence": null,
+    "evidence": {
+      "commands": [
+        "npm ci",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npx playwright install --with-deps chromium",
+        "npm run check:p06",
+        "npm run check:p07",
+        "npm run check:p08",
+        "node scripts/agent-check.mjs",
+        "node scripts/agent-next.mjs"
+      ],
+      "results": [
+        "CI 52563862666 passed on exact PR head; 7 test files and 95 tests passed; coverage, tracks validation, and build passed.",
+        "Playwright passed at 1280x800 and 390x844: SHA-256 export verified; tampered import refused without mutation; backup-first import, restore, reset recovery, reload persistence; one app-folder save key; axe WCAG 2.2 AA zero violations and no horizontal overflow.",
+        "Agent Check 52563862544 passed on exact PR head; P08 claim and prompt hash validated."
+      ],
+      "commit": "ff61d84fcc20ffc4578579693ca21c054adce01f",
+      "pr": 26,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/26",
+      "version": "app-shell-p08-2026-12-29-1",
+      "screenshots": [],
+      "unverified_count": 0,
+      "checker": "GitHub Actions CI + Agent Check on exact PR head; Playwright Chromium + axe WCAG 2.2 AA"
+    },
     "acceptance": "Reload/restore",
     "prompt": "prompts/P08.md",
     "acceptance_sha256": "19ba7c72ba95fae8"
