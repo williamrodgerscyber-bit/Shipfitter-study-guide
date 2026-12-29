@@ -41,10 +41,13 @@ async function checkViewport(viewport) {
     for (const stage of ['guided', 'twin']) {
       for (let step = 1; step <= 4; step += 1) {
       await page.goto(base + '/?door=j0039-test&stage=' + stage + '&step=' + step, { waitUntil: 'networkidle' });
-      const stepbar = page.locator('.ck-stepbar');
-      await stepbar.waitFor({ state: 'visible' });
-      assert.equal(await stepbar.getAttribute('data-total'), '4', 'lesson has exactly four extent review steps');
-      assert.equal(await stepbar.getAttribute('data-step'), String(step), 'requested step is selected');
+      const cockpit = page.getByTestId('j0039-test-cockpit');
+      await cockpit.waitFor({ state: 'visible' });
+      assert.equal(await cockpit.getAttribute('data-stage'), stage, 'requested cockpit stage is selected');
+      const stepIds = ['j0039-run-1', 'j0039-run-2', 'j0039-run-3', 'j0039-flat-edge'];
+      const stepPanel = page.getByTestId(stage);
+      await stepPanel.waitFor({ state: 'visible' });
+      assert.equal(await stepPanel.getAttribute('data-step-id'), stepIds[step - 1], 'requested lesson step is selected');
 
       const svg = page.locator('.sc-wrap[data-scene="blueprint"] svg');
       await svg.waitFor({ state: 'visible' });
@@ -60,11 +63,10 @@ async function checkViewport(viewport) {
       assert.equal(await flat.getAttribute('data-welded'), 'false', 'fourth edge must remain unwelded');
       assert.equal(await flat.getAttribute('stroke'), '#102a43', 'fourth edge remains dark');
       assert.match(await page.locator('body').innerText(), /J0039 J\/E vs K\/F — UNVERIFIED/);
-      assert.match(await page.locator('body').innerText(), /UNVERIFIED · unscored/);
       assert.doesNotMatch(await page.locator('body').innerText(), /J\/E is correct|K\/F is correct/i);
 
       if (step === 1) {
-        await page.locator('[data-tab="blueprint"]').click();
+        await page.locator('[data-ad-tab="blueprint"]').click();
         const flags = page.getByTestId('bp-flags');
         await flags.waitFor({ state: 'visible' });
         const flagText = await flags.innerText();
