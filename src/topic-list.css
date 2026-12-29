@@ -218,6 +218,55 @@
   min-width: 60px;
 }
 
+.tph-hero h1 {
+  overflow-wrap: anywhere;
+}
+
+.tph-hero p {
+  margin: 6px 0 0;
+}
+
+.tph-card {
+  padding: 14px 12px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(98, 150, 224, 0.5);
+  background: linear-gradient(180deg, rgba(13, 33, 66, 0.96), rgba(7, 18, 39, 0.98));
+}
+
+.tph-card h2 {
+  margin: 0 0 6px;
+  color: #f2f8ff;
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 900;
+}
+
+.tph-card p {
+  margin: 0 0 6px;
+  color: #c3d6ec;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.tph-card p.tph-small {
+  margin-bottom: 0;
+  color: #8fa9c9;
+  font-size: 9px;
+}
+
+.tph-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.tph-actions .sf-btn {
+  flex: 1 1 140px;
+  min-height: 44px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hc-topics-link,
   .tl-back {

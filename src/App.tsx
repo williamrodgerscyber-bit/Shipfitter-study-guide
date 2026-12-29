@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { HomeScreen } from './components/HomeScreen';
 import { TopicList } from './components/TopicList';
+import { TopicPlaceholder } from './components/TopicPlaceholder';
+import { getTopic, isTopicBuilt } from './data/topics';
 import { JobCockpit, type GateInfo } from './components/JobCockpit';
 import { MathCockpit } from './components/MathCockpit';
 import { MixedRunner, PrintScreen, TestScreen } from './components/TestScreen';
@@ -15,7 +17,8 @@ type View =
   | { kind: 'test' }
   | { kind: 'mixed' }
   | { kind: 'print' }
-  | { kind: 'topics' };
+  | { kind: 'topics' }
+  | { kind: 'topic'; topicId: string };
 export interface CockpitRoute {
   stage?: Stage;
   step?: number;
@@ -24,7 +27,12 @@ export interface CockpitRoute {
 function parseLocation(save: SaveData): { view: View; route: CockpitRoute | null; doorId: string | null } {
   const sp = new URLSearchParams(window.location.search);
   if (sp.get('view') === 'print') return { view: { kind: 'print' }, route: null, doorId: null };
-  if (sp.get('view') === 'topics') return { view: { kind: 'topics' }, route: null, doorId: null };
+  if (sp.get('view') === 'topics') {
+    const topicId = sp.get('topic');
+    const topic = topicId ? getTopic(topicId) : null;
+    if (topic && !isTopicBuilt(topic)) return { view: { kind: 'topic', topicId: topic.id }, route: null, doorId: null };
+    return { view: { kind: 'topics' }, route: null, doorId: null };
+  }
   const raw = sp.get('door') ?? window.location.hash.replace(/^#\/?/, '');
   const door = raw ? getDoor(raw) : null;
   if (!door) return { view: { kind: 'home' }, route: null, doorId: null };
@@ -61,6 +69,13 @@ function urlFor(doorId: string | null, route?: CockpitRoute | null, mode?: UrlMo
   }
   const q = sp.toString();
   return `${window.location.pathname}${q ? `?${q}` : ''}`;
+}
+
+function topicUrl(id: string): string {
+  const sp = new URLSearchParams();
+  sp.set('view', 'topics');
+  sp.set('topic', id);
+  return `${window.location.pathname}?${sp.toString()}`;
 }
 
 function currentUrl(): string {
@@ -188,6 +203,19 @@ export default function App() {
     window.scrollTo(0, 0);
   };
 
+  const showTopic = (topicId: string) => {
+    const topic = getTopic(topicId);
+    if (!topic) return;
+    if (isTopicBuilt(topic)) {
+      open(topic.registry_id!);
+      return;
+    }
+    setView({ kind: 'topic', topicId: topic.id });
+    setRoute(null);
+    pushUrl(topicUrl(topic.id));
+    window.scrollTo(0, 0);
+  };
+
   const startMixed = () => {
     setView({ kind: 'mixed' });
     setRoute(null);
@@ -306,7 +334,9 @@ export default function App() {
   } else if (view.kind === 'print') {
     main = <PrintScreen onHome={home} />;
   } else if (view.kind === 'topics') {
-    main = <TopicList onHome={home} onOpen={(id) => open(id)} />;
+    main = <TopicList onHome={home} onOpen={(id) => open(id)} onOpenTopic={showTopic} />;
+  } else if (view.kind === 'topic') {
+    main = <TopicPlaceholder topicId={view.topicId} onTopics={showTopics} onHome={home} onOpenDoor={(id) => open(id)} />;
   } else {
     main = (
       <HomeScreen
@@ -350,7 +380,7 @@ export default function App() {
   }
 
   const decAddCockpit = view.kind === 'door' || view.kind === 'test' || view.kind === 'mixed';
-  const homeShell = view.kind === 'home' || view.kind === 'topics';
+  const homeShell = view.kind === 'home' || view.kind === 'topics' || view.kind === 'topic';
 
   return (
     <div
@@ -374,7 +404,12 @@ export default function App() {
             <button type="button" className="sf-nav-btn" aria-current={view.kind === 'test' || view.kind === 'mixed' ? 'page' : undefined} onClick={showTest}>
               Test
             </button>
-            <button type="button" className="sf-nav-btn" aria-current={view.kind === 'topics' ? 'page' : undefined} onClick={showTopics}>
+            <button
+              type="button"
+              className="sf-nav-btn"
+              aria-current={view.kind === 'topics' || view.kind === 'topic' ? 'page' : undefined}
+              onClick={showTopics}
+            >
               Math topics
             </button>
             <button type="button" className="sf-nav-btn" aria-current={view.kind === 'print' ? 'page' : undefined} onClick={showPrint}>
