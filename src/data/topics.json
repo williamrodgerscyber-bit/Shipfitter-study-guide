@@ -1,0 +1,797 @@
+{
+  "meta": {
+    "title": "Shipfitter Trainer — Complete Math & Blueprint Topic Master List",
+    "version": "1.1",
+    "purpose": "Math and blueprint topic map. Read by the demo's Math topics screen; a map only, never the book.",
+    "scoringRule": "Will's Shipfitting Fundamentals textbook and his blueprints are the source of truth. A topic is scored only after its method is verified against them.",
+    "registryNote": "registry_id links a topic to its door in src/engine/registry.ts when one is VERIFIED there. The registry stays the source of what is scored in the app."
+  },
+  "groups": [
+    {
+      "id": "core-math",
+      "title": "1. Core Math & Conversions",
+      "topics": [
+        {
+          "id": "add-decimals",
+          "title": "Adding Decimals",
+          "group": "core-math",
+          "source_status": "VERIFIED",
+          "scored": true,
+          "registry_id": "dec-add",
+          "note": "VERIFIED method · scored (matches registry door 'dec-add')"
+        },
+        {
+          "id": "sub-decimals",
+          "title": "Subtracting Decimals",
+          "group": "core-math",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "add-frac-inches",
+          "title": "Adding Fraction Inches",
+          "group": "core-math",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "sub-frac-inches",
+          "title": "Subtracting Fraction Inches",
+          "group": "core-math",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "add-ft-in",
+          "title": "Adding Feet and Inches",
+          "group": "core-math",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "sub-ft-in",
+          "title": "Subtracting Feet and Inches",
+          "group": "core-math",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "tenths-tape",
+          "title": "Tenths of an Inch Tape Reading",
+          "group": "core-math",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "frac-to-dec",
+          "title": "Fraction to Decimal Conversion",
+          "group": "core-math",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "dec-to-frac",
+          "title": "Decimal to Fraction Conversion (Dissect the Decimal)",
+          "group": "core-math",
+          "source_status": "VERIFIED",
+          "scored": true,
+          "registry_id": "dec-to-frac",
+          "note": "VERIFIED method · scored (matches registry door 'dec-to-frac')"
+        },
+        {
+          "id": "mixed-convert-first",
+          "title": "Mixed Fraction + Decimal / Feet-Inches (Convert First)",
+          "group": "core-math",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "halving",
+          "title": "Halving",
+          "group": "core-math",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "std-conversion-chart",
+          "title": "Standard Conversion Chart (Fractions & Decimals)",
+          "group": "core-math",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "LOCKED: do not teach as fact until verified against book/blueprint"
+        },
+        {
+          "id": "tape-larger-minus-smaller",
+          "title": "Tape / Ruler Reading (Larger Minus Smaller)",
+          "group": "core-math",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "calc-order-reverse-check",
+          "title": "Calculator Order & Reverse Check",
+          "group": "core-math",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "chart-lookup-band",
+          "title": "Chart / Table Lookup (Row-Column Band Boundaries)",
+          "group": "core-math",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        }
+      ]
+    },
+    {
+      "id": "lines-of-ship",
+      "title": "2. Lines of the Ship & Location Math",
+      "topics": [
+        {
+          "id": "frame-line-distance",
+          "title": "Frame Line Distance",
+          "group": "lines-of-ship",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "low-fwd-high-aft",
+          "title": "Low Frame Forward / High Frame Aft",
+          "group": "lines-of-ship",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "ama-distance",
+          "title": "AMA (Above Main Axis) Distance",
+          "group": "lines-of-ship",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "bma-distance",
+          "title": "BMA (Below Main Axis) Distance",
+          "group": "lines-of-ship",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "main-axis-missing",
+          "title": "Main Axis Missing Distance",
+          "group": "lines-of-ship",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "centerline-port-stbd",
+          "title": "Centerline Port / Starboard Distance",
+          "group": "lines-of-ship",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "buttock-line-distance",
+          "title": "Buttock Line Distance",
+          "group": "lines-of-ship",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "water-line-distance",
+          "title": "Water Line Distance",
+          "group": "lines-of-ship",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "4ft-ama-chain",
+          "title": "4-Foot AMA Line from Frame / Missing Distance Chain",
+          "group": "lines-of-ship",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "whole-minus-known",
+          "title": "Whole Minus Known Parts",
+          "group": "lines-of-ship",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "remaining-length-composite",
+          "title": "Remaining-Length Composite",
+          "group": "lines-of-ship",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "add-sub-direction-ref",
+          "title": "Add or Subtract by Direction from Reference",
+          "group": "lines-of-ship",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "frame-spacing-virginia",
+          "title": "Frame Spacing — Virginia",
+          "group": "lines-of-ship",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "LOCKED: do not teach as fact until verified against book/blueprint"
+        },
+        {
+          "id": "frame-spacing-columbia",
+          "title": "Frame Spacing — Columbia",
+          "group": "lines-of-ship",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "LOCKED: do not teach as fact until verified against book/blueprint"
+        },
+        {
+          "id": "frame-sign-rule",
+          "title": "Frame Sign Rule (FWD/AFT, Left/Right, Add/Subtract)",
+          "group": "lines-of-ship",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "web-thickness-far-side",
+          "title": "Web Thickness Far-Side Subtract",
+          "group": "lines-of-ship",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "chart-decimals-inches",
+          "title": "Chart Decimals Are Inches",
+          "group": "lines-of-ship",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "count-spaces-not-frames",
+          "title": "Quantity / Count Spaces, Not Frames",
+          "group": "lines-of-ship",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        }
+      ]
+    },
+    {
+      "id": "blueprint-math",
+      "title": "3. Blueprint Math",
+      "topics": [
+        {
+          "id": "alphabet-of-lines-dia",
+          "title": "Alphabet of Lines / Diameter Symbol Reading",
+          "group": "blueprint-math",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "ortho-projection",
+          "title": "Orthographic Projection (Plan / Section / Elevation Dimensions)",
+          "group": "blueprint-math",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "dim-extension-endpoints",
+          "title": "Dimension Reading (Extension Lines & Endpoints)",
+          "group": "blueprint-math",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "dim-chain-add-sub",
+          "title": "Dimension Chain (Add / Subtract Segments)",
+          "group": "blueprint-math",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "not-to-scale",
+          "title": "NOT TO SCALE (Printed Dimension Only)",
+          "group": "blueprint-math",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "epl-reading",
+          "title": "EPL (Piece Size, Thickness, Length, Quantity)",
+          "group": "blueprint-math",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "jsi-reading",
+          "title": "JSI (Joint Thickness & Material)",
+          "group": "blueprint-math",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "sheet-zone-coords",
+          "title": "Sheet / Zone Coordinates",
+          "group": "blueprint-math",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "tolerance-no-round",
+          "title": "Tolerance Check (No Rounding Unless Allowed)",
+          "group": "blueprint-math",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "LOCKED: do not teach as fact until verified against book/blueprint"
+        },
+        {
+          "id": "blueprint-missing-dim",
+          "title": "Blueprint Exercises — Missing Dimension",
+          "group": "blueprint-math",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        }
+      ]
+    },
+    {
+      "id": "weld-symbols-joints",
+      "title": "4. Weld Symbols & Joint Math",
+      "topics": [
+        {
+          "id": "weld-size",
+          "title": "Weld Size",
+          "group": "weld-symbols-joints",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "weld-length",
+          "title": "Weld Length",
+          "group": "weld-symbols-joints",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "weld-pitch-cc",
+          "title": "Weld Pitch (Center-to-Center)",
+          "group": "weld-symbols-joints",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "weld-both-all-around",
+          "title": "Weld Both-Sides / All-Around / Inspection Letters",
+          "group": "weld-symbols-joints",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "spot-weld-count",
+          "title": "Spot Weld Count",
+          "group": "weld-symbols-joints",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "intermittent-weld-layout",
+          "title": "Intermittent Weld Layout (Datum + Pitch)",
+          "group": "weld-symbols-joints",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "backing-strap",
+          "title": "Backing Strap (S = 1/2 T Minimum / Maximum)",
+          "group": "weld-symbols-joints",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "LOCKED: do not teach as fact until verified against book/blueprint"
+        },
+        {
+          "id": "structural-joint-num",
+          "title": "Structural Joint Numbering (Type, Sides, Config, Bevel, Root)",
+          "group": "weld-symbols-joints",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "joint-extent",
+          "title": "Joint Extent (e.g., 3 SIDES)",
+          "group": "weld-symbols-joints",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "landing-bevel-root",
+          "title": "Landing, Bevel & Root Opening Lookup",
+          "group": "weld-symbols-joints",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "LOCKED: do not teach as fact until verified against book/blueprint"
+        }
+      ]
+    },
+    {
+      "id": "preheat-steel-heat",
+      "title": "5. Preheat, Steel & Heat Input Math",
+      "topics": [
+        {
+          "id": "thickest-member-preheat",
+          "title": "Thickest Member Preheat",
+          "group": "preheat-steel-heat",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "LOCKED: do not teach as fact until verified against book/blueprint"
+        },
+        {
+          "id": "steel-thickness-compare",
+          "title": "Steel Thickness Comparison (Convert Fractions / Decimals)",
+          "group": "preheat-steel-heat",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "LOCKED: do not teach as fact until verified against book/blueprint"
+        },
+        {
+          "id": "preheat-bands-minmax",
+          "title": "Preheat Thickness Bands (Minimum / Maximum)",
+          "group": "preheat-steel-heat",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "LOCKED: do not teach as fact until verified against book/blueprint"
+        },
+        {
+          "id": "temp-location-distance",
+          "title": "Temperature Location Distance from Joint",
+          "group": "preheat-steel-heat",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "LOCKED: do not teach as fact until verified against book/blueprint"
+        },
+        {
+          "id": "heat-input-formula",
+          "title": "Heat Input (J/in = Amps × Volts × 60 ÷ Length in)",
+          "group": "preheat-steel-heat",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "LOCKED: do not teach as fact until verified against book/blueprint"
+        },
+        {
+          "id": "technique-sheet-range",
+          "title": "Technique Sheet (Below / Within / Above Range)",
+          "group": "preheat-steel-heat",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "LOCKED: do not teach as fact until verified against book/blueprint"
+        },
+        {
+          "id": "web-thickness-steel-sub",
+          "title": "Web Thickness Steel Subtraction",
+          "group": "preheat-steel-heat",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "LOCKED: do not teach as fact until verified against book/blueprint"
+        }
+      ]
+    },
+    {
+      "id": "layout-squaring-spots",
+      "title": "6. Layout, Squaring & Spots and Dots",
+      "topics": [
+        {
+          "id": "345-squaring",
+          "title": "3-4-5 Squaring & Scaling",
+          "group": "layout-squaring-spots",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "equal-dist-perp",
+          "title": "Equal-Distance Perpendicular",
+          "group": "layout-squaring-spots",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "squaring-hull-grid",
+          "title": "Squaring Hull Baseline / Perpendicular Grid",
+          "group": "layout-squaring-spots",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "combo-square",
+          "title": "Combination Square (90° / 45°)",
+          "group": "layout-squaring-spots",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "steel-square-frac",
+          "title": "Steel Square Fractional Scales",
+          "group": "layout-squaring-spots",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "dividers-radius-dia",
+          "title": "Dividers (Radius, Diameter, Equal Parts)",
+          "group": "layout-squaring-spots",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "dividers-circle-hex",
+          "title": "Dividers (Circle / Hexagon Equal Divisions)",
+          "group": "layout-squaring-spots",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "level-plumb-transfer",
+          "title": "Level / Plumb Transfer",
+          "group": "layout-squaring-spots",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "spots-dots-fab",
+          "title": "Spots and Dots (FAB: Frame-Axis-Buttock Coordinates)",
+          "group": "layout-squaring-spots",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "spots-dots-cumulative",
+          "title": "Spots / Dots Spacing (Cumulative from Datum)",
+          "group": "layout-squaring-spots",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "centering-equal-pieces",
+          "title": "Centering Equal Pieces",
+          "group": "layout-squaring-spots",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        }
+      ]
+    },
+    {
+      "id": "recognition",
+      "title": "7. Recognition & Mental Checks",
+      "topics": [
+        {
+          "id": "rec-convert-first",
+          "title": "Convert Form First",
+          "group": "recognition",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "rec-ref-direction",
+          "title": "Reference & Direction Before Add / Subtract",
+          "group": "recognition",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "rec-units",
+          "title": "Unit Check (Inches / Feet / Degrees / Joules per Inch)",
+          "group": "recognition",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "rec-below-within-above",
+          "title": "Below / Within / Above Comparison",
+          "group": "recognition",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "rec-scale-proportion",
+          "title": "Scale / Proportion",
+          "group": "recognition",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "rec-dia-radius",
+          "title": "Diameter / Radius",
+          "group": "recognition",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "rec-reverse-size-check",
+          "title": "Reverse / Size Check",
+          "group": "recognition",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        }
+      ]
+    },
+    {
+      "id": "unverified-do-not-score",
+      "title": "Unverified — Do Not Score (Reference Only)",
+      "topics": [
+        {
+          "id": "uv-jacking-ma",
+          "title": "Jacking / Aids Force & Mechanical Advantage",
+          "group": "unverified-do-not-score",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "uv-torch-psi-tip",
+          "title": "Torch PSI / Tip Chart",
+          "group": "unverified-do-not-score",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "uv-ppe-matrix",
+          "title": "PPE Matrix",
+          "group": "unverified-do-not-score",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "uv-equal-diagonals",
+          "title": "Equal-Diagonals Squaring Check",
+          "group": "unverified-do-not-score",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "uv-pitch-gap-pl",
+          "title": "Pitch Gap (P−L) / Intermittent End Allowance",
+          "group": "unverified-do-not-score",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "uv-metric-blueprint",
+          "title": "Metric Blueprint Dimension Form",
+          "group": "unverified-do-not-score",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+        },
+        {
+          "id": "uv-note-3-4-heat",
+          "title": "NOTE 3/4 Heat / Preheat Acceptability Limits",
+          "group": "unverified-do-not-score",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "LOCKED: do not teach as fact until verified against book/blueprint"
+        },
+        {
+          "id": "uv-rfr-77-65",
+          "title": "RFR 77 vs 65",
+          "group": "unverified-do-not-score",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "LOCKED: do not teach as fact until verified against book/blueprint"
+        },
+        {
+          "id": "uv-j0039",
+          "title": "J0039J 3 SIDES vs JSI J0039K 2 SIDES",
+          "group": "unverified-do-not-score",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "LOCKED: do not teach as fact until verified against book/blueprint"
+        },
+        {
+          "id": "uv-frame-spacing-vals",
+          "title": "Frame Spacing Chart Values",
+          "group": "unverified-do-not-score",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "LOCKED: do not teach as fact until verified against book/blueprint"
+        },
+        {
+          "id": "uv-conversion-chart-vals",
+          "title": "Conversion Chart Values",
+          "group": "unverified-do-not-score",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "LOCKED: do not teach as fact until verified against book/blueprint"
+        },
+        {
+          "id": "uv-exact-preheat-temps",
+          "title": "Exact Preheat Temperatures / Bands",
+          "group": "unverified-do-not-score",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "LOCKED: do not teach as fact until verified against book/blueprint"
+        },
+        {
+          "id": "uv-heat-input-limits",
+          "title": "Heat Input Acceptability Limits",
+          "group": "unverified-do-not-score",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "LOCKED: do not teach as fact until verified against book/blueprint"
+        },
+        {
+          "id": "uv-tolerances",
+          "title": "Tolerances",
+          "group": "unverified-do-not-score",
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "LOCKED: do not teach as fact until verified against book/blueprint"
+        }
+      ]
+    }
+  ]
+}
