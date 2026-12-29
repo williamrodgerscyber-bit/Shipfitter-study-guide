@@ -48,17 +48,19 @@
           "id": "add-ft-in",
           "title": "Adding Feet and Inches",
           "group": "core-math",
-          "source_status": "UNVERIFIED",
-          "scored": false,
-          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+          "source_status": "VERIFIED",
+          "scored": true,
+          "note": "VERIFIED: Chapter 1, pp. 50–51. Add tenths, carry each 10 tenths as 1 inch, add whole inches, carry each 12 inches as 1 foot, then add feet. Calculator check converts each measure to total inches.",
+          "registry_id": "add-ft-in"
         },
         {
           "id": "sub-ft-in",
           "title": "Subtracting Feet and Inches",
           "group": "core-math",
-          "source_status": "UNVERIFIED",
-          "scored": false,
-          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+          "source_status": "VERIFIED",
+          "scored": true,
+          "note": "VERIFIED: Chapter 1, p. 52. Borrow 10 tenths as 1 inch only when tenths require it; borrow 12 whole inches as 1 foot only when adjusted whole inches require it. Calculator check converts each measure to total inches.",
+          "registry_id": "sub-ft-in"
         },
         {
           "id": "tenths-tape",
