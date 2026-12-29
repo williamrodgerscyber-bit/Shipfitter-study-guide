@@ -1,6 +1,7 @@
 # Topic master list (`src/data/topics.json`)
 
 ## Purpose
+A door order map for Step 5: every Shipfitter math and blueprint topic, in 8 groups, in the order they may later become doors. It is **data, not a UI**. No screen reads it yet, and adding it changes nothing in the app.
 A map of every Shipfitter math and blueprint topic, in 8 groups, in the order they may later become doors. The demo's **Math topics** screen (`src/components/TopicList.tsx`, open at `?view=topics` or the Home button **MATH & BLUEPRINT TOPICS — FULL LIST**) reads this file and lists every topic with its status. The data stays a map, not the book: reading it changes nothing about scoring, and only VERIFIED topics open a lesson.
 
 ## Source of truth
@@ -9,6 +10,7 @@ Will's Shipfitting Fundamentals textbook and his blueprints are the source of tr
 ## Scoring rule
 A topic is scored only after its method is verified against the book or blueprint.
 
+- Scoring is per topic. There is no group-level `scored` flag.
 - Scoring is per topic. The screen shows a tag per topic (`VERIFIED · scored`, `WAITS ON BOOK · not built`, or `LOCKED · reference only`). There is no group-level `scored` flag.
 - Every topic is `UNVERIFIED` / `scored: false` except the doors already VERIFIED and scored in `src/engine/registry.ts` (today: Decimals to Fractions → `dec-to-frac`, Adding Decimals → `dec-add`). Those carry `registry_id`, and a test keeps the two lists equal.
 - The registry stays the source of what the app scores. Changing a topic here never scores anything by itself.
