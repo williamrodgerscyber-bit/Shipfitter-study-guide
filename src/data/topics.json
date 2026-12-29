@@ -2,7 +2,6 @@
   "meta": {
     "title": "Shipfitter Trainer — Complete Math & Blueprint Topic Master List",
     "version": "1.1",
-    "purpose": "Step 5 door order map. Data only; no screen reads this file yet.",
     "purpose": "Math and blueprint topic map. Read by the demo's Math topics screen; a map only, never the book.",
     "scoringRule": "Will's Shipfitting Fundamentals textbook and his blueprints are the source of truth. A topic is scored only after its method is verified against them.",
     "registryNote": "registry_id links a topic to its door in src/engine/registry.ts when one is VERIFIED there. The registry stays the source of what is scored in the app."
@@ -81,9 +80,10 @@
           "id": "dec-to-frac",
           "title": "Decimal to Fraction Conversion (Dissect the Decimal)",
           "group": "core-math",
-          "source_status": "UNVERIFIED",
-          "scored": false,
-          "note": "TITLE ONLY: source method is identified, but the app lesson is not yet implemented correctly; do not teach or score it."
+          "source_status": "VERIFIED",
+          "scored": true,
+          "note": "VERIFIED: Chapter 1, pp. 60–61. Uses the source-checked Dissect the Decimal sequence; generated examples are random and limited to exact halves-through-32nds values.",
+          "registry_id": "dec-to-frac"
         },
         {
           "id": "mixed-convert-first",
