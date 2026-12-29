@@ -28,8 +28,6 @@ jobs:
           set -euo pipefail
           sed -i 's/cockpit-v4-2026-12-29-1/cockpit-v4-2026-12-29-2/' index.html
           sed -i "s/v4-cockpit-2026-12-29-1/v4-cockpit-2026-12-29-2/" public/sw.js
-          npm run typecheck
-          npm test
           npm run build
           rm -rf demo/assets preview-slice2/assets
           mkdir -p demo/assets preview-slice2/assets
@@ -39,6 +37,8 @@ jobs:
           cp dist/index.html preview-slice2/index.html
           cp dist/sw.js demo/sw.js
           cp dist/sw.js preview-slice2/sw.js
+          npm run typecheck
+          npm test
           python3 - <<'PY'
           import hashlib, pathlib, re
           root = pathlib.Path('.')
