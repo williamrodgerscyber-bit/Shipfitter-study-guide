@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { HomeScreen } from './components/HomeScreen';
+import { ProgressScreen, SettingsScreen, ShellHome, TodayScreen, TrackScreen, TracksScreen, MistakesScreen, type ShellTarget } from './components/AppShellScreens';
+import { getTrack } from './engine/shell';
 import { TopicList } from './components/TopicList';
 import { TopicPlaceholder } from './components/TopicPlaceholder';
 import { getTopic, isTopicBuilt } from './data/topics';
@@ -13,6 +15,13 @@ import { exportSave, importSave, loadSave, resetSave, writeSave, type DoorSave, 
 
 type View =
   | { kind: 'home' }
+  | { kind: 'today' }
+  | { kind: 'tracks' }
+  | { kind: 'track'; id: string }
+  | { kind: 'mistakes' }
+  | { kind: 'progress' }
+  | { kind: 'settings' }
+  | { kind: 'lessons' }
   | { kind: 'door'; id: string; jump: boolean }
   | { kind: 'test' }
   | { kind: 'mixed' }
@@ -26,6 +35,18 @@ export interface CockpitRoute {
 
 function parseLocation(save: SaveData): { view: View; route: CockpitRoute | null; doorId: string | null } {
   const sp = new URLSearchParams(window.location.search);
+  const viewParam = sp.get('view');
+  if (viewParam === 'today') return { view: { kind: 'today' }, route: null, doorId: null };
+  if (viewParam === 'tracks') return { view: { kind: 'tracks' }, route: null, doorId: null };
+  if (viewParam === 'track') {
+    const track = getTrack(sp.get('track'));
+    if (track) return { view: { kind: 'track', id: track.id }, route: null, doorId: null };
+    return { view: { kind: 'tracks' }, route: null, doorId: null };
+  }
+  if (viewParam === 'mistakes') return { view: { kind: 'mistakes' }, route: null, doorId: null };
+  if (viewParam === 'progress') return { view: { kind: 'progress' }, route: null, doorId: null };
+  if (viewParam === 'settings') return { view: { kind: 'settings' }, route: null, doorId: null };
+  if (viewParam === 'lessons') return { view: { kind: 'lessons' }, route: null, doorId: null };
   if (sp.get('view') === 'print') return { view: { kind: 'print' }, route: null, doorId: null };
   if (sp.get('view') === 'topics') {
     const topicId = sp.get('topic');
@@ -52,12 +73,21 @@ function parseLocation(save: SaveData): { view: View; route: CockpitRoute | null
   };
 }
 
-type UrlMode = 'jump' | 'mixed' | 'print' | 'topics';
+type UrlMode = 'jump' | 'mixed' | 'print' | 'topics' | 'today' | 'tracks' | 'mistakes' | 'progress' | 'settings' | 'lessons';
 
 function urlFor(doorId: string | null, route?: CockpitRoute | null, mode?: UrlMode): string {
   const sp = new URLSearchParams();
-  if (mode === 'print') sp.set('view', 'print');
-  else if (mode === 'topics') sp.set('view', 'topics');
+  if (
+    mode === 'print' ||
+    mode === 'topics' ||
+    mode === 'today' ||
+    mode === 'tracks' ||
+    mode === 'mistakes' ||
+    mode === 'progress' ||
+    mode === 'settings' ||
+    mode === 'lessons'
+  )
+    sp.set('view', mode);
   else if (mode === 'mixed') {
     sp.set('door', 'test');
     sp.set('mixed', '1');
@@ -75,6 +105,13 @@ function topicUrl(id: string): string {
   const sp = new URLSearchParams();
   sp.set('view', 'topics');
   sp.set('topic', id);
+  return `${window.location.pathname}?${sp.toString()}`;
+}
+
+function trackUrl(id: string): string {
+  const sp = new URLSearchParams();
+  sp.set('view', 'track');
+  sp.set('track', id);
   return `${window.location.pathname}?${sp.toString()}`;
 }
 
@@ -223,6 +260,67 @@ export default function App() {
     window.scrollTo(0, 0);
   };
 
+  const showTrack = (trackId: string) => {
+    const track = getTrack(trackId);
+    if (!track) return;
+    setView({ kind: 'track', id: track.id });
+    setRoute(null);
+    pushUrl(trackUrl(track.id));
+    window.scrollTo(0, 0);
+  };
+
+  const go = (target: ShellTarget) => {
+    if (target === 'home') home();
+    else if (target === 'test') showTest();
+    else if (target === 'topics') showTopics();
+    else if (target === 'print') showPrint();
+    else if (target === 'lessons') {
+      setView({ kind: 'lessons' });
+      setRoute(null);
+      pushUrl(urlFor(null, null, 'lessons'));
+      window.scrollTo(0, 0);
+    } else {
+      setView({ kind: target });
+      setRoute(null);
+      pushUrl(urlFor(null, null, target));
+      window.scrollTo(0, 0);
+    }
+  };
+
+  const continueLast = () => {
+    const id = save.last ?? 'dec-add';
+    if (save.lastJump && save.jump && save.jump.mathDoor === id) openJump(id);
+    else open(id);
+  };
+
+  const doExport = () => {
+    const blob = new Blob([exportSave(save)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `shipfitter-trainer-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setDataMsg('Exported. Keep the file to bring your progress back.');
+  };
+
+  const doImport = (file: File) => {
+    file.text().then((text) => {
+      const r = importSave(text);
+      if (r.ok) {
+        setSave(r.data);
+        setDataMsg('Imported. Your old data was backed up first.');
+      } else setDataMsg(`Import refused: ${r.reason}`);
+    });
+  };
+
+  const doReset = () => {
+    if (window.confirm('Reset all progress on this phone? A backup copy is kept.')) {
+      setSave(resetSave());
+      setDataMsg('Progress reset.');
+    }
+  };
+
   /** A cockpit reports its exact stage and step so the URL is shareable and survives refresh. */
   const onRoute = useCallback((r: CockpitRoute) => {
     const v = viewRef.current;
@@ -337,55 +435,75 @@ export default function App() {
     main = <TopicList onHome={home} onOpen={(id) => open(id)} onOpenTopic={showTopic} />;
   } else if (view.kind === 'topic') {
     main = <TopicPlaceholder topicId={view.topicId} onTopics={showTopics} onHome={home} onOpenDoor={(id) => open(id)} />;
-  } else {
+  } else if (view.kind === 'today') {
+    main = (
+      <TodayScreen
+        save={save}
+        resumeText={resumeText(save)}
+        onContinue={continueLast}
+        onGo={go}
+        onOpenDoor={(id) => open(id)}
+        onOpenTrack={showTrack}
+        onMixed={startMixed}
+      />
+    );
+  } else if (view.kind === 'tracks') {
+    main = <TracksScreen onGo={go} onOpenTrack={showTrack} />;
+  } else if (view.kind === 'track') {
+    const track = getTrack(view.id);
+    main = track ? (
+      <TrackScreen track={track} onGo={go} onOpenDoor={(id) => open(id)} />
+    ) : (
+      <TracksScreen onGo={go} onOpenTrack={showTrack} />
+    );
+  } else if (view.kind === 'mistakes') {
+    main = <MistakesScreen save={save} onGo={go} onOpenDoor={(id) => open(id)} />;
+  } else if (view.kind === 'progress') {
+    main = <ProgressScreen save={save} onGo={go} onOpenDoor={(id) => open(id)} />;
+  } else if (view.kind === 'settings') {
+    main = <SettingsScreen dataMsg={dataMsg} onExport={doExport} onImport={doImport} onReset={doReset} onGo={go} />;
+  } else if (view.kind === 'lessons') {
     main = (
       <HomeScreen
         save={save}
         resumeText={resumeText(save)}
-        onResume={() => {
-          const id = save.last ?? 'dec-add';
-          if (save.lastJump && save.jump && save.jump.mathDoor === id) openJump(id);
-          else open(id);
-        }}
+        onResume={continueLast}
         onOpen={(id) => open(id)}
         onTopics={showTopics}
         dataMsg={dataMsg}
-        onExport={() => {
-          const blob = new Blob([exportSave(save)], { type: 'application/json' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `shipfitter-trainer-${new Date().toISOString().slice(0, 10)}.json`;
-          a.click();
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-          setDataMsg('Exported. Keep the file to bring your progress back.');
-        }}
-        onImport={(file) => {
-          file.text().then((text) => {
-            const r = importSave(text);
-            if (r.ok) {
-              setSave(r.data);
-              setDataMsg('Imported. Your old data was backed up first.');
-            } else setDataMsg(`Import refused: ${r.reason}`);
-          });
-        }}
-        onReset={() => {
-          if (window.confirm('Reset all progress on this phone? A backup copy is kept.')) {
-            setSave(resetSave());
-            setDataMsg('Progress reset.');
-          }
-        }}
+        onExport={doExport}
+        onImport={doImport}
+        onReset={doReset}
+      />
+    );
+  } else {
+    main = (
+      <ShellHome
+        save={save}
+        resumeText={resumeText(save)}
+        onContinue={continueLast}
+        onGo={go}
+        onOpenDoor={(id) => open(id)}
+        onOpenTrack={showTrack}
       />
     );
   }
 
   const decAddCockpit = view.kind === 'door' || view.kind === 'test' || view.kind === 'mixed';
-  const homeShell = view.kind === 'home' || view.kind === 'topics' || view.kind === 'topic';
+  const homeShell = view.kind === 'lessons' || view.kind === 'topics' || view.kind === 'topic';
+  const appShell =
+    view.kind === 'home' ||
+    view.kind === 'today' ||
+    view.kind === 'tracks' ||
+    view.kind === 'track' ||
+    view.kind === 'mistakes' ||
+    view.kind === 'progress' ||
+    view.kind === 'settings';
 
   return (
     <div
-      className={`sf-shell${decAddCockpit ? ' sf-dec-cockpit-shell' : ''}${homeShell ? ' sf-home-shell' : ''}`}
-      data-build="cockpit-v4"
+      className={`sf-shell${decAddCockpit ? ' sf-dec-cockpit-shell' : ''}${homeShell ? ' sf-home-shell' : ''}${appShell ? ' sf-p05-shell' : ''}`}
+      data-build="app-shell-p05"
     >
       <div className="sf-wrap">
         <header className="sf-header">
@@ -398,22 +516,59 @@ export default function App() {
             </span>
           </div>
           <nav className="sf-nav-links" aria-label="Main">
-            <button type="button" className="sf-nav-btn" aria-current={view.kind === 'home' ? 'page' : undefined} onClick={home}>
+            <button
+              type="button"
+              className="sf-nav-btn"
+              data-testid="nav-home"
+              aria-current={view.kind === 'home' ? 'page' : undefined}
+              onClick={() => go('home')}
+            >
               Home
-            </button>
-            <button type="button" className="sf-nav-btn" aria-current={view.kind === 'test' || view.kind === 'mixed' ? 'page' : undefined} onClick={showTest}>
-              Test
             </button>
             <button
               type="button"
               className="sf-nav-btn"
-              aria-current={view.kind === 'topics' || view.kind === 'topic' ? 'page' : undefined}
-              onClick={showTopics}
+              data-testid="nav-today"
+              aria-current={view.kind === 'today' ? 'page' : undefined}
+              onClick={() => go('today')}
             >
-              Math topics
+              Today
             </button>
-            <button type="button" className="sf-nav-btn" aria-current={view.kind === 'print' ? 'page' : undefined} onClick={showPrint}>
-              One-page sheet
+            <button
+              type="button"
+              className="sf-nav-btn"
+              data-testid="nav-tracks"
+              aria-current={view.kind === 'tracks' || view.kind === 'track' ? 'page' : undefined}
+              onClick={() => go('tracks')}
+            >
+              Tracks
+            </button>
+            <button
+              type="button"
+              className="sf-nav-btn"
+              data-testid="nav-mistakes"
+              aria-current={view.kind === 'mistakes' ? 'page' : undefined}
+              onClick={() => go('mistakes')}
+            >
+              Mistakes
+            </button>
+            <button
+              type="button"
+              className="sf-nav-btn"
+              data-testid="nav-progress"
+              aria-current={view.kind === 'progress' ? 'page' : undefined}
+              onClick={() => go('progress')}
+            >
+              Progress
+            </button>
+            <button
+              type="button"
+              className="sf-nav-btn"
+              data-testid="nav-settings"
+              aria-current={view.kind === 'settings' ? 'page' : undefined}
+              onClick={() => go('settings')}
+            >
+              Settings
             </button>
           </nav>
         </header>
