@@ -328,7 +328,7 @@ export function PrintScreen({ onHome }: { onHome: () => void }) {
             <li className="p09-print-question" key={question.number} data-door-id={question.doorId}>
               <h2>{question.number}. {question.title}</h2>
               <p className="p09-print-prompt">{question.prompt}</p>
-              <div className="p09-print-answer-line" aria-label="Space for your answer" />
+              <div className="p09-print-answer-line" />
               <p className="p09-print-source">VERIFIED source: {question.source}</p>
             </li>
           ))}
