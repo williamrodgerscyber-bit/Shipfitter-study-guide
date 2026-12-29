@@ -25,7 +25,8 @@ async function waitForServer() {
 async function checkViewport(viewport) {
   const browser = await chromium.launch({ headless: true });
   try {
-    const page = await browser.newPage({ viewport });
+    const context = await browser.newContext({ viewport });
+    const page = await context.newPage();
     await page.goto(`${base}/?door=dec-to-frac&stage=guided`, { waitUntil: 'networkidle' });
     await page.locator('[data-active-question="true"]').waitFor();
 
