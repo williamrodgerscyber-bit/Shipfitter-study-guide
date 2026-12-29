@@ -29,3 +29,10 @@ Will's decision: "Anything that he is not sure of just make a title. Not sure in
 2. A missing book or instructor answer is no longer a blocker for building the rest of the game. Record the open question in the instructor question pack, leave the topic as a title-only placeholder, and keep building other topics and screens.
 3. Title-only pages never invent or drill facts, methods, values, tolerances or answers, and never count in scoring, mastery or readiness.
 4. Deep link: `?view=topics&topic=<topic id>`. Back returns to the full topic list (`?view=topics`).
+
+## 2026-12-29 — P03 baseline audit and one source truth
+
+1. One source truth for the app is `src/` on `main`. `demo/` and `preview-slice2/` are build outputs; `preview-slice1/` is frozen history; `proof/` and `docs/proof-cockpit-v4.md` are generated evidence; the look pictures are layout reference only.
+2. AI Studio is retired as a source. No AI Studio project is present in repo2; only `metadata.json` and a `vite.config.ts` comment remain. Do not merge or deploy from a separate AI Studio copy.
+3. All old branches are not kept as active source. They stay as history; merge only open PR #19 and PR #20 with Will's word, and do not delete remote branches without separate cleanup approval.
+4. The audit report is `docs/agent/BASELINE-AUDIT-P03.md`. P03 is claimed on `agent/P03-baseline-audit`, draft PR #21.
