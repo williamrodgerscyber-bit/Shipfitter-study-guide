@@ -19,7 +19,8 @@
     "build:packs": "node scripts/build-tracks-pack.mjs",
     "check:p05": "node scripts/check-p05-shell.mjs",
     "check:p06": "node scripts/check-p06-runner.mjs",
-    "check:p07": "node scripts/check-p07-feedback.mjs"
+    "check:p07": "node scripts/check-p07-feedback.mjs",
+    "check:p08": "node scripts/check-p08-storage.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
