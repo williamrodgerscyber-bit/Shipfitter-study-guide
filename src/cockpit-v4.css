@@ -827,3 +827,17 @@ html.sf-force-phone .ck-choices {
   display: block;
   overflow-wrap: anywhere;
 }
+
+
+/* P07: error categories are distinct diagnostic labels, not scores or gates. */
+.ck-error-kind {
+  display: block;
+  margin: 6px 0 8px;
+  padding: 8px 10px;
+  border-left: 3px solid #7dc9ef;
+  border-radius: 6px;
+  background: rgba(28, 73, 108, 0.28);
+  color: #d9efff;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
