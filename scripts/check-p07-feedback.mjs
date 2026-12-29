@@ -45,12 +45,16 @@ async function setHelp(page, amount) {
 
 async function checkKind(page, url, inputSelector, wrongValue, expected) {
   await page.goto(`${base}${url}`, { waitUntil: 'networkidle' });
-  if (inputSelector) await page.locator(inputSelector).first().fill(wrongValue);
-  else await page.locator('.ad-opt').nth(1).click();
+  if (inputSelector === 'choice') await page.locator('.ad-opt').nth(1).click();
+  else if (inputSelector) await page.locator(inputSelector).first().fill(wrongValue);
   await page.locator('.ad-check').click();
   const kind = page.getByTestId('error-kind');
   await kind.waitFor({ state: 'visible' });
   assert.ok((await kind.innerText()).includes(expected), `expected ${expected} error kind`);
+  if (expected === 'Arithmetic') {
+    const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+    assert.deepEqual(axe.violations, [], `axe violations on arithmetic feedback at ${page.viewportSize()?.width}px`);
+  }
 }
 
 async function checkViewport(viewport) {
@@ -90,10 +94,13 @@ async function checkViewport(viewport) {
     await checkKind(page, '/?door=dec-to-frac&stage=guided&step=7', null, '', 'Calculator');
     await checkKind(page, '/?door=dec-to-frac&stage=solo', '[data-blank="rt"]', '3', 'Order');
     await checkKind(page, '/?door=manufacturing&stage=guided&step=2', '.ad-num-in', '99', 'Unit');
-    await checkKind(page, '/?door=blueprint&stage=guided', null, '', 'Blueprint');
-    await checkKind(page, '/?door=manufacturing&stage=guided', null, '', 'Recognition');
+    await checkKind(page, '/?door=blueprint&stage=guided', 'choice', '', 'Blueprint');
+    await checkKind(page, '/?door=manufacturing&stage=guided', 'choice', '', 'Recognition');
 
-    await page.waitForTimeout(150);
+    await page.waitForFunction(() => {
+      const saved = JSON.parse(localStorage.getItem('sf-trainer-v2') || 'null');
+      return ['arithmetic', 'calculator', 'order', 'unit', 'blueprint', 'recognition'].every((kind) => (saved?.ledger?.[`error-kind.${kind}`] ?? 0) > 0);
+    });
     await page.goto(`${base}/?view=mistakes`, { waitUntil: 'networkidle' });
     const patterns = page.getByTestId('error-patterns');
     await patterns.waitFor({ state: 'visible' });
