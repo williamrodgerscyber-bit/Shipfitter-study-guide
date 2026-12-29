@@ -22,7 +22,7 @@ const trackEntries = TRACKS.map((track) => ({
   group: track.group,
   status: track.trace.status,
   sourceText: track.trace.ref,
-  trace: track.trace,
+  trace: { kind: track.trace.kind, ref: track.trace.ref, status: track.trace.status },
 }));
 
 const doorEntries = DOORS.map((door) => {
