@@ -44,35 +44,66 @@ export interface DecToFracParts {
   decimal: string;
   digits: string;
   places: number;
-  num: number;
   den: number;
+  num: number;
   div: number;
   rt: number;
   rb: number;
+  parts: { decimal: string; fraction: string; numerator: number; id: string }[];
 }
 
+const DISSECT_KEYS = [
+  { decimal: '0.5', fraction: '1/2', denominator: 2 },
+  { decimal: '0.25', fraction: '1/4', denominator: 4 },
+  { decimal: '0.125', fraction: '1/8', denominator: 8 },
+  { decimal: '0.0625', fraction: '1/16', denominator: 16 },
+  { decimal: '0.03125', fraction: '1/32', denominator: 32 },
+] as const;
+
+/** Only accept decimals exactly representable by the book's matching halves-to-32nds scale. */
 export function analyzeDecimal(input: string): DecToFracParts | null {
-  const m = /^0?\.(\d{1,4})$/.exec(String(input).trim());
+  const m = /^0?\.(\d{1,5})$/.exec(String(input).trim());
   if (!m) return null;
   const digits = m[1];
-  const num = Number.parseInt(digits, 10);
-  if (num <= 0) return null;
   const places = digits.length;
-  const den = 10 ** places;
-  const div = gcdInt(num, den);
-  return { decimal: `0.${digits}`, digits, places, num, den, div, rt: num / div, rb: den / div };
+  const den = 2 ** places;
+  const decimalNumerator = Number.parseInt(digits, 10);
+  const scale10 = 10 ** places;
+  const scaled = (decimalNumerator * den) / scale10;
+  if (!Number.isInteger(scaled) || scaled <= 0 || scaled >= den) return null;
+  let remaining = scaled;
+  const parts: DecToFracParts['parts'] = [];
+  DISSECT_KEYS.slice(0, places).forEach((key, index) => {
+    const weight = den / key.denominator;
+    if (remaining >= weight) {
+      parts.push({ decimal: key.decimal, fraction: key.fraction, numerator: weight, id: 'p' + index });
+      remaining -= weight;
+    }
+  });
+  if (remaining !== 0) return null;
+  const div = gcdInt(scaled, den);
+  return {
+    decimal: '0.' + digits,
+    digits,
+    places,
+    den,
+    num: scaled,
+    div,
+    rt: scaled / div,
+    rb: den / div,
+    parts,
+  };
 }
 
 export const DEC_TO_FRAC_TWIN: Params = { decimal: '0.625' };
 
 export function genDecToFrac(rnd: () => number, avoid: string[]): Params {
-  for (let i = 0; i < 200; i += 1) {
-    const places = pick(rnd, [1, 2, 2, 3, 3, 3]);
-    const n = intBetween(rnd, 1, 10 ** places - 1);
-    if (n % 10 === 0) continue;
-    const decimal = `0.${String(n).padStart(places, '0')}`;
-    const p = analyzeDecimal(decimal)!;
-    if (p.div === 1) continue; // keep reduce + cross-out steps meaningful
+  for (let i = 0; i < 300; i += 1) {
+    const places = pick(rnd, [1, 2, 2, 3, 3, 4, 4, 5]);
+    const den = 2 ** places;
+    const n = intBetween(rnd, 1, den - 1);
+    const digits = String((n * 10 ** places) / den).padStart(places, '0');
+    const decimal = '0.' + digits;
     if (avoid.includes(decimal)) continue;
     return { decimal };
   }
@@ -81,70 +112,81 @@ export function genDecToFrac(rnd: () => number, avoid: string[]): Params {
 
 export function buildDecToFrac(params: Params): ProblemInst {
   const p = analyzeDecimal(String(params.decimal)) ?? analyzeDecimal('0.375')!;
-  const zeros = p.places === 1 ? 'one zero' : `${p.places} zeros`;
+  const selected = new Set(p.parts.map((part) => part.id));
+  const pieceRows: PaperRow[] = DISSECT_KEYS.slice(0, p.places).map((key, index) => ({
+    id: 'r-piece-' + index,
+    kind: 'line',
+    fromStep: 1,
+    cells: [t(key.decimal + ' = ' + key.fraction), b('p' + index)],
+  }));
   const paper: PaperRow[] = [
-    { id: 'r-frac', kind: 'line', fromStep: 0, cells: [f(b('num', 'xNum'), b('den', 'xDen'), 'frac'), op('÷'), b('div')] },
-    { id: 'r-marks', kind: 'marks', fromStep: 3, cells: [b('xNum'), b('xDen')] },
-    { id: 'r-red', kind: 'line', fromStep: 4, cells: [op('='), f(b('rt'), b('rb'), 'reduced')] },
+    { id: 'r-source', kind: 'line', fromStep: 0, cells: [t(p.decimal), op('='), f(b('sumTop'), b('den'), 'sum')] },
+    ...pieceRows,
+    { id: 'r-reduced', kind: 'line', fromStep: 3, cells: [op('='), f(b('rt'), b('rb'), 'reduced'), op('÷'), b('div')] },
   ];
   const steps: StepInst[] = [
     {
-      id: 'numerator', tpl: 'numerator', title: 'Write the numerator',
-      blanks: [{ id: 'num', label: 'Top box', kind: 'num', answer: () => String(p.num) }],
-      firstWrong: (e) => (eqInt(e.num, p.num) ? null : 'num'),
-      show: () => `${p.decimal}: the digits after the point are ${p.digits}. Write ${p.num} on top. Drop the point.`,
-      fix: () => `Look only at the digits after the point in ${p.decimal}: ${p.digits}. Write ${p.num} in the top box, with no point.`,
-      spot: ['prompt'],
-    },
-    {
-      id: 'denominator', tpl: 'denominator', title: 'Write the denominator',
-      blanks: [{ id: 'den', label: 'Bottom box', kind: 'num', answer: () => String(p.den) }],
+      id: 'denominator', tpl: 'denominator', title: 'Choose the fraction denominator',
+      blanks: [{ id: 'den', label: 'Fraction bottom', kind: 'num', answer: () => String(p.den) }],
       firstWrong: (e) => (eqInt(e.den, p.den) ? null : 'den'),
-      show: () => `${p.decimal} has ${p.places} decimal place${p.places === 1 ? '' : 's'}. 1 with ${zeros} = ${p.den}. Write ${p.den} under the slash.`,
-      fix: () => `Count the decimal places in ${p.decimal}: ${p.places}. Write 1 with ${zeros}: ${p.den}.`,
+      show: () => p.places + ' decimal place' + (p.places === 1 ? '' : 's') + ' means ' + p.den + 'ths. Write ' + p.den + ' as the common bottom.',
+      fix: () => 'Count the digits after the point: ' + p.places + '. Use the matching fraction scale: ' + p.den + 'ths.',
       spot: ['prompt'],
     },
     {
-      id: 'divisor', tpl: 'divisor', title: 'Write the common divisor',
-      blanks: [{ id: 'div', label: 'Divisor box', kind: 'num', answer: () => String(p.div) }],
+      id: 'dissect', tpl: 'dissect', title: 'Dissect the decimal',
+      blanks: DISSECT_KEYS.slice(0, p.places).map((key, index) => ({
+        id: 'p' + index, label: key.fraction + ' piece', kind: 'mark' as const,
+        answer: () => (selected.has('p' + index) ? '1' : ''),
+      })),
+      firstWrong: (e) => {
+        for (let index = 0; index < p.places; index += 1) {
+          if (markOn(e['p' + index]) !== selected.has('p' + index)) return 'p' + index;
+        }
+        return null;
+      },
+      show: () => p.decimal + ' = ' + p.parts.map((part) => part.decimal).join(' + ') + '. Take the largest key decimal that fits, subtract it, and repeat until the remainder is zero.',
+      fix: () => 'Start with the largest key decimal that does not go over the remaining amount. Record its fraction, subtract it, and continue down the key list until nothing remains.',
+      spot: ['prompt'],
+    },
+    {
+      id: 'add-pieces', tpl: 'add-pieces', title: 'Convert pieces and add',
+      blanks: [{ id: 'sumTop', label: 'Added numerator', kind: 'num', answer: () => String(p.num) }],
+      firstWrong: (e) => (eqInt(e.sumTop, p.num) ? null : 'sumTop'),
+      show: () => p.parts.map((part) => part.fraction + ' = ' + part.numerator + '/' + p.den).join('; ') + '. Add the tops: ' + p.num + '/' + p.den + '.',
+      fix: () => 'Convert each recorded key fraction to the common bottom ' + p.den + ', then add the numerators. Keep the common bottom.',
+      spot: ['r-piece-0'],
+    },
+    {
+      id: 'reduce-divisor', tpl: 'reduce-divisor', title: 'Find a common divisor if needed',
+      blanks: [{ id: 'div', label: 'Common divisor', kind: 'num', answer: () => String(p.div) }],
       firstWrong: (e) => (eqInt(e.div, p.div) ? null : 'div'),
-      show: () => `The largest number that divides ${p.num} and ${p.den} is ${p.div}. Write ${p.div}.`,
-      fix: () => `Find the largest number that goes into both ${p.num} and ${p.den} with nothing left over. That is ${p.div}.`,
-      spot: ['frac'],
+      show: () => 'The largest number dividing ' + p.num + ' and ' + p.den + ' evenly is ' + p.div + '. If it is 1, the fraction is already reduced.',
+      fix: () => 'Find the largest whole number that divides both the added top and the common bottom with no remainder. If none larger than 1 works, use 1.',
+      spot: ['sum'],
     },
     {
-      id: 'cross', tpl: 'cross', title: 'Cross out the old numbers',
-      blanks: [
-        { id: 'xNum', label: 'Cross out top', kind: 'mark', answer: () => '1' },
-        { id: 'xDen', label: 'Cross out bottom', kind: 'mark', answer: () => '1' },
-      ],
-      firstWrong: (e) => (!markOn(e.xNum) ? 'xNum' : !markOn(e.xDen) ? 'xDen' : null),
-      show: () => `Cross out ${p.num} and ${p.den}.`,
-      fix: () => `Tap both cross-out buttons: the old top (${p.num}) and the old bottom (${p.den}).`,
-      spot: ['frac'],
-    },
-    {
-      id: 'reduced-top', tpl: 'reduced-top', title: 'Write the reduced top',
-      blanks: [{ id: 'rt', label: 'New top box', kind: 'num', answer: () => String(p.rt) }],
+      id: 'reduced-top', tpl: 'reduced-top', title: 'Reduce the top',
+      blanks: [{ id: 'rt', label: 'Reduced top', kind: 'num', answer: () => String(p.rt) }],
       firstWrong: (e) => (eqInt(e.rt, p.rt) ? null : 'rt'),
-      show: () => `${p.num} ÷ ${p.div} = ${p.rt}. Write ${p.rt} on top.`,
-      fix: () => `Divide the old top by the divisor: ${p.num} ÷ ${p.div} = ${p.rt}.`,
-      spot: ['frac'],
+      show: () => p.num + ' ÷ ' + p.div + ' = ' + p.rt + '. Write the reduced top.',
+      fix: () => 'Divide the added numerator by the common divisor: ' + p.num + ' ÷ ' + p.div + '.',
+      spot: ['sum'],
     },
     {
-      id: 'reduced-bottom', tpl: 'reduced-bottom', title: 'Write the reduced bottom',
-      blanks: [{ id: 'rb', label: 'New bottom box', kind: 'num', answer: () => String(p.rb) }],
+      id: 'reduced-bottom', tpl: 'reduced-bottom', title: 'Reduce the bottom',
+      blanks: [{ id: 'rb', label: 'Reduced bottom', kind: 'num', answer: () => String(p.rb) }],
       firstWrong: (e) => (eqInt(e.rb, p.rb) ? null : 'rb'),
-      show: () => `${p.den} ÷ ${p.div} = ${p.rb}. Write ${p.rb} on the bottom.`,
-      fix: () => `Divide the old bottom by the same divisor: ${p.den} ÷ ${p.div} = ${p.rb}.`,
-      spot: ['frac'],
+      show: () => p.den + ' ÷ ' + p.div + ' = ' + p.rb + '. Use the same divisor on the bottom.',
+      fix: () => 'Divide the common bottom by the same divisor: ' + p.den + ' ÷ ' + p.div + '.',
+      spot: ['sum'],
     },
     {
       id: 'calc', tpl: 'calc', title: 'Verify on the calculator',
       blanks: [{ id: 'calc', label: 'Calculator check', kind: 'calc', answer: () => 'ok' }],
       firstWrong: (e) => (e.calc === 'ok' ? null : 'calc'),
-      show: () => `Press ${p.rt} ÷ ${p.rb} =. The screen shows ${p.decimal}. It matches. Answer: ${p.rt}/${p.rb}.`,
-      fix: () => `Press ${p.rt} ÷ ${p.rb} = on the calculator. The screen must show ${p.decimal}.`,
+      show: () => 'Press ' + p.rt + ' ÷ ' + p.rb + ' =. The screen should show ' + p.decimal + '.',
+      fix: () => 'Enter the reduced top, ÷, the reduced bottom, and =. Compare the screen with ' + p.decimal + '.',
       spot: ['reduced'],
       calc: {
         keys: () => [...keysFor(String(p.rt)), '÷', ...keysFor(String(p.rb)), '='],
@@ -152,7 +194,7 @@ export function buildDecToFrac(params: Params): ProblemInst {
       },
     },
   ];
-  return { doorId: 'dec-to-frac', params: { decimal: p.decimal }, prompt: `${p.decimal} = ? (as a fraction)`, paper, steps, answer: `${p.rt}/${p.rb}` };
+  return { doorId: 'dec-to-frac', params: { decimal: p.decimal }, prompt: p.decimal + ' = ? (as a fraction)', paper, steps, answer: p.rt + '/' + p.rb };
 }
 
 /* ================= Adding Fractions ================= */
