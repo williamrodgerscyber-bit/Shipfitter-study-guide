@@ -370,8 +370,14 @@
     "depends": [
       "P05"
     ],
-    "status": "todo",
-    "claim": null,
+    "status": "in_progress",
+    "claim": {
+      "agent": "ChatGPT",
+      "branch": "agent/P09-search-print-reference",
+      "claimed_at": "2026-12-29T16:37:57.436Z",
+      "expires_at": "2026-12-31T16:37:57.436Z",
+      "pr": 27
+    },
     "evidence": null,
     "acceptance": "Find/print separate key",
     "prompt": "prompts/P09.md",
