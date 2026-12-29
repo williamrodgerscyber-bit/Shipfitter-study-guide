@@ -81,10 +81,9 @@
           "id": "dec-to-frac",
           "title": "Decimal to Fraction Conversion (Dissect the Decimal)",
           "group": "core-math",
-          "source_status": "VERIFIED",
-          "scored": true,
-          "registry_id": "dec-to-frac",
-          "note": "VERIFIED method · scored (matches registry door 'dec-to-frac')"
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "TITLE ONLY: source method is identified, but the app lesson is not yet implemented correctly; do not teach or score it."
         },
         {
           "id": "mixed-convert-first",
