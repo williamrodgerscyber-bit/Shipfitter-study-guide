@@ -70,11 +70,12 @@
         },
         {
           "id": "frac-to-dec",
-          "title": "Fraction to Decimal Conversion",
+          "title": "Fraction to Decimal Conversion (Key-decimal multiplication)",
           "group": "core-math",
-          "source_status": "UNVERIFIED",
-          "scored": false,
-          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+          "source_status": "VERIFIED",
+          "scored": true,
+          "note": "VERIFIED: Chapter 1, pp. 55–59. By-hand route multiplies the key-decimal digits by the numerator and restores the original decimal places; calculator division is a separate check only.",
+          "registry_id": "frac-to-dec"
         },
         {
           "id": "dec-to-frac",
