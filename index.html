@@ -3,8 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script>
+      (function () {
+        function fitPhoneScale() {
+          var root = document.documentElement;
+          var s = window.screen || {};
+          var sw = Math.min(s.width || 0, s.height || 0);
+          var layoutW = window.innerWidth || root.clientWidth || 0;
+          var uad = navigator.userAgentData;
+          var desktopUA = uad ? uad.mobile === false : !/Mobi|Android/i.test(navigator.userAgent || '');
+          var touch = (navigator.maxTouchPoints || 0) > 0 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+          var forced = desktopUA && touch && sw > 0 && sw < 600 && layoutW > 700;
+          if (forced) {
+            root.style.zoom = String(layoutW / sw);
+            root.classList.add('sf-force-phone');
+          } else if (root.classList.contains('sf-force-phone')) {
+            root.style.zoom = '';
+            root.classList.remove('sf-force-phone');
+          }
+        }
+        fitPhoneScale();
+        window.addEventListener('DOMContentLoaded', fitPhoneScale);
+        window.addEventListener('resize', fitPhoneScale);
+        window.addEventListener('orientationchange', fitPhoneScale);
+      })();
+    </script>
     <meta name="theme-color" content="#050b14" />
-    <meta name="shipfitter-build" content="cockpit-v4-2026-12-29-3" />
+    <meta name="shipfitter-build" content="cockpit-v4-2026-12-29-4" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <meta name="mobile-web-app-capable" content="yes" />

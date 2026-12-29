@@ -3,22 +3,22 @@
 Proof index (browsable after merge on GitHub Pages): https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/
 All 26 doors: https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/doors/
 
-Source: `main` + title-only topic pages branch rebuilt 2026-12-29 (build `cockpit-v4-2026-12-29-3`). `demo/`, `preview-slice2/` and `dist/` are the same `npm run build` output (SHA-256 below).
+Source: `main` + phone-fit fix rebuilt 2026-12-29 (build `cockpit-v4-2026-12-29-4`). `demo/`, `preview-slice2/` and `dist/` are the same `npm run build` output (SHA-256 below).
 
 ## SHA-256 — demo/ = preview-slice2/ = dist/
 
 | File | SHA-256 |
 |---|---|
-| `assets/index-CbnwkYd5.css` | `dfcda3929a0354ece93afd2b4dfab67c81d5303af5ffaf66c3f8e1ec0a7a24ac` |
-| `assets/index-DzYksLvX.js` | `2b1c82fbdf88e24d43ad78af71329c455cad9d79f42079634966b2652d7cc1e0` |
+| `assets/index-BjRrMK8u.css` | `fa395d1331744c81e29918c8ff1c7fa35228b4c186fdf584cdb47437829ef504` |
+| `assets/index-WmQXGMYx.js` | `2b1c82fbdf88e24d43ad78af71329c455cad9d79f42079634966b2652d7cc1e0` |
 | `icons/apple-touch-icon.png` | `0c9425c83290c3746a9cf6b39330e558042101c4c688ae17f3ee0212859f6422` |
 | `icons/icon-192.png` | `21ba08e435a8032c31fc6039f0a5a73d23cb32649a6b1fb50b030e002d217df5` |
 | `icons/icon-512.png` | `394ec02df050d60df634511ccb5479fd64c328598895e9a7df5aa6fea1c3c424` |
 | `icons/icon-maskable-512.png` | `94249a6b9024579e86b9065c5e937d0405de3a77e2ee74732d7f78e43a0b9ccb` |
-| `index.html` | `91ee51b1f78651d83f359cf7aef4403c1f009477aadaa7cd966420450e4149e7` |
+| `index.html` | `9ca7c8a3fff5239103e93963bf4346cce37f9335781c0270db2ac5d4317cd6b7` |
 | `manifest.webmanifest` | `1c1ca5548babb652df62ffbd3419a9eda66a235b4d11bd213ab70dff03525fc4` |
 | `src/assets/fonts/caveat-latin.woff2` | `891951df5e8b5b0f0bc760d31375405e795c666b5add70437de12d4a6482b33f` |
-| `sw.js` | `3bdbacdb1a8607eeec9f3dd24a711af698ec16d90263f9875211e1895c67309e` |
+| `sw.js` | `8d6877a1c7552a985ae53966c64ae1237c34ab171a7b1c484b446bf52848189b` |
 
 ## Observed phone proof (390×844, this run)
 
