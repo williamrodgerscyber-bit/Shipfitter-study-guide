@@ -36,3 +36,9 @@ Will's decision: "Anything that he is not sure of just make a title. Not sure in
 2. AI Studio is retired as a source. No AI Studio project is present in repo2; only `metadata.json` and a `vite.config.ts` comment remain. Do not merge or deploy from a separate AI Studio copy.
 3. All old branches are not kept as active source. They stay as history; merge only open PR #19 and PR #20 with Will's word, and do not delete remote branches without separate cleanup approval.
 4. The audit report is `docs/agent/BASELINE-AUDIT-P03.md`. P03 is claimed on `agent/P03-baseline-audit`, draft PR #21.
+## 2026-12-29 — P02 repo1 corrections and instructor question pack
+
+1. `docs/agent/INSTRUCTOR-QUESTION-PACK.md` is the single public list of open questions for Will, the instructor, or a clearer book/blueprint page. It contains only sanitized questions derived from `docs/agent/COVERAGE.md` and the public title-only rule; no private book, blueprint, handwritten, or source text was copied.
+2. Corrections still happen in private repo1 only. No source value, tolerance, method, answer, or safety rule was changed or promoted in repo2 by P02.
+3. Every open item keeps its topic title-only and unscored under Will's 2026-12-29 rule. An open answer does not block P02, P03, P04, or later build tasks.
+4. P02 is claimed on branch `agent/P02-repo1-corrections`, draft PR #20.

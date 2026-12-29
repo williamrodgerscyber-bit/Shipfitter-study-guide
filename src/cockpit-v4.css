@@ -759,3 +759,27 @@
   font-size: 8.6px;
   line-height: 1.35;
 }
+
+/* Phone browser in Desktop site mode or zoomed out: keep the phone layout after the root scale fix. */
+html.sf-force-phone .sf-map,
+html.sf-force-phone .sf-stack-cols,
+html.sf-force-phone .sf-doors,
+html.sf-force-phone .hc-panels {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html.sf-force-phone .hc-panels .hc-sec-core,
+html.sf-force-phone .hc-panels .hc-sec-job,
+html.sf-force-phone .hc-panels .hc-sec-book,
+html.sf-force-phone .hc-panels .hc-sec-test {
+  grid-column: auto;
+}
+
+html.sf-force-phone .hc-quicklabs {
+  display: flex;
+}
+
+html.sf-force-phone .ck-choices {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
