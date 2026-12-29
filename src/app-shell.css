@@ -580,3 +580,26 @@
   .p09-print-question { break-inside: avoid; page-break-inside: avoid; }
 }
 .p09-print-doc h1, .p09-print-doc h2, .p09-print-doc p, .p09-print-doc li { color: #111827 !important; }
+
+/* P10 local 3D boat schematic and accessible SVG fallback */
+.sc3d-viewer { display: grid; gap: .75rem; min-width: 0; }
+.sc3d-stage { position: relative; width: 100%; min-height: 320px; overflow: hidden; border: 1px solid var(--line, #cbd5e1); border-radius: .8rem; background: #f7fafc; }
+.sc3d-svg-fallback { width: 100%; transform-origin: center center; }
+.sc3d-svg-fallback.is-hidden { display: none; }
+.sc3d-canvas-layer { display: none; position: absolute; inset: 0; width: 100%; height: 100%; }
+.sc3d-canvas-layer.is-visible { display: block; }
+.sc3d-canvas-host { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 320px; }
+.sc3d-canvas-host canvas { width: 100% !important; height: 100% !important; display: block; }
+.sc3d-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.sc3d-toolbar button, .sc3d-part-list button { min-height: 44px; padding: .55rem .8rem; border: 1px solid var(--line, #cbd5e1); border-radius: .65rem; background: white; color: #102a43; font: inherit; font-weight: 650; cursor: pointer; }
+.sc3d-toolbar button:focus-visible, .sc3d-part-list button:focus-visible { outline: 3px solid #005ea8; outline-offset: 2px; }
+.sc3d-renderer-label { margin-left: auto; color: var(--muted, #475569); font-size: .85rem; font-weight: 700; }
+.sc3d-part-list { display: grid; gap: .5rem; }
+.sc3d-part-list p { margin: 0; color: var(--muted, #475569); font-size: .9rem; }
+.sc3d-part-list > div { display: flex; flex-wrap: wrap; gap: .5rem; }
+.sc3d-part-list button[aria-pressed="true"] { border-color: #005ea8; background: #eaf3fb; color: #102a43; }
+.sc3d-notice { margin: 0; color: var(--muted, #475569); font-size: .82rem; }
+@media (max-width: 600px) {
+  .sc3d-toolbar button, .sc3d-part-list button { flex: 1 1 calc(50% - .5rem); }
+  .sc3d-renderer-label { flex-basis: 100%; margin-left: 0; }
+}
