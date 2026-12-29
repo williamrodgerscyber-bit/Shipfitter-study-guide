@@ -3,22 +3,22 @@
 Proof index (browsable after merge on GitHub Pages): https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/
 All 26 doors: https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/doors/
 
-Source commit built: `9032062e4ec37746418c60027e5f932abbe171fa`. `demo/`, `preview-slice2/` and `dist/` are the same `npm run build` output (SHA-256 below).
+Source: `fix/hark2-main` merged with `main` (including the Math topics screen) and rebuilt 2026-12-29. `demo/`, `preview-slice2/` and `dist/` are the same `npm run build` output (SHA-256 below).
 
 ## SHA-256 — demo/ = preview-slice2/ = dist/
 
 | File | SHA-256 |
 |---|---|
-| `assets/index-B5m3RKYK.js` | `dcb64de4297ef4c4a9922068581135cf74dfddd5cd3ef3c51b813b5c4669c4d6` |
-| `assets/index-CL75ZI9I.css` | `4ddc6d39221342867f8636e70a4fb53bf1d483558a4d2b9ee7321e5b3218e7bb` |
+| `assets/index-Bbxgt2UI.css` | `e6861399853ca25dbfa0ce1ced9e24097b117e712d2576f3a6d67f10f7537995` |
+| `assets/index-CA9a2_cb.js` | `ab173c30261508daeaa7711e5fefb27b5bcd67d489a5bac933c6a89b7f2f399f` |
 | `icons/apple-touch-icon.png` | `0c9425c83290c3746a9cf6b39330e558042101c4c688ae17f3ee0212859f6422` |
 | `icons/icon-192.png` | `21ba08e435a8032c31fc6039f0a5a73d23cb32649a6b1fb50b030e002d217df5` |
 | `icons/icon-512.png` | `394ec02df050d60df634511ccb5479fd64c328598895e9a7df5aa6fea1c3c424` |
 | `icons/icon-maskable-512.png` | `94249a6b9024579e86b9065c5e937d0405de3a77e2ee74732d7f78e43a0b9ccb` |
-| `index.html` | `25e9597d6d53d533a15c8aa7905f8f2d03ae9b29652bcfe788a394ac478fda88` |
+| `index.html` | `77e427c1e4a9f0555405e8df461ced929552d3701dd4181b8e06f5f7e1f9901e` |
 | `manifest.webmanifest` | `1c1ca5548babb652df62ffbd3419a9eda66a235b4d11bd213ab70dff03525fc4` |
 | `src/assets/fonts/caveat-latin.woff2` | `891951df5e8b5b0f0bc760d31375405e795c666b5add70437de12d4a6482b33f` |
-| `sw.js` | `42b32c0de4ef4b676cfc5b7f35c2104971546c801cb2180c3041428153101ffa` |
+| `sw.js` | `4733a2db0ba306342a3ac88474ca1700a8fc7dda55c7839aba00294465d03002` |
 
 ## Observed phone proof (390×844, this run)
 
