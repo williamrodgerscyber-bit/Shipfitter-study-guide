@@ -516,17 +516,20 @@
       "commands": [],
       "results": [
         "Read-only source audit completed against private repo1 Chapter 1 page-by-page trace and math references; source scans, exercise answers, and private assets were not copied.",
-        "Confirmed Chapter 1 procedures: 1b decimal add/subtract; 1c decimal inches; 1d feet/inches; 1e tenths; 1f key-decimal fraction-to-decimal; 1g Dissect the Decimal.",
-        "Found a correctness defect: current public dec-to-frac engine is marked VERIFIED but teaches place-value denominator/GCD reduction instead of the source-checked Dissect the Decimal procedure. P12 must replace it before release.",
-        "Created docs/agent/progress/P12.md with source trace findings and implementation/test requirements. No unverified procedure added; no deployment."
+        "Confirmed Chapter 1 procedures and page ranges: 1b decimal add/subtract pp.48-49; 1c decimal inches p.50; 1d feet/inches pp.50-52; 1e tenths ruler pp.53-54; 1f fraction-to-decimal pp.55-59; 1g Dissect the Decimal pp.60-61.",
+        "Captured exact key decimal table: 1/2=.500, 1/4=.250, 3/4=.750, 1/8=.125, 1/16=.0625, 1/32=.03125, 1/64=.015625.",
+        "Confirmed 1f by-hand methods are key-decimal multiplication or adding/subtracting key decimals; numerator divided by denominator is a separate calculator supplement only.",
+        "Confirmed 1d distinct operations: 12 inches regroup/borrow per foot; 10-based borrowing occurs only within decimal inches. Calculator supplement converts to total inches first.",
+        "Found public app dec-to-frac is marked VERIFIED but teaches place-value denominator/GCD reduction instead of the source-checked Dissect the Decimal method. Current lesson must be replaced before it is used as book-faithful practice.",
+        "Updated docs/agent/progress/P12.md with source procedures and exact key decimal table. No app code changed yet; no deployment or release."
       ],
-      "commit": "91efd99a570f6fe8b39f5712316bb5aee4fddce9",
+      "commit": "9e606de9fa9c6e34e4ca8e847c67ecf1e49001a2",
       "pr": 31,
       "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/31",
-      "version": "P12 source audit only; app behavior unchanged",
+      "version": "P12 source audit; public demo unchanged",
       "screenshots": [],
       "unverified_count": null,
-      "checker": "Not yet verified; implementation remains in progress"
+      "checker": "Source review only; no independent app implementation verification yet"
     },
     "acceptance": "Random blank seed match",
     "prompt": "prompts/P12.md",
