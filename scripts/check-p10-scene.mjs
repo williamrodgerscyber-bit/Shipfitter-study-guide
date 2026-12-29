@@ -51,7 +51,8 @@ async function checkWebGLWhenAvailable() {
     args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'],
   });
   try {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page = await context.newPage();
     await page.goto(base + '/?door=boat', { waitUntil: 'networkidle' });
     const viewer = page.getByTestId('scene-viewer');
     await viewer.waitFor({ state: 'visible' });
