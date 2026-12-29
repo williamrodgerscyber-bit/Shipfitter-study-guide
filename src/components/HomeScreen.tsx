@@ -5,6 +5,7 @@ import {
   Download,
   FileText,
   GraduationCap,
+  ListChecks,
   Play,
   RotateCcw,
   Search,
@@ -13,7 +14,13 @@ import {
   Upload,
   Wrench,
 } from 'lucide-react';
+import topicsData from '../data/topics.json';
 import { DOORS, getDoor, isScored, searchDoors } from '../engine/registry';
+
+type TopicCountGroup = { topics: { scored: boolean; registry_id?: string }[] };
+const TOPIC_GROUPS = (topicsData as unknown as { groups: TopicCountGroup[] }).groups;
+const TOPIC_TOTAL = TOPIC_GROUPS.reduce((n, g) => n + g.topics.length, 0);
+const TOPIC_BUILT = TOPIC_GROUPS.reduce((n, g) => n + g.topics.filter((t) => t.scored && t.registry_id).length, 0);
 import type { SaveData } from '../engine/storage';
 import type { DoorEntry } from '../engine/types';
 
@@ -22,6 +29,7 @@ export interface HomeProps {
   resumeText: string;
   onResume: () => void;
   onOpen: (id: string) => void;
+  onTopics: () => void;
   onExport: () => void;
   onImport: (file: File) => void;
   onReset: () => void;
@@ -117,7 +125,7 @@ function SectionHead({ icon, title, note }: { icon: ReactNode; title: string; no
   );
 }
 
-export function HomeScreen({ save, resumeText, onResume, onOpen, onExport, onImport, onReset, dataMsg }: HomeProps) {
+export function HomeScreen({ save, resumeText, onResume, onOpen, onTopics, onExport, onImport, onReset, dataMsg }: HomeProps) {
   const [query, setQuery] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
   const q = query.trim();
@@ -258,6 +266,21 @@ export function HomeScreen({ save, resumeText, onResume, onOpen, onExport, onImp
           </div>
         )}
       </section>
+
+      <button type="button" className="hc-topics-link" onClick={onTopics} data-testid="open-topics">
+        <span className="hc-topics-link-ic" aria-hidden="true">
+          <ListChecks size={18} />
+        </span>
+        <span className="hc-topics-link-text">
+          <b>MATH &amp; BLUEPRINT TOPICS — FULL LIST</b>
+          <small>
+            {TOPIC_TOTAL} topics in {TOPIC_GROUPS.length} groups · {TOPIC_BUILT} built and verified · {TOPIC_TOTAL - TOPIC_BUILT} wait on book
+          </small>
+        </span>
+        <span className="hc-open" aria-hidden="true">
+          VIEW <i>▸</i>
+        </span>
+      </button>
 
       {!q && (
         <>

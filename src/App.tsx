@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { HomeScreen } from './components/HomeScreen';
+import { TopicList } from './components/TopicList';
 import { JobCockpit, type GateInfo } from './components/JobCockpit';
 import { MathCockpit } from './components/MathCockpit';
 import { MixedRunner, PrintScreen, TestScreen } from './components/TestScreen';
@@ -8,7 +9,13 @@ import { buildProblem } from './engine/mathDoors';
 import { getDoor } from './engine/registry';
 import { exportSave, importSave, loadSave, resetSave, writeSave, type DoorSave, type Draft, type SaveData, type Stage } from './engine/storage';
 
-type View = { kind: 'home' } | { kind: 'door'; id: string; jump: boolean } | { kind: 'test' } | { kind: 'mixed' } | { kind: 'print' };
+type View =
+  | { kind: 'home' }
+  | { kind: 'door'; id: string; jump: boolean }
+  | { kind: 'test' }
+  | { kind: 'mixed' }
+  | { kind: 'print' }
+  | { kind: 'topics' };
 export interface CockpitRoute {
   stage?: Stage;
   step?: number;
@@ -17,6 +24,7 @@ export interface CockpitRoute {
 function parseLocation(save: SaveData): { view: View; route: CockpitRoute | null; doorId: string | null } {
   const sp = new URLSearchParams(window.location.search);
   if (sp.get('view') === 'print') return { view: { kind: 'print' }, route: null, doorId: null };
+  if (sp.get('view') === 'topics') return { view: { kind: 'topics' }, route: null, doorId: null };
   const raw = sp.get('door') ?? window.location.hash.replace(/^#\/?/, '');
   const door = raw ? getDoor(raw) : null;
   if (!door) return { view: { kind: 'home' }, route: null, doorId: null };
@@ -36,11 +44,12 @@ function parseLocation(save: SaveData): { view: View; route: CockpitRoute | null
   };
 }
 
-type UrlMode = 'jump' | 'mixed' | 'print';
+type UrlMode = 'jump' | 'mixed' | 'print' | 'topics';
 
 function urlFor(doorId: string | null, route?: CockpitRoute | null, mode?: UrlMode): string {
   const sp = new URLSearchParams();
   if (mode === 'print') sp.set('view', 'print');
+  else if (mode === 'topics') sp.set('view', 'topics');
   else if (mode === 'mixed') {
     sp.set('door', 'test');
     sp.set('mixed', '1');
@@ -172,6 +181,13 @@ export default function App() {
     window.scrollTo(0, 0);
   };
 
+  const showTopics = () => {
+    setView({ kind: 'topics' });
+    setRoute(null);
+    pushUrl(urlFor(null, null, 'topics'));
+    window.scrollTo(0, 0);
+  };
+
   const startMixed = () => {
     setView({ kind: 'mixed' });
     setRoute(null);
@@ -289,6 +305,8 @@ export default function App() {
     main = <MixedRunner onHome={home} onIssue={onIssue} />;
   } else if (view.kind === 'print') {
     main = <PrintScreen onHome={home} />;
+  } else if (view.kind === 'topics') {
+    main = <TopicList onHome={home} onOpen={(id) => open(id)} />;
   } else {
     main = (
       <HomeScreen
@@ -300,6 +318,7 @@ export default function App() {
           else open(id);
         }}
         onOpen={(id) => open(id)}
+        onTopics={showTopics}
         dataMsg={dataMsg}
         onExport={() => {
           const blob = new Blob([exportSave(save)], { type: 'application/json' });
@@ -331,7 +350,7 @@ export default function App() {
   }
 
   const decAddCockpit = view.kind === 'door' || view.kind === 'test' || view.kind === 'mixed';
-  const homeShell = view.kind === 'home';
+  const homeShell = view.kind === 'home' || view.kind === 'topics';
 
   return (
     <div
@@ -354,6 +373,9 @@ export default function App() {
             </button>
             <button type="button" className="sf-nav-btn" aria-current={view.kind === 'test' || view.kind === 'mixed' ? 'page' : undefined} onClick={showTest}>
               Test
+            </button>
+            <button type="button" className="sf-nav-btn" aria-current={view.kind === 'topics' ? 'page' : undefined} onClick={showTopics}>
+              Math topics
             </button>
             <button type="button" className="sf-nav-btn" aria-current={view.kind === 'print' ? 'page' : undefined} onClick={showPrint}>
               One-page sheet
