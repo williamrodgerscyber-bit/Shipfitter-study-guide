@@ -21,3 +21,5 @@ REMAINING GATES ONLY (instructor/Will, exact questions in report): RFR77/65; cal
 
 Will 2026-12-23 puzzle order: EPL tells part, JSI tells part, manufacturing page tells part, installation page tells part — triangulate all four, no single page complete. J0039 clarification: 3 SIDES welded, flat edge on bottom unwelded (paired J/E vs K/F blueprint conflict still instructor gate, never drill chosen pair). RFR is a reference number (77 vs 65 book conflict still gate).
 Will 2026-12-23 unresolved workaround: leave unresolved section/assembly flagged in game ("not fully understood" / UNVERIFIED), do NOT block build or drill chosen answer; Will figures it out himself in game/class, tells Scout, then fix game if needed. Work around gates, never guess.
+
+Open instructor questions for these gates are tracked in `docs/agent/INSTRUCTOR-QUESTION-PACK.md`. An unanswered question stays open here and keeps its topic title-only and unscored.
