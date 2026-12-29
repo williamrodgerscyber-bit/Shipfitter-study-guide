@@ -370,7 +370,7 @@
     "depends": [
       "P05"
     ],
-    "status": "in_progress",
+    "status": "verify",
     "claim": {
       "agent": "ChatGPT",
       "branch": "agent/P09-search-print-reference",
@@ -378,7 +378,38 @@
       "expires_at": "2026-12-31T16:37:57.436Z",
       "pr": 27
     },
-    "evidence": null,
+    "evidence": {
+      "commands": [
+        "npm ci",
+        "npm run build:search-index",
+        "npm run validate:search-index",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npx playwright install --with-deps chromium",
+        "npm run check:p06",
+        "npm run check:p07",
+        "npm run check:p08",
+        "npm run check:p09",
+        "node scripts/agent-check.mjs",
+        "node scripts/agent-next.mjs"
+      ],
+      "results": [
+        "CI 52568846485 passed on exact evidence head; 8 test files and 102 tests passed; typecheck, coverage, tracks validation, and build passed.",
+        "Generated and validated public search index: 43 entries (17 tracks, 26 doors), 2 verified, 41 unverified, 0 gaps; no answer/solution fields.",
+        "Playwright passed at 1280x800 and 390x844: ranked prefix search, track/chapter/status filters, unverified placeholders, track and lesson navigation, verified-only seeded worksheet, separate answer-key print job, seed/version, US Letter portrait 0.5in, axe WCAG 2.2 AA zero violations, no horizontal overflow.",
+        "Agent Check 52568846450 passed on exact evidence head; P09 claim and prompt hash validated."
+      ],
+      "commit": "88d26b3b4143c1520c4fed5570ab9c9b710c1a28",
+      "pr": 27,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/27",
+      "version": "app-shell-p09-2026-12-29-1",
+      "screenshots": [],
+      "unverified_count": 0,
+      "checker": "GitHub Actions CI + Agent Check on exact evidence head; Playwright Chromium + axe WCAG 2.2 AA"
+    },
     "acceptance": "Find/print separate key",
     "prompt": "prompts/P09.md",
     "acceptance_sha256": "6ad86b92b692734f"
