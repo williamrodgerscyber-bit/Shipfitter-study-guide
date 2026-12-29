@@ -8,7 +8,7 @@ import type { DoorEntry, Entries } from '../engine/types';
 import { Calculator } from './Calculator';
 import { BlueprintDrawer, BottomSheet, CheatPanel, Checklist, Coach, DoorHeader, InstructionCard, StepBar, TeachPanel, type SheetTab } from './CockpitParts';
 import { MathCockpitShell } from './MathCockpitShell';
-import { Scene } from './Scenes';
+import { SceneViewer } from './Scenes';
 
 export interface GateInfo {
   open: boolean;
