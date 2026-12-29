@@ -1,6 +1,7 @@
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { calcInit, calcPress, type CalcState } from '../engine/basicCalc';
 import { freshParams, MATH_IMPLS, buildProblem } from '../engine/mathDoors';
+import { createPrintSheet } from '../engine/print';
 import { DOORS, getDoor, isScored, searchDoors } from '../engine/registry';
 import type { Params } from '../engine/types';
 import { Calculator } from './Calculator';
@@ -282,40 +283,76 @@ export function MixedRunner({ onHome, onIssue }: { onHome: () => void; onIssue: 
 }
 
 export function PrintScreen({ onHome }: { onHome: () => void }) {
-  const unv = DOORS.filter((d) => d.engine === 'placeholder');
+  const [seed, setSeed] = useState(() => Date.now() >>> 0);
+  const [printTarget, setPrintTarget] = useState<'worksheet' | 'key' | null>(null);
+  const sheet = useMemo(() => createPrintSheet(seed, 6), [seed]);
+
+  useEffect(() => {
+    if (!printTarget) return;
+    const timer = window.setTimeout(() => {
+      window.print();
+      setPrintTarget(null);
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [printTarget]);
+
   return (
-    <div className="sf-page sf-print-page" data-testid="print">
-      <button type="button" className="sf-back sf-no-print" onClick={onHome}>
-        ← Home
-      </button>
-      <p className="sf-lede sf-no-print">One clean page. Screenshot it, or print it from your browser.</p>
-      <div className="sf-sheet">
-        <h1>Shipfitter Trainer — one-page sheet</h1>
-        <p>
-          <strong>Home:</strong> Resume first, then Search in your own words, then Math doors, Job doors, Test.
-        </p>
-        <h2>Decimals to Fractions — VERIFIED</h2>
-        <ol>
-          {getDoor('dec-to-frac')!.steps.map((s) => (
-            <li key={s.id}>
-              <strong>{s.title}:</strong> {s.instruction}
+    <div className="sf-page sf-print-page p09-print-page" data-testid="print">
+      <div className="p09-print-controls sf-no-print">
+        <button type="button" className="sf-back" onClick={onHome}>← Home</button>
+        <p className="sf-kicker">PRINT PRACTICE</p>
+        <h1>Practice worksheet</h1>
+        <p>Generated from verified practice doors only. Questions and answer key are separate print jobs. The answer key is not secret; keep it separate if you want to try the worksheet first.</p>
+        <p className="p09-print-meta">Seed: <strong data-testid="print-seed">{sheet.seed}</strong> · App version: <strong data-testid="print-version">{sheet.version}</strong></p>
+        <div className="p05-btn-row">
+          <button type="button" className="p05-btn" data-testid="new-print-sheet" onClick={() => setSeed((current) => (current + 0x9e3779b9) >>> 0)}>
+            New sheet
+          </button>
+          <button type="button" className="p05-btn p05-btn-primary" data-testid="print-worksheet" onClick={() => setPrintTarget('worksheet')}>
+            Print worksheet
+          </button>
+          <button type="button" className="p05-btn" data-testid="print-answer-key" onClick={() => setPrintTarget('key')}>
+            Print answer key
+          </button>
+        </div>
+      </div>
+
+      <section className="p09-print-doc" data-print-doc="worksheet" data-active={printTarget === 'worksheet' ? 'true' : 'false'}>
+        <header className="p09-print-doc-head">
+          <h1>Shipfitter Trainer — Practice Worksheet</h1>
+          <p>Seed: {sheet.seed} · App version: {sheet.version}</p>
+          <p>Open-book practice. Work each problem in the book order and check the result with your calculator.</p>
+        </header>
+        <ol className="p09-print-questions">
+          {sheet.questions.map((question) => (
+            <li className="p09-print-question" key={question.number}>
+              <h2>{question.number}. {question.title}</h2>
+              <p className="p09-print-prompt">{question.prompt}</p>
+              <div className="p09-print-answer-line" aria-label="Space for your answer" />
+              <p className="p09-print-source">VERIFIED source: {question.source}</p>
             </li>
           ))}
         </ol>
-        <p>Twin: 0.625 → 625/1000 → ÷125 → 5/8. Check: 5 ÷ 8 = 0.625.</p>
-        <h2>Adding Fractions — UNVERIFIED (book method not checked; generic practice only)</h2>
-        <p>Playable generic practice. The Adding Fractions book method is UNVERIFIED and unscored.</p>
-        <h2>Adding Decimals — VERIFIED · scored</h2>
-        <p>Line up points → fill zeros → add columns right to left → each carry → drop the point → reverse-check (answer − second number = first number).</p>
-        <h2>Test Readiness — GAP test UNKNOWN</h2>
-        <p>Real GAP test format, syllabus / coverage, date and grading are unknown. No pass score is set or invented here. Open book, notes and a regular calculator are allowed (Will 2026-12-23).</p>
-        <h2>Calculator</h2>
-        <p>Basic keys only: 0–9 . + − × ÷ C ⌫ =. Runs left to right.</p>
-        <h2>Orient first</h2>
-        <p>Frame lines first: low numbers forward, high numbers aft, then port / starboard, then your piece. Manufacturing checklist before installation.</p>
-        <h2>Waits on the book — UNVERIFIED, unscored</h2>
-        <p className="sf-unv-list">{unv.map((d) => d.title).join(' · ')}</p>
-      </div>
+        <footer className="p09-print-footer">Worksheet only — the answer key is a separate print job.</footer>
+      </section>
+
+      <section className="p09-print-doc p09-print-key" data-print-doc="key" data-active={printTarget === 'key' ? 'true' : 'false'}>
+        <header className="p09-print-doc-head">
+          <h1>Shipfitter Trainer — Answer Key</h1>
+          <p>Separate print job · Not secret · Seed: {sheet.seed} · App version: {sheet.version}</p>
+        </header>
+        <ol className="p09-print-questions">
+          {sheet.questions.map((question) => (
+            <li className="p09-print-question" key={question.number}>
+              <h2>{question.number}. {question.title}</h2>
+              <p className="p09-print-prompt">{question.prompt}</p>
+              <p className="p09-print-key-answer"><strong>Answer:</strong> {question.answer}</p>
+              <p className="p09-print-source">VERIFIED source: {question.source}</p>
+            </li>
+          ))}
+        </ol>
+        <footer className="p09-print-footer">Answer key for the matching worksheet seed {sheet.seed}.</footer>
+      </section>
     </div>
   );
 }
