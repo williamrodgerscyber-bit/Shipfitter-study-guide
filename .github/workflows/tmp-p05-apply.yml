@@ -1,0 +1,69 @@
+name: tmp-p05-apply
+
+on:
+  push:
+    paths:
+      - .github/workflows/tmp-p05-apply.yml
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: agent/P05-app-shell
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Patch small config files
+        run: |
+          python3 - <<'PY'
+          import json
+          def rep(path, old, new):
+              s = open(path, encoding='utf-8').read()
+              if old not in s:
+                  raise SystemExit(f'missing pattern in {path}: {old[:50]}')
+              open(path, 'w', encoding='utf-8').write(s.replace(old, new, 1))
+
+          if 'app-shell.css' not in open('src/main.tsx', encoding='utf-8').read():
+              rep('src/main.tsx', "import './topic-list.css';", "import './topic-list.css';\nimport './app-shell.css';")
+
+          if 'app-shell-p05-2026-12-29-1' not in open('index.html', encoding='utf-8').read():
+              rep('index.html', 'content="cockpit-v4-2026-12-29-4"', 'content="app-shell-p05-2026-12-29-1"')
+
+          if 'app-shell-p05-2026-12-29-1' not in open('public/sw.js', encoding='utf-8').read():
+              rep('public/sw.js', "const VERSION = 'v4-cockpit-2026-12-29-4';", "const VERSION = 'app-shell-p05-2026-12-29-1';")
+
+          ci = open('.github/workflows/ci.yml', encoding='utf-8').read()
+          if 'Validate study tracks pack' not in ci:
+              rep('.github/workflows/ci.yml', '      - name: Validate coverage ledger\n        run: npm run validate:coverage\n', '      - name: Validate coverage ledger\n        run: npm run validate:coverage\n      - name: Validate study tracks pack\n        run: npm run validate:packs\n')
+
+          pkg = json.load(open('package.json', encoding='utf-8'))
+          scripts = pkg['scripts']
+          scripts['validate:packs'] = 'node scripts/validate-packs.mjs'
+          scripts['build:packs'] = 'node scripts/build-tracks-pack.mjs'
+          scripts['check:p05'] = 'node scripts/check-p05-shell.mjs'
+          dev = pkg['devDependencies']
+          dev['@axe-core/playwright'] = '4.14.1'
+          dev['axe-core'] = '4.14.1'
+          pkg['devDependencies'] = dict(sorted(dev.items()))
+          open('package.json', 'w', encoding='utf-8').write(json.dumps(pkg, indent=2) + '\n')
+          print('patched')
+          PY
+      - name: Generate tracks pack and update package lock
+        run: |
+          node scripts/build-tracks-pack.mjs
+          npm install --package-lock-only --ignore-scripts
+      - name: Commit and push
+        run: |
+          git config user.name 'Freebuff'
+          git config user.email 'freebuff@local'
+          git add src/main.tsx index.html public/sw.js .github/workflows/ci.yml package.json package-lock.json data/packs/tracks.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'P05: wire shell build version, tracks pack and package lock'
+            git push origin HEAD:agent/P05-app-shell
+          fi
