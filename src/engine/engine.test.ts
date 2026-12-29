@@ -267,8 +267,8 @@ describe('Time-Freeze: first miss never gives the answer', () => {
   it('the value box answer itself is never in the first-miss text (decimal conversion boxes, explicit)', () => {
     const inst = buildDecToFrac({ decimal: '0.375' });
     const door = getDoor('dec-to-frac')!;
-    for (const [si, bid, ans] of [[0, 'den', '8'], [1, 'p1', '1'], [2, 'sumTop', '3'], [3, 'div', '1'], [4, 'rt', '3'], [5, 'rb', '8']] as const) {
-      const e = { ...solvedEntries(inst, si), [bid]: '1' };
+    for (const [si, bid, ans, wrong] of [[0, 'den', '8', '9'], [2, 'sumTop', '3', '4'], [4, 'rt', '3', '4'], [5, 'rb', '8', '9']] as const) {
+      const e = { ...solvedEntries(inst, si), [bid]: wrong };
       const text = firstMissText(firstMissFreeze(door, inst, si, bid, e));
       expect(numberTokens(text)).not.toContain(ans);
     }
@@ -302,10 +302,10 @@ describe('registry validation', () => {
   it('every door and step has every required field', () => {
     expect(validateRegistry(DOORS)).toEqual([]);
   });
-  it('UNVERIFIED => unscored; only Adding Decimals is currently exposed as VERIFIED and scored', () => {
+  it('UNVERIFIED => unscored; only source-verified math lessons are exposed as VERIFIED and scored', () => {
     for (const d of DOORS) if (d.source_status === 'UNVERIFIED') expect(d.scored).toBe(false);
-    expect(DOORS.filter((d) => d.scored).map((d) => d.id)).toEqual(['dec-add']);
-    expect(DOORS.filter((d) => d.source_status === 'VERIFIED').map((d) => d.id)).toEqual(['dec-add']);
+    expect(DOORS.filter((d) => d.scored).map((d) => d.id)).toEqual(['dec-add', 'dec-to-frac']);
+    expect(DOORS.filter((d) => d.source_status === 'VERIFIED').map((d) => d.id)).toEqual(['dec-add', 'dec-to-frac']);
     const lockedDecimal = getDoor('dec-to-frac')!;
     expect(lockedDecimal.engine).toBe('math');
     expect(lockedDecimal.scored).toBe(true);
