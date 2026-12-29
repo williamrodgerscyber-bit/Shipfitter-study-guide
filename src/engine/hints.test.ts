@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { getDoor } from './registry';
 import { buildProblem } from './mathDoors';
 import { buildLessonHintLadder } from './hints';
+import { numberTokens } from './freeze';
 
 describe('lesson hint ladder', () => {
   it('is available only for verified math lessons and uses a different-number example', () => {
@@ -16,7 +17,7 @@ describe('lesson hint ladder', () => {
     expect(hints?.example?.prompt).not.toBe(inst.prompt);
 
     const currentAnswer = inst.steps[0].blanks[0].answer({});
-    expect(hints?.example?.text).not.toMatch(new RegExp(`\\\\b${currentAnswer}\\\\b`));
+    expect(numberTokens(hints?.example?.text ?? '')).not.toContain(currentAnswer);
   });
 
   it('does not build hints for unverified generic fraction practice', () => {
