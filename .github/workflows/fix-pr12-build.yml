@@ -1,0 +1,76 @@
+name: Fix PR 12 build
+on:
+  push:
+    branches: [fix/hark2-main]
+    paths:
+      - .github/workflows/fix-pr12-build.yml
+permissions:
+  contents: write
+  actions: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/hark2-main
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Build and sync demo
+        run: |
+          set -euo pipefail
+          sed -i 's/cockpit-v4-2026-12-29-1/cockpit-v4-2026-12-29-2/' index.html
+          sed -i "s/v4-cockpit-2026-12-29-1/v4-cockpit-2026-12-29-2/" public/sw.js
+          npm run typecheck
+          npm test
+          npm run build
+          rm -rf demo/assets preview-slice2/assets
+          mkdir -p demo/assets preview-slice2/assets
+          cp dist/assets/* demo/assets/
+          cp dist/assets/* preview-slice2/assets/
+          cp dist/index.html demo/index.html
+          cp dist/index.html preview-slice2/index.html
+          cp dist/sw.js demo/sw.js
+          cp dist/sw.js preview-slice2/sw.js
+          python3 - <<'PY'
+          import hashlib, pathlib, re
+          root = pathlib.Path('.')
+          demo = root / 'demo'
+          def sha(p):
+              return hashlib.sha256(p.read_bytes()).hexdigest()
+          rows = []
+          for a in sorted((demo / 'assets').iterdir()):
+              rows.append(f"| `assets/{a.name}` | `{sha(a)}` |")
+          for rel in ['icons/apple-touch-icon.png','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','index.html','manifest.webmanifest','src/assets/fonts/caveat-latin.woff2','sw.js']:
+              rows.append(f"| `{rel}` | `{sha(demo / rel)}` |")
+          doc = root / 'docs/proof-cockpit-v4.md'
+          text = doc.read_text()
+          text = re.sub(r'Source commit built:.*', 'Source: `fix/hark2-main` merged with `main` (including the Math topics screen) and rebuilt 2026-12-29. `demo/`, `preview-slice2/` and `dist/` are the same `npm run build` output (SHA-256 below).', text)
+          text = re.sub(r'\| File \| SHA-256 \|\n\|---\|---\|\n(?:\|.*\|\n)+', '| File | SHA-256 |\n|---|---|\n' + '\n'.join(rows) + '\n', text)
+          doc.write_text(text)
+          PY
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "Freebuff build bot"
+          git config user.email "noreply@users.noreply.github.com"
+          git rm -q --ignore-unmatch .github/workflows/fix-pr12-build.yml
+          git add -A
+          if git diff --cached --quiet; then echo "no changes to commit"; else
+            git commit -m "Fix PR 12: rebuild demo and preview-slice2 from merged source, remove duplicate sw.js VERSION"
+            git push origin fix/hark2-main
+          fi
+      - name: Dispatch CI
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 2
+          gh workflow run ci.yml --ref fix/hark2-main || true
