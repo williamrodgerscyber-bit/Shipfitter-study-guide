@@ -569,8 +569,8 @@ export const DOORS: readonly DoorEntry[] = [
   },
   {
     id: 'j0039-test',
-    title: 'J0039J — Three-side weld extent',
-    desc: 'SAMPLE weld-extent view: three runs highlighted; the flat fourth edge remains unwelded. J0039 reference conflict stays unresolved.',
+    title: 'J0039 reference conflict — three-side extent sample',
+    desc: 'Separate SAMPLE three-side extent visual. It does not resolve or identify the correct J0039 joint reference.',
     aliases: ['J0039', 'J0039J', 'J0039 J/K twin', 'J0039 test lesson', 'three-side weld extent'],
     door_type: 'blueprint',
     section: 'job',
