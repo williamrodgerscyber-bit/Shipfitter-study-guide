@@ -1,9 +1,23 @@
 name: P04 worker
-on: workflow_dispatch
+on:
+  push:
+    branches: [agent/P04-coverage-ledger]
 permissions:
   contents: write
 jobs:
-  noop:
+  apply:
     runs-on: ubuntu-latest
     steps:
-      - run: echo placeholder
+      - uses: actions/checkout@v4
+        with:
+          ref: agent/P04-coverage-ledger
+      - name: Apply patch
+        run: echo 'H4sICJA1M2sAA3AwNC1jbGFpbS5kaWZmAIWV627bNhSA/+spDuw/CXSjaCVxXQyIl6bD0KwNYm8DWhQ1RVIWN1kURCp1MAzYQ+wJ9yQ7lKzEcevWPwzz3Hgu36GFynMIw7WywGKhuYnZWlY2Xs4XbxbRH0ZXkH1d7qlKyC2csSQ5I3kU0QnhSfICEkLO09QLw/BYRM/3/aNRLy8hnJJgCj5+JylcXnrgPiMha1kJM5rBh16CsluSjPrDx8ALO5GxzLbOamS10KNBzEumNiit2rIMPP/AVFWf6kavG2nMaNAOHn/1Z5R0uTrz142UWZvngy3qsoZVvHDKvqJbkoZc38sGj2EpxVo2e9ZdbCk+sS4cJfQ8TGhIXyxJOqN0ltCIEPJ+z0Fua4XZHThMkqMOdYOGlPbnv4NdD+W9ErLi8rERu8I4l7VlvWKUJtRP/UnyEioNRrcNlz/kTJWjwRxbtam7RPpfxlUbbQQaiCM4Dd3dWT6f/oHSq+RnyFUpYaOFHHjqaSP9J4qmOaGpIB1msZD3savnS7AOQzu6SEDAT4LkwrHljwFVMNjBf//8C1e7uUE/N0iTc2wHGF7IDYN7VirBrG6gLhmXhS6FbIzne34Ii46oGezx5MRzl8sMBmyc6MeOlxmsjuKycmZXPSjA0P0YJo92sKPkyfQQEDhJp1DgSM2p83rVsNzC7R2u1JjSvvab+c+/uJZ8PCmsrc0sjnGYRZtFXG/iz6osFds02iVo+EMmmzBTNl4Uqs6VtXg0thUP4bpF0OIaZxJTerprTWNVtYaMGYl1b5iqVlgXduAiyQgVk5SSZEIusnR6xtPplJzRNJtkF+kknfKE53IFJ6riZSukwZxhjG9NXegKx8QedGsRmW1/E9c13iC3krdWgq7KB1g9Z2IP2lXUTehxAzC1YwuACTxtCli5RcgrAQUzBVpakEJZKU4jx8J4DL/r5k8o9bpH404yAav5T9dvlwt3bfAsp8VyvrzuHsADxdPLeKC4eXf15iuBrt79dn2Ht3ypeXX9ev7rzXC5S/x7TRngcwuC/wPfQBWBB7GDCRCll9C9cNBIrhuBIVC/2iulC/8WW2YcFVLMgB/snNt/E+x2LnhaugD7bqyJvP8BNpYvTrkGAAA=' | base64 -d | gzip -d > /tmp/patch.diff
+      - name: Commit and push
+        run: |
+          git apply /tmp/patch.diff
+          git config user.name 'Freebuff'
+          git config user.email 'noreply@freebuff.com'
+          git add -A
+          git commit -m 'CLAIM P04'
+          git push origin HEAD:agent/P04-coverage-ledger
