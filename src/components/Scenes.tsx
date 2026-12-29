@@ -57,28 +57,47 @@ export function Scene({ mode, spot }: { mode: SceneMode; spot: string }) {
       );
       break;
     case 'blueprint':
-      label = 'Sample practice drawing, not an EB drawing: notes area, front view with part P-1, title block. SAMPLE EPL and JSI tables and chain are in the Blueprint drawer.';
-      body = (
-        <>
-          <rect x="20" y="20" width="600" height="320" fill="#f7fafc" stroke="#102a43" strokeWidth="3" />
-          <text x="320" y="190" fill="#d9e2ec" fontSize="40" fontWeight="800" textAnchor="middle">SAMPLE</text>
-          <g className={hi('notes')}>
-            <rect x="36" y="36" width="200" height="80" fill="none" stroke="#486581" strokeWidth="2" />
-            <text x="46" y="62" fill="#102a43" fontSize="15" fontWeight="700">NOTE 1</text>
-            <text x="46" y="86" fill="#334e68" fontSize="13">sample note text</text>
-          </g>
-          <g className={hi('find-mark')}>
-            <rect x="270" y="130" width="180" height="70" fill="#bcccdc" stroke="#102a43" strokeWidth="2" />
-            <text x="360" y="172" fill="#102a43" fontSize="20" fontWeight="800" textAnchor="middle">P-1</text>
-          </g>
-          <text x="360" y="225" fill="#334e68" fontSize="14" textAnchor="middle">FRONT VIEW (sample)</text>
-          <g className={hi('find-title')}>
-            <rect x="420" y="256" width="186" height="70" fill="none" stroke="#102a43" strokeWidth="3" />
-            <text x="432" y="282" fill="#102a43" fontSize="14" fontWeight="700">SAMPLE TRAINER PART</text>
-            <text x="432" y="306" fill="#102a43" fontSize="14">SHEET 2 · not to scale</text>
-          </g>
-        </>
-      );
+      if (spot.startsWith('j0039-')) {
+        label = 'SAMPLE three-side weld extent schematic only: three highlighted runs on the top, left, and right edges; the flat fourth bottom edge stays dark and unwelded. Not to scale. J0039 J/E versus K/F reference conflict remains unresolved and is not decided by this diagram.';
+        body = (
+          <>
+            <rect x="70" y="72" width="500" height="220" fill="#f7fafc" stroke="#102a43" strokeWidth="3" />
+            <text x="320" y="42" fill="#102a43" fontSize="18" fontWeight="800" textAnchor="middle">SAMPLE · THREE-SIDE EXTENT ONLY</text>
+            <line data-testid="j0039-run-1" data-highlighted="true" data-current={String(spot === 'j0039-run-1')} x1="150" y1="112" x2="490" y2="112" stroke="#005ea8" strokeWidth={spot === 'j0039-run-1' ? 14 : 9} strokeLinecap="round" />
+            <line data-testid="j0039-run-2" data-highlighted="true" data-current={String(spot === 'j0039-run-2')} x1="150" y1="112" x2="150" y2="252" stroke="#005ea8" strokeWidth={spot === 'j0039-run-2' ? 14 : 9} strokeLinecap="round" />
+            <line data-testid="j0039-run-3" data-highlighted="true" data-current={String(spot === 'j0039-run-3')} x1="490" y1="112" x2="490" y2="252" stroke="#005ea8" strokeWidth={spot === 'j0039-run-3' ? 14 : 9} strokeLinecap="round" />
+            <line data-testid="j0039-flat-edge" data-welded="false" x1="150" y1="252" x2="490" y2="252" stroke="#102a43" strokeWidth="7" strokeLinecap="round" />
+            <text x="320" y="95" fill="#005ea8" fontSize="14" fontWeight="800" textAnchor="middle">RUN 1</text>
+            <text x="125" y="185" fill="#005ea8" fontSize="14" fontWeight="800" textAnchor="end">RUN 2</text>
+            <text x="515" y="185" fill="#005ea8" fontSize="14" fontWeight="800">RUN 3</text>
+            <text x="320" y="280" fill="#102a43" fontSize="15" fontWeight="800" textAnchor="middle">FLAT FOURTH EDGE · NO WELD</text>
+            <text x="320" y="330" fill="#334e68" fontSize="14" fontWeight="700" textAnchor="middle">SCHEMATIC · NOT TO SCALE · no real dimensions</text>
+          </>
+        );
+      } else {
+        label = 'Sample practice drawing, not an EB drawing: notes area, front view with part P-1, title block. SAMPLE EPL and JSI tables and chain are in the Blueprint drawer.';
+        body = (
+          <>
+            <rect x="20" y="20" width="600" height="320" fill="#f7fafc" stroke="#102a43" strokeWidth="3" />
+            <text x="320" y="190" fill="#d9e2ec" fontSize="40" fontWeight="800" textAnchor="middle">SAMPLE</text>
+            <g className={hi('notes')}>
+              <rect x="36" y="36" width="200" height="80" fill="none" stroke="#486581" strokeWidth="2" />
+              <text x="46" y="62" fill="#102a43" fontSize="15" fontWeight="700">NOTE 1</text>
+              <text x="46" y="86" fill="#334e68" fontSize="13">sample note text</text>
+            </g>
+            <g className={hi('find-mark')}>
+              <rect x="270" y="130" width="180" height="70" fill="#bcccdc" stroke="#102a43" strokeWidth="2" />
+              <text x="360" y="172" fill="#102a43" fontSize="20" fontWeight="800" textAnchor="middle">P-1</text>
+            </g>
+            <text x="360" y="225" fill="#334e68" fontSize="14" textAnchor="middle">FRONT VIEW (sample)</text>
+            <g className={hi('find-title')}>
+              <rect x="420" y="256" width="186" height="70" fill="none" stroke="#102a43" strokeWidth="3" />
+              <text x="432" y="282" fill="#102a43" fontSize="14" fontWeight="700">SAMPLE TRAINER PART</text>
+              <text x="432" y="306" fill="#102a43" fontSize="14">SHEET 2 · not to scale</text>
+            </g>
+          </>
+        );
+      }
       break;
     case 'manufacturing':
       label = 'Sample bench: a piece marked P-1 next to a sample list with lines A to C. Six sample markings; EB procedure, BAJ/datum, tolerances and arrow place are UNVERIFIED.';
