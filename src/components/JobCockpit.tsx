@@ -504,7 +504,7 @@ export function JobCockpit({ door, draft: saved, initialRoute, onRoute, gate, ma
             ? 'WRITE THE FRACTION'
             : 'CHECK THE BOX';
     const questionCard = (
-      <section className="ad-job-card" key="question">
+      <section className="ad-job-card" key="question" data-active-question="true">
         <div className={`ad-job-kicker${doneHere ? ' is-done' : ''}`}>{qKicker}</div>
         <p className="ad-job-do">{doneHere ? curTpl.after_state : curTpl.instruction}</p>
         {answerUi}
