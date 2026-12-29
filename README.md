@@ -46,3 +46,12 @@ npm run proof      # regenerate proof/ + docs/proof-cockpit-v4.md from demo/
 - `src/components/` – `MathCockpit`, `JobCockpit`, `Paper`, `Calculator`, `Scenes`, `CockpitParts`, `HomeScreen`, `TestScreen`
 - `docs/slice2-audit.md` – Slice 2 audit against the cockpit brief
 - `docs/proof-cockpit-v4.md` – fingerprinted phone proof: build hashes, observed checks, all 26 doors, still-missing list
+
+## One source truth (P03)
+
+- The app source truth is `src/` on `main` in this repo. Make changes on a task branch, then merge to `main` only with the required checks and Will's merge word.
+- `demo/` and `preview-slice2/` are matching build outputs. `npm run build` writes `dist/`; copy `dist/` to both. Never edit them by hand.
+- `preview-slice1/` is frozen history. `proof/` and `docs/proof-cockpit-v4.md` are generated evidence. `THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/` is layout reference only.
+- AI Studio is retired as a source. No AI Studio project is in this repo. The app has no AI, no API key and no network call.
+- The private repo1 `shipfitting-study-system` is the book/blueprint source only. It is not the app source.
+- Full baseline audit: [`docs/agent/BASELINE-AUDIT-P03.md`](docs/agent/BASELINE-AUDIT-P03.md).
