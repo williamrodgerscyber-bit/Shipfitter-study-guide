@@ -512,7 +512,7 @@ export function MathCockpit(props: MathCockpitProps) {
         </div>
       );
       const fb: ReactNode[] = [];
-      fb.push(<HintLadder key="hint-ladder" door={door} inst={guidedInst} stepIndex={i} entries={g.entries} />);
+      fb.push(<HintLadder key="hint-ladder" door={door} inst={guidedInst} stepIndex={i} entries={g.entries} helpAmount={help} />);
       if (g.frozen) fb.push(<FreezeView key="freeze" door={door} inst={guidedInst} frozen={g.frozen} entries={g.entries} />);
       if (gStep.calc && !g.done[i]) {
         fb.push(
