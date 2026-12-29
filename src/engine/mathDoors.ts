@@ -545,7 +545,7 @@ export function buildFeetInches(params: Params): ProblemInst {
   } else {
     steps.push({
       id: 'borrow-tenths', tpl: 'borrow-tenths', title: 'Borrow 1 whole inch only if tenths require it',
-      blanks: [{ id: 'borrowTenths', label: 'Borrow 10 tenths from 1 inch', kind: 'mark', answer: () => (p.tenthsBorrow ? '1' : '') }],
+      blanks: [{ id: 'borrowTenths', label: 'Borrow one inch for tenths', kind: 'mark', answer: () => (p.tenthsBorrow ? '1' : '') }],
       firstWrong: (e) => (markOn(e.borrowTenths) === (p.tenthsBorrow === 1) ? null : 'borrowTenths'),
       show: () => p.tenthsBorrow ? 'Top tenths ' + p.topTenths + ' is smaller than ' + p.bottomTenths + '. Borrow 1 whole inch = 10 tenths.' : 'Top tenths ' + p.topTenths + ' is large enough. No 10-tenths borrow is needed.',
       fix: () => p.tenthsBorrow ? 'Because ' + p.topTenths + ' is smaller than ' + p.bottomTenths + ', borrow 1 whole inch and add 10 to the top tenths.' : 'Compare the tenths digits. Since the top is not smaller, subtract them directly; do not borrow.',
@@ -561,7 +561,7 @@ export function buildFeetInches(params: Params): ProblemInst {
     });
     steps.push({
       id: 'borrow-foot', tpl: 'borrow-foot', title: 'Borrow 1 foot only if whole inches require it',
-      blanks: [{ id: 'borrowFoot', label: 'Borrow 12 inches from 1 foot', kind: 'mark', answer: () => (p.inchesBorrow ? '1' : '') }],
+      blanks: [{ id: 'borrowFoot', label: 'Borrow one foot for whole inches', kind: 'mark', answer: () => (p.inchesBorrow ? '1' : '') }],
       firstWrong: (e) => (markOn(e.borrowFoot) === (p.inchesBorrow === 1) ? null : 'borrowFoot'),
       show: () => {
         const adjusted = p.topInches - p.tenthsBorrow;
