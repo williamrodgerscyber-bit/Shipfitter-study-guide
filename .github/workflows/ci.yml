@@ -28,5 +28,7 @@ jobs:
         run: npm test
       - name: Validate coverage ledger
         run: npm run validate:coverage
+      - name: Validate study tracks pack
+        run: npm run validate:packs
       - name: Build
         run: npm run build
