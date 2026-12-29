@@ -203,10 +203,11 @@ function BoatSceneCanvas({ selectedSpot, rotation, zoom, ready, onReady, onFallb
       return undefined;
     }
 
+    let probeCanvas: HTMLCanvasElement | null = null;
     let probe: WebGLRenderingContext | WebGL2RenderingContext | null = null;
     try {
-      const canvas = document.createElement('canvas');
-      probe = canvas.getContext('webgl2') || canvas.getContext('webgl');
+      probeCanvas = document.createElement('canvas');
+      probe = probeCanvas.getContext('webgl2') || probeCanvas.getContext('webgl');
     } catch {
       probe = null;
     }
@@ -222,7 +223,7 @@ function BoatSceneCanvas({ selectedSpot, rotation, zoom, ready, onReady, onFallb
 
         const width = Math.max(host.clientWidth, 320);
         const height = Math.max(host.clientHeight, 280);
-        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
+        renderer = new THREE.WebGLRenderer({ canvas: probeCanvas ?? undefined, context: probe ?? undefined, antialias: true, alpha: false, powerPreference: 'low-power' });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(width, height, false);
         renderer.domElement.style.display = 'block';
@@ -319,6 +320,11 @@ function BoatSceneCanvas({ selectedSpot, rotation, zoom, ready, onReady, onFallb
         onReady();
         render();
       } catch {
+        if (renderer) {
+          renderer.dispose();
+          if (renderer.domElement?.parentNode === host) host.removeChild(renderer.domElement);
+          renderer = null;
+        }
         if (!disposed) onFallback('three-load-or-render-failed');
       }
     };
