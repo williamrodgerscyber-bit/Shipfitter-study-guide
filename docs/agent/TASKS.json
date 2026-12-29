@@ -80,8 +80,14 @@
     "depends": [
       "P01"
     ],
-    "status": "todo",
-    "claim": null,
+    "status": "in_progress",
+    "claim": {
+      "agent": "Freebuff",
+      "branch": "agent/P04-coverage-ledger",
+      "claimed_at": "2026-12-29T04:22:12.000Z",
+      "expires_at": "2026-12-31T04:22:12.000Z",
+      "pr": 22
+    },
     "evidence": null,
     "acceptance": "412+4+31; no source=fail",
     "prompt": "prompts/P04.md",
