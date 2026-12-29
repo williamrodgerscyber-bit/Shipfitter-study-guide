@@ -331,6 +331,298 @@ export function buildFracToDec(params: Params): ProblemInst {
   };
 }
 
+
+/* ================= Feet and Inches ================= */
+
+export interface FeetInchesParts {
+  operation: '+' | '-';
+  topFeet: number;
+  topInches: number;
+  topTenths: number;
+  bottomFeet: number;
+  bottomInches: number;
+  bottomTenths: number;
+  tenthsSum: number;
+  tenthsCarry: number;
+  tenthsBorrow: number;
+  tenthsResult: number;
+  inchesSum: number;
+  inchesCarry: number;
+  inchesBorrow: number;
+  inchesResult: number;
+  feetResult: number;
+  topTotalTenths: number;
+  bottomTotalTenths: number;
+  resultTotalTenths: number;
+}
+
+function totalTenths(feet: number, inches: number, tenths: number): number {
+  return feet * 120 + inches * 10 + tenths;
+}
+
+function validFeetInchesValue(p: Params): boolean {
+  const opValue = String(p.operation);
+  const values = [p.topFeet, p.topInches, p.topTenths, p.bottomFeet, p.bottomInches, p.bottomTenths].map(Number);
+  return (opValue === '+' || opValue === '-') &&
+    values.every(Number.isInteger) &&
+    Number(p.topFeet) >= 0 && Number(p.bottomFeet) >= 0 &&
+    Number(p.topInches) >= 0 && Number(p.topInches) <= 11 &&
+    Number(p.bottomInches) >= 0 && Number(p.bottomInches) <= 11 &&
+    Number(p.topTenths) >= 0 && Number(p.topTenths) <= 9 &&
+    Number(p.bottomTenths) >= 0 && Number(p.bottomTenths) <= 9;
+}
+
+export function analyzeFeetInches(params: Params): FeetInchesParts | null {
+  if (!validFeetInchesValue(params)) return null;
+  const operation = String(params.operation) as '+' | '-';
+  const topFeet = Number(params.topFeet);
+  const topInches = Number(params.topInches);
+  const topTenths = Number(params.topTenths);
+  const bottomFeet = Number(params.bottomFeet);
+  const bottomInches = Number(params.bottomInches);
+  const bottomTenths = Number(params.bottomTenths);
+  const topTotal = totalTenths(topFeet, topInches, topTenths);
+  const bottomTotal = totalTenths(bottomFeet, bottomInches, bottomTenths);
+  if (operation === '-' && topTotal < bottomTotal) return null;
+
+  let tenthsSum = 0;
+  let tenthsCarry = 0;
+  let tenthsBorrow = 0;
+  let tenthsResult = 0;
+  let inchesSum = 0;
+  let inchesCarry = 0;
+  let inchesBorrow = 0;
+  let inchesResult = 0;
+  let feetResult = 0;
+
+  if (operation === '+') {
+    tenthsSum = topTenths + bottomTenths;
+    tenthsCarry = Math.floor(tenthsSum / 10);
+    tenthsResult = tenthsSum % 10;
+    inchesSum = topInches + bottomInches + tenthsCarry;
+    inchesCarry = Math.floor(inchesSum / 12);
+    inchesResult = inchesSum % 12;
+    feetResult = topFeet + bottomFeet + inchesCarry;
+  } else {
+    tenthsBorrow = topTenths < bottomTenths ? 1 : 0;
+    tenthsResult = topTenths + (tenthsBorrow ? 10 : 0) - bottomTenths;
+    const topWholeAfterTenthsBorrow = topInches - tenthsBorrow;
+    inchesBorrow = topWholeAfterTenthsBorrow < bottomInches ? 1 : 0;
+    inchesResult = topWholeAfterTenthsBorrow + (inchesBorrow ? 12 : 0) - bottomInches;
+    feetResult = topFeet - inchesBorrow - bottomFeet;
+  }
+  const resultTotal = operation === '+' ? topTotal + bottomTotal : topTotal - bottomTotal;
+  return {
+    operation, topFeet, topInches, topTenths, bottomFeet, bottomInches, bottomTenths,
+    tenthsSum, tenthsCarry, tenthsBorrow, tenthsResult, inchesSum, inchesCarry,
+    inchesBorrow, inchesResult, feetResult, topTotalTenths: topTotal,
+    bottomTotalTenths: bottomTotal, resultTotalTenths: resultTotal,
+  };
+}
+
+export const FEET_INCHES_TWIN: Params = {
+  operation: '+', topFeet: 6, topInches: 7, topTenths: 4,
+  bottomFeet: 2, bottomInches: 6, bottomTenths: 8,
+};
+
+function feetInchesParamsKey(p: Params): string {
+  return [p.operation, p.topFeet, p.topInches, p.topTenths, p.bottomFeet, p.bottomInches, p.bottomTenths].join('|');
+}
+
+export function genFeetInches(rnd: () => number, avoid: string[]): Params {
+  for (let i = 0; i < 500; i += 1) {
+    const operation = pick(rnd, ['+', '-'] as const);
+    let top = {
+      feet: intBetween(rnd, 1, 8),
+      inches: intBetween(rnd, 0, 11),
+      tenths: intBetween(rnd, 0, 9),
+    };
+    let bottom = {
+      feet: intBetween(rnd, 0, 5),
+      inches: intBetween(rnd, 0, 11),
+      tenths: intBetween(rnd, 0, 9),
+    };
+    if (operation === '-' && totalTenths(top.feet, top.inches, top.tenths) < totalTenths(bottom.feet, bottom.inches, bottom.tenths)) {
+      [top, bottom] = [bottom, top];
+    }
+    if (operation === '-' && totalTenths(top.feet, top.inches, top.tenths) === totalTenths(bottom.feet, bottom.inches, bottom.tenths)) continue;
+    const params: Params = {
+      operation,
+      topFeet: top.feet, topInches: top.inches, topTenths: top.tenths,
+      bottomFeet: bottom.feet, bottomInches: bottom.inches, bottomTenths: bottom.tenths,
+    };
+    const key = feetInchesParamsKey(params);
+    if (avoid.includes(key)) continue;
+    if (!analyzeFeetInches(params)) continue;
+    return params;
+  }
+  return { ...FEET_INCHES_TWIN };
+}
+
+function inchesDecimal(inches: number, tenths: number): string {
+  return String(inches) + '.' + String(tenths);
+}
+
+function feetInchesLabel(feet: number, inches: number, tenths: number): string {
+  return feet + ' ft ' + inchesDecimal(inches, tenths) + ' in';
+}
+
+function calculatorLengthKeys(feet: number, inches: number, tenths: number): string[] {
+  return [
+    ...keysFor(String(feet)), '×', '1', '2', '+',
+    ...keysFor(inchesDecimal(inches, tenths)), '=',
+  ];
+}
+
+export function buildFeetInches(params: Params): ProblemInst {
+  const p = analyzeFeetInches(params) ?? analyzeFeetInches(FEET_INCHES_TWIN)!;
+  const topDecimal = inchesDecimal(p.topInches, p.topTenths);
+  const bottomDecimal = inchesDecimal(p.bottomInches, p.bottomTenths);
+  const resultDecimal = inchesDecimal(p.inchesResult, p.tenthsResult);
+  const operator = p.operation === '+' ? '+' : '−';
+  const topValue = rat(p.topTotalTenths, 10);
+  const bottomValue = rat(p.bottomTotalTenths, 10);
+  const resultValue = rat(p.resultTotalTenths, 10);
+  const paper: PaperRow[] = [
+    { id: 'r-top', kind: 'line', fromStep: 0, cells: [t(feetInchesLabel(p.topFeet, p.topInches, p.topTenths), 'topMeasure')] },
+    { id: 'r-bottom', kind: 'line', fromStep: 0, cells: [op(operator), t(feetInchesLabel(p.bottomFeet, p.bottomInches, p.bottomTenths), 'bottomMeasure')] },
+    { id: 'r-rule', kind: 'rule', fromStep: 0, cells: [] },
+    { id: 'r-result', kind: 'line', fromStep: 0, cells: [b('feetResult'), t(' ft '), b('inchesResult'), t('.'), b('tenthsResult'), t(' in')] },
+  ];
+  const steps: StepInst[] = [];
+  if (p.operation === '+') {
+    steps.push({
+      id: 'add-tenths', tpl: 'add-tenths', title: 'Add the tenths',
+      blanks: [{ id: 'tenthsSum', label: 'Tenths sum', kind: 'num', answer: () => String(p.tenthsSum) }],
+      firstWrong: (e) => (eqInt(e.tenthsSum, p.tenthsSum) ? null : 'tenthsSum'),
+      show: () => p.topTenths + ' + ' + p.bottomTenths + ' = ' + p.tenthsSum + ' tenths.',
+      fix: () => 'Add only the tenths digits first: ' + p.topTenths + ' + ' + p.bottomTenths + '.',
+      spot: ['topMeasure', 'bottomMeasure'],
+    });
+    steps.push({
+      id: 'carry-tenths', tpl: 'carry-tenths', title: 'Regroup every 10 tenths as 1 inch',
+      blanks: [{ id: 'tenthsCarry', label: 'Whole-inch carry', kind: 'num', answer: () => String(p.tenthsCarry) }],
+      firstWrong: (e) => (eqInt(e.tenthsCarry, p.tenthsCarry) ? null : 'tenthsCarry'),
+      show: () => p.tenthsSum + ' tenths = ' + p.tenthsCarry + ' whole inch' + (p.tenthsCarry === 1 ? '' : 'es') + ' and ' + p.tenthsResult + ' tenths.',
+      fix: () => 'Trade each full group of 10 tenths for 1 whole inch. Keep the leftover tenths: ' + p.tenthsResult + '.',
+      spot: ['r-result'],
+    });
+    steps.push({
+      id: 'add-inches', tpl: 'add-inches', title: 'Add whole inches and the carry',
+      blanks: [{ id: 'inchesSum', label: 'Whole-inch sum', kind: 'num', answer: () => String(p.inchesSum) }],
+      firstWrong: (e) => (eqInt(e.inchesSum, p.inchesSum) ? null : 'inchesSum'),
+      show: () => p.topInches + ' + ' + p.bottomInches + ' + ' + p.tenthsCarry + ' carried inch = ' + p.inchesSum + ' inches.',
+      fix: () => 'Add the whole inches, then include the carried inch from the tenths column: ' + p.topInches + ' + ' + p.bottomInches + ' + ' + p.tenthsCarry + '.',
+      spot: ['topMeasure', 'bottomMeasure'],
+    });
+    steps.push({
+      id: 'carry-inches', tpl: 'carry-inches', title: 'Regroup every 12 inches as 1 foot',
+      blanks: [
+        { id: 'inchesCarry', label: 'Foot carry', kind: 'num', answer: () => String(p.inchesCarry) },
+        { id: 'inchesResult', label: 'Whole inches left', kind: 'num', answer: () => String(p.inchesResult) },
+      ],
+      firstWrong: (e) => (!eqInt(e.inchesCarry, p.inchesCarry) ? 'inchesCarry' : !eqInt(e.inchesResult, p.inchesResult) ? 'inchesResult' : null),
+      show: () => p.inchesSum + ' inches = ' + p.inchesCarry + ' foot' + (p.inchesCarry === 1 ? '' : 's') + ' and ' + p.inchesResult + ' inches.',
+      fix: () => 'Trade each full group of 12 inches for 1 foot. The remainder is ' + p.inchesResult + ' inches.',
+      spot: ['r-result'],
+    });
+    steps.push({
+      id: 'add-feet', tpl: 'add-feet', title: 'Add feet and the foot carry',
+      blanks: [{ id: 'feetResult', label: 'Feet result', kind: 'num', answer: () => String(p.feetResult) }],
+      firstWrong: (e) => (eqInt(e.feetResult, p.feetResult) ? null : 'feetResult'),
+      show: () => p.topFeet + ' + ' + p.bottomFeet + ' + ' + p.inchesCarry + ' carried foot = ' + p.feetResult + ' feet.',
+      fix: () => 'Add the feet, then include the carried foot from the 12-inch regrouping.',
+      spot: ['topMeasure', 'bottomMeasure', 'r-result'],
+    });
+  } else {
+    steps.push({
+      id: 'borrow-tenths', tpl: 'borrow-tenths', title: 'Borrow 1 whole inch only if tenths require it',
+      blanks: [{ id: 'borrowTenths', label: 'Borrow 10 tenths from 1 inch', kind: 'mark', answer: () => (p.tenthsBorrow ? '1' : '') }],
+      firstWrong: (e) => (markOn(e.borrowTenths) === (p.tenthsBorrow === 1) ? null : 'borrowTenths'),
+      show: () => p.tenthsBorrow ? 'Top tenths ' + p.topTenths + ' is smaller than ' + p.bottomTenths + '. Borrow 1 whole inch = 10 tenths.' : 'Top tenths ' + p.topTenths + ' is large enough. No 10-tenths borrow is needed.',
+      fix: () => p.tenthsBorrow ? 'Because ' + p.topTenths + ' is smaller than ' + p.bottomTenths + ', borrow 1 whole inch and add 10 to the top tenths.' : 'Compare the tenths digits. Since the top is not smaller, subtract them directly; do not borrow.',
+      spot: ['topMeasure', 'bottomMeasure'],
+    });
+    steps.push({
+      id: 'subtract-tenths', tpl: 'subtract-tenths', title: 'Subtract tenths',
+      blanks: [{ id: 'tenthsResult', label: 'Tenths difference', kind: 'num', answer: () => String(p.tenthsResult) }],
+      firstWrong: (e) => (eqInt(e.tenthsResult, p.tenthsResult) ? null : 'tenthsResult'),
+      show: () => (p.topTenths + (p.tenthsBorrow ? 10 : 0)) + ' − ' + p.bottomTenths + ' = ' + p.tenthsResult + ' tenths.',
+      fix: () => p.tenthsBorrow ? 'After borrowing, add 10 tenths to the top: ' + p.topTenths + ' + 10. Then subtract the bottom tenths.' : 'Subtract the bottom tenths from the top tenths.',
+      spot: ['r-result'],
+    });
+    steps.push({
+      id: 'borrow-foot', tpl: 'borrow-foot', title: 'Borrow 1 foot only if whole inches require it',
+      blanks: [{ id: 'borrowFoot', label: 'Borrow 12 inches from 1 foot', kind: 'mark', answer: () => (p.inchesBorrow ? '1' : '') }],
+      firstWrong: (e) => (markOn(e.borrowFoot) === (p.inchesBorrow === 1) ? null : 'borrowFoot'),
+      show: () => {
+        const adjusted = p.topInches - p.tenthsBorrow;
+        return p.inchesBorrow ? 'After the tenths borrow, ' + adjusted + ' whole inches is smaller than ' + p.bottomInches + '. Borrow 1 foot = 12 inches.' : 'After the tenths borrow, ' + adjusted + ' whole inches is enough. No foot borrow is needed.';
+      },
+      fix: () => p.inchesBorrow ? 'After the tenths borrow, compare whole inches. Since the top is smaller, borrow 1 foot as 12 inches.' : 'Compare whole inches after any tenths borrow. Since the top is large enough, do not borrow a foot.',
+      spot: ['topMeasure', 'bottomMeasure'],
+    });
+    steps.push({
+      id: 'subtract-inches', tpl: 'subtract-inches', title: 'Subtract whole inches',
+      blanks: [{ id: 'inchesResult', label: 'Whole-inch difference', kind: 'num', answer: () => String(p.inchesResult) }],
+      firstWrong: (e) => (eqInt(e.inchesResult, p.inchesResult) ? null : 'inchesResult'),
+      show: () => (p.topInches - p.tenthsBorrow + (p.inchesBorrow ? 12 : 0)) + ' − ' + p.bottomInches + ' = ' + p.inchesResult + ' inches.',
+      fix: () => 'Adjust the top inches for the tenths borrow first. If needed, add 12 inches from the foot borrow. Then subtract the bottom whole inches.',
+      spot: ['r-result'],
+    });
+    steps.push({
+      id: 'subtract-feet', tpl: 'subtract-feet', title: 'Subtract feet',
+      blanks: [{ id: 'feetResult', label: 'Feet difference', kind: 'num', answer: () => String(p.feetResult) }],
+      firstWrong: (e) => (eqInt(e.feetResult, p.feetResult) ? null : 'feetResult'),
+      show: () => p.topFeet + ' − ' + p.inchesBorrow + ' borrowed foot − ' + p.bottomFeet + ' = ' + p.feetResult + ' feet.',
+      fix: () => 'Subtract the bottom feet from the top feet, also subtracting 1 foot if you borrowed 12 inches.',
+      spot: ['r-result'],
+    });
+  }
+  const calcSteps: StepInst[] = [
+    {
+      id: 'calculator-top', tpl: 'calculator-top', title: 'Calculator check: convert the top measure to inches',
+      blanks: [{ id: 'calcTop', label: 'Top total-inches check', kind: 'calc', answer: () => 'ok' }],
+      firstWrong: (e) => (e.calcTop === 'ok' ? null : 'calcTop'),
+      show: () => 'Enter ' + p.topFeet + ' × 12 + ' + topDecimal + ' =. The total is ' + (p.topTotalTenths / 10) + ' inches.',
+      fix: () => 'Convert feet first: feet × 12. Then add the inches (including tenths).',
+      spot: ['topMeasure'],
+      calc: { keys: () => calculatorLengthKeys(p.topFeet, p.topInches, p.topTenths), target: () => topValue },
+    },
+    {
+      id: 'calculator-bottom', tpl: 'calculator-bottom', title: 'Calculator check: convert the second measure to inches',
+      blanks: [{ id: 'calcBottom', label: 'Second total-inches check', kind: 'calc', answer: () => 'ok' }],
+      firstWrong: (e) => (e.calcBottom === 'ok' ? null : 'calcBottom'),
+      show: () => 'Enter ' + p.bottomFeet + ' × 12 + ' + bottomDecimal + ' =. The total is ' + (p.bottomTotalTenths / 10) + ' inches.',
+      fix: () => 'Convert the second measure separately: feet × 12, then add its inches (including tenths).',
+      spot: ['bottomMeasure'],
+      calc: { keys: () => calculatorLengthKeys(p.bottomFeet, p.bottomInches, p.bottomTenths), target: () => bottomValue },
+    },
+    {
+      id: 'calculator-result', tpl: 'calculator-result', title: 'Calculator check: combine the total inches',
+      blanks: [{ id: 'calcResult', label: 'Combined total-inches check', kind: 'calc', answer: () => 'ok' }],
+      firstWrong: (e) => (e.calcResult === 'ok' ? null : 'calcResult'),
+      show: () => 'Enter ' + (p.topTotalTenths / 10) + ' ' + operator + ' ' + (p.bottomTotalTenths / 10) + ' =. The result is ' + (p.resultTotalTenths / 10) + ' total inches.',
+      fix: () => 'Use the two total-inch values from the previous calculator checks. Add them for addition or subtract the smaller from the larger for subtraction.',
+      spot: ['r-result'],
+      calc: {
+        keys: () => [...keysFor(String(p.topTotalTenths / 10)), p.operation === '+' ? '+' : '−', ...keysFor(String(p.bottomTotalTenths / 10)), '='],
+        target: () => resultValue,
+      },
+    },
+  ];
+  steps.push(...calcSteps);
+  return {
+    doorId: 'feet-inches',
+    params: { ...params },
+    prompt: feetInchesLabel(p.topFeet, p.topInches, p.topTenths) + ' ' + operator + ' ' + feetInchesLabel(p.bottomFeet, p.bottomInches, p.bottomTenths),
+    paper,
+    steps,
+    answer: p.feetResult + ' ft ' + resultDecimal + ' in',
+  };
+}
+
+
 /* ================= Adding Fractions ================= */
 
 export const FRAC_ADD_TWIN: Params = { a: 1, b: 6, c: 1, d: 3 };
