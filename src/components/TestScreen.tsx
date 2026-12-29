@@ -329,7 +329,7 @@ export function PrintScreen({ onHome }: { onHome: () => void }) {
               <h2>{question.number}. {question.title}</h2>
               <p className="p09-print-prompt">{question.prompt}</p>
               <div className="p09-print-answer-line" />
-              <p className="p09-print-source">VERIFIED source: {question.source}</p>
+              <p className="p09-print-source">VERIFIED practice method · Source note: {question.source}</p>
             </li>
           ))}
         </ol>
