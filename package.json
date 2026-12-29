@@ -28,7 +28,8 @@
     "pretest": "npm run build:search-index && npm run validate:search-index",
     "check:p09": "node scripts/check-p09-search-print.mjs",
     "prelint": "npm run build:search-index && npm run validate:search-index",
-    "check:p10": "node scripts/check-p10-scene.mjs"
+    "check:p10": "node scripts/check-p10-scene.mjs",
+    "check:p11": "node scripts/check-p11-j0039.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
