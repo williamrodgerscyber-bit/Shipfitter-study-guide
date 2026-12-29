@@ -422,14 +422,8 @@
     "depends": [
       "P06"
     ],
-    "status": "verify",
-    "claim": {
-      "agent": "ChatGPT",
-      "branch": "agent/P10-three-scene-fallback",
-      "claimed_at": "2026-12-29T17:08:39.683Z",
-      "expires_at": "2026-12-31T17:08:39.683Z",
-      "pr": 28
-    },
+    "status": "done",
+    "claim": null,
     "evidence": {
       "commands": [
         "GitHub Actions CI run 52622532587 on exact head acbc7048e48c85d47fe2070a281fca7c70b59b3e",
