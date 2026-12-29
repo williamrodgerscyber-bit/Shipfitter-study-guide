@@ -38,10 +38,6 @@ jobs:
           if 'app-shell-p05-2026-12-29-1' not in open('public/sw.js', encoding='utf-8').read():
               rep('public/sw.js', "const VERSION = 'v4-cockpit-2026-12-29-4';", "const VERSION = 'app-shell-p05-2026-12-29-1';")
 
-          ci = open('.github/workflows/ci.yml', encoding='utf-8').read()
-          if 'Validate study tracks pack' not in ci:
-              rep('.github/workflows/ci.yml', '      - name: Validate coverage ledger\n        run: npm run validate:coverage\n', '      - name: Validate coverage ledger\n        run: npm run validate:coverage\n      - name: Validate study tracks pack\n        run: npm run validate:packs\n')
-
           pkg = json.load(open('package.json', encoding='utf-8'))
           scripts = pkg['scripts']
           scripts['validate:packs'] = 'node scripts/validate-packs.mjs'
@@ -62,8 +58,10 @@ jobs:
         run: |
           git config user.name 'Freebuff'
           git config user.email 'freebuff@local'
-          git add src/main.tsx index.html public/sw.js .github/workflows/ci.yml package.json package-lock.json data/packs/tracks.json
+          git add src/main.tsx index.html public/sw.js package.json package-lock.json data/packs/tracks.json
           if ! git diff --cached --quiet; then
             git commit -m 'P05: wire shell build version, tracks pack and package lock'
             git push origin HEAD:agent/P05-app-shell
+          else
+            echo 'nothing to commit'
           fi
