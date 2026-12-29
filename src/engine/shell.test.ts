@@ -135,7 +135,7 @@ describe('tracks pack: all open and fresh (P05)', () => {
 describe('shell mistakes and progress use plain words', () => {
   it('maps mistake ledger keys to doors and steps, ignores unknown keys', () => {
     const mistakes = listMistakes(sampleSave());
-    expect(mistakes.map((m) => m.key)).toEqual(['dec-add.lineup', 'dec-to-frac.placeholder']);
+    expect(mistakes.map((m) => m.key)).toEqual(['dec-add.lineup', 'dec-to-frac.dissect']);
     expect(mistakes[0]).toMatchObject({ count: 2, doorId: 'dec-add', doorTitle: 'Adding Decimals' });
     expect(mistakes[0].stepTitle).toBeTruthy();
     expect(mistakes[1].count).toBe(1);
