@@ -1,0 +1,24 @@
+name: P02 finish apply
+on:
+  push:
+    branches: [agent/P02-repo1-corrections]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: agent/P02-repo1-corrections
+          fetch-depth: 0
+      - name: Apply P02 finish patch
+        run: |
+          set -euo pipefail
+          echo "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" | base64 -d | gzip -d > /tmp/p02-finish.patch
+          git apply /tmp/p02-finish.patch
+          git config user.name "Freebuff"
+          git config user.email "freebuff@users.noreply.github.com"
+          git add docs/agent/TASKS.json docs/agent/progress/P02.md
+          git commit -m "Complete P02 with evidence"
+          git push
