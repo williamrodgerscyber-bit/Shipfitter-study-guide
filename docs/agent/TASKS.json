@@ -504,42 +504,38 @@
       "P08",
       "P09"
     ],
-    "status": "in_progress",
-    "claim": {
-      "agent": "ChatGPT",
-      "branch": "agent/P12-math-fraction-feet-inch",
-      "claimed_at": "2026-12-29T22:25:00.000Z",
-      "expires_at": "2026-12-31T22:25:00.000Z",
-      "pr": 31
-    },
+    "status": "done",
+    "claim": null,
     "evidence": {
       "commands": [
-        "GitHub Actions CI: npm ci",
-        "GitHub Actions CI: npm run typecheck",
-        "GitHub Actions CI: npm test",
-        "GitHub Actions CI: npm run check:p06",
-        "GitHub Actions CI: npm run check:p07",
-        "GitHub Actions CI: npm run check:p08",
-        "GitHub Actions CI: npm run check:p09"
+        "npm ci",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npm run check:p06",
+        "npm run check:p07",
+        "npm run check:p08",
+        "npm run check:p09",
+        "npm run check:p10",
+        "node scripts/agent-check.mjs"
       ],
       "results": [
-        "Private repo1 source audit remains read-only; no scans, exercise answers, private assets, or secrets copied to repo2.",
-        "Implemented frac-to-dec from Chapter 1 pp.55–59: source-table unit-fraction key decimal, remove point, multiply digits by numerator, restore the original decimal places, calculator division as a separate check; seeded denominator set is 2,4,8,16,32,64.",
-        "Implemented add-ft-in from Chapter 1 pp.50–51: add tenths, carry each 10 tenths as 1 inch, add whole inches, carry each 12 inches as 1 foot, then add feet; calculator checks convert each measure separately to total inches.",
-        "Implemented sub-ft-in from Chapter 1 p.52: 10-tenths borrow and 12-inch foot borrow are separate conditional steps; calculator checks convert each measure separately to total inches.",
-        "Improved dec-to-frac Dissect step so every key-decimal row checks both piece selection and the resulting remainder.",
-        "Added seeded fresh-problem generation, worked twins using random illustrative values, registry templates, topic metadata, search aliases, and unit coverage for all three lessons.",
-        "Initial CI on commit 106aa0be407c20d412967e68415bf7406c05abb7: npm ci and typecheck passed; unit tests reported 108 passed and 2 failed. Both failures were repaired (neutral blank labels; legacy title-only alias). A regression assertion was added for each dissection remainder; final CI rerun is pending.",
-        "Full CI run 52640743171 on commit e90ee1a3d04ccd187ac314e21442a158b9281472 passed unit tests, typecheck, coverage, track-pack validation, production build, P06, P07, and P08 browser/accessibility checks at desktop and phone sizes.",
-        "P09 print regression initially failed because its fixed allowlist still contained only the two prior verified math doors. Updated scripts/check-p09-search-print.mjs to allow all five current verified math generators; rerun on the latest head is pending."
+        "CI run 52641033053 passed on code/evidence head f12e0a4f2ecee29673c1127ec91bf5d708ff12cc: npm ci, typecheck, all unit tests, coverage ledger, study-track pack validation, production build, and all browser checks P06–P10.",
+        "Browser checks passed at desktop 1280×800 and phone 390×844, including axe accessibility validation, one-question lesson runner, closed hints, distinct error kinds, progressive hint fade, storage export/import/restore, ranked search, separate worksheet and answer-key print jobs, and local 3D/WebGL fallback.",
+        "Agent Check pull_request run 52641033052 passed on the same code/evidence head; task-state and prompt-hash validation passed.",
+        "frac-to-dec verified from Chapter 1 pp.55–59; add-ft-in verified from pp.50–51; sub-ft-in verified from p.52; dec-to-frac remainder checks strengthened. All examples are random-only; generated denominators stay within the source table.",
+        "The P09 print regression allowlist now includes all five current verified math generators. Worksheet and answer key remain separate print jobs.",
+        "Acceptance hash 221b8738a867cb2a unchanged. No private scans, blueprint/book assets, exercise answers, or secrets added. Public demo not deployed."
       ],
-      "commit": "23fe2bfbc0ef79de49c81a1811994d081deaf52f",
+      "commit": "f12e0a4f2ecee29673c1127ec91bf5d708ff12cc",
       "pr": 31,
       "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/31",
       "version": null,
       "screenshots": [],
       "unverified_count": 447,
-      "checker": null
+      "checker": "GitHub Actions Agent Check pull_request run 52641033052; CI run 52641033053"
     },
     "acceptance": "Random blank seed match",
     "prompt": "prompts/P12.md",
