@@ -119,8 +119,8 @@ async function checkViewport(viewport) {
     assert.notEqual(printDisplays.worksheet, 'none');
     assert.equal(printDisplays.key, 'none', 'only selected document is printed');
     const stylesheetUrls = await page.locator('link[rel="stylesheet"]').evaluateAll((nodes) => nodes.map((node) => node.href));
-    const cssText = (await Promise.all(stylesheetUrls.map((url) => page.evaluate(async (href) => fetch(href).then((response) => response.text()), url)))).join('\\n');
-    assert.match(cssText, /@page\\s*\\{\\s*size:\\s*letter portrait;\\s*margin:\\s*(?:0?\\.5in|36pt|48px);/i, 'print stylesheet specifies US Letter portrait and half-inch margins');
+    const cssText = (await Promise.all(stylesheetUrls.map((url) => page.evaluate(async (href) => fetch(href).then((response) => response.text()), url)))).join('\n');
+    assert.match(cssText, /@page\s*\{\s*size:\s*letter portrait;\s*margin:\s*(?:0?\.5in|36pt|48px);/i, 'print stylesheet specifies US Letter portrait and half-inch margins');
     await page.emulateMedia({ media: 'screen' });
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
@@ -135,7 +135,7 @@ try {
   await waitForServer();
   await checkViewport({ width: 1280, height: 800 });
   await checkViewport({ width: 390, height: 844 });
-  process.stdout.write('OK P09: ranked prefix search, track/chapter/status filters, verified seeded worksheet, separate answer-key print job, Letter portrait 0.5in, axe and desktop/phone viewports.\\n');
+  process.stdout.write('OK P09: ranked prefix search, track/chapter/status filters, verified seeded worksheet, separate answer-key print job, Letter portrait 0.5in, axe and desktop/phone viewports.\n');
 } finally {
   server.kill('SIGTERM');
 }
