@@ -66,8 +66,14 @@
     "depends": [
       "P01"
     ],
-    "status": "todo",
-    "claim": null,
+    "status": "in_progress",
+    "claim": {
+      "agent": "Freebuff",
+      "branch": "agent/P03-baseline-audit",
+      "claimed_at": "2026-12-29T04:11:23.420Z",
+      "expires_at": "2026-12-31T04:11:23.420Z",
+      "pr": null
+    },
     "evidence": null,
     "acceptance": "One source truth",
     "prompt": "prompts/P03.md",
