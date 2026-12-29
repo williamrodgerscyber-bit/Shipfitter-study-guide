@@ -65,7 +65,7 @@ async function checkWebGLWhenAvailable() {
       await canvas.waitFor({ state: 'visible' });
       const threeResources = await page.evaluate(() => performance.getEntriesByType('resource').map((entry) => entry.name).filter((url) => /three[^/]*\.js(?:$|\?)/i.test(url)));
       assert.ok(threeResources.length > 0, 'WebGL path loads the bundled Three.js chunk');
-      assert.ok(threeResources.every((url) => new URL(url).origin === location.origin), 'Three.js chunk is served locally');
+      assert.ok(threeResources.every((url) => new URL(url, base).origin === new URL(base).origin), 'Three.js chunk is served locally');
       await canvas.evaluate((element) => element.dispatchEvent(new Event('webglcontextlost', { cancelable: true })));
       await page.waitForFunction(() => document.querySelector('[data-testid="scene-viewer"]')?.getAttribute('data-renderer') === 'svg');
       assert.equal(await viewer.getAttribute('data-step-id'), 'find-bulkhead', 'context-loss fallback preserves the same step');
