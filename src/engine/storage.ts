@@ -476,8 +476,7 @@ export function restoreBackup(): ImportSaveResult {
   }
   const nextBackup = current ? JSON.stringify(current) : backupRaw;
   try {
-    // Keep the current record as the new backup before restoring the prior snapshot.
-    if (current) s.setItem(STORE_KEY, JSON.stringify({ ...current, __backup: nextBackup }));
+    // One atomic write restores the prior snapshot and preserves the record being replaced as the new backup.
     s.setItem(STORE_KEY, JSON.stringify({ ...data, __backup: nextBackup }));
   } catch {
     return { ok: false, reason: 'The backup could not be restored; current data remains in place.' };
