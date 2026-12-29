@@ -91,6 +91,7 @@ describe('Decimals to Fractions — Dissect the Decimal (VERIFIED) engine steps'
     const e = solveAll(inst);
     expect(inst.steps[0].firstWrong({ ...e, den: '16' })).toBe('den');
     expect(inst.steps[1].firstWrong({ ...e, p1: '' })).toBe('p1');
+    expect(inst.steps[1].firstWrong({ ...e, rem1: '0.25' })).toBe('rem1');
     expect(inst.steps[2].firstWrong({ ...e, sumTop: '4' })).toBe('sumTop');
     expect(inst.steps[3].firstWrong({ ...e, div: '2' })).toBe('div');
     expect(inst.steps[6].firstWrong({ ...e, calc: '' })).toBe('calc');
