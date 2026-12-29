@@ -419,7 +419,7 @@ export function JobCockpit({ door, draft: saved, initialRoute, onRoute, gate, ma
 
     const panel = (
       <div data-testid={isTwin ? 'twin' : isSolo ? 'solo' : 'guided'} data-step-id={curInst.id}>
-        <Scene mode={door.scene_mode} spot={curTpl.highlight_target} />
+        <SceneViewer mode={door.scene_mode} spot={curTpl.highlight_target} />
       </div>
     );
 
@@ -822,7 +822,7 @@ export function JobCockpit({ door, draft: saved, initialRoute, onRoute, gate, ma
   return (
     <div className="ck-page" data-door={door.id} data-step-id={step.id}>
       <DoorHeader door={door} skill={door.title} onHome={onHome} />
-      <Scene mode={door.scene_mode} spot={tpl.highlight_target} />
+      <SceneViewer mode={door.scene_mode} spot={tpl.highlight_target} />
       <StepBar index={i} total={inst.steps.length} title={step.title} done={d.done} />
       <Checklist titles={inst.steps.map((s) => s.title)} index={i} done={d.done} />
       <InstructionCard tpl={tpl} />
@@ -917,7 +917,7 @@ export function JobCockpit({ door, draft: saved, initialRoute, onRoute, gate, ma
           calc: <Calculator state={calc} onPress={(k) => setCalc(calcPress(calc, k))} />,
           blueprint: (
             <div data-testid="blueprint-drawer">
-              <Scene mode="blueprint" spot="" />
+              <SceneViewer mode="blueprint" spot="" />
               <p className="ck-small">SAMPLE drawing for practice — not an EB drawing. Close to return to Step {i + 1}.</p>
             </div>
           ),
