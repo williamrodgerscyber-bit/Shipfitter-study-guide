@@ -579,3 +579,4 @@
   .sf-no-print { display: none !important; }
   .p09-print-question { break-inside: avoid; page-break-inside: avoid; }
 }
+.p09-print-doc h1, .p09-print-doc h2, .p09-print-doc p, .p09-print-doc li { color: #111827 !important; }
