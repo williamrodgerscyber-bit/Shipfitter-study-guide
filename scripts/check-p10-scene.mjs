@@ -11,6 +11,7 @@ const base = 'http://127.0.0.1:4173';
 const packageJson = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const lock = JSON.parse(readFileSync(new URL('../package-lock.json', import.meta.url), 'utf8'));
 const sceneSource = readFileSync(new URL('../src/components/Scenes.tsx', import.meta.url), 'utf8');
+const thirdPartyNotice = readFileSync(new URL('../public/THIRD-PARTY-NOTICES.txt', import.meta.url), 'utf8');
 
 assert.equal(packageJson.dependencies.three, '0.180.0', 'Three.js must be an exact direct dependency');
 assert.equal(lock.packages['node_modules/three']?.version, '0.180.0', 'lockfile must pin Three.js');
@@ -19,6 +20,7 @@ assert.ok(sceneSource.includes("import('three')"), 'Three.js must be lazy-loaded
 assert.ok(sceneSource.includes("webglcontextlost"), 'WebGL context loss listener must exist');
 assert.ok(sceneSource.includes("onFallback('webgl-context-lost')"), 'context loss must switch to SVG fallback');
 assert.ok(!/https?:\/\/(?:cdn\.|unpkg\.|cdnjs\.)/i.test(sceneSource), 'scene must not use a remote CDN');
+assert.ok(thirdPartyNotice.includes('Three.js v0.180.0') && thirdPartyNotice.includes('MIT License'), 'built app must include the Three.js license notice');
 
 const server = spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], {
   stdio: 'ignore',
