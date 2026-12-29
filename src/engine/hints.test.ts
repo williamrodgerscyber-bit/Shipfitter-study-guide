@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { getDoor } from './registry';
 import { buildProblem } from './mathDoors';
+import { buildJobProblem } from './jobDoors';
 import { buildLessonHintLadder } from './hints';
 import { numberTokens } from './freeze';
 
@@ -28,7 +29,7 @@ describe('lesson hint ladder', () => {
 
   it('does not build hints for job doors or missing steps', () => {
     const door = getDoor('blueprint')!;
-    const inst = buildProblem(door.id);
+    const inst = buildJobProblem(door.id);
     expect(buildLessonHintLadder(door, inst, 0, {})).toBeNull();
 
     const math = getDoor('dec-to-frac')!;
