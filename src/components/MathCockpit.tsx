@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import { calcInit, calcPress, runMatches, type CalcState } from '../engine/basicCalc';
 import { firstMissFreeze, revealValue } from '../engine/freeze';
+import { classifyErrorKind, ERROR_KIND_DESCRIPTIONS, ERROR_KIND_LABELS } from '../engine/errorKinds';
 import { HintLadder } from './HintLadder';
 import { buildProblem, freshParams, MATH_IMPLS, solvedEntries } from '../engine/mathDoors';
 import { isScored } from '../engine/registry';
@@ -90,10 +91,13 @@ function decAddFrozenLead(stepId: string): string {
 function FreezeView({ door, inst, frozen, entries }: { door: DoorEntry; inst: ProblemInst; frozen: NonNullable<Draft['frozen']>; entries: Entries }) {
   const step = inst.steps[frozen.step];
   const head = `Step ${frozen.step + 1} of ${inst.steps.length} · ${step.title}.`;
+  const errorKind = frozen.kind ?? 'arithmetic';
+  const errorLabel = `${ERROR_KIND_LABELS[errorKind]} — ${ERROR_KIND_DESCRIPTIONS[errorKind]}`;
   if (frozen.reveal) {
     return (
       <Coach kind="bad" title="Time-Freeze · second miss">
         <span className="ck-freeze-head" data-testid="freeze-head">{head}</span>
+        <span className="ck-error-kind" data-testid="error-kind" data-error-kind={errorKind}>{`Error kind: ${errorLabel}`}</span>
         <span className="ck-freeze-line" data-testid="freeze-body" data-reveal="true">
           {`Second miss on this box, so here it is. Correct value: ${revealValue(step, frozen.blank, entries)}. ${step.fix(entries)}`}
         </span>
@@ -105,6 +109,7 @@ function FreezeView({ door, inst, frozen, entries }: { door: DoorEntry; inst: Pr
   return (
     <Coach kind="bad" title="Time-Freeze">
       <span className="ck-freeze-head" data-testid="freeze-head">{head}</span>
+      <span className="ck-error-kind" data-testid="error-kind" data-error-kind={errorKind}>{`Error kind: ${errorLabel}`}</span>
       <span data-testid="freeze-body" data-reveal="false">
         <span className="ck-freeze-line">{`Broken: ${f.broken}`}</span>
         <span className="ck-freeze-line">{`Method: ${f.method}`}</span>
@@ -228,10 +233,12 @@ export function MathCockpit(props: MathCockpitProps) {
   const setEntry = (id: string, value: string) => setDraft((d) => (d.frozen ? d : { ...d, entries: { ...d.entries, [id]: value } }));
 
   const freeze = (d: Draft, step: number, blank: string): Draft => {
+    const kind = classifyErrorKind(door, inst, step, blank, d.entries);
     props.onIssue(tplOf(inst.steps[step].tpl).mistake_ledger_key);
+    props.onIssue(`error-kind.${kind}`);
     const key = `${step}:${blank}`;
     const n = (d.misses?.[key] ?? 0) + 1;
-    return { ...d, frozen: { step, blank, ...(n >= 2 ? { reveal: true } : {}) }, freezes: d.freezes + 1, misses: { ...(d.misses ?? {}), [key]: n } };
+    return { ...d, frozen: { step, blank, kind, ...(n >= 2 ? { reveal: true } : {}) }, freezes: d.freezes + 1, misses: { ...(d.misses ?? {}), [key]: n } };
   };
 
   const finishSolo = (d: Draft): Draft => {
@@ -505,7 +512,7 @@ export function MathCockpit(props: MathCockpitProps) {
         </div>
       );
       const fb: ReactNode[] = [];
-      fb.push(<HintLadder key="hint-ladder" door={door} inst={guidedInst} stepIndex={i} entries={g.entries} />);
+      fb.push(<HintLadder key="hint-ladder" door={door} inst={guidedInst} stepIndex={i} entries={g.entries} helpAmount={help} />);
       if (g.frozen) fb.push(<FreezeView key="freeze" door={door} inst={guidedInst} frozen={g.frozen} entries={g.entries} />);
       if (gStep.calc && !g.done[i]) {
         fb.push(
@@ -641,6 +648,7 @@ export function MathCockpit(props: MathCockpitProps) {
             <div className="ad-freeze-title">
               <span className="ad-fz-dot" aria-hidden="true" /> TIME-FREEZE DIAGNOSTIC
             </div>
+            <div className="ad-fz-row"><span className="ad-fz-label">Error kind:</span><span data-testid="error-kind" data-error-kind={s.frozen.kind ?? "arithmetic"}>{ERROR_KIND_LABELS[s.frozen.kind ?? "arithmetic"]} — {ERROR_KIND_DESCRIPTIONS[s.frozen.kind ?? "arithmetic"]}</span></div>
             <div className="ad-fz-row">
               <span className="ad-fz-label ad-fz-red">Broken Step:</span>
               <span>{fz.broken}</span>

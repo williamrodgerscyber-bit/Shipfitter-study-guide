@@ -36,3 +36,5 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Check one-question lesson runner and closed hints
         run: npm run check:p06
+      - name: Check distinct error kinds and progressive hint fade
+        run: npm run check:p07

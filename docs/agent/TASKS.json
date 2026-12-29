@@ -277,9 +277,41 @@
     "depends": [
       "P06"
     ],
-    "status": "todo",
-    "claim": null,
-    "evidence": null,
+    "status": "done",
+    "claim": {
+      "agent": "ChatGPT",
+      "branch": "agent/P07-error-feedback",
+      "claimed_at": "2026-12-29T15:43:44.908Z",
+      "expires_at": "2026-12-31T15:43:44.908Z",
+      "pr": 25
+    },
+    "evidence": {
+      "commands": [
+        "npm ci",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npx playwright install --with-deps chromium",
+        "npm run check:p06",
+        "npm run check:p07",
+        "node scripts/agent-check.mjs",
+        "node scripts/agent-next.mjs"
+      ],
+      "results": [
+        "CI 52559944120 passed on the implementation head and CI 52560390825 passed on the final evidence head; 7 test files and 94 tests passed; coverage, tracks validation, and build passed.",
+        "Playwright passed at 1280x800 and 390x844: all six error categories render and persist to Mistakes; hint fade verified at 3, 1, and 0; one active question; no horizontal overflow; axe WCAG 2.2 AA zero violations.",
+        "Agent Check 52560390702 passed on the final evidence head; task state and prompt hash validated; P08 is the computed next task."
+      ],
+      "commit": "e04408c2bde6df879320501e6f29bdcace73c82b",
+      "pr": 25,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/25",
+      "version": "app-shell-p07-2026-12-29-1",
+      "screenshots": [],
+      "unverified_count": 0,
+      "checker": "GitHub Actions CI + Agent Check on final evidence head; Playwright Chromium + axe WCAG 2.2 AA"
+    },
     "acceptance": "Error kinds distinct",
     "prompt": "prompts/P07.md",
     "acceptance_sha256": "b8072c8c69caafd5"

@@ -18,6 +18,8 @@ import {
   type Track,
 } from '../engine/shell';
 import { getDoor } from '../engine/registry';
+import { ERROR_KIND_LABELS } from '../engine/errorKinds';
+import { ERROR_KINDS } from '../engine/types';
 import { APP_VERSION } from '../version';
 
 export type ShellTarget =
@@ -450,6 +452,7 @@ export interface MistakesProps {
 
 export function MistakesScreen({ save, onGo, onOpenDoor }: MistakesProps) {
   const mistakes = listMistakes(save);
+  const errorPatterns = ERROR_KINDS.map((kind) => ({ kind, label: ERROR_KIND_LABELS[kind], count: save.ledger[`error-kind.${kind}`] ?? 0 })).filter((item) => item.count > 0);
   return (
     <div className="p05-screen" data-testid="p05-mistakes">
       <header className="p05-page-head">
@@ -488,6 +491,23 @@ export function MistakesScreen({ save, onGo, onOpenDoor }: MistakesProps) {
                 <button type="button" className="p05-btn p05-btn-small" onClick={() => onOpenDoor(item.doorId)}>
                   Open lesson
                 </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {errorPatterns.length > 0 && (
+        <section className="p05-card" aria-labelledby="p05-error-patterns" data-testid="error-patterns">
+          <h2 id="p05-error-patterns">Error patterns</h2>
+          <p className="p05-lede">These categories show what kind of check needs more practice.</p>
+          <ul className="p05-door-list">
+            {errorPatterns.map((item) => (
+              <li key={item.kind} data-testid={`error-pattern-${item.kind}`}>
+                <span className="p05-door-main">
+                  <span className="p05-door-title">{item.label}</span>
+                  <span className="p05-door-meta">{item.count === 1 ? '1 check' : `${item.count} checks`} on record</span>
+                </span>
               </li>
             ))}
           </ul>

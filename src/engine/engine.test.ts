@@ -415,6 +415,22 @@ describe('saved data schema v2', () => {
     const s = cleanSave({ ...emptySave(), doors: { 'dec-to-frac': { stage: 'solo', solo: { params: { decimal: '<script>' }, done: [] } } } })!;
     expect(s.doors['dec-to-frac'].solo).toBeNull();
   });
+  it('preserves only recognized error kinds in a frozen draft', () => {
+    const good = newDraft({ decimal: '0.375' }, 7);
+    good.frozen = { step: 0, blank: 'num', kind: 'arithmetic' };
+    const saved = cleanSave({
+      ...emptySave(),
+      doors: { 'dec-to-frac': { stage: 'guided', twinStep: 0, guided: good, solo: null, recent: [], seed: 1 } },
+    })!;
+    expect(saved.doors['dec-to-frac'].guided?.frozen?.kind).toBe('arithmetic');
+
+    const invalid = { ...good, frozen: { step: 0, blank: 'num', kind: 'made-up' } };
+    const sanitized = cleanSave({
+      ...emptySave(),
+      doors: { 'dec-to-frac': { stage: 'guided', twinStep: 0, guided: invalid, solo: null, recent: [], seed: 1 } },
+    })!;
+    expect(sanitized.doors['dec-to-frac'].guided?.frozen).toEqual({ step: 0, blank: 'num' });
+  });
   it('export -> import round trip, with a backup of the current data', () => {
     const data = emptySave();
     data.last = 'dec-add';

@@ -4,7 +4,7 @@
  */
 import { buildProblem, MATH_IMPLS, solvedEntries } from './mathDoors';
 import { getDoor } from './registry';
-import type { Entries, Params } from './types';
+import { ERROR_KINDS, type Entries, type ErrorKind, type Params } from './types';
 
 export const SCHEMA_VERSION = 2;
 /**
@@ -27,7 +27,7 @@ export interface Draft {
   entries: Entries;
   done: boolean[];
   /** reveal = second miss on this box: value shown, a fresh rep is required. */
-  frozen: { step: number; blank: string; reveal?: boolean } | null;
+  frozen: { step: number; blank: string; reveal?: boolean; kind?: ErrorKind } | null;
   freezes: number;
   /** Misses per box ("step:blank"), so the second miss on the same box reveals it. */
   misses?: Record<string, number>;
@@ -134,7 +134,8 @@ export function cleanDraft(v: unknown): Draft | null {
   const step = nat(v.step, 40) ?? 0;
   let frozen: Draft['frozen'] = null;
   if (isObj(v.frozen) && nat(v.frozen.step, 40) !== null && typeof v.frozen.blank === 'string') {
-    frozen = { step: v.frozen.step as number, blank: String(v.frozen.blank).slice(0, 20), ...(v.frozen.reveal === true ? { reveal: true } : {}) };
+    const kind = ERROR_KINDS.includes(v.frozen.kind as ErrorKind) ? (v.frozen.kind as ErrorKind) : undefined;
+    frozen = { step: v.frozen.step as number, blank: String(v.frozen.blank).slice(0, 20), ...(v.frozen.reveal === true ? { reveal: true } : {}), ...(kind ? { kind } : {}) };
   }
   const misses: Record<string, number> = {};
   if (isObj(v.misses)) {

@@ -7,6 +7,7 @@ import { TopicPlaceholder } from './components/TopicPlaceholder';
 import { getTopic, isTopicBuilt } from './data/topics';
 import { JobCockpit, type GateInfo } from './components/JobCockpit';
 import { MathCockpit } from './components/MathCockpit';
+import { nextHelpAmount } from './engine/hints';
 import { MixedRunner, PrintScreen, TestScreen } from './components/TestScreen';
 import { buildJobProblem } from './engine/jobDoors';
 import { buildProblem } from './engine/mathDoors';
@@ -355,7 +356,7 @@ export default function App() {
       return {
         ...s,
         mastery: { ...s.mastery, [doorId]: { reps: m.reps + 1, cleanReps: m.cleanReps + (clean ? 1 : 0), streak: clean ? m.streak + 1 : 0 } },
-        help: { ...s.help, [doorId]: clean ? Math.max(0, help - 1) : Math.min(3, help + 1) },
+        help: { ...s.help, [doorId]: nextHelpAmount(help, clean) },
       };
     });
 

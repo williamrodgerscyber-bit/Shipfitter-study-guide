@@ -12,6 +12,8 @@ export type DoorType =
   | 'test';
 
 export type SourceStatus = 'VERIFIED' | 'UNVERIFIED';
+export const ERROR_KINDS = ['recognition', 'order', 'calculator', 'arithmetic', 'blueprint', 'unit'] as const;
+export type ErrorKind = (typeof ERROR_KINDS)[number];
 export type SceneMode =
   | 'paper'
   | 'classroom'
