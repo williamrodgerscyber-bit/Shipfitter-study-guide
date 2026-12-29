@@ -422,9 +422,39 @@
     "depends": [
       "P06"
     ],
-    "status": "todo",
+    "status": "done",
     "claim": null,
-    "evidence": null,
+    "evidence": {
+      "commands": [
+        "GitHub Actions CI run 52622532587 on exact head acbc7048e48c85d47fe2070a281fca7c70b59b3e",
+        "GitHub Actions Agent Check run 52622532885 on exact head acbc7048e48c85d47fe2070a281fca7c70b59b3e",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npm run check:p06",
+        "npm run check:p07",
+        "npm run check:p08",
+        "npm run check:p09",
+        "npm run check:p10"
+      ],
+      "results": [
+        "GitHub Actions CI run 52622532587 completed success; all steps passed, including ranked search/print and local 3D/WebGL fallback.",
+        "GitHub Actions Agent Check run 52622532885 completed success on the implementation head; task graph, prompt hashes and claim validated.",
+        "P10 Playwright check exercised desktop 1280x800 and phone-sized 390x844 viewports, axe WCAG 2.2 AA, local bundled Three.js loading, WebGL-disabled SVG fallback, same-step identity, keyboard part selection, rotate/zoom/reset and context-loss fallback.",
+        "Three.js 0.180.0 is an exact local dependency with lockfile integrity and MIT notice; no CDN import.",
+        "Scene is labeled schematic/not to scale/no real dimensions; no private source assets or unverified lesson facts added.",
+        "Automated phone-sized viewport is not physical-device acceptance; Will's live-phone checkpoint remains outstanding."
+      ],
+      "commit": "acbc7048e48c85d47fe2070a281fca7c70b59b3e",
+      "pr": 28,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/28",
+      "version": "app-shell-p10-2026-12-29-1",
+      "screenshots": [],
+      "unverified_count": 447,
+      "checker": "GitHub Actions CI + Agent Check on exact implementation head; Playwright + axe"
+    },
     "acceptance": "WebGL off same step",
     "prompt": "prompts/P10.md",
     "acceptance_sha256": "d76448c2370689c8"

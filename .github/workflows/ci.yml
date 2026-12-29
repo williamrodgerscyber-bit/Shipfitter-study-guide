@@ -42,3 +42,5 @@ jobs:
         run: npm run check:p08
       - name: Check ranked search and separate print jobs
         run: npm run check:p09
+      - name: Check local 3D scene and WebGL fallback
+        run: npm run check:p10
