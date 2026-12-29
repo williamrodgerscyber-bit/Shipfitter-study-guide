@@ -28,6 +28,9 @@
 }
 
 .ad-cockpit {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   --ad-panel: rgba(11, 25, 49, 0.9);
   --ad-line: rgba(80, 124, 188, 0.58);
   --ad-cyan: #45dbff;
@@ -1223,8 +1226,9 @@
 
 /* bottom navigation */
 .ad-bottom-nav {
-  position: sticky;
-  bottom: 0;
+  position: static;
+  bottom: auto;
+  margin-top: auto;
   z-index: 6;
   display: grid;
   grid-template-columns: 1.04fr 0.82fr 0.96fr 1.22fr;
