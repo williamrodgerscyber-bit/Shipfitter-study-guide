@@ -609,13 +609,15 @@ export function ProgressScreen({ save, onGo, onOpenDoor }: ProgressProps) {
 
 export interface SettingsProps {
   dataMsg: string | null;
+  hasBackup: boolean;
   onExport: () => void;
   onImport: (file: File) => void;
+  onRestore: () => void;
   onReset: () => void;
   onGo: (target: ShellTarget) => void;
 }
 
-export function SettingsScreen({ dataMsg, onExport, onImport, onReset, onGo }: SettingsProps) {
+export function SettingsScreen({ dataMsg, hasBackup, onExport, onImport, onRestore, onReset, onGo }: SettingsProps) {
   const fileRef = useRef<HTMLInputElement>(null);
   return (
     <div className="p05-screen" data-testid="p05-settings">
@@ -627,13 +629,16 @@ export function SettingsScreen({ dataMsg, onExport, onImport, onReset, onGo }: S
 
       <section className="p05-card" aria-labelledby="p05-settings-data">
         <h2 id="p05-settings-data">Saved on this device</h2>
-        <p>Export keeps a copy of your record. Import brings a saved copy back. Reset starts fresh and keeps a backup copy.</p>
+        <p>Export creates a SHA-256 checked file. Import verifies it and backs up this device's current record before restoring. Reset also keeps a backup in this app folder's single save key.</p>
         <div className="p05-btn-row">
           <button type="button" className="p05-btn p05-btn-primary" onClick={onExport}>
             Export
           </button>
           <button type="button" className="p05-btn" onClick={() => fileRef.current?.click()}>
             Import
+          </button>
+          <button type="button" className="p05-btn" data-testid="restore-backup" onClick={onRestore} disabled={!hasBackup}>
+            Restore backup
           </button>
           <button type="button" className="p05-btn" onClick={onReset}>
             Reset

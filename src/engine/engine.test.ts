@@ -15,7 +15,7 @@ import { firstMissFreeze, firstMissText, leakValues, numberTokens, revealValue }
 import { buildJobProblem, INSTALL_OFFSETS, MANUFACTURING_DECIMAL } from './jobDoors';
 import { DOORS, GENERIC_NOTE, getDoor, searchDoors } from './registry';
 import { validateRegistry } from './validate';
-import { cleanSave, emptySave, exportSave, importSave, loadSave, migrateV1, newDraft, resetSave, STORE_KEY, writeSave } from './storage';
+import { cleanSave, emptySave, exportSave, hasBackup, importSave, loadSave, migrateV1, newDraft, resetSave, restoreBackup, STORE_KEY, writeSave } from './storage';
 import type { Entries, ProblemInst } from './types';
 
 function press(keys: string[]) {
@@ -431,24 +431,64 @@ describe('saved data schema v2', () => {
     })!;
     expect(sanitized.doors['dec-to-frac'].guided?.frozen).toEqual({ step: 0, blank: 'num' });
   });
-  it('export -> import round trip, with a backup of the current data', () => {
-    const data = emptySave();
-    data.last = 'dec-add';
-    data.ledger['dec-add.carry'] = 2;
-    data.jobs.manufacturing = { ...newDraft({}, 4), done: [true, true, false, false], step: 2, entries: { top: '3', bot: '8' } };
-    writeSave(emptySave());
-    const r = importSave(exportSave(data));
-    expect(r.ok).toBe(true);
-    expect(loadSave()).toEqual(data);
-    expect(localStorage.getItem('sf-trainer-v2-backup')).not.toBeNull();
-    expect(importSave('{}').ok).toBe(false);
-    expect(importSave('nope').ok).toBe(false);
+  it('exports a SHA-256 envelope, imports safely, and restores the previous record', async () => {
+    const current = emptySave();
+    current.last = 'frac-add';
+    current.ledger['frac-add.denominator'] = 4;
+    writeSave(current);
+
+    const imported = emptySave();
+    imported.last = 'dec-add';
+    imported.ledger['dec-add.carry'] = 2;
+    imported.jobs.manufacturing = { ...newDraft({}, 4), done: [true, true, false, false], step: 2, entries: { top: '3', bot: '8' } };
+
+    const text = await exportSave(imported, new Date('2026-12-29T12:00:00.000Z'));
+    const envelope = JSON.parse(text);
+    expect(Object.keys(envelope).sort()).toEqual(['data', 'exported_at', 'schemaVersion', 'sha256']);
+    expect(envelope.schemaVersion).toBe(2);
+    expect(envelope.exported_at).toBe('2026-12-29T12:00:00.000Z');
+    expect(envelope.sha256).toMatch(/^[a-f0-9]{64}$/);
+
+    const result = await importSave(text);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.legacy).toBe(false);
+    expect(loadSave()).toEqual(imported);
+    expect(hasBackup()).toBe(true);
+    expect(localStorage.getItem('sf-trainer-v2-backup')).toBeNull();
+    expect(JSON.parse(localStorage.getItem(STORE_KEY)!).__backup).toBe(JSON.stringify(current));
+
+    const tampered = JSON.parse(text);
+    tampered.data.last = 'tampered';
+    const refused = await importSave(JSON.stringify(tampered));
+    expect(refused.ok).toBe(false);
+    expect(loadSave()).toEqual(imported);
+
+    const restored = restoreBackup();
+    expect(restored.ok).toBe(true);
+    expect(loadSave()).toEqual(current);
+    expect(hasBackup()).toBe(true);
   });
-  it('reset clears progress', () => {
+
+  it('accepts a sanitized legacy schema-v2 export without a checksum and labels it legacy', async () => {
+    const legacyData = emptySave();
+    legacyData.last = 'dec-add';
+    const legacy = { app: 'shipfitter-trainer', schemaVersion: 2, exported_at: '2026-12-29T12:00:00.000Z', data: legacyData };
+    const result = await importSave(JSON.stringify(legacy));
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.legacy).toBe(true);
+    expect(loadSave()).toEqual(legacyData);
+  });
+
+  it('reset keeps the previous record as an in-key backup that can be restored', () => {
     const d = emptySave();
     d.last = 'dec-add';
     writeSave(d);
     expect(resetSave().last).toBeNull();
     expect(loadSave().last).toBeNull();
+    expect(hasBackup()).toBe(true);
+    const restored = restoreBackup();
+    expect(restored.ok).toBe(true);
+    expect(loadSave().last).toBe('dec-add');
   });
 });
