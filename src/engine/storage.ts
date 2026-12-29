@@ -414,7 +414,12 @@ export async function importSave(text: string): Promise<ImportSaveResult> {
   if (!s) return { ok: false, reason: 'Local storage is unavailable; nothing was changed.' };
 
   let backupRaw: string | null = null;
-  const currentRaw = s.getItem(STORE_KEY);
+  let currentRaw: string | null;
+  try {
+    currentRaw = s.getItem(STORE_KEY);
+  } catch {
+    return { ok: false, reason: 'Current device data could not be read; nothing was changed.' };
+  }
   if (currentRaw) {
     let current: SaveData | null = null;
     try {
@@ -444,10 +449,10 @@ export async function importSave(text: string): Promise<ImportSaveResult> {
 
 export function hasBackup(): boolean {
   const s = ls();
-  const backupRaw = readEmbeddedBackup(s?.getItem(STORE_KEY) ?? null);
-  if (!backupRaw) return false;
+  if (!s) return false;
   try {
-    return cleanSave(JSON.parse(backupRaw)) !== null;
+    const backupRaw = readEmbeddedBackup(s.getItem(STORE_KEY));
+    return backupRaw ? cleanSave(JSON.parse(backupRaw)) !== null : false;
   } catch {
     return false;
   }
@@ -456,7 +461,12 @@ export function hasBackup(): boolean {
 export function restoreBackup(): ImportSaveResult {
   const s = ls();
   if (!s) return { ok: false, reason: 'Local storage is unavailable; nothing was changed.' };
-  const currentRaw = s.getItem(STORE_KEY);
+  let currentRaw: string | null;
+  try {
+    currentRaw = s.getItem(STORE_KEY);
+  } catch {
+    return { ok: false, reason: 'The current device record could not be read; nothing was changed.' };
+  }
   const backupRaw = readEmbeddedBackup(currentRaw);
   if (!backupRaw) return { ok: false, reason: 'There is no valid on-device backup to restore.' };
 
@@ -488,14 +498,18 @@ export function resetSave(): SaveData {
   const s = ls();
   let backupRaw: string | null = null;
   if (s) {
-    const currentRaw = s.getItem(STORE_KEY);
-    if (currentRaw) {
-      try {
-        const current = cleanSave(JSON.parse(currentRaw));
-        backupRaw = current ? JSON.stringify(current) : currentRaw;
-      } catch {
-        backupRaw = currentRaw;
+    try {
+      const currentRaw = s.getItem(STORE_KEY);
+      if (currentRaw) {
+        try {
+          const current = cleanSave(JSON.parse(currentRaw));
+          backupRaw = current ? JSON.stringify(current) : currentRaw;
+        } catch {
+          backupRaw = currentRaw;
+        }
       }
+    } catch {
+      backupRaw = null;
     }
   }
   const fresh = emptySave();
