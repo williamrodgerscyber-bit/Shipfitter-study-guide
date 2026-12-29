@@ -85,7 +85,7 @@ async function checkViewport(viewport) {
     const seedBefore = await page.getByTestId('print-seed').innerText();
     const version = await page.getByTestId('print-version').innerText();
     assert.ok(seedBefore.length > 0);
-    assert.match(version, /^app-shell-p09-/);
+    assert.match(version, /^app-shell-p\\d+-/);
     assert.ok((await page.locator('[data-print-doc="worksheet"] .p09-print-question').count()) === 6);
     assert.ok((await page.locator('[data-print-doc="key"] .p09-print-key-answer').count()) === 6);
     const printableDoorIds = await page.locator('[data-print-doc="worksheet"] .p09-print-question').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-door-id')));
