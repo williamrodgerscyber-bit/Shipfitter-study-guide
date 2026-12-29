@@ -2805,3 +2805,14 @@
     max-height: 128px;
   }
 }
+
+@media (max-width: 600px) {
+  .ad-cockpit:not([data-door="dec-add"]) .ad-sheet-body {
+    max-height: 128px;
+  }
+  .ad-cockpit:not([data-door="dec-add"]) .ad-bottom-nav {
+    position: relative;
+    bottom: auto;
+    z-index: auto;
+  }
+}
