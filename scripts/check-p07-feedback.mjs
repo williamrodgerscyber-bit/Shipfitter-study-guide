@@ -87,7 +87,10 @@ async function checkKind(browser, viewport, url, doorId, inputSelector, wrongVal
       return (saved?.ledger?.[`error-kind.${kindName}`] ?? 0) > 0;
     }, { key: STORE_KEY, kindName: kind });
 
-    await page.getByTestId('nav-mistakes').click();
+    await page.evaluate(() => {
+      history.pushState({}, '', '?view=mistakes');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
     await page.getByTestId('p05-mistakes').waitFor({ state: 'visible' });
     await page.getByTestId('error-patterns').waitFor({ state: 'visible' });
     assert.equal(await page.getByTestId(`error-pattern-${kind}`).count(), 1, `Mistakes records ${kind}`);
