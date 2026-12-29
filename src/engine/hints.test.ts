@@ -1,0 +1,37 @@
+import { describe, expect, it } from 'vitest';
+import { getDoor } from './registry';
+import { buildProblem } from './mathDoors';
+import { buildLessonHintLadder } from './hints';
+
+describe('lesson hint ladder', () => {
+  it('is available only for verified math lessons and uses a different-number example', () => {
+    const door = getDoor('dec-to-frac')!;
+    const inst = buildProblem(door.id, { decimal: '0.375' });
+    const hints = buildLessonHintLadder(door, inst, 0, {});
+
+    expect(hints).not.toBeNull();
+    expect(hints?.clue).toContain('Watch for:');
+    expect(hints?.firstStep).toBeTruthy();
+    expect(hints?.example).not.toBeNull();
+    expect(hints?.example?.prompt).not.toBe(inst.prompt);
+
+    const currentAnswer = inst.steps[0].blanks[0].answer({});
+    expect(hints?.example?.text).not.toMatch(new RegExp(`\\\\b${currentAnswer}\\\\b`));
+  });
+
+  it('does not build hints for unverified generic fraction practice', () => {
+    const door = getDoor('frac-add')!;
+    const inst = buildProblem(door.id, { a: 1, b: 6, c: 1, d: 3 });
+    expect(buildLessonHintLadder(door, inst, 0, {})).toBeNull();
+  });
+
+  it('does not build hints for job doors or missing steps', () => {
+    const door = getDoor('blueprint')!;
+    const inst = buildProblem(door.id);
+    expect(buildLessonHintLadder(door, inst, 0, {})).toBeNull();
+
+    const math = getDoor('dec-to-frac')!;
+    const mathInst = buildProblem(math.id, { decimal: '0.375' });
+    expect(buildLessonHintLadder(math, mathInst, 99, {})).toBeNull();
+  });
+});
