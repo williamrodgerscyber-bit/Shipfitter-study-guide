@@ -516,7 +516,11 @@
       "commands": [
         "GitHub Actions CI: npm ci",
         "GitHub Actions CI: npm run typecheck",
-        "GitHub Actions CI: npm test"
+        "GitHub Actions CI: npm test",
+        "GitHub Actions CI: npm run check:p06",
+        "GitHub Actions CI: npm run check:p07",
+        "GitHub Actions CI: npm run check:p08",
+        "GitHub Actions CI: npm run check:p09"
       ],
       "results": [
         "Private repo1 source audit remains read-only; no scans, exercise answers, private assets, or secrets copied to repo2.",
@@ -525,9 +529,11 @@
         "Implemented sub-ft-in from Chapter 1 p.52: 10-tenths borrow and 12-inch foot borrow are separate conditional steps; calculator checks convert each measure separately to total inches.",
         "Improved dec-to-frac Dissect step so every key-decimal row checks both piece selection and the resulting remainder.",
         "Added seeded fresh-problem generation, worked twins using random illustrative values, registry templates, topic metadata, search aliases, and unit coverage for all three lessons.",
-        "Initial CI on commit 106aa0be407c20d412967e68415bf7406c05abb7: npm ci and typecheck passed; unit tests reported 108 passed and 2 failed. Both failures were repaired (neutral blank labels; legacy title-only alias). A regression assertion was added for each dissection remainder; final CI rerun is pending."
+        "Initial CI on commit 106aa0be407c20d412967e68415bf7406c05abb7: npm ci and typecheck passed; unit tests reported 108 passed and 2 failed. Both failures were repaired (neutral blank labels; legacy title-only alias). A regression assertion was added for each dissection remainder; final CI rerun is pending.",
+        "Full CI run 52640743171 on commit e90ee1a3d04ccd187ac314e21442a158b9281472 passed unit tests, typecheck, coverage, track-pack validation, production build, P06, P07, and P08 browser/accessibility checks at desktop and phone sizes.",
+        "P09 print regression initially failed because its fixed allowlist still contained only the two prior verified math doors. Updated scripts/check-p09-search-print.mjs to allow all five current verified math generators; rerun on the latest head is pending."
       ],
-      "commit": "436a832260ebaec888cabeaf7b3cd37723e96cca",
+      "commit": "23fe2bfbc0ef79de49c81a1811994d081deaf52f",
       "pr": 31,
       "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/31",
       "version": null,
