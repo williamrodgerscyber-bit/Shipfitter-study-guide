@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "pack": "tracks",
+  "meta": {
+    "title": "Study tracks from the book, the blueprint and the classroom",
+    "rule": "All tracks are open from the start. Every track is a placeholder until its pages are checked against the book or blueprint.",
+    "gapPages": [
+      40,
+      41,
+      42,
+      43
+    ],
+    "counts": {
+      "tracks": 17,
+      "bookTracks": 13,
+      "blueprintTracks": 3,
+      "classroomTracks": 1,
+      "bookPagesExisting": 412,
+      "bookPagesGap": 4,
+      "blueprintFaces": 31,
+      "blueprintSheets": 21
+    }
+  },
+  "tracks": [
+    {
+      "id": "front-safety-ppe",
+      "title": "Front: Safety and PPE",
+      "group": "book",
+      "chapter": "Front",
+      "sections": "a-g",
+      "pages": {
+        "start": 1,
+        "end": 39,
+        "count": 39
+      },
+      "sheets": null,
+      "faces": null,
+      "prompt": "P20",
+      "summary": "Safety and PPE: handbook and code, PPE, JHA, CLEAR & SAFE, lab clean up, sign-offs.",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.track.front-safety-ppe",
+        "kind": "book",
+        "ref": "book pp.1-39 (COVERAGE.md Front; coverage ledger rows 39)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "ch1-math",
+      "title": "Chapter 1: Math",
+      "group": "book",
+      "chapter": "Ch1",
+      "sections": "1a-1g",
+      "pages": {
+        "start": 44,
+        "end": 61,
+        "count": 18
+      },
+      "sheets": null,
+      "faces": null,
+      "prompt": "P21",
+      "summary": "Math: decimals, inches, feet and inches, tenths, fractions to decimals and decimals to fractions.",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.track.ch1-math",
+        "kind": "book",
+        "ref": "book pp.44-61 (COVERAGE.md Ch1; coverage ledger rows 18)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "ch2-drawings",
+      "title": "Chapter 2: Blueprint drawings",
+      "group": "book",
+      "chapter": "Ch2",
+      "sections": "2a-2n",
+      "pages": {
+        "start": 62,
+        "end": 161,
+        "count": 100
+      },
+      "sheets": null,
+      "faces": null,
+      "prompt": "P22-27",
+      "summary": "Drawings: lines, references, alphabet, orthographic views, weld symbols, joint setup and sizing, decoding, advanced joints, exercises, blueprint format and words.",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.track.ch2-drawings",
+        "kind": "book",
+        "ref": "book pp.62-161 (COVERAGE.md Ch2; coverage ledger rows 100)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "ch3-materials-shapes",
+      "title": "Chapter 3: Materials and shapes",
+      "group": "book",
+      "chapter": "Ch3",
+      "sections": "3a-3g",
+      "pages": {
+        "start": 162,
+        "end": 171,
+        "count": 10
+      },
+      "sheets": null,
+      "faces": null,
+      "prompt": "P28",
+      "summary": "Materials and shapes: materials, control, segregation and shapes.",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.track.ch3-materials-shapes",
+        "kind": "book",
+        "ref": "book pp.162-171 (COVERAGE.md Ch3; coverage ledger rows 10)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "ch4-oxy-fuel-cutting",
+      "title": "Chapter 4: Torch oxy-fuel cutting",
+      "group": "book",
+      "chapter": "Ch4",
+      "sections": "4a-4i",
+      "pages": {
+        "start": 172,
+        "end": 193,
+        "count": 22
+      },
+      "sheets": null,
+      "faces": null,
+      "prompt": "P29",
+      "summary": "Oxy-fuel cutting lessons and assessment. Recognition and simulation only, never work authorization.",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.track.ch4-oxy-fuel-cutting",
+        "kind": "book",
+        "ref": "book pp.172-193 (COVERAGE.md Ch4; coverage ledger rows 22)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "ch5-torch-preheating",
+      "title": "Chapter 5: Torch preheating",
+      "group": "book",
+      "chapter": "Ch5",
+      "sections": "5a-5k",
+      "pages": {
+        "start": 194,
+        "end": 215,
+        "count": 22
+      },
+      "sheets": null,
+      "faces": null,
+      "prompt": "P30",
+      "summary": "Preheating lessons and assessment. Real values come from the technique sheet or job ticket only.",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.track.ch5-torch-preheating",
+        "kind": "book",
+        "ref": "book pp.194-215 (COVERAGE.md Ch5; coverage ledger rows 22)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "ch6-metal-grinding",
+      "title": "Chapter 6: Metal grinding",
+      "group": "book",
+      "chapter": "Ch6",
+      "sections": "6a-6e",
+      "pages": {
+        "start": 216,
+        "end": 225,
+        "count": 10
+      },
+      "sheets": null,
+      "faces": null,
+      "prompt": "P31",
+      "summary": "Grinding lessons and assessment.",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.track.ch6-metal-grinding",
+        "kind": "book",
+        "ref": "book pp.216-225 (COVERAGE.md Ch6; coverage ledger rows 10)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "ch7-pulse-arc-welding",
+      "title": "Chapter 7: Pulse arc welding",
+      "group": "book",
+      "chapter": "Ch7",
+      "sections": "7a-7m",
+      "pages": {
+        "start": 226,
+        "end": 275,
+        "count": 50
+      },
+      "sheets": null,
+      "faces": null,
+      "prompt": "P32-33",
+      "summary": "Pulse arc welding: process, technique sheets and heat input.",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.track.ch7-pulse-arc-welding",
+        "kind": "book",
+        "ref": "book pp.226-275 (COVERAGE.md Ch7; coverage ledger rows 50)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "ch8-job-ticket",
+      "title": "Chapter 8: Welder's job ticket",
+      "group": "book",
+      "chapter": "Ch8",
+      "sections": "8a-8k",
+      "pages": {
+        "start": 276,
+        "end": 299,
+        "count": 24
+      },
+      "sheets": null,
+      "faces": null,
+      "prompt": "P34",
+      "summary": "Job ticket: fields, steps, references, sign-offs and hold points.",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.track.ch8-job-ticket",
+        "kind": "book",
+        "ref": "book pp.276-299 (COVERAGE.md Ch8; coverage ledger rows 24)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "ch9-work-package",
+      "title": "Chapter 9: Production control work package",
+      "group": "book",
+      "chapter": "Ch9",
+      "sections": "9a-9h",
+      "pages": {
+        "start": 300,
+        "end": 325,
+        "count": 26
+      },
+      "sheets": null,
+      "faces": null,
+      "prompt": "P35",
+      "summary": "Work package: index, completeness, notes, sequence and checks.",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.track.ch9-work-package",
+        "kind": "book",
+        "ref": "book pp.300-325 (COVERAGE.md Ch9; coverage ledger rows 26)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "ch10-frame-lines",
+      "title": "Chapter 10: Frame lines",
+      "group": "book",
+      "chapter": "Ch10",
+      "sections": "10a-10e",
+      "pages": {
+        "start": 326,
+        "end": 341,
+        "count": 16
+      },
+      "sheets": null,
+      "faces": null,
+      "prompt": "P36",
+      "summary": "Frame lines: frame spacing charts, sign rules and web thickness.",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.track.ch10-frame-lines",
+        "kind": "book",
+        "ref": "book pp.326-341 (COVERAGE.md Ch10; coverage ledger rows 16)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "ch11-layout",
+      "title": "Chapter 11: Layout",
+      "group": "book",
+      "chapter": "Ch11",
+      "sections": "11a-11c",
+      "pages": {
+        "start": 342,
+        "end": 351,
+        "count": 10
+      },
+      "sheets": null,
+      "faces": null,
+      "prompt": "P37",
+      "summary": "Layout: squaring, tools and hull squaring.",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.track.ch11-layout",
+        "kind": "book",
+        "ref": "book pp.342-351 (COVERAGE.md Ch11; coverage ledger rows 10)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "ch12-fabrication-assembly",
+      "title": "Chapter 12: Fabrication and assembly",
+      "group": "book",
+      "chapter": "Ch12",
+      "sections": "12a-12g",
+      "pages": {
+        "start": 352,
+        "end": 416,
+        "count": 65
+      },
+      "sheets": null,
+      "faces": null,
+      "prompt": "P38-43",
+      "summary": "Fabrication and assembly: spots and dots, packet, exercises, jacking, conversions and ruler.",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.track.ch12-fabrication-assembly",
+        "kind": "book",
+        "ref": "book pp.352-416 (COVERAGE.md Ch12; coverage ledger rows 65)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "blueprint-packet",
+      "title": "Blueprint packet: read the drawing",
+      "group": "blueprint",
+      "chapter": null,
+      "sections": "sheets 1-9",
+      "pages": null,
+      "sheets": {
+        "start": 1,
+        "end": 9,
+        "count": 9
+      },
+      "faces": 19,
+      "prompt": "P39",
+      "summary": "Drawing packet: title, contents, reservations, revisions, references, notes, EPL, JSI, weld symbols and isometric.",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.track.blueprint-packet",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheets 1-9 (COVERAGE.md; coverage ledger faces 19)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "blueprint-manufacturing",
+      "title": "Blueprint: manufacturing sheets",
+      "group": "blueprint",
+      "chapter": null,
+      "sections": "sheets 18-21",
+      "pages": null,
+      "sheets": {
+        "start": 18,
+        "end": 21,
+        "count": 4
+      },
+      "faces": 4,
+      "prompt": "P41",
+      "summary": "Blueprint manufacturing sheets 18 to 21 for assemblies A1 to A9.",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.track.blueprint-manufacturing",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheets 18-21 (COVERAGE.md; coverage ledger faces 4)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "blueprint-installation",
+      "title": "Blueprint: installation sheets",
+      "group": "blueprint",
+      "chapter": null,
+      "sections": "sheets 10-17",
+      "pages": null,
+      "sheets": {
+        "start": 10,
+        "end": 17,
+        "count": 8
+      },
+      "faces": 8,
+      "prompt": "P42",
+      "summary": "Blueprint installation sheets 10 to 17 for assemblies A1 to A9.",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.track.blueprint-installation",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheets 10-17 (COVERAGE.md; coverage ledger faces 8)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "classroom-build",
+      "title": "Classroom build",
+      "group": "classroom",
+      "chapter": null,
+      "sections": null,
+      "pages": null,
+      "sheets": null,
+      "faces": null,
+      "prompt": null,
+      "summary": "Hands-on build with a teacher: packet, EPL and blueprint together, marking checks and install checks.",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.track.classroom-build",
+        "kind": "classroom",
+        "ref": "classroom:COVERAGE.md classroom routine (sanitized summary)",
+        "status": "unverified"
+      }
+    }
+  ]
+}

@@ -30,3 +30,9 @@ Will 2026-12-23 unresolved workaround: leave unresolved section/assembly flagged
 - All 447 rows are placeholders now: 412 `placeholder` (trace `unverified`), 4 `gap` (trace `gap`), and 31 blueprint `placeholder` (trace `unverified`). None is verified, drilled, or used as an answer key.
 
 Open instructor questions for these gates are tracked in `docs/agent/INSTRUCTOR-QUESTION-PACK.md`. An unanswered question stays open here and keeps its topic title-only and unscored.
+
+## Study tracks pack (P05)
+
+- `data/packs/tracks.json`: 17 open title-only study tracks built from the P04 ledger: 13 book chapter tracks (pp. 1-39 and 44-416), 3 blueprint group tracks (packet 1-9 = 19 faces, manufacturing 18-21 = 4 faces, installation 10-17 = 8 faces), and 1 classroom routine track. Totals: 17 tracks, 31 blueprint faces, 21 sheets.
+- Schema: `data/schema/tracks.schema.json`. Validator: `npm run validate:packs` (Ajv; CI step). Every track is open (`all_open=yes`) and every row stays an unverified placeholder (447 unverified rows). No value, method, tolerance, or answer is added.
+- Generator: `npm run build:packs` (`scripts/build-tracks-pack.mjs`).

@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/data/schema/tracks.schema.json",
+  "title": "Shipfitter study tracks pack",
+  "description": "Study tracks for the app shell: 13 book chapters, 3 blueprint groups and 1 classroom routine. Every track is open from the start. Every track is a placeholder with a sanitized source trace; no track is verified, locked, scored or graded.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "pack", "meta", "tracks"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "pack": { "const": "tracks" },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "rule", "gapPages", "counts"],
+      "properties": {
+        "title": { "type": "string", "minLength": 3 },
+        "rule": { "type": "string", "minLength": 10 },
+        "gapPages": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1, "maximum": 416 },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tracks",
+            "bookTracks",
+            "blueprintTracks",
+            "classroomTracks",
+            "bookPagesExisting",
+            "bookPagesGap",
+            "blueprintFaces",
+            "blueprintSheets"
+          ],
+          "properties": {
+            "tracks": { "type": "integer", "minimum": 1 },
+            "bookTracks": { "type": "integer", "minimum": 1 },
+            "blueprintTracks": { "type": "integer", "minimum": 1 },
+            "classroomTracks": { "type": "integer", "minimum": 1 },
+            "bookPagesExisting": { "type": "integer", "minimum": 1 },
+            "bookPagesGap": { "type": "integer", "minimum": 0 },
+            "blueprintFaces": { "type": "integer", "minimum": 1 },
+            "blueprintSheets": { "type": "integer", "minimum": 1 }
+          }
+        }
+      }
+    },
+    "tracks": {
+      "type": "array",
+      "minItems": 17,
+      "maxItems": 17,
+      "items": { "$ref": "#/$defs/track" }
+    }
+  },
+  "$defs": {
+    "trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["trace_id", "kind", "ref", "status"],
+      "properties": {
+        "trace_id": { "type": "string", "pattern": "^tr\\.track\\.[a-z0-9-]+$" },
+        "kind": { "enum": ["book", "blueprint", "classroom"] },
+        "ref": { "type": "string", "minLength": 3 },
+        "status": { "enum": ["verified", "unverified", "gap"] }
+      }
+    },
+    "pageRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end", "count"],
+      "properties": {
+        "start": { "type": "integer", "minimum": 1, "maximum": 416 },
+        "end": { "type": "integer", "minimum": 1, "maximum": 416 },
+        "count": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "sheetRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end", "count"],
+      "properties": {
+        "start": { "type": "integer", "minimum": 1, "maximum": 21 },
+        "end": { "type": "integer", "minimum": 1, "maximum": 21 },
+        "count": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "track": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "group", "chapter", "sections", "pages", "sheets", "faces", "prompt", "summary", "status", "trace"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "title": { "type": "string", "minLength": 2 },
+        "group": { "enum": ["book", "blueprint", "classroom"] },
+        "chapter": {
+          "anyOf": [
+            { "enum": ["Front", "Ch1", "Ch2", "Ch3", "Ch4", "Ch5", "Ch6", "Ch7", "Ch8", "Ch9", "Ch10", "Ch11", "Ch12"] },
+            { "type": "null" }
+          ]
+        },
+        "sections": { "type": ["string", "null"] },
+        "pages": { "anyOf": [{ "$ref": "#/$defs/pageRange" }, { "type": "null" }] },
+        "sheets": { "anyOf": [{ "$ref": "#/$defs/sheetRange" }, { "type": "null" }] },
+        "faces": { "type": ["integer", "null"], "minimum": 1 },
+        "prompt": {
+          "anyOf": [
+            { "type": "string", "pattern": "^P[0-9]+(-[0-9]+)?$" },
+            { "type": "null" }
+          ]
+        },
+        "summary": { "type": "string", "minLength": 10 },
+        "status": { "const": "placeholder" },
+        "trace": { "$ref": "#/$defs/trace" }
+      }
+    }
+  }
+}
