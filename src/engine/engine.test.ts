@@ -5,10 +5,14 @@ import {
   analyzeDecAdd,
   analyzeDecimal,
   analyzeFracToDec,
+  analyzeFeetInches,
+  buildFeetInches,
   buildDecAdd,
   buildDecToFrac,
   buildFracToDec,
   buildFracAdd,
+  FEET_INCHES_ADD_TWIN,
+  FEET_INCHES_SUB_TWIN,
   freshParams,
   MATH_IMPLS,
   solvedEntries,
@@ -148,6 +152,62 @@ describe('Fractions to Decimals — key-decimal multiplication (VERIFIED)', () =
     }
   });
 });
+
+describe('Feet and Inches — Chapter 1, 1d (VERIFIED)', () => {
+  it('addition adds tenths, carries 10 tenths to inches, regroups 12 inches to feet', () => {
+    const p = analyzeFeetInches(FEET_INCHES_ADD_TWIN)!;
+    expect([p.tenthsSum, p.tenthsCarry, p.tenthsResult, p.inchesSum, p.inchesCarry, p.inchesResult, p.feetResult])
+      .toEqual([12, 1, 2, 14, 1, 2, 9]);
+    const inst = buildFeetInches(FEET_INCHES_ADD_TWIN);
+    expect(inst.doorId).toBe('add-ft-in');
+    expect(inst.answer).toBe('9 ft 2.2 in');
+    const e = solveAll(inst);
+    inst.steps.forEach((s) => expect(s.firstWrong(e)).toBeNull());
+  });
+  it('subtraction keeps the 10-tenths borrow separate from the 12-inch foot borrow', () => {
+    const p = analyzeFeetInches(FEET_INCHES_SUB_TWIN)!;
+    expect([p.tenthsBorrow, p.tenthsResult, p.inchesBorrow, p.inchesResult, p.feetResult])
+      .toEqual([1, 5, 1, 6, 3]);
+    const inst = buildFeetInches(FEET_INCHES_SUB_TWIN);
+    expect(inst.doorId).toBe('sub-ft-in');
+    expect(inst.answer).toBe('3 ft 6.5 in');
+    const e = solveAll(inst);
+    inst.steps.forEach((s) => expect(s.firstWrong(e)).toBeNull());
+  });
+  it('calculator checks convert each measure separately, then combine total inches', () => {
+    const add = buildFeetInches(FEET_INCHES_ADD_TWIN);
+    const addEntries = solveAll(add);
+    expect(add.steps[5].calc!.keys(addEntries)).toEqual(['6', '×', '1', '2', '+', '7', '.', '4', '=']);
+    expect(runMatches(press(add.steps[5].calc!.keys(addEntries)).last, add.steps[5].calc!.keys(addEntries), add.steps[5].calc!.target(addEntries))).toBe(true);
+    const sub = buildFeetInches(FEET_INCHES_SUB_TWIN);
+    const subEntries = solveAll(sub);
+    const finalCalc = sub.steps[sub.steps.length - 1].calc!;
+    expect(finalCalc.keys(subEntries)).toEqual(['7', '4', '.', '3', '−', '3', '1', '.', '8', '=']);
+    expect(runMatches(press(finalCalc.keys(subEntries)).last, finalCalc.keys(subEntries), finalCalc.target(subEntries))).toBe(true);
+  });
+  it('generated addition and subtraction remain valid, seeded, fresh, and operation-specific', () => {
+    let previousAdd = '';
+    let previousSub = '';
+    for (let seed = 1; seed <= 150; seed += 1) {
+      const add = freshParams('add-ft-in', seed * 104729, previousAdd ? [previousAdd] : []);
+      const sub = freshParams('sub-ft-in', seed * 7919, previousSub ? [previousSub] : []);
+      expect(String(add.operation)).toBe('+');
+      expect(String(sub.operation)).toBe('-');
+      expect(analyzeFeetInches(add)).not.toBeNull();
+      expect(analyzeFeetInches(sub)).not.toBeNull();
+      expect(feetKey(add)).not.toBe(feetKey(FEET_INCHES_ADD_TWIN));
+      expect(feetKey(sub)).not.toBe(feetKey(FEET_INCHES_SUB_TWIN));
+      expect(feetKey(add)).not.toBe(previousAdd);
+      expect(feetKey(sub)).not.toBe(previousSub);
+      previousAdd = feetKey(add);
+      previousSub = feetKey(sub);
+    }
+  });
+});
+
+function feetKey(p: Record<string, string | number>): string {
+  return [p.operation, p.topFeet, p.topInches, p.topTenths, p.bottomFeet, p.bottomInches, p.bottomTenths].join('|');
+}
 
 describe('Adding Fractions (UNVERIFIED generic practice) engine steps', () => {
   it('twin 1/6 + 1/3 = 1/2 through all 9 steps', () => {
@@ -341,7 +401,7 @@ describe('registry validation', () => {
   });
   it('UNVERIFIED => unscored; only source-verified math lessons are exposed as VERIFIED and scored', () => {
     for (const d of DOORS) if (d.source_status === 'UNVERIFIED') expect(d.scored).toBe(false);
-    expect(DOORS.filter((d) => d.scored).map((d) => d.id)).toEqual(['dec-to-frac', 'frac-to-dec', 'dec-add']);
+    expect(DOORS.filter((d) => d.scored).map((d) => d.id)).toEqual(['dec-to-frac', 'frac-to-dec', 'dec-add', 'add-ft-in', 'sub-ft-in']);
     expect(DOORS.filter((d) => d.source_status === 'VERIFIED').map((d) => d.id)).toEqual(['dec-to-frac', 'dec-add']);
     const lockedDecimal = getDoor('dec-to-frac')!;
     expect(lockedDecimal.engine).toBe('math');
