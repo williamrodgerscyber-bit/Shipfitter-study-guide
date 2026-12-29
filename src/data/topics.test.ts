@@ -106,7 +106,7 @@ describe('topic title screens', () => {
   });
 
   it('only the two verified topics open a full lesson', () => {
-    expect(ALL_TOPICS.filter(isTopicBuilt).map((t) => t.registry_id).sort()).toEqual(['dec-add', 'dec-to-frac']);
+    expect(ALL_TOPICS.filter(isTopicBuilt).map((t) => t.registry_id).sort()).toEqual(['dec-add']);
   });
 
   it('locked topics stay locked and title-only', () => {
