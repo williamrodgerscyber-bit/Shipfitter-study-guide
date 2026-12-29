@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react';
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactElement } from 'react';
 import type { SceneMode } from '../engine/types';
 
 /** Simple 2D schematics. Not to scale, sample only, no real dimensions. */
@@ -43,14 +43,16 @@ export function Scene({ mode, spot }: { mode: SceneMode; spot: string }) {
             <line x1="150" y1="96" x2="150" y2="330" stroke="#2f7fe0" strokeWidth="2" strokeDasharray="7 6" />
             <line x1="490" y1="96" x2="490" y2="330" stroke="#2f7fe0" strokeWidth="2" strokeDasharray="7 6" />
           </g>
-          <rect x="288" y="238" width="64" height="44" fill="#ffb020" rx="4" />
-          <text x="320" y="310" fill="#f2f7ff" fontSize="17" fontWeight="700" textAnchor="middle">your piece (small, local work)</text>
+          <g className={hi('work-piece')}>
+            <rect x="288" y="238" width="64" height="44" fill="#005ea8" rx="4" />
+            <text x="320" y="310" fill="#f2f7ff" fontSize="17" fontWeight="700" textAnchor="middle">your piece (small, local work)</text>
+          </g>
           <text x="320" y="28" fill="#ffb020" fontSize="19" fontWeight="800" textAnchor="middle">local bulkhead</text>
           <g className={hi('forward')}>
             <text x="24" y="66" fill="#35d99a" fontSize="19" fontWeight="800">← FORWARD · low frames</text>
             <text x="616" y="66" fill="#ffb020" fontSize="19" fontWeight="800" textAnchor="end">AFT · high frames →</text>
           </g>
-          <text x="320" y="352" fill="#a9c2dd" fontSize="16" textAnchor="middle">Huge curved compartment — the rest runs beyond the screen</text>
+          <text x="320" y="352" fill="#a9c2dd" fontSize="16" textAnchor="middle">SCHEMATIC · NOT TO SCALE · no real dimensions</text>
         </>
       );
       break;
@@ -161,5 +163,283 @@ export function Scene({ mode, spot }: { mode: SceneMode; spot: string }) {
         {body}
       </svg>
     </div>
+  );
+}
+
+
+type BoatPart = { id: string; label: string };
+const BOAT_PARTS: BoatPart[] = [
+  { id: 'find-bulkhead', label: 'Local bulkhead' },
+  { id: 'forward', label: 'Forward direction · low frame numbers' },
+  { id: 'next', label: 'Frame lines · next reference' },
+  { id: 'work-piece', label: 'Local workpiece' },
+];
+
+type BoatCanvasProps = {
+  selectedSpot: string;
+  rotation: number;
+  zoom: number;
+  onReady: () => void;
+  onFallback: (reason: string) => void;
+};
+
+function BoatSceneCanvas({ selectedSpot, rotation, zoom, onReady, onFallback }: BoatCanvasProps) {
+  const hostRef = useRef<HTMLDivElement | null>(null);
+  const runtimeRef = useRef<any>(null);
+
+  useEffect(() => {
+    let disposed = false;
+    let renderer: any = null;
+    let resizeObserver: ResizeObserver | null = null;
+    let resizeHandler: (() => void) | null = null;
+    let contextLostHandler: ((event: Event) => void) | null = null;
+    const host = hostRef.current;
+    if (!host) return undefined;
+
+    const browserWindow = window as Window & { __SF_DISABLE_WEBGL__?: boolean };
+    if (browserWindow.__SF_DISABLE_WEBGL__) {
+      onFallback('webgl-disabled');
+      return undefined;
+    }
+
+    let probe: WebGLRenderingContext | WebGL2RenderingContext | null = null;
+    try {
+      const canvas = document.createElement('canvas');
+      probe = canvas.getContext('webgl2') || canvas.getContext('webgl');
+    } catch {
+      probe = null;
+    }
+    if (!probe) {
+      onFallback('webgl-unavailable');
+      return undefined;
+    }
+
+    const start = async () => {
+      try {
+        const THREE = await import('three');
+        if (disposed) return;
+
+        const width = Math.max(host.clientWidth, 320);
+        const height = Math.max(host.clientHeight, 280);
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(width, height, false);
+        renderer.domElement.style.display = 'block';
+        renderer.domElement.style.width = '100%';
+        renderer.domElement.style.height = '100%';
+        renderer.domElement.setAttribute('aria-hidden', 'true');
+
+        contextLostHandler = (event: Event) => {
+          event.preventDefault();
+          if (!disposed) onFallback('webgl-context-lost');
+        };
+        renderer.domElement.addEventListener('webglcontextlost', contextLostHandler, { once: true });
+        host.appendChild(renderer.domElement);
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color('#F7FAFC');
+        const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+        camera.position.set(7, 5, 8);
+        camera.lookAt(0, 0, 0);
+
+        const group = new THREE.Group();
+        scene.add(group);
+        const partObjects = new Map<string, any[]>();
+        const baseColors: Record<string, number> = {
+          'find-bulkhead': 0x005ea8,
+          forward: 0x15803d,
+          next: 0x4c86ad,
+          'work-piece': 0x102a43,
+        };
+
+        const addPart = (id: string, geometry: any, position: [number, number, number], rotation3d: [number, number, number] = [0, 0, 0]) => {
+          const material = new THREE.MeshBasicMaterial({ color: baseColors[id] ?? 0x4c86ad });
+          const mesh = new THREE.Mesh(geometry, material);
+          mesh.position.set(...position);
+          mesh.rotation.set(...rotation3d);
+          group.add(mesh);
+          const existing = partObjects.get(id) ?? [];
+          existing.push(mesh);
+          partObjects.set(id, existing);
+        };
+
+        // Generic curved compartment shell; geometry units are schematic only.
+        const shell = new THREE.Mesh(
+          new THREE.CylinderGeometry(2.8, 2.8, 7.2, 24, 1, true, 0, Math.PI),
+          new THREE.MeshBasicMaterial({ color: 0x9fb3c8, wireframe: true, transparent: true, opacity: 0.42, side: THREE.DoubleSide }),
+        );
+        shell.rotation.z = Math.PI / 2;
+        group.add(shell);
+
+        addPart('find-bulkhead', new THREE.BoxGeometry(0.14, 3.0, 5.0), [0.25, 0, 0]);
+        addPart('next', new THREE.TorusGeometry(2.55, 0.045, 8, 24), [-2.35, 0, 0], [0, Math.PI / 2, 0]);
+        addPart('next', new THREE.TorusGeometry(2.55, 0.045, 8, 24), [2.35, 0, 0], [0, Math.PI / 2, 0]);
+        addPart('work-piece', new THREE.BoxGeometry(0.8, 0.36, 0.72), [0.3, -1.48, 0.12]);
+
+        const floor = new THREE.Mesh(
+          new THREE.BoxGeometry(7.0, 0.08, 5.0),
+          new THREE.MeshBasicMaterial({ color: 0xcbd5e1 }),
+        );
+        floor.position.set(0, -1.72, 0);
+        group.add(floor);
+
+        const arrow = new THREE.ArrowHelper(
+          new THREE.Vector3(-1, 0, 0),
+          new THREE.Vector3(-2.5, 2.0, 0),
+          1.4,
+          baseColors.forward,
+          0.35,
+          0.18,
+        );
+        group.add(arrow);
+        partObjects.set('forward', [arrow]);
+
+        const render = () => {
+          if (!renderer || disposed) return;
+          renderer.render(scene, camera);
+        };
+        runtimeRef.current = { THREE, renderer, scene, camera, group, partObjects, baseColors, render };
+
+        resizeHandler = () => {
+          if (!renderer || disposed) return;
+          const nextWidth = Math.max(host.clientWidth, 320);
+          const nextHeight = Math.max(host.clientHeight, 280);
+          camera.aspect = nextWidth / nextHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(nextWidth, nextHeight, false);
+          render();
+        };
+        if (typeof ResizeObserver !== 'undefined') {
+          resizeObserver = new ResizeObserver(resizeHandler);
+          resizeObserver.observe(host);
+        } else {
+          window.addEventListener('resize', resizeHandler);
+        }
+        onReady();
+        render();
+      } catch {
+        if (!disposed) onFallback('three-load-or-render-failed');
+      }
+    };
+
+    void start();
+    return () => {
+      disposed = true;
+      resizeObserver?.disconnect();
+      if (resizeHandler) window.removeEventListener('resize', resizeHandler);
+      if (renderer?.domElement && contextLostHandler) renderer.domElement.removeEventListener('webglcontextlost', contextLostHandler);
+      const runtime = runtimeRef.current;
+      if (runtime?.scene) {
+        runtime.scene.traverse((object: any) => {
+          object.geometry?.dispose?.();
+          if (Array.isArray(object.material)) object.material.forEach((material: any) => material.dispose?.());
+          else object.material?.dispose?.();
+        });
+      }
+      if (renderer) {
+        renderer.dispose();
+        if (renderer.domElement.parentNode === host) host.removeChild(renderer.domElement);
+      }
+      runtimeRef.current = null;
+    };
+  }, [onReady, onFallback]);
+
+  useEffect(() => {
+    const runtime = runtimeRef.current;
+    if (!runtime) return;
+    runtime.group.rotation.y = rotation;
+    runtime.camera.position.set(7 / zoom, 5 / zoom, 8 / zoom);
+    runtime.camera.lookAt(0, 0, 0);
+    for (const [id, objects] of runtime.partObjects.entries()) {
+      const selected = id === selectedSpot;
+      for (const object of objects) {
+        if (object.isArrowHelper) {
+          object.setColor(new runtime.THREE.Color(selected ? 0x16a34a : runtime.baseColors.forward));
+        } else if (object.material && object.material.color) {
+          object.material.color.setHex(selected ? 0x16a34a : (runtime.baseColors[id] ?? 0x4c86ad));
+        }
+      }
+    }
+    runtime.render();
+  }, [selectedSpot, rotation, zoom]);
+
+  return <div ref={hostRef} className="sc3d-canvas-host" data-testid="boat-3d-canvas" aria-hidden="true" />;
+}
+
+export function SceneViewer({ mode, spot }: { mode: SceneMode; spot: string }) {
+  const [rendererMode, setRendererMode] = useState<'svg' | 'three'>('svg');
+  const [selectedSpot, setSelectedSpot] = useState(spot);
+  const [rotation, setRotation] = useState(0);
+  const [zoom, setZoom] = useState(1);
+  const partRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  useEffect(() => setSelectedSpot(spot), [spot]);
+  const handleReady = useCallback(() => setRendererMode('three'), []);
+  const handleFallback = useCallback(() => setRendererMode('svg'), []);
+
+  if (mode !== 'boat') return <Scene mode={mode} spot={spot} />;
+
+  const handlePartKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let next = index;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % BOAT_PARTS.length;
+    else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index - 1 + BOAT_PARTS.length) % BOAT_PARTS.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = BOAT_PARTS.length - 1;
+    else return;
+    event.preventDefault();
+    partRefs.current[next]?.focus();
+  };
+
+  const fallbackTransform = 'scale(' + zoom + ') rotate(' + rotation + 'rad)';
+  return (
+    <section
+      className="sc3d-viewer"
+      data-testid="scene-viewer"
+      data-scene="boat"
+      data-renderer={rendererMode}
+      data-step-id={spot}
+      data-selected-part={selectedSpot}
+      data-rotation={rotation}
+      data-zoom={zoom}
+    >
+      <div className="sc3d-stage">
+        <div className={'sc3d-svg-fallback' + (rendererMode === 'three' ? ' is-hidden' : '')} data-testid="scene-svg-fallback" style={{ transform: fallbackTransform }}>
+          <Scene mode="boat" spot={selectedSpot} />
+        </div>
+        <div className={'sc3d-canvas-layer' + (rendererMode === 'three' ? ' is-visible' : '')} aria-hidden="true">
+          <BoatSceneCanvas selectedSpot={selectedSpot} rotation={rotation} zoom={zoom} onReady={handleReady} onFallback={handleFallback} />
+        </div>
+      </div>
+
+      <div className="sc3d-toolbar" role="group" aria-label="Schematic view controls">
+        <button type="button" data-testid="scene-rotate-left" aria-label="Rotate left" onClick={() => setRotation((value) => value - 0.2)}>Rotate left</button>
+        <button type="button" data-testid="scene-rotate-right" aria-label="Rotate right" onClick={() => setRotation((value) => value + 0.2)}>Rotate right</button>
+        <button type="button" data-testid="scene-zoom-in" aria-label="Zoom in" onClick={() => setZoom((value) => Math.min(1.6, Number((value + 0.1).toFixed(2))))}>Zoom in</button>
+        <button type="button" data-testid="scene-zoom-out" aria-label="Zoom out" onClick={() => setZoom((value) => Math.max(0.7, Number((value - 0.1).toFixed(2))))}>Zoom out</button>
+        <button type="button" data-testid="scene-reset-view" onClick={() => { setRotation(0); setZoom(1); }}>Reset view</button>
+        {rendererMode === 'three' && <button type="button" data-testid="scene-use-2d" onClick={() => setRendererMode('svg')}>Use 2D view</button>}
+        <span className="sc3d-renderer-label">{rendererMode === 'three' ? 'Local 3D' : '2D fallback'}</span>
+      </div>
+
+      <div className="sc3d-part-list" role="group" aria-label="Schematic part list" data-testid="scene-part-list">
+        <p>Choose a part to highlight it. Keyboard: arrow keys, Home, End.</p>
+        <div>
+          {BOAT_PARTS.map((part, index) => (
+            <button
+              key={part.id}
+              ref={(node) => { partRefs.current[index] = node; }}
+              type="button"
+              data-testid={'scene-part-' + part.id}
+              aria-pressed={selectedSpot === part.id}
+              onClick={() => setSelectedSpot(part.id)}
+              onKeyDown={(event) => handlePartKeyDown(event, index)}
+            >
+              {part.label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <p className="sc3d-notice">Schematic only · not to scale · no real dimensions or fit values.</p>
+    </section>
   );
 }
