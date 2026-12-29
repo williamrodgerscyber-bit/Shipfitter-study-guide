@@ -232,7 +232,7 @@
     "depends": [
       "P05"
     ],
-    "status": "verify",
+    "status": "done",
     "claim": {
       "agent": "ChatGPT",
       "branch": "agent/P06-lesson-runner",
@@ -254,9 +254,9 @@
         "node scripts/agent-next.mjs"
       ],
       "results": [
-        "CI 52554653781 passed on exact PR head; 6 test files and 86 tests passed; coverage, tracks validation and build passed.",
+        "CI 52554653781 passed on the implementation commit; CI 52554947455 passed on the final evidence head. Typecheck, 86 unit tests, coverage, tracks validation, and build passed.",
         "Playwright check passed at 1280x800 and 390x844: one active question, hints closed until requested, no method hints on unverified Blueprint sample; axe WCAG 2.2 AA zero violations.",
-        "Agent Check 52554653767 passed; task state and prompt hash validated."
+        "Agent Check 52554947425 passed on the final evidence head; task state and prompt hash validated; agent-next reported P09 as next."
       ],
       "commit": "c56afd7c79e0cf31f0eca4cf26b970c88dfe37c4",
       "pr": 24,
@@ -264,7 +264,7 @@
       "version": "app-shell-p06-2026-12-29-1",
       "screenshots": [],
       "unverified_count": 0,
-      "checker": "GitHub Actions CI + Agent Check on exact PR head; Playwright Chromium + axe WCAG 2.2 AA"
+      "checker": "GitHub Actions CI + Agent Check on final evidence head; Playwright Chromium + axe WCAG 2.2 AA"
     },
     "acceptance": "One question hints closed",
     "prompt": "prompts/P06.md",
