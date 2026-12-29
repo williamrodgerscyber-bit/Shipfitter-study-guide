@@ -52,8 +52,14 @@
     "depends": [
       "P01"
     ],
-    "status": "todo",
-    "claim": null,
+    "status": "in_progress",
+    "claim": {
+      "agent": "Freebuff",
+      "branch": "agent/P02-repo1-corrections",
+      "claimed_at": "2026-12-29T03:59:43.746Z",
+      "expires_at": "2026-12-31T03:59:43.746Z",
+      "pr": null
+    },
     "evidence": null,
     "acceptance": "Corrections repo1 only",
     "prompt": "prompts/P02.md",
