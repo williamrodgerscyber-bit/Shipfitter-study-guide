@@ -1,0 +1,60 @@
+name: Deploy public demo and proof to GitHub Pages
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enforce privacy and P14 deployment claim
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const tasks = JSON.parse(fs.readFileSync('docs/agent/TASKS.json', 'utf8'));
+          const privacy = tasks.find((task) => task.id === 'P14A');
+          const deploy = tasks.find((task) => task.id === 'P14');
+          if (!privacy || privacy.status !== 'done') {
+            throw new Error('P14A privacy gate must be done before any public deployment.');
+          }
+          if (!deploy || !['in_progress', 'verify', 'done'].includes(deploy.status)) {
+            throw new Error('P14 must be actively claimed before dispatching Pages.');
+          }
+          if (!deploy.claim || deploy.claim.branch !== process.env.REF_NAME) {
+            throw new Error('Pages must be dispatched from the active P14 claim branch.');
+          }
+          NODE
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Assemble the existing public site paths
+        run: |
+          mkdir -p _site
+          cp -R demo preview-slice1 preview-slice2 proof _site/
+          cp index.html .nojekyll _site/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

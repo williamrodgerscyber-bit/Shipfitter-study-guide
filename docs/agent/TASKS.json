@@ -4,9 +4,43 @@
     "title": "Reconcile report/gates/repo split/demo subset/prompt template",
     "phase": "demo",
     "depends": [],
-    "status": "todo",
-    "claim": null,
-    "evidence": null,
+    "status": "done",
+    "claim": {
+      "agent": "ChatGPT",
+      "branch": "agent/P01-reconcile-app-plan",
+      "claimed_at": "2026-12-28T15:53:22.686Z",
+      "expires_at": "2026-12-30T15:53:22.686Z",
+      "pr": 14
+    },
+    "evidence": {
+      "commands": [
+        "npm run typecheck",
+        "npm test",
+        "npm run build",
+        "node scripts/agent-check.mjs",
+        "node scripts/agent-next.mjs"
+      ],
+      "results": [
+        "GitHub Actions CI run 52331889982 passed on exact change head a2cc28f8d8c4f96125db51857f1a469c5dd8ff84.",
+        "GitHub Actions Agent Check pull_request run 52331887231 passed on the same head.",
+        "GitHub Actions Agent Check push run 52331882802 passed on the same head.",
+        "P01 claim, task graph, prompt paths and acceptance hashes passed agent-check; agent-next ran in the workflow.",
+        "No app behavior, build artifacts, proof screenshots, live preview or public deployment changed.",
+        "Final task-content head 92fd8c2cc618a20a47e42227e04ecdddd60ed0f1 passed GitHub Actions CI and Agent Check on that exact head.",
+        "Latest exact PR head e5d328ca334dac71314ae8f6dfbfdf5b5c228ccc: GitHub Actions CI run 52335236324 passed; Agent Check pull_request run 52335236222 passed; Agent Check push run 52335224962 passed.",
+        "P01 completion is documentation/task-governance only. PR remains unmerged; no deployment, app behavior change, or private repo1 edit.",
+        "Specification approval: Will's exact words were “I approve.” on 2026-12-28, approving the whole-system specification addendum only; this was not merge or deployment authorization.",
+        "Evidence commit for the owner-approved specification addendum: e5d328ca334dac71314ae8f6dfbfdf5b5c228ccc. Final documentation/task-record PR head at audit review: 158ecdcaf4900778eb0a3b4cf54afb7075ed8f6d; do not conflate the evidence commit with the final PR head.",
+        "Hark audit follow-up: corrected Lock 7 line break; recorded Torch/PPE source-derived recognition wording as not approved for public release pending P14A review or independently authored replacement."
+      ],
+      "commit": "e5d328ca334dac71314ae8f6dfbfdf5b5c228ccc",
+      "pr": 14,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/14",
+      "version": "P01 documentation/workflow setup; app version unchanged",
+      "screenshots": [],
+      "unverified_count": 11,
+      "checker": "GitHub Actions CI + Agent Check (exact PR head)"
+    },
     "acceptance": "No stale resolved UNVERIFIED; decision log",
     "prompt": "prompts/P01.md",
     "acceptance_sha256": "6d587ba410a1dd10"

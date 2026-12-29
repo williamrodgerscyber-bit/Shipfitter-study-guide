@@ -1,0 +1,21 @@
+# Agent decision log
+
+## 2026-12-28 — P01 app-repository reconciliation
+
+Scope: public app repository `williamrodgerscyber-bit/Shipfitter-study-guide`. The private `shipfitting-study-system` repository remains the source for book/blueprint material only and is not edited or used for app-task claims.
+
+1. **Task authority:** `AGENTS.md`, `STATE.json`, `TASKS.json`, `LOCKS.md`, `COVERAGE.md`, `DEFAULTS.md` and the computed prompt are authoritative. Work only the `agent-next` task or an unexpired claim. P01 is claimed in this repository on `agent/P01-reconcile-app-plan`, draft PR #14.
+2. **Build/proof:** `npm run build` creates `dist/` only. Synchronize `dist/` to both `demo/` and `preview-slice2/` before `npm run proof`. Proof checks local three-tree parity and regenerates proof artifacts; it does not copy folders or verify live GitHub Pages. `preview-slice1/` remains an older build.
+3. **Proof evidence:** the current evidence manifest's `sourceCommit` is `bf29774e6b9e6f52423af6d959ec8b028309a015`, stale relative to PR #12 head `6c906051e438fed7590e8ae25077eae0c55bb7de`. Do not rewrite that label by hand; regenerate proof on the exact commit.
+4. **CI boundary:** current CI runs typecheck, tests and build. Adding proof to CI requires Playwright Chromium installation and a non-mutating proof-check path, or an explicit decision to regenerate and commit proof outputs. Main branch protection is a GitHub setting, not a source-code change.
+5. **Existing tests:** seeded math generator tests, export/import with backup, bad-version/draft rejection and migration-garbage tests already exist; validation is exercised by `npm test`. The missing validator rule is a real source trace for every `VERIFIED` door.
+6. **Architecture:** registry data is already in `registry.ts`, `mathDoors.ts` and `jobDoors.ts`; shared math shell is `MathCockpitShell.tsx`; `TestScreen.tsx` owns TestScreen, MixedRunner and PrintScreen; five CSS files already document ownership. No speculative rename, data move or CSS merge is authorized.
+7. **PWA:** app-shell/assets/manifest/icons precache, network-first navigation, manifest/theme/start URL and icon variants already exist. The missing feature is an explain-before-reload update prompt requiring coordinated `src/main.tsx` + `public/sw.js` changes and cache-upgrade proof.
+8. **UNVERIFIED:** no answer drill for unconfirmed book facts. Generic practice may remain playable and answer-checked, but it stays unscored and cannot be represented as verified content.
+9. **Source verification:** a human verifier must inspect the exact book page or blueprint revision. Corrections go through private repo1 first; only sanitized public-safe results may be ported to repo2. Preserve all open items in `docs/agent/COVERAGE.md`.
+10. **Human gates:** current PR #12 remains at Lock 12 Hark audit, followed by Lock 13 Will phone judgment. No merge until both are recorded and Will gives the merge word. P14A→P14→P15, P58→P59 and P62→P63→P64 dependencies remain unchanged.
+
+No other book fact, blueprint fact, instructor clarification, safety value, tolerance or test pass standard was promoted by this documentation reconciliation.
+
+11. **Resolved Chapter 1 page-range flag:** public `docs/agent/COVERAGE.md` previously marked the Chapter 1 range UNVERIFIED because two summaries conflicted. The private repo1 source trace `quality-control/SOURCE-TRACE-CHAPTER-1-2026-12-25.md` reconciles the range as pp. 44–61, with p. 62 identified as the Chapter 2 title page. The public coverage line now records only that sanitized result and its private trace path. No page content, exercise answers or source images were copied. All other open gates remain in `COVERAGE.md` until their own source/instructor evidence closes them.
+
