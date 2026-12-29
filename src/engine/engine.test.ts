@@ -301,10 +301,15 @@ describe('registry validation', () => {
   it('every door and step has every required field', () => {
     expect(validateRegistry(DOORS)).toEqual([]);
   });
-  it('UNVERIFIED => unscored; only Decimals to Fractions and Adding Decimals are VERIFIED and scored', () => {
+  it('UNVERIFIED => unscored; only Adding Decimals is currently exposed as VERIFIED and scored', () => {
     for (const d of DOORS) if (d.source_status === 'UNVERIFIED') expect(d.scored).toBe(false);
-    expect(DOORS.filter((d) => d.scored).map((d) => d.id)).toEqual(['dec-to-frac', 'dec-add']);
-    expect(DOORS.filter((d) => d.source_status === 'VERIFIED').map((d) => d.id)).toEqual(['dec-to-frac', 'dec-add']);
+    expect(DOORS.filter((d) => d.scored).map((d) => d.id)).toEqual(['dec-add']);
+    expect(DOORS.filter((d) => d.source_status === 'VERIFIED').map((d) => d.id)).toEqual(['dec-add']);
+    const lockedDecimal = getDoor('dec-to-frac')!;
+    expect(lockedDecimal.engine).toBe('placeholder');
+    expect(lockedDecimal.scored).toBe(false);
+    expect(lockedDecimal.steps).toHaveLength(1);
+    expect(lockedDecimal.source).toContain('pp. 60–61');
   });
   it('Adding Fractions stays playable generic practice, UNVERIFIED, labelled', () => {
     const d = getDoor('frac-add')!;
@@ -312,7 +317,7 @@ describe('registry validation', () => {
     expect(d.status_note).toBe(GENERIC_NOTE);
     expect(d.scored).toBe(false);
   });
-  it('no door teaches a page number as fact (Chapter 1 page range is UNVERIFIED)', () => {
+  it('source page ranges appear only on source-traced doors', () => {
     for (const d of DOORS) expect(d.source).not.toMatch(/p\.\s*\d|pp\.\s*\d/);
     expect(getDoor('dec-add')!.source).toMatch(/verified by Scout/i);
   });
