@@ -510,7 +510,7 @@
       "branch": "agent/P12-math-fraction-feet-inch",
       "claimed_at": "2026-12-29T22:25:00.000Z",
       "expires_at": "2026-12-31T22:25:00.000Z",
-      "pr": null
+      "pr": 31
     },
     "evidence": {
       "commands": [],
@@ -518,8 +518,8 @@
         "Claim opened; implementation and verification in progress."
       ],
       "commit": null,
-      "pr": null,
-      "url": null,
+      "pr": 31,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/31",
       "version": "P12 math lesson — not released",
       "screenshots": [],
       "unverified_count": null,
