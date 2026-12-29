@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import { calcInit, calcPress, runMatches, type CalcState } from '../engine/basicCalc';
 import { firstMissFreeze, revealValue } from '../engine/freeze';
+import { HintLadder } from './HintLadder';
 import { buildProblem, freshParams, MATH_IMPLS, solvedEntries } from '../engine/mathDoors';
 import { isScored } from '../engine/registry';
 import { newDraft, type DoorSave, type Draft, type Mastery, type Stage } from '../engine/storage';
@@ -486,7 +487,7 @@ export function MathCockpit(props: MathCockpitProps) {
       note = `Watch out: ${tpl.common_trap}`;
       progress = 33 + ((i + 1) / total) * 33;
       panel = (
-        <div data-testid="guided" data-step-id={gStep.id}>
+        <div data-testid="guided" data-step-id={gStep.id} data-active-question="true">
           <div className="ad-problem-strip">
             <strong data-testid="prompt"><PromptText text={guidedInst.prompt} /></strong>
           </div>
@@ -980,6 +981,7 @@ export function MathCockpit(props: MathCockpitProps) {
           testId="paper-live"
         />
         <InstructionCard tpl={tpl} collapsed={help <= 1} />
+        <HintLadder door={door} inst={guidedInst} stepIndex={i} entries={g.entries} />
         {gStep.calc && !g.done[i] && (
           <div className="ck-calcstep">
             <KeySequence expected={gStep.calc.keys(g.entries)} pressed={calc.keys} />
