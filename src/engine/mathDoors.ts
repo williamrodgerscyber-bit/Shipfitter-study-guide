@@ -113,11 +113,17 @@ export function genDecToFrac(rnd: () => number, avoid: string[]): Params {
 export function buildDecToFrac(params: Params): ProblemInst {
   const p = analyzeDecimal(String(params.decimal)) ?? analyzeDecimal('0.375')!;
   const selected = new Set(p.parts.map((part) => part.id));
+  let dissectRemaining = p.num;
+  const dissectRemainders = DISSECT_KEYS.slice(0, p.places).map((key) => {
+    const weight = p.den / key.denominator;
+    if (dissectRemaining >= weight) dissectRemaining -= weight;
+    return fixedText(rat(dissectRemaining, p.den), p.places);
+  });
   const pieceRows: PaperRow[] = DISSECT_KEYS.slice(0, p.places).map((key, index) => ({
     id: 'r-piece-' + index,
     kind: 'line',
     fromStep: 1,
-    cells: [t(key.decimal + ' = ' + key.fraction), b('p' + index)],
+    cells: [t(key.decimal + ' = ' + key.fraction), b('p' + index), t('remainder'), b('rem' + index)],
   }));
   const paper: PaperRow[] = [
     { id: 'r-source', kind: 'line', fromStep: 0, cells: [t(p.decimal), op('='), f(b('sumTop'), b('den'), 'sum')] },
@@ -135,18 +141,27 @@ export function buildDecToFrac(params: Params): ProblemInst {
     },
     {
       id: 'dissect', tpl: 'dissect', title: 'Dissect the decimal',
-      blanks: DISSECT_KEYS.slice(0, p.places).map((key, index) => ({
-        id: 'p' + index, label: 'Key fraction piece', kind: 'mark' as const,
-        answer: () => (selected.has('p' + index) ? '1' : ''),
-      })),
+      blanks: DISSECT_KEYS.slice(0, p.places).flatMap((key, index) => [
+        {
+          id: 'p' + index, label: 'Use this key fraction piece', kind: 'mark' as const,
+          answer: () => (selected.has('p' + index) ? '1' : ''),
+        },
+        {
+          id: 'rem' + index, label: 'Remaining decimal after this row', kind: 'dec' as const,
+          answer: () => dissectRemainders[index],
+        },
+      ]),
       firstWrong: (e) => {
         for (let index = 0; index < p.places; index += 1) {
           if (markOn(e['p' + index]) !== selected.has('p' + index)) return 'p' + index;
+          const entered = ratFromDecimal(String(e['rem' + index] ?? ''));
+          const expected = ratFromDecimal(dissectRemainders[index]);
+          if (!entered || !expected || !ratEqual(entered, expected)) return 'rem' + index;
         }
         return null;
       },
-      show: () => p.decimal + ' = ' + p.parts.map((part) => part.decimal).join(' + ') + '. Take the largest key decimal that fits, subtract it, and repeat until the remainder is zero.',
-      fix: () => 'Start with the largest key decimal that does not go over the remaining amount. Record its fraction, subtract it, and continue down the key list until nothing remains.',
+      show: () => p.decimal + ' = ' + p.parts.map((part) => part.decimal).join(' + ') + '. Subtract each selected key decimal in order and record the remainder after every row.',
+      fix: () => 'Start with the largest key decimal. If it fits, subtract it and record the new remainder; if it does not fit, leave the remainder unchanged. Continue down the key list.',
       spot: ['prompt'],
     },
     {
