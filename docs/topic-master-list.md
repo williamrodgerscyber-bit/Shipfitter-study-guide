@@ -2,7 +2,7 @@
 
 ## Purpose
 A door order map for Step 5: every Shipfitter math and blueprint topic, in 8 groups, in the order they may later become doors. It is **data, not a UI**. No screen reads it yet, and adding it changes nothing in the app.
-A map of every Shipfitter math and blueprint topic, in 8 groups, in the order they may later become doors. The demo's **Math topics** screen (`src/components/TopicList.tsx`, open at `?view=topics` or the Home button **MATH & BLUEPRINT TOPICS — FULL LIST**) reads this file and lists every topic with its status. The data stays a map, not the book: reading it changes nothing about scoring, and only VERIFIED topics open a lesson.
+A map of every Shipfitter math and blueprint topic, in 8 groups, in the order they may later become doors. The demo's **Math topics** screen (`src/components/TopicList.tsx`, open at `?view=topics` or the Home button **MATH & BLUEPRINT TOPICS — FULL LIST**) reads this file and lists every topic with its status. Every topic has an OPEN button: a VERIFIED topic opens its full lesson, and every other topic opens a **title-only** page (`src/components/TopicPlaceholder.tsx`, deep link `?view=topics&topic=<id>`). The title-only page shows the topic title and group, and states that no lesson, method, values or answers are there yet and nothing is scored. The data stays a map, not the book: reading it changes nothing about scoring, and only VERIFIED topics open a lesson.
 
 ## Source of truth
 Will's Shipfitting Fundamentals textbook and his blueprints are the source of truth.
@@ -11,7 +11,7 @@ Will's Shipfitting Fundamentals textbook and his blueprints are the source of tr
 A topic is scored only after its method is verified against the book or blueprint.
 
 - Scoring is per topic. There is no group-level `scored` flag.
-- Scoring is per topic. The screen shows a tag per topic (`VERIFIED · scored`, `WAITS ON BOOK · not built`, or `LOCKED · reference only`). There is no group-level `scored` flag.
+- Scoring is per topic. The screen shows a tag per topic (`VERIFIED · scored`, `TITLE ONLY · not scored`, or `LOCKED · reference only`). There is no group-level `scored` flag.
 - Every topic is `UNVERIFIED` / `scored: false` except the doors already VERIFIED and scored in `src/engine/registry.ts` (today: Decimals to Fractions → `dec-to-frac`, Adding Decimals → `dec-add`). Those carry `registry_id`, and a test keeps the two lists equal.
 - The registry stays the source of what the app scores. Changing a topic here never scores anything by itself.
 - Truth-lock topics carry the note `LOCKED: do not teach as fact until verified against book/blueprint`: the whole Preheat, Steel & Heat Input group, the heat input formula, technique sheet, backing strap S = 1/2 T, frame spacing (Virginia / Columbia), tolerance check, landing / bevel / root, RFR 77 vs 65, J0039, and conversion / frame chart values (plus the related preheat, heat-input and tolerance limit items in the unverified group). A locked topic can never be scored.

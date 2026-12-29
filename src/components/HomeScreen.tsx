@@ -274,7 +274,7 @@ export function HomeScreen({ save, resumeText, onResume, onOpen, onTopics, onExp
         <span className="hc-topics-link-text">
           <b>MATH &amp; BLUEPRINT TOPICS — FULL LIST</b>
           <small>
-            {TOPIC_TOTAL} topics in {TOPIC_GROUPS.length} groups · {TOPIC_BUILT} built and verified · {TOPIC_TOTAL - TOPIC_BUILT} wait on book
+            {TOPIC_TOTAL} topics in {TOPIC_GROUPS.length} groups · {TOPIC_BUILT} built and verified · {TOPIC_TOTAL - TOPIC_BUILT} title only
           </small>
         </span>
         <span className="hc-open" aria-hidden="true">

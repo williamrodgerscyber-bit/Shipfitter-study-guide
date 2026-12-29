@@ -1,72 +1,36 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, Lock, Search, ShieldCheck } from 'lucide-react';
-import topicsData from '../data/topics.json';
-import { getDoor } from '../engine/registry';
-
-type Topic = {
-  id: string;
-  title: string;
-  group: string;
-  source_status: string;
-  scored: boolean;
-  note: string;
-  registry_id?: string;
-};
-type TopicGroup = { id: string; title: string; topics: Topic[] };
-type TopicFile = { meta: { title: string; scoringRule: string }; groups: TopicGroup[] };
-
-const DATA = topicsData as unknown as TopicFile;
-const GROUPS = DATA.groups;
-const ALL = GROUPS.flatMap((g) => g.topics);
-const LOCK_PREFIX = 'LOCKED:';
-const REFERENCE_GROUP = 'unverified-do-not-score';
-
-function isLocked(t: Topic): boolean {
-  return t.note.startsWith(LOCK_PREFIX) || t.group === REFERENCE_GROUP;
-}
-
-function isBuilt(t: Topic): boolean {
-  return t.scored && !!t.registry_id && !!getDoor(t.registry_id);
-}
-
-function statusTag(t: Topic): { text: string; tone: 'ver' | 'unv' | 'lock' } {
-  if (isBuilt(t)) return { text: 'VERIFIED · scored', tone: 'ver' };
-  if (isLocked(t)) return { text: 'LOCKED · reference only', tone: 'lock' };
-  return { text: 'WAITS ON BOOK · not built', tone: 'unv' };
-}
-
-function statusNote(t: Topic): string {
-  if (isBuilt(t)) {
-    const door = getDoor(t.registry_id!);
-    return `Built and verified. Opens the ${door?.title ?? 'lesson'} lesson.`;
-  }
-  if (isLocked(t)) return 'Do not teach or score as fact until the book or blueprint confirms it.';
-  return 'Method not checked against the book yet. Not built. Not scored.';
-}
-
-function norm(s: string): string {
-  return s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-}
+import {
+  ALL_TOPICS,
+  TOPIC_GROUPS,
+  getDoorForTopic,
+  isTopicBuilt,
+  isTopicLocked,
+  normTopic,
+  topicNote,
+  topicTag,
+} from '../data/topics';
 
 export interface TopicListProps {
   onHome: () => void;
   onOpen: (id: string) => void;
+  onOpenTopic: (id: string) => void;
 }
 
-export function TopicList({ onHome, onOpen }: TopicListProps) {
+export function TopicList({ onHome, onOpen, onOpenTopic }: TopicListProps) {
   const [query, setQuery] = useState('');
-  const q = norm(query);
-  const total = ALL.length;
-  const built = ALL.filter(isBuilt).length;
+  const q = normTopic(query);
+  const total = ALL_TOPICS.length;
+  const built = ALL_TOPICS.filter(isTopicBuilt).length;
   const waiting = total - built;
 
   const filtered = useMemo(() => {
-    if (!q) return GROUPS;
+    if (!q) return TOPIC_GROUPS;
     const words = q.split(' ');
-    return GROUPS.map((g) => ({
+    return TOPIC_GROUPS.map((g) => ({
       ...g,
       topics: g.topics.filter((t) => {
-        const hay = norm(`${t.title} ${g.title} ${t.id} ${t.note.replace(LOCK_PREFIX, '')}`);
+        const hay = normTopic(`${t.title} ${g.title} ${t.id} ${t.note.replace('LOCKED:', '')}`);
         return words.every((w) => hay.includes(w));
       }),
     })).filter((g) => g.topics.length > 0);
@@ -81,7 +45,7 @@ export function TopicList({ onHome, onOpen }: TopicListProps) {
           <ArrowLeft size={15} aria-hidden="true" /> Home
         </button>
         <span className="tl-count-pill">
-          <ShieldCheck size={12} aria-hidden="true" /> {built} built · {waiting} wait on book
+          <ShieldCheck size={12} aria-hidden="true" /> {built} built · {waiting} title only
         </span>
       </div>
 
@@ -91,8 +55,8 @@ export function TopicList({ onHome, onOpen }: TopicListProps) {
         </span>
         <h1 id="tl-title">Every math topic in the book &amp; blueprint</h1>
         <p>
-          {total} topics in {GROUPS.length} groups. This is a map, not the book. A topic is scored only after its method
-          is checked against your textbook or blueprint. UNVERIFIED topics are not taught or scored here.
+          {total} topics in {TOPIC_GROUPS.length} groups. Every topic opens a page. Only a topic checked against your
+          textbook or blueprint is taught and scored. The rest show the title only and are not scored.
         </p>
       </section>
 
@@ -123,7 +87,7 @@ export function TopicList({ onHome, onOpen }: TopicListProps) {
         <p className="hc-empty">Nothing matched. Try one word, like “decimals”, “centerline”, or “weld”.</p>
       ) : (
         filtered.map((g) => {
-          const gBuilt = g.topics.filter(isBuilt).length;
+          const gBuilt = g.topics.filter(isTopicBuilt).length;
           return (
             <section className="hc-sec tl-group" key={g.id} aria-labelledby={`tl-${g.id}`}>
               <div className="hc-sec-head tl-group-head">
@@ -135,8 +99,8 @@ export function TopicList({ onHome, onOpen }: TopicListProps) {
               </div>
               <div className="tl-list">
                 {g.topics.map((t) => {
-                  const tag = statusTag(t);
-                  const door = isBuilt(t) ? getDoor(t.registry_id!) : null;
+                  const tag = topicTag(t);
+                  const door = getDoorForTopic(t);
                   return (
                     <div className={`tl-row${tag.tone === 'ver' ? ' is-ver' : ''}`} key={t.id} data-topic-id={t.id}>
                       <span className="tl-row-text">
@@ -147,11 +111,25 @@ export function TopicList({ onHome, onOpen }: TopicListProps) {
                             {tag.text}
                           </span>
                         </span>
-                        <span className="tl-row-note">{statusNote(t)}</span>
+                        <span className="tl-row-note">{topicNote(t)}</span>
                       </span>
-                      {door && (
-                        <button type="button" className="hc-open tl-open" onClick={() => onOpen(door.id)}>
+                      {door ? (
+                        <button
+                          type="button"
+                          className="hc-open tl-open"
+                          data-testid={`open-topic-${t.id}`}
+                          onClick={() => onOpen(door.id)}
+                        >
                           OPEN <i aria-hidden="true">▸</i>
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          className="hc-open tl-open"
+                          data-testid={`open-topic-${t.id}`}
+                          onClick={() => onOpenTopic(t.id)}
+                        >
+                          TITLE <i aria-hidden="true">▸</i>
                         </button>
                       )}
                     </div>

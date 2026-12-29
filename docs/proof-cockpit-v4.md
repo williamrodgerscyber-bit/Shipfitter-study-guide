@@ -3,22 +3,22 @@
 Proof index (browsable after merge on GitHub Pages): https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/
 All 26 doors: https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/doors/
 
-Source: `fix/hark2-main` merged with `main` (including the Math topics screen) and rebuilt 2026-12-29. `demo/`, `preview-slice2/` and `dist/` are the same `npm run build` output (SHA-256 below).
+Source: `main` + title-only topic pages branch rebuilt 2026-12-29 (build `cockpit-v4-2026-12-29-3`). `demo/`, `preview-slice2/` and `dist/` are the same `npm run build` output (SHA-256 below).
 
 ## SHA-256 — demo/ = preview-slice2/ = dist/
 
 | File | SHA-256 |
 |---|---|
-| `assets/index-Bbxgt2UI.css` | `e6861399853ca25dbfa0ce1ced9e24097b117e712d2576f3a6d67f10f7537995` |
-| `assets/index-CA9a2_cb.js` | `ab173c30261508daeaa7711e5fefb27b5bcd67d489a5bac933c6a89b7f2f399f` |
+| `assets/index-CbnwkYd5.css` | `dfcda3929a0354ece93afd2b4dfab67c81d5303af5ffaf66c3f8e1ec0a7a24ac` |
+| `assets/index-DzYksLvX.js` | `2b1c82fbdf88e24d43ad78af71329c455cad9d79f42079634966b2652d7cc1e0` |
 | `icons/apple-touch-icon.png` | `0c9425c83290c3746a9cf6b39330e558042101c4c688ae17f3ee0212859f6422` |
 | `icons/icon-192.png` | `21ba08e435a8032c31fc6039f0a5a73d23cb32649a6b1fb50b030e002d217df5` |
 | `icons/icon-512.png` | `394ec02df050d60df634511ccb5479fd64c328598895e9a7df5aa6fea1c3c424` |
 | `icons/icon-maskable-512.png` | `94249a6b9024579e86b9065c5e937d0405de3a77e2ee74732d7f78e43a0b9ccb` |
-| `index.html` | `77e427c1e4a9f0555405e8df461ced929552d3701dd4181b8e06f5f7e1f9901e` |
+| `index.html` | `91ee51b1f78651d83f359cf7aef4403c1f009477aadaa7cd966420450e4149e7` |
 | `manifest.webmanifest` | `1c1ca5548babb652df62ffbd3419a9eda66a235b4d11bd213ab70dff03525fc4` |
 | `src/assets/fonts/caveat-latin.woff2` | `891951df5e8b5b0f0bc760d31375405e795c666b5add70437de12d4a6482b33f` |
-| `sw.js` | `4733a2db0ba306342a3ac88474ca1700a8fc7dda55c7839aba00294465d03002` |
+| `sw.js` | `3bdbacdb1a8607eeec9f3dd24a711af698ec16d90263f9875211e1895c67309e` |
 
 ## Observed phone proof (390×844, this run)
 

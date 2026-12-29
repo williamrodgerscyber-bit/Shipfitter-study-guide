@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import topics from './topics.json';
 import { DOORS, isScored } from '../engine/registry';
+import { ALL_TOPICS, getTopic, getTopicGroup, isTopicBuilt, isTopicLocked, topicNote, topicTag } from './topics';
 
 type Topic = {
   id: string;
@@ -84,5 +85,37 @@ describe('topic master list (data only)', () => {
     ];
     const byId = new Map(all.map((t) => [t.id, t]));
     for (const id of mustLock) expect(byId.get(id)?.note, id).toBe(LOCK);
+  });
+});
+
+
+describe('topic title screens', () => {
+  it('every topic resolves to a title screen or a verified door', () => {
+    expect(ALL_TOPICS).toHaveLength(92);
+    for (const t of ALL_TOPICS) {
+      expect(getTopic(t.id)).toBe(t);
+      expect(getTopicGroup(t)?.title.length).toBeGreaterThan(0);
+      if (isTopicBuilt(t)) {
+        expect(DOORS.some((d) => d.id === t.registry_id && isScored(d))).toBe(true);
+      } else {
+        expect(t.scored).toBe(false);
+        expect(topicTag(t).text).not.toContain('VERIFIED');
+        expect(topicNote(t).toLowerCase()).toContain('title');
+      }
+    }
+  });
+
+  it('only the two verified topics open a full lesson', () => {
+    expect(ALL_TOPICS.filter(isTopicBuilt).map((t) => t.registry_id).sort()).toEqual(['dec-add', 'dec-to-frac']);
+  });
+
+  it('locked topics stay locked and title-only', () => {
+    const locked = ALL_TOPICS.filter(isTopicLocked);
+    expect(locked.length).toBeGreaterThan(0);
+    for (const t of locked) {
+      expect(isTopicBuilt(t)).toBe(false);
+      expect(topicTag(t).tone).toBe('lock');
+      expect(topicNote(t)).toContain('not teach');
+    }
   });
 });

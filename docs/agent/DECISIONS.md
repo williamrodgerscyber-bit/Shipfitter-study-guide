@@ -19,3 +19,13 @@ No other book fact, blueprint fact, instructor clarification, safety value, tole
 
 11. **Resolved Chapter 1 page-range flag:** public `docs/agent/COVERAGE.md` previously marked the Chapter 1 range UNVERIFIED because two summaries conflicted. The private repo1 source trace `quality-control/SOURCE-TRACE-CHAPTER-1-2026-12-25.md` reconciles the range as pp. 44–61, with p. 62 identified as the Chapter 2 title page. The public coverage line now records only that sanitized result and its private trace path. No page content, exercise answers or source images were copied. All other open gates remain in `COVERAGE.md` until their own source/instructor evidence closes them.
 
+
+
+## 2026-12-29 — Title-only rule for anything not sure
+
+Will's decision: "Anything that he is not sure of just make a title. Not sure inside of the game do not let it stop the process. I will figure it out in the game as long as the game is made correctly. Use your best logic."
+
+1. Every topic in `src/data/topics.json` now opens a screen. The two VERIFIED topics open their existing full lesson. Every UNVERIFIED or LOCKED topic opens a title-only page (`src/components/TopicPlaceholder.tsx`) with the topic title and group, and a plain note that no lesson, method, values or answers are there yet and nothing is scored.
+2. A missing book or instructor answer is no longer a blocker for building the rest of the game. Record the open question in the instructor question pack, leave the topic as a title-only placeholder, and keep building other topics and screens.
+3. Title-only pages never invent or drill facts, methods, values, tolerances or answers, and never count in scoring, mastery or readiness.
+4. Deep link: `?view=topics&topic=<topic id>`. Back returns to the full topic list (`?view=topics`).
