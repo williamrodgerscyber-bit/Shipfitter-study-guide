@@ -2789,3 +2789,13 @@
 .ad-cockpit[data-testid="test-screen"] .ad-spot-pill {
   display: none;
 }
+
+
+/* Frozen feedback can expand the cockpit on a phone. Keep the action row in
+   normal flow so it cannot cover the help-tab touch targets above it. */
+@media (max-width: 600px) {
+  .ad-cockpit[data-frozen="true"] .ad-bottom-nav {
+    position: relative;
+    bottom: auto;
+  }
+}
