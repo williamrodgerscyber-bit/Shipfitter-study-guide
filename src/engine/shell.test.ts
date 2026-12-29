@@ -23,7 +23,7 @@ import { DOORS, isScored } from './registry';
 const sampleSave = (): SaveData => {
   const save = emptySave();
   save.last = 'dec-add';
-  save.ledger = { 'dec-add.lineup': 2, 'dec-to-frac.placeholder': 1, 'unknown.key': 4 };
+  save.ledger = { 'dec-add.lineup': 2, 'dec-to-frac.dissect': 1, 'unknown.key': 4 };
   save.mastery = {
     'dec-add': { reps: 3, cleanReps: 2, streak: 1 },
     'dec-to-frac': { reps: 1, cleanReps: 0, streak: 0 },
@@ -160,7 +160,7 @@ describe('shell mistakes and progress use plain words', () => {
 
   it('keeps the built lessons open from their tracks and labels them plainly', () => {
     const math = trackPracticeDoors(getTrack('ch1-math')!);
-    expect(math.filter(isScored).map((d) => d.id).sort()).toEqual(['dec-add']);
+    expect(math.filter(isScored).map((d) => d.id).sort()).toEqual(['dec-add', 'dec-to-frac']);
     expect(trackPracticeDoors(getTrack('front-safety-ppe')!)).toEqual([]);
     expect(trackPracticeDoors(getTrack('blueprint-packet')!).map((d) => d.id)).toEqual(['blueprint']);
     expect(trackPracticeDoors(getTrack('blueprint-manufacturing')!).map((d) => d.id)).toEqual(['manufacturing']);
