@@ -441,7 +441,7 @@ export function SearchScreen({ onGo, onOpenDoor, onOpenTrack }: SearchScreenProp
         ) : (
           <>
             <p className="p09-search-count">{results.length} matching reference{results.length === 1 ? '' : 's'}</p>
-            {results.map(({ entry, score }) => (
+            {results.map(({ entry }) => (
               <article className="p09-search-result" key={entry.id} data-testid={`search-result-${entry.kind}-${entry.targetId}`}>
                 <div className="p09-search-result-head">
                   <div>
@@ -453,7 +453,6 @@ export function SearchScreen({ onGo, onOpenDoor, onOpenTrack }: SearchScreenProp
                 <p className="p09-search-source">{entry.trace ? `Source: ${entry.trace.kind} · ${entry.trace.ref} · ${entry.trace.status}` : `Source: ${entry.sourceText}`}</p>
                 {entry.status !== 'verified' && <p className="p09-search-warning">Placeholder only. Source or method is not verified; this result is not used to generate practice.</p>}
                 <div className="p09-search-actions">
-                  <span className="p09-search-score">Match rank {score}</span>
                   <button type="button" className="p05-btn" onClick={() => entry.kind === 'track' ? onOpenTrack(entry.targetId) : onOpenDoor(entry.targetId)}>
                     Open {entry.kind === 'track' ? 'track' : 'lesson'}
                   </button>
