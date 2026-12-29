@@ -964,7 +964,7 @@ export function MathCockpit(props: MathCockpitProps) {
     const beforeEntries: Entries = { ...g.entries };
     gStep.blanks.forEach((b) => (g.done[i] ? delete beforeEntries[b.id] : undefined));
     body = (
-      <div data-testid="guided" data-step-id={gStep.id}>
+      <div data-testid="guided" data-step-id={gStep.id} data-active-question="true">
         {jumpBanner}
         {reading(guidedInst.prompt, gStep.spot.includes('prompt'))}
         <StepBar index={i} total={guidedInst.steps.length} title={gStep.title} done={g.done} />
