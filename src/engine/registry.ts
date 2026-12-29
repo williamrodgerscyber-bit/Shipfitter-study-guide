@@ -461,24 +461,15 @@ function mathPlaceholder(
 
 export const DOORS: readonly DoorEntry[] = [
   {
-    id: 'dec-to-frac',
-    title: 'Decimals to Fractions',
-    desc: 'Digits over place value, reduce, verify.',
-    aliases: ['decimals into fractions', 'decimals to fractions', 'decimal to fraction', 'turn decimals into fractions', 'convert decimals', 'place value', 'reduce'],
-    door_type: 'math',
-    section: 'math',
-    engine: 'math',
-    source_status: 'VERIFIED',
-    scored: true,
-    status_note: 'VERIFIED method · scored',
-    steps: DEC_TO_FRAC_STEPS,
-    twin_id: 'dec-to-frac-twin',
-    calculator_key_sequence: 'new top ÷ new bottom =',
-    scene_mode: 'paper',
-    install_gate: false,
-    prerequisite: null,
-    mistake_ledger_key: 'dec-to-frac',
-    source: 'Chapter 1 Math (page range UNVERIFIED until Scout reconciles the source trace). Integer math only.',
+    ...mathPlaceholder(
+      'dec-to-frac',
+      'Decimals to Fractions (Dissect the Decimal)',
+      'Source procedure identified; interactive lesson is locked until its steps are implemented and checked.',
+      ['decimals into fractions', 'decimals to fractions', 'decimal to fraction', 'turn decimals into fractions', 'convert decimals'],
+      'math',
+      'the Dissect the Decimal procedure',
+    ),
+    source: 'Source method checked in Chapter 1, pp. 60–61. App lesson locked: current implementation does not teach this method.',
   },
   mathPlaceholder('frac-to-dec', 'Fractions to Decimals', 'Turn a fraction into a decimal.', ['fractions into decimals', 'fractions to decimals', 'convert fractions', 'turn fractions into decimals'], 'math', 'the fraction-to-decimal method and order'),
   {
