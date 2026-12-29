@@ -590,7 +590,7 @@ export const DOORS: readonly DoorEntry[] = [
     install_gate: false,
     prerequisite: null,
     mistake_ledger_key: 'j0039-test',
-    source: 'Classroom clarification from Will: 3 SIDES describes weld extent; the flat fourth edge is unwelded; bevel is edge preparation and is separate. J0039 J/E versus K/F remains UNVERIFIED and unresolved.',
+    source: 'classroom · Will clarification (3-side weld extent; bevel is separate edge preparation) · status: verified; blueprint · Sheet 19 + JSI J0039 pair · status: unverified (J/E versus K/F conflict unresolved).',
   },
   {
     id: 'manufacturing',
