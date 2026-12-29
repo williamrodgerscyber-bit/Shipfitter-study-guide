@@ -1,0 +1,71 @@
+name: P02 docs apply
+on:
+  push:
+    branches: [agent/P02-repo1-corrections]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: agent/P02-repo1-corrections
+          fetch-depth: 0
+      - name: Update P02 task records
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path('docs/agent/TASKS.json')
+          tasks = json.loads(p.read_text())
+          for t in tasks:
+              if t['id'] == 'P02':
+                  t['claim']['pr'] = 20
+          p.write_text(json.dumps(tasks, indent=2, ensure_ascii=False) + '\n')
+          PY
+          cat >> docs/agent/COVERAGE.md <<'EOF'
+
+          Open instructor questions for these gates are tracked in `docs/agent/INSTRUCTOR-QUESTION-PACK.md`. An unanswered question stays open here and keeps its topic title-only and unscored.
+          EOF
+          cat >> docs/agent/DECISIONS.md <<'EOF'
+
+          ## 2026-12-29 — P02 repo1 corrections and instructor question pack
+
+          1. `docs/agent/INSTRUCTOR-QUESTION-PACK.md` is the single public list of open questions for Will, the instructor, or a clearer book/blueprint page. It contains only sanitized questions derived from `docs/agent/COVERAGE.md` and the public title-only rule; no private book, blueprint, handwritten, or source text was copied.
+          2. Corrections still happen in private repo1 only. No source value, tolerance, method, answer, or safety rule was changed or promoted in repo2 by P02.
+          3. Every open item keeps its topic title-only and unscored under Will's 2026-12-29 rule. An open answer does not block P02, P03, P04, or later build tasks.
+          4. P02 is claimed on branch `agent/P02-repo1-corrections`, draft PR #20.
+          EOF
+          cat > docs/agent/progress/P02.md <<'EOF'
+          # P02 progress — Repo1 corrections + instructor question pack
+
+          - Status: in_progress (awaiting CI check on the documentation commit)
+          - Agent: Freebuff
+          - Branch: `agent/P02-repo1-corrections`
+          - Claimed at: 2026-12-29T03:59:43.746Z
+          - Claim expires: 2026-12-31T03:59:43.746Z (48 hours)
+          - Draft PR: [#20 — CLAIM P02](https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/20)
+          - Starting base: `main` at `38e932de7e44b179e467b925ed45a46076bf51e1`
+          - Scope: execute only `docs/agent/prompts/P02.md`.
+
+          ## Work log
+
+          - Read `AGENTS.md`, `docs/agent/STATE.json`, `docs/agent/TASKS.json`, `docs/agent/LOCKS.md`, `docs/agent/COVERAGE.md`, `docs/agent/DEFAULTS.md`, `docs/agent/DECISIONS.md`, and `docs/agent/prompts/P02.md`.
+          - Ran `node scripts/agent-next.mjs`: it reported `NEXT P02 Repo1 corrections + instructor question pack prompt docs/agent/prompts/P02.md`.
+          - Claimed P02 on `agent/P02-repo1-corrections` in draft PR #20; claim is recorded in `TASKS.json`.
+          - Read private repo1 quality-control summaries only to confirm which questions remain open. No private source text, page image, or value was copied into repo2.
+          - Added `docs/agent/INSTRUCTOR-QUESTION-PACK.md` with 21 open questions derived from the public `COVERAGE.md` gate register and the title-only rule. Each question has an answer block for instructor name/date/source.
+          - Linked the question pack from `docs/agent/COVERAGE.md` and recorded the P02 decision in `docs/agent/DECISIONS.md`.
+          - No repo1 source correction was needed or made by this public branch. All corrections stay in private repo1 first; this branch only adds the public-safe question list and task records.
+          - No app code, build output, demo folder, proof file, or deployment changed.
+
+          ## Verification and evidence
+
+          - Pending CI and Agent Check run on this documentation commit.
+          EOF
+          git config user.name "Freebuff"
+          git config user.email "freebuff@users.noreply.github.com"
+          git add docs/agent/TASKS.json docs/agent/COVERAGE.md docs/agent/DECISIONS.md docs/agent/progress/P02.md
+          git commit -m "Update P02 task records"
+          git push
