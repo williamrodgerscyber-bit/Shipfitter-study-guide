@@ -160,7 +160,7 @@ describe('shell mistakes and progress use plain words', () => {
 
   it('keeps the built lessons open from their tracks and labels them plainly', () => {
     const math = trackPracticeDoors(getTrack('ch1-math')!);
-    expect(math.filter(isScored).map((d) => d.id).sort()).toEqual(['dec-add', 'dec-to-frac', 'frac-to-dec']);
+    expect(math.filter(isScored).map((d) => d.id).sort()).toEqual(['add-ft-in', 'dec-add', 'dec-to-frac', 'frac-to-dec', 'sub-ft-in']);
     expect(trackPracticeDoors(getTrack('front-safety-ppe')!)).toEqual([]);
     expect(trackPracticeDoors(getTrack('blueprint-packet')!).map((d) => d.id)).toEqual(['blueprint']);
     expect(trackPracticeDoors(getTrack('blueprint-manufacturing')!).map((d) => d.id)).toEqual(['manufacturing']);
