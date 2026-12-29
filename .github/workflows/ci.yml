@@ -38,3 +38,5 @@ jobs:
         run: npm run check:p06
       - name: Check distinct error kinds and progressive hint fade
         run: npm run check:p07
+      - name: Check checksummed export, backup-first import, and restore
+        run: npm run check:p08
