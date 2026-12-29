@@ -21,3 +21,10 @@ REMAINING GATES ONLY (instructor/Will, exact questions in report): RFR77/65; cal
 
 Will 2026-12-23 puzzle order: EPL tells part, JSI tells part, manufacturing page tells part, installation page tells part — triangulate all four, no single page complete. J0039 clarification: 3 SIDES welded, flat edge on bottom unwelded (paired J/E vs K/F blueprint conflict still instructor gate, never drill chosen pair). RFR is a reference number (77 vs 65 book conflict still gate).
 Will 2026-12-23 unresolved workaround: leave unresolved section/assembly flagged in game ("not fully understood" / UNVERIFIED), do NOT block build or drill chosen answer; Will figures it out himself in game/class, tells Scout, then fix game if needed. Work around gates, never guess.
+
+## Machine-readable coverage ledger (P04)
+
+- `data/coverage/book-ledger.json`: 416 page rows = 412 existing book pages (pp.1-39, 44-416) + pp.40-43 nonexistent gap rows. Chapters and prompt column match the counts above.
+- `data/coverage/blueprint-ledger.json`: 31 sheet-face rows under 21 numbered sheets. Sheets 6-1..6-3, 7-1..7-5 and 8-1..8-5 are sub-sheets. Sheets 3 and 4 are absent in RevA and their headings are UNVERIFIED (trace status `unverified`).
+- Schema: `data/schema/coverage.schema.json`. Validator: `npm run validate:coverage` (Ajv; CI step). Every row carries a sanitized trace `{trace_id,kind,ref,status}`; a row with no source trace fails validation.
+- All 447 rows are placeholders now: 412 `placeholder` (trace `unverified`), 4 `gap` (trace `gap`), and 31 blueprint `placeholder` (trace `unverified`). None is verified, drilled, or used as an answer key.

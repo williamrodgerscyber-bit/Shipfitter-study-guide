@@ -1,0 +1,5414 @@
+{
+  "schemaVersion": 1,
+  "ledger": "book",
+  "rows": [
+    {
+      "id": "book.p0001",
+      "page": 1,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0001",
+        "kind": "book",
+        "ref": "book:p.1",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0002",
+      "page": 2,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0002",
+        "kind": "book",
+        "ref": "book:p.2",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0003",
+      "page": 3,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0003",
+        "kind": "book",
+        "ref": "book:p.3",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0004",
+      "page": 4,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0004",
+        "kind": "book",
+        "ref": "book:p.4",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0005",
+      "page": 5,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0005",
+        "kind": "book",
+        "ref": "book:p.5",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0006",
+      "page": 6,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0006",
+        "kind": "book",
+        "ref": "book:p.6",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0007",
+      "page": 7,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0007",
+        "kind": "book",
+        "ref": "book:p.7",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0008",
+      "page": 8,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0008",
+        "kind": "book",
+        "ref": "book:p.8",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0009",
+      "page": 9,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0009",
+        "kind": "book",
+        "ref": "book:p.9",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0010",
+      "page": 10,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0010",
+        "kind": "book",
+        "ref": "book:p.10",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0011",
+      "page": 11,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0011",
+        "kind": "book",
+        "ref": "book:p.11",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0012",
+      "page": 12,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0012",
+        "kind": "book",
+        "ref": "book:p.12",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0013",
+      "page": 13,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0013",
+        "kind": "book",
+        "ref": "book:p.13",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0014",
+      "page": 14,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0014",
+        "kind": "book",
+        "ref": "book:p.14",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0015",
+      "page": 15,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0015",
+        "kind": "book",
+        "ref": "book:p.15",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0016",
+      "page": 16,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0016",
+        "kind": "book",
+        "ref": "book:p.16",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0017",
+      "page": 17,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0017",
+        "kind": "book",
+        "ref": "book:p.17",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0018",
+      "page": 18,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0018",
+        "kind": "book",
+        "ref": "book:p.18",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0019",
+      "page": 19,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0019",
+        "kind": "book",
+        "ref": "book:p.19",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0020",
+      "page": 20,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0020",
+        "kind": "book",
+        "ref": "book:p.20",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0021",
+      "page": 21,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0021",
+        "kind": "book",
+        "ref": "book:p.21",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0022",
+      "page": 22,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0022",
+        "kind": "book",
+        "ref": "book:p.22",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0023",
+      "page": 23,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0023",
+        "kind": "book",
+        "ref": "book:p.23",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0024",
+      "page": 24,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0024",
+        "kind": "book",
+        "ref": "book:p.24",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0025",
+      "page": 25,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0025",
+        "kind": "book",
+        "ref": "book:p.25",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0026",
+      "page": 26,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0026",
+        "kind": "book",
+        "ref": "book:p.26",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0027",
+      "page": 27,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0027",
+        "kind": "book",
+        "ref": "book:p.27",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0028",
+      "page": 28,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0028",
+        "kind": "book",
+        "ref": "book:p.28",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0029",
+      "page": 29,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0029",
+        "kind": "book",
+        "ref": "book:p.29",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0030",
+      "page": 30,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0030",
+        "kind": "book",
+        "ref": "book:p.30",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0031",
+      "page": 31,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0031",
+        "kind": "book",
+        "ref": "book:p.31",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0032",
+      "page": 32,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0032",
+        "kind": "book",
+        "ref": "book:p.32",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0033",
+      "page": 33,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0033",
+        "kind": "book",
+        "ref": "book:p.33",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0034",
+      "page": 34,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0034",
+        "kind": "book",
+        "ref": "book:p.34",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0035",
+      "page": 35,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0035",
+        "kind": "book",
+        "ref": "book:p.35",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0036",
+      "page": 36,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0036",
+        "kind": "book",
+        "ref": "book:p.36",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0037",
+      "page": 37,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0037",
+        "kind": "book",
+        "ref": "book:p.37",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0038",
+      "page": 38,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0038",
+        "kind": "book",
+        "ref": "book:p.38",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0039",
+      "page": 39,
+      "chapter": "Front",
+      "prompt": "P20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0039",
+        "kind": "book",
+        "ref": "book:p.39",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0040",
+      "page": 40,
+      "chapter": "gap",
+      "prompt": null,
+      "status": "gap",
+      "trace": {
+        "trace_id": "tr.book.p0040",
+        "kind": "book",
+        "ref": "book:pp.40-43 (nonexistent pages)",
+        "status": "gap"
+      }
+    },
+    {
+      "id": "book.p0041",
+      "page": 41,
+      "chapter": "gap",
+      "prompt": null,
+      "status": "gap",
+      "trace": {
+        "trace_id": "tr.book.p0041",
+        "kind": "book",
+        "ref": "book:pp.40-43 (nonexistent pages)",
+        "status": "gap"
+      }
+    },
+    {
+      "id": "book.p0042",
+      "page": 42,
+      "chapter": "gap",
+      "prompt": null,
+      "status": "gap",
+      "trace": {
+        "trace_id": "tr.book.p0042",
+        "kind": "book",
+        "ref": "book:pp.40-43 (nonexistent pages)",
+        "status": "gap"
+      }
+    },
+    {
+      "id": "book.p0043",
+      "page": 43,
+      "chapter": "gap",
+      "prompt": null,
+      "status": "gap",
+      "trace": {
+        "trace_id": "tr.book.p0043",
+        "kind": "book",
+        "ref": "book:pp.40-43 (nonexistent pages)",
+        "status": "gap"
+      }
+    },
+    {
+      "id": "book.p0044",
+      "page": 44,
+      "chapter": "Ch1",
+      "prompt": "P21",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0044",
+        "kind": "book",
+        "ref": "book:p.44",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0045",
+      "page": 45,
+      "chapter": "Ch1",
+      "prompt": "P21",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0045",
+        "kind": "book",
+        "ref": "book:p.45",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0046",
+      "page": 46,
+      "chapter": "Ch1",
+      "prompt": "P21",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0046",
+        "kind": "book",
+        "ref": "book:p.46",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0047",
+      "page": 47,
+      "chapter": "Ch1",
+      "prompt": "P21",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0047",
+        "kind": "book",
+        "ref": "book:p.47",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0048",
+      "page": 48,
+      "chapter": "Ch1",
+      "prompt": "P21",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0048",
+        "kind": "book",
+        "ref": "book:p.48",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0049",
+      "page": 49,
+      "chapter": "Ch1",
+      "prompt": "P21",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0049",
+        "kind": "book",
+        "ref": "book:p.49",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0050",
+      "page": 50,
+      "chapter": "Ch1",
+      "prompt": "P21",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0050",
+        "kind": "book",
+        "ref": "book:p.50",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0051",
+      "page": 51,
+      "chapter": "Ch1",
+      "prompt": "P21",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0051",
+        "kind": "book",
+        "ref": "book:p.51",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0052",
+      "page": 52,
+      "chapter": "Ch1",
+      "prompt": "P21",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0052",
+        "kind": "book",
+        "ref": "book:p.52",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0053",
+      "page": 53,
+      "chapter": "Ch1",
+      "prompt": "P21",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0053",
+        "kind": "book",
+        "ref": "book:p.53",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0054",
+      "page": 54,
+      "chapter": "Ch1",
+      "prompt": "P21",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0054",
+        "kind": "book",
+        "ref": "book:p.54",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0055",
+      "page": 55,
+      "chapter": "Ch1",
+      "prompt": "P21",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0055",
+        "kind": "book",
+        "ref": "book:p.55",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0056",
+      "page": 56,
+      "chapter": "Ch1",
+      "prompt": "P21",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0056",
+        "kind": "book",
+        "ref": "book:p.56",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0057",
+      "page": 57,
+      "chapter": "Ch1",
+      "prompt": "P21",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0057",
+        "kind": "book",
+        "ref": "book:p.57",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0058",
+      "page": 58,
+      "chapter": "Ch1",
+      "prompt": "P21",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0058",
+        "kind": "book",
+        "ref": "book:p.58",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0059",
+      "page": 59,
+      "chapter": "Ch1",
+      "prompt": "P21",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0059",
+        "kind": "book",
+        "ref": "book:p.59",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0060",
+      "page": 60,
+      "chapter": "Ch1",
+      "prompt": "P21",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0060",
+        "kind": "book",
+        "ref": "book:p.60",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0061",
+      "page": 61,
+      "chapter": "Ch1",
+      "prompt": "P21",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0061",
+        "kind": "book",
+        "ref": "book:p.61",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0062",
+      "page": 62,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0062",
+        "kind": "book",
+        "ref": "book:p.62",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0063",
+      "page": 63,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0063",
+        "kind": "book",
+        "ref": "book:p.63",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0064",
+      "page": 64,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0064",
+        "kind": "book",
+        "ref": "book:p.64",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0065",
+      "page": 65,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0065",
+        "kind": "book",
+        "ref": "book:p.65",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0066",
+      "page": 66,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0066",
+        "kind": "book",
+        "ref": "book:p.66",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0067",
+      "page": 67,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0067",
+        "kind": "book",
+        "ref": "book:p.67",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0068",
+      "page": 68,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0068",
+        "kind": "book",
+        "ref": "book:p.68",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0069",
+      "page": 69,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0069",
+        "kind": "book",
+        "ref": "book:p.69",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0070",
+      "page": 70,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0070",
+        "kind": "book",
+        "ref": "book:p.70",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0071",
+      "page": 71,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0071",
+        "kind": "book",
+        "ref": "book:p.71",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0072",
+      "page": 72,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0072",
+        "kind": "book",
+        "ref": "book:p.72",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0073",
+      "page": 73,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0073",
+        "kind": "book",
+        "ref": "book:p.73",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0074",
+      "page": 74,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0074",
+        "kind": "book",
+        "ref": "book:p.74",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0075",
+      "page": 75,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0075",
+        "kind": "book",
+        "ref": "book:p.75",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0076",
+      "page": 76,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0076",
+        "kind": "book",
+        "ref": "book:p.76",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0077",
+      "page": 77,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0077",
+        "kind": "book",
+        "ref": "book:p.77",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0078",
+      "page": 78,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0078",
+        "kind": "book",
+        "ref": "book:p.78",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0079",
+      "page": 79,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0079",
+        "kind": "book",
+        "ref": "book:p.79",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0080",
+      "page": 80,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0080",
+        "kind": "book",
+        "ref": "book:p.80",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0081",
+      "page": 81,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0081",
+        "kind": "book",
+        "ref": "book:p.81",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0082",
+      "page": 82,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0082",
+        "kind": "book",
+        "ref": "book:p.82",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0083",
+      "page": 83,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0083",
+        "kind": "book",
+        "ref": "book:p.83",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0084",
+      "page": 84,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0084",
+        "kind": "book",
+        "ref": "book:p.84",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0085",
+      "page": 85,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0085",
+        "kind": "book",
+        "ref": "book:p.85",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0086",
+      "page": 86,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0086",
+        "kind": "book",
+        "ref": "book:p.86",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0087",
+      "page": 87,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0087",
+        "kind": "book",
+        "ref": "book:p.87",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0088",
+      "page": 88,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0088",
+        "kind": "book",
+        "ref": "book:p.88",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0089",
+      "page": 89,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0089",
+        "kind": "book",
+        "ref": "book:p.89",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0090",
+      "page": 90,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0090",
+        "kind": "book",
+        "ref": "book:p.90",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0091",
+      "page": 91,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0091",
+        "kind": "book",
+        "ref": "book:p.91",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0092",
+      "page": 92,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0092",
+        "kind": "book",
+        "ref": "book:p.92",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0093",
+      "page": 93,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0093",
+        "kind": "book",
+        "ref": "book:p.93",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0094",
+      "page": 94,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0094",
+        "kind": "book",
+        "ref": "book:p.94",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0095",
+      "page": 95,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0095",
+        "kind": "book",
+        "ref": "book:p.95",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0096",
+      "page": 96,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0096",
+        "kind": "book",
+        "ref": "book:p.96",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0097",
+      "page": 97,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0097",
+        "kind": "book",
+        "ref": "book:p.97",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0098",
+      "page": 98,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0098",
+        "kind": "book",
+        "ref": "book:p.98",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0099",
+      "page": 99,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0099",
+        "kind": "book",
+        "ref": "book:p.99",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0100",
+      "page": 100,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0100",
+        "kind": "book",
+        "ref": "book:p.100",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0101",
+      "page": 101,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0101",
+        "kind": "book",
+        "ref": "book:p.101",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0102",
+      "page": 102,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0102",
+        "kind": "book",
+        "ref": "book:p.102",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0103",
+      "page": 103,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0103",
+        "kind": "book",
+        "ref": "book:p.103",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0104",
+      "page": 104,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0104",
+        "kind": "book",
+        "ref": "book:p.104",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0105",
+      "page": 105,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0105",
+        "kind": "book",
+        "ref": "book:p.105",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0106",
+      "page": 106,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0106",
+        "kind": "book",
+        "ref": "book:p.106",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0107",
+      "page": 107,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0107",
+        "kind": "book",
+        "ref": "book:p.107",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0108",
+      "page": 108,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0108",
+        "kind": "book",
+        "ref": "book:p.108",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0109",
+      "page": 109,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0109",
+        "kind": "book",
+        "ref": "book:p.109",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0110",
+      "page": 110,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0110",
+        "kind": "book",
+        "ref": "book:p.110",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0111",
+      "page": 111,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0111",
+        "kind": "book",
+        "ref": "book:p.111",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0112",
+      "page": 112,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0112",
+        "kind": "book",
+        "ref": "book:p.112",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0113",
+      "page": 113,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0113",
+        "kind": "book",
+        "ref": "book:p.113",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0114",
+      "page": 114,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0114",
+        "kind": "book",
+        "ref": "book:p.114",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0115",
+      "page": 115,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0115",
+        "kind": "book",
+        "ref": "book:p.115",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0116",
+      "page": 116,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0116",
+        "kind": "book",
+        "ref": "book:p.116",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0117",
+      "page": 117,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0117",
+        "kind": "book",
+        "ref": "book:p.117",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0118",
+      "page": 118,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0118",
+        "kind": "book",
+        "ref": "book:p.118",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0119",
+      "page": 119,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0119",
+        "kind": "book",
+        "ref": "book:p.119",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0120",
+      "page": 120,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0120",
+        "kind": "book",
+        "ref": "book:p.120",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0121",
+      "page": 121,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0121",
+        "kind": "book",
+        "ref": "book:p.121",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0122",
+      "page": 122,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0122",
+        "kind": "book",
+        "ref": "book:p.122",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0123",
+      "page": 123,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0123",
+        "kind": "book",
+        "ref": "book:p.123",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0124",
+      "page": 124,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0124",
+        "kind": "book",
+        "ref": "book:p.124",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0125",
+      "page": 125,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0125",
+        "kind": "book",
+        "ref": "book:p.125",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0126",
+      "page": 126,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0126",
+        "kind": "book",
+        "ref": "book:p.126",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0127",
+      "page": 127,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0127",
+        "kind": "book",
+        "ref": "book:p.127",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0128",
+      "page": 128,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0128",
+        "kind": "book",
+        "ref": "book:p.128",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0129",
+      "page": 129,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0129",
+        "kind": "book",
+        "ref": "book:p.129",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0130",
+      "page": 130,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0130",
+        "kind": "book",
+        "ref": "book:p.130",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0131",
+      "page": 131,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0131",
+        "kind": "book",
+        "ref": "book:p.131",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0132",
+      "page": 132,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0132",
+        "kind": "book",
+        "ref": "book:p.132",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0133",
+      "page": 133,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0133",
+        "kind": "book",
+        "ref": "book:p.133",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0134",
+      "page": 134,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0134",
+        "kind": "book",
+        "ref": "book:p.134",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0135",
+      "page": 135,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0135",
+        "kind": "book",
+        "ref": "book:p.135",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0136",
+      "page": 136,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0136",
+        "kind": "book",
+        "ref": "book:p.136",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0137",
+      "page": 137,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0137",
+        "kind": "book",
+        "ref": "book:p.137",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0138",
+      "page": 138,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0138",
+        "kind": "book",
+        "ref": "book:p.138",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0139",
+      "page": 139,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0139",
+        "kind": "book",
+        "ref": "book:p.139",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0140",
+      "page": 140,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0140",
+        "kind": "book",
+        "ref": "book:p.140",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0141",
+      "page": 141,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0141",
+        "kind": "book",
+        "ref": "book:p.141",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0142",
+      "page": 142,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0142",
+        "kind": "book",
+        "ref": "book:p.142",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0143",
+      "page": 143,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0143",
+        "kind": "book",
+        "ref": "book:p.143",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0144",
+      "page": 144,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0144",
+        "kind": "book",
+        "ref": "book:p.144",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0145",
+      "page": 145,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0145",
+        "kind": "book",
+        "ref": "book:p.145",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0146",
+      "page": 146,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0146",
+        "kind": "book",
+        "ref": "book:p.146",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0147",
+      "page": 147,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0147",
+        "kind": "book",
+        "ref": "book:p.147",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0148",
+      "page": 148,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0148",
+        "kind": "book",
+        "ref": "book:p.148",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0149",
+      "page": 149,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0149",
+        "kind": "book",
+        "ref": "book:p.149",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0150",
+      "page": 150,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0150",
+        "kind": "book",
+        "ref": "book:p.150",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0151",
+      "page": 151,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0151",
+        "kind": "book",
+        "ref": "book:p.151",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0152",
+      "page": 152,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0152",
+        "kind": "book",
+        "ref": "book:p.152",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0153",
+      "page": 153,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0153",
+        "kind": "book",
+        "ref": "book:p.153",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0154",
+      "page": 154,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0154",
+        "kind": "book",
+        "ref": "book:p.154",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0155",
+      "page": 155,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0155",
+        "kind": "book",
+        "ref": "book:p.155",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0156",
+      "page": 156,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0156",
+        "kind": "book",
+        "ref": "book:p.156",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0157",
+      "page": 157,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0157",
+        "kind": "book",
+        "ref": "book:p.157",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0158",
+      "page": 158,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0158",
+        "kind": "book",
+        "ref": "book:p.158",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0159",
+      "page": 159,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0159",
+        "kind": "book",
+        "ref": "book:p.159",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0160",
+      "page": 160,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0160",
+        "kind": "book",
+        "ref": "book:p.160",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0161",
+      "page": 161,
+      "chapter": "Ch2",
+      "prompt": "P22-27",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0161",
+        "kind": "book",
+        "ref": "book:p.161",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0162",
+      "page": 162,
+      "chapter": "Ch3",
+      "prompt": "P28",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0162",
+        "kind": "book",
+        "ref": "book:p.162",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0163",
+      "page": 163,
+      "chapter": "Ch3",
+      "prompt": "P28",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0163",
+        "kind": "book",
+        "ref": "book:p.163",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0164",
+      "page": 164,
+      "chapter": "Ch3",
+      "prompt": "P28",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0164",
+        "kind": "book",
+        "ref": "book:p.164",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0165",
+      "page": 165,
+      "chapter": "Ch3",
+      "prompt": "P28",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0165",
+        "kind": "book",
+        "ref": "book:p.165",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0166",
+      "page": 166,
+      "chapter": "Ch3",
+      "prompt": "P28",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0166",
+        "kind": "book",
+        "ref": "book:p.166",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0167",
+      "page": 167,
+      "chapter": "Ch3",
+      "prompt": "P28",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0167",
+        "kind": "book",
+        "ref": "book:p.167",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0168",
+      "page": 168,
+      "chapter": "Ch3",
+      "prompt": "P28",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0168",
+        "kind": "book",
+        "ref": "book:p.168",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0169",
+      "page": 169,
+      "chapter": "Ch3",
+      "prompt": "P28",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0169",
+        "kind": "book",
+        "ref": "book:p.169",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0170",
+      "page": 170,
+      "chapter": "Ch3",
+      "prompt": "P28",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0170",
+        "kind": "book",
+        "ref": "book:p.170",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0171",
+      "page": 171,
+      "chapter": "Ch3",
+      "prompt": "P28",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0171",
+        "kind": "book",
+        "ref": "book:p.171",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0172",
+      "page": 172,
+      "chapter": "Ch4",
+      "prompt": "P29",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0172",
+        "kind": "book",
+        "ref": "book:p.172",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0173",
+      "page": 173,
+      "chapter": "Ch4",
+      "prompt": "P29",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0173",
+        "kind": "book",
+        "ref": "book:p.173",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0174",
+      "page": 174,
+      "chapter": "Ch4",
+      "prompt": "P29",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0174",
+        "kind": "book",
+        "ref": "book:p.174",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0175",
+      "page": 175,
+      "chapter": "Ch4",
+      "prompt": "P29",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0175",
+        "kind": "book",
+        "ref": "book:p.175",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0176",
+      "page": 176,
+      "chapter": "Ch4",
+      "prompt": "P29",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0176",
+        "kind": "book",
+        "ref": "book:p.176",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0177",
+      "page": 177,
+      "chapter": "Ch4",
+      "prompt": "P29",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0177",
+        "kind": "book",
+        "ref": "book:p.177",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0178",
+      "page": 178,
+      "chapter": "Ch4",
+      "prompt": "P29",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0178",
+        "kind": "book",
+        "ref": "book:p.178",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0179",
+      "page": 179,
+      "chapter": "Ch4",
+      "prompt": "P29",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0179",
+        "kind": "book",
+        "ref": "book:p.179",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0180",
+      "page": 180,
+      "chapter": "Ch4",
+      "prompt": "P29",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0180",
+        "kind": "book",
+        "ref": "book:p.180",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0181",
+      "page": 181,
+      "chapter": "Ch4",
+      "prompt": "P29",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0181",
+        "kind": "book",
+        "ref": "book:p.181",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0182",
+      "page": 182,
+      "chapter": "Ch4",
+      "prompt": "P29",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0182",
+        "kind": "book",
+        "ref": "book:p.182",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0183",
+      "page": 183,
+      "chapter": "Ch4",
+      "prompt": "P29",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0183",
+        "kind": "book",
+        "ref": "book:p.183",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0184",
+      "page": 184,
+      "chapter": "Ch4",
+      "prompt": "P29",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0184",
+        "kind": "book",
+        "ref": "book:p.184",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0185",
+      "page": 185,
+      "chapter": "Ch4",
+      "prompt": "P29",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0185",
+        "kind": "book",
+        "ref": "book:p.185",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0186",
+      "page": 186,
+      "chapter": "Ch4",
+      "prompt": "P29",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0186",
+        "kind": "book",
+        "ref": "book:p.186",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0187",
+      "page": 187,
+      "chapter": "Ch4",
+      "prompt": "P29",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0187",
+        "kind": "book",
+        "ref": "book:p.187",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0188",
+      "page": 188,
+      "chapter": "Ch4",
+      "prompt": "P29",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0188",
+        "kind": "book",
+        "ref": "book:p.188",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0189",
+      "page": 189,
+      "chapter": "Ch4",
+      "prompt": "P29",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0189",
+        "kind": "book",
+        "ref": "book:p.189",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0190",
+      "page": 190,
+      "chapter": "Ch4",
+      "prompt": "P29",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0190",
+        "kind": "book",
+        "ref": "book:p.190",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0191",
+      "page": 191,
+      "chapter": "Ch4",
+      "prompt": "P29",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0191",
+        "kind": "book",
+        "ref": "book:p.191",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0192",
+      "page": 192,
+      "chapter": "Ch4",
+      "prompt": "P29",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0192",
+        "kind": "book",
+        "ref": "book:p.192",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0193",
+      "page": 193,
+      "chapter": "Ch4",
+      "prompt": "P29",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0193",
+        "kind": "book",
+        "ref": "book:p.193",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0194",
+      "page": 194,
+      "chapter": "Ch5",
+      "prompt": "P30",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0194",
+        "kind": "book",
+        "ref": "book:p.194",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0195",
+      "page": 195,
+      "chapter": "Ch5",
+      "prompt": "P30",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0195",
+        "kind": "book",
+        "ref": "book:p.195",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0196",
+      "page": 196,
+      "chapter": "Ch5",
+      "prompt": "P30",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0196",
+        "kind": "book",
+        "ref": "book:p.196",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0197",
+      "page": 197,
+      "chapter": "Ch5",
+      "prompt": "P30",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0197",
+        "kind": "book",
+        "ref": "book:p.197",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0198",
+      "page": 198,
+      "chapter": "Ch5",
+      "prompt": "P30",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0198",
+        "kind": "book",
+        "ref": "book:p.198",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0199",
+      "page": 199,
+      "chapter": "Ch5",
+      "prompt": "P30",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0199",
+        "kind": "book",
+        "ref": "book:p.199",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0200",
+      "page": 200,
+      "chapter": "Ch5",
+      "prompt": "P30",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0200",
+        "kind": "book",
+        "ref": "book:p.200",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0201",
+      "page": 201,
+      "chapter": "Ch5",
+      "prompt": "P30",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0201",
+        "kind": "book",
+        "ref": "book:p.201",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0202",
+      "page": 202,
+      "chapter": "Ch5",
+      "prompt": "P30",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0202",
+        "kind": "book",
+        "ref": "book:p.202",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0203",
+      "page": 203,
+      "chapter": "Ch5",
+      "prompt": "P30",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0203",
+        "kind": "book",
+        "ref": "book:p.203",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0204",
+      "page": 204,
+      "chapter": "Ch5",
+      "prompt": "P30",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0204",
+        "kind": "book",
+        "ref": "book:p.204",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0205",
+      "page": 205,
+      "chapter": "Ch5",
+      "prompt": "P30",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0205",
+        "kind": "book",
+        "ref": "book:p.205",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0206",
+      "page": 206,
+      "chapter": "Ch5",
+      "prompt": "P30",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0206",
+        "kind": "book",
+        "ref": "book:p.206",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0207",
+      "page": 207,
+      "chapter": "Ch5",
+      "prompt": "P30",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0207",
+        "kind": "book",
+        "ref": "book:p.207",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0208",
+      "page": 208,
+      "chapter": "Ch5",
+      "prompt": "P30",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0208",
+        "kind": "book",
+        "ref": "book:p.208",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0209",
+      "page": 209,
+      "chapter": "Ch5",
+      "prompt": "P30",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0209",
+        "kind": "book",
+        "ref": "book:p.209",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0210",
+      "page": 210,
+      "chapter": "Ch5",
+      "prompt": "P30",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0210",
+        "kind": "book",
+        "ref": "book:p.210",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0211",
+      "page": 211,
+      "chapter": "Ch5",
+      "prompt": "P30",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0211",
+        "kind": "book",
+        "ref": "book:p.211",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0212",
+      "page": 212,
+      "chapter": "Ch5",
+      "prompt": "P30",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0212",
+        "kind": "book",
+        "ref": "book:p.212",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0213",
+      "page": 213,
+      "chapter": "Ch5",
+      "prompt": "P30",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0213",
+        "kind": "book",
+        "ref": "book:p.213",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0214",
+      "page": 214,
+      "chapter": "Ch5",
+      "prompt": "P30",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0214",
+        "kind": "book",
+        "ref": "book:p.214",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0215",
+      "page": 215,
+      "chapter": "Ch5",
+      "prompt": "P30",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0215",
+        "kind": "book",
+        "ref": "book:p.215",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0216",
+      "page": 216,
+      "chapter": "Ch6",
+      "prompt": "P31",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0216",
+        "kind": "book",
+        "ref": "book:p.216",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0217",
+      "page": 217,
+      "chapter": "Ch6",
+      "prompt": "P31",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0217",
+        "kind": "book",
+        "ref": "book:p.217",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0218",
+      "page": 218,
+      "chapter": "Ch6",
+      "prompt": "P31",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0218",
+        "kind": "book",
+        "ref": "book:p.218",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0219",
+      "page": 219,
+      "chapter": "Ch6",
+      "prompt": "P31",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0219",
+        "kind": "book",
+        "ref": "book:p.219",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0220",
+      "page": 220,
+      "chapter": "Ch6",
+      "prompt": "P31",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0220",
+        "kind": "book",
+        "ref": "book:p.220",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0221",
+      "page": 221,
+      "chapter": "Ch6",
+      "prompt": "P31",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0221",
+        "kind": "book",
+        "ref": "book:p.221",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0222",
+      "page": 222,
+      "chapter": "Ch6",
+      "prompt": "P31",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0222",
+        "kind": "book",
+        "ref": "book:p.222",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0223",
+      "page": 223,
+      "chapter": "Ch6",
+      "prompt": "P31",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0223",
+        "kind": "book",
+        "ref": "book:p.223",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0224",
+      "page": 224,
+      "chapter": "Ch6",
+      "prompt": "P31",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0224",
+        "kind": "book",
+        "ref": "book:p.224",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0225",
+      "page": 225,
+      "chapter": "Ch6",
+      "prompt": "P31",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0225",
+        "kind": "book",
+        "ref": "book:p.225",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0226",
+      "page": 226,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0226",
+        "kind": "book",
+        "ref": "book:p.226",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0227",
+      "page": 227,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0227",
+        "kind": "book",
+        "ref": "book:p.227",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0228",
+      "page": 228,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0228",
+        "kind": "book",
+        "ref": "book:p.228",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0229",
+      "page": 229,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0229",
+        "kind": "book",
+        "ref": "book:p.229",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0230",
+      "page": 230,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0230",
+        "kind": "book",
+        "ref": "book:p.230",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0231",
+      "page": 231,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0231",
+        "kind": "book",
+        "ref": "book:p.231",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0232",
+      "page": 232,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0232",
+        "kind": "book",
+        "ref": "book:p.232",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0233",
+      "page": 233,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0233",
+        "kind": "book",
+        "ref": "book:p.233",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0234",
+      "page": 234,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0234",
+        "kind": "book",
+        "ref": "book:p.234",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0235",
+      "page": 235,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0235",
+        "kind": "book",
+        "ref": "book:p.235",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0236",
+      "page": 236,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0236",
+        "kind": "book",
+        "ref": "book:p.236",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0237",
+      "page": 237,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0237",
+        "kind": "book",
+        "ref": "book:p.237",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0238",
+      "page": 238,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0238",
+        "kind": "book",
+        "ref": "book:p.238",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0239",
+      "page": 239,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0239",
+        "kind": "book",
+        "ref": "book:p.239",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0240",
+      "page": 240,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0240",
+        "kind": "book",
+        "ref": "book:p.240",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0241",
+      "page": 241,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0241",
+        "kind": "book",
+        "ref": "book:p.241",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0242",
+      "page": 242,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0242",
+        "kind": "book",
+        "ref": "book:p.242",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0243",
+      "page": 243,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0243",
+        "kind": "book",
+        "ref": "book:p.243",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0244",
+      "page": 244,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0244",
+        "kind": "book",
+        "ref": "book:p.244",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0245",
+      "page": 245,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0245",
+        "kind": "book",
+        "ref": "book:p.245",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0246",
+      "page": 246,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0246",
+        "kind": "book",
+        "ref": "book:p.246",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0247",
+      "page": 247,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0247",
+        "kind": "book",
+        "ref": "book:p.247",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0248",
+      "page": 248,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0248",
+        "kind": "book",
+        "ref": "book:p.248",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0249",
+      "page": 249,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0249",
+        "kind": "book",
+        "ref": "book:p.249",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0250",
+      "page": 250,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0250",
+        "kind": "book",
+        "ref": "book:p.250",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0251",
+      "page": 251,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0251",
+        "kind": "book",
+        "ref": "book:p.251",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0252",
+      "page": 252,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0252",
+        "kind": "book",
+        "ref": "book:p.252",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0253",
+      "page": 253,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0253",
+        "kind": "book",
+        "ref": "book:p.253",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0254",
+      "page": 254,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0254",
+        "kind": "book",
+        "ref": "book:p.254",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0255",
+      "page": 255,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0255",
+        "kind": "book",
+        "ref": "book:p.255",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0256",
+      "page": 256,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0256",
+        "kind": "book",
+        "ref": "book:p.256",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0257",
+      "page": 257,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0257",
+        "kind": "book",
+        "ref": "book:p.257",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0258",
+      "page": 258,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0258",
+        "kind": "book",
+        "ref": "book:p.258",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0259",
+      "page": 259,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0259",
+        "kind": "book",
+        "ref": "book:p.259",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0260",
+      "page": 260,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0260",
+        "kind": "book",
+        "ref": "book:p.260",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0261",
+      "page": 261,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0261",
+        "kind": "book",
+        "ref": "book:p.261",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0262",
+      "page": 262,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0262",
+        "kind": "book",
+        "ref": "book:p.262",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0263",
+      "page": 263,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0263",
+        "kind": "book",
+        "ref": "book:p.263",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0264",
+      "page": 264,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0264",
+        "kind": "book",
+        "ref": "book:p.264",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0265",
+      "page": 265,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0265",
+        "kind": "book",
+        "ref": "book:p.265",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0266",
+      "page": 266,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0266",
+        "kind": "book",
+        "ref": "book:p.266",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0267",
+      "page": 267,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0267",
+        "kind": "book",
+        "ref": "book:p.267",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0268",
+      "page": 268,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0268",
+        "kind": "book",
+        "ref": "book:p.268",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0269",
+      "page": 269,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0269",
+        "kind": "book",
+        "ref": "book:p.269",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0270",
+      "page": 270,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0270",
+        "kind": "book",
+        "ref": "book:p.270",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0271",
+      "page": 271,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0271",
+        "kind": "book",
+        "ref": "book:p.271",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0272",
+      "page": 272,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0272",
+        "kind": "book",
+        "ref": "book:p.272",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0273",
+      "page": 273,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0273",
+        "kind": "book",
+        "ref": "book:p.273",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0274",
+      "page": 274,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0274",
+        "kind": "book",
+        "ref": "book:p.274",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0275",
+      "page": 275,
+      "chapter": "Ch7",
+      "prompt": "P32-33",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0275",
+        "kind": "book",
+        "ref": "book:p.275",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0276",
+      "page": 276,
+      "chapter": "Ch8",
+      "prompt": "P34",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0276",
+        "kind": "book",
+        "ref": "book:p.276",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0277",
+      "page": 277,
+      "chapter": "Ch8",
+      "prompt": "P34",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0277",
+        "kind": "book",
+        "ref": "book:p.277",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0278",
+      "page": 278,
+      "chapter": "Ch8",
+      "prompt": "P34",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0278",
+        "kind": "book",
+        "ref": "book:p.278",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0279",
+      "page": 279,
+      "chapter": "Ch8",
+      "prompt": "P34",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0279",
+        "kind": "book",
+        "ref": "book:p.279",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0280",
+      "page": 280,
+      "chapter": "Ch8",
+      "prompt": "P34",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0280",
+        "kind": "book",
+        "ref": "book:p.280",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0281",
+      "page": 281,
+      "chapter": "Ch8",
+      "prompt": "P34",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0281",
+        "kind": "book",
+        "ref": "book:p.281",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0282",
+      "page": 282,
+      "chapter": "Ch8",
+      "prompt": "P34",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0282",
+        "kind": "book",
+        "ref": "book:p.282",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0283",
+      "page": 283,
+      "chapter": "Ch8",
+      "prompt": "P34",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0283",
+        "kind": "book",
+        "ref": "book:p.283",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0284",
+      "page": 284,
+      "chapter": "Ch8",
+      "prompt": "P34",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0284",
+        "kind": "book",
+        "ref": "book:p.284",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0285",
+      "page": 285,
+      "chapter": "Ch8",
+      "prompt": "P34",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0285",
+        "kind": "book",
+        "ref": "book:p.285",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0286",
+      "page": 286,
+      "chapter": "Ch8",
+      "prompt": "P34",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0286",
+        "kind": "book",
+        "ref": "book:p.286",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0287",
+      "page": 287,
+      "chapter": "Ch8",
+      "prompt": "P34",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0287",
+        "kind": "book",
+        "ref": "book:p.287",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0288",
+      "page": 288,
+      "chapter": "Ch8",
+      "prompt": "P34",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0288",
+        "kind": "book",
+        "ref": "book:p.288",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0289",
+      "page": 289,
+      "chapter": "Ch8",
+      "prompt": "P34",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0289",
+        "kind": "book",
+        "ref": "book:p.289",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0290",
+      "page": 290,
+      "chapter": "Ch8",
+      "prompt": "P34",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0290",
+        "kind": "book",
+        "ref": "book:p.290",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0291",
+      "page": 291,
+      "chapter": "Ch8",
+      "prompt": "P34",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0291",
+        "kind": "book",
+        "ref": "book:p.291",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0292",
+      "page": 292,
+      "chapter": "Ch8",
+      "prompt": "P34",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0292",
+        "kind": "book",
+        "ref": "book:p.292",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0293",
+      "page": 293,
+      "chapter": "Ch8",
+      "prompt": "P34",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0293",
+        "kind": "book",
+        "ref": "book:p.293",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0294",
+      "page": 294,
+      "chapter": "Ch8",
+      "prompt": "P34",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0294",
+        "kind": "book",
+        "ref": "book:p.294",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0295",
+      "page": 295,
+      "chapter": "Ch8",
+      "prompt": "P34",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0295",
+        "kind": "book",
+        "ref": "book:p.295",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0296",
+      "page": 296,
+      "chapter": "Ch8",
+      "prompt": "P34",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0296",
+        "kind": "book",
+        "ref": "book:p.296",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0297",
+      "page": 297,
+      "chapter": "Ch8",
+      "prompt": "P34",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0297",
+        "kind": "book",
+        "ref": "book:p.297",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0298",
+      "page": 298,
+      "chapter": "Ch8",
+      "prompt": "P34",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0298",
+        "kind": "book",
+        "ref": "book:p.298",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0299",
+      "page": 299,
+      "chapter": "Ch8",
+      "prompt": "P34",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0299",
+        "kind": "book",
+        "ref": "book:p.299",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0300",
+      "page": 300,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0300",
+        "kind": "book",
+        "ref": "book:p.300",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0301",
+      "page": 301,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0301",
+        "kind": "book",
+        "ref": "book:p.301",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0302",
+      "page": 302,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0302",
+        "kind": "book",
+        "ref": "book:p.302",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0303",
+      "page": 303,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0303",
+        "kind": "book",
+        "ref": "book:p.303",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0304",
+      "page": 304,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0304",
+        "kind": "book",
+        "ref": "book:p.304",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0305",
+      "page": 305,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0305",
+        "kind": "book",
+        "ref": "book:p.305",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0306",
+      "page": 306,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0306",
+        "kind": "book",
+        "ref": "book:p.306",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0307",
+      "page": 307,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0307",
+        "kind": "book",
+        "ref": "book:p.307",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0308",
+      "page": 308,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0308",
+        "kind": "book",
+        "ref": "book:p.308",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0309",
+      "page": 309,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0309",
+        "kind": "book",
+        "ref": "book:p.309",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0310",
+      "page": 310,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0310",
+        "kind": "book",
+        "ref": "book:p.310",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0311",
+      "page": 311,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0311",
+        "kind": "book",
+        "ref": "book:p.311",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0312",
+      "page": 312,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0312",
+        "kind": "book",
+        "ref": "book:p.312",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0313",
+      "page": 313,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0313",
+        "kind": "book",
+        "ref": "book:p.313",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0314",
+      "page": 314,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0314",
+        "kind": "book",
+        "ref": "book:p.314",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0315",
+      "page": 315,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0315",
+        "kind": "book",
+        "ref": "book:p.315",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0316",
+      "page": 316,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0316",
+        "kind": "book",
+        "ref": "book:p.316",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0317",
+      "page": 317,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0317",
+        "kind": "book",
+        "ref": "book:p.317",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0318",
+      "page": 318,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0318",
+        "kind": "book",
+        "ref": "book:p.318",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0319",
+      "page": 319,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0319",
+        "kind": "book",
+        "ref": "book:p.319",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0320",
+      "page": 320,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0320",
+        "kind": "book",
+        "ref": "book:p.320",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0321",
+      "page": 321,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0321",
+        "kind": "book",
+        "ref": "book:p.321",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0322",
+      "page": 322,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0322",
+        "kind": "book",
+        "ref": "book:p.322",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0323",
+      "page": 323,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0323",
+        "kind": "book",
+        "ref": "book:p.323",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0324",
+      "page": 324,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0324",
+        "kind": "book",
+        "ref": "book:p.324",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0325",
+      "page": 325,
+      "chapter": "Ch9",
+      "prompt": "P35",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0325",
+        "kind": "book",
+        "ref": "book:p.325",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0326",
+      "page": 326,
+      "chapter": "Ch10",
+      "prompt": "P36",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0326",
+        "kind": "book",
+        "ref": "book:p.326",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0327",
+      "page": 327,
+      "chapter": "Ch10",
+      "prompt": "P36",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0327",
+        "kind": "book",
+        "ref": "book:p.327",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0328",
+      "page": 328,
+      "chapter": "Ch10",
+      "prompt": "P36",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0328",
+        "kind": "book",
+        "ref": "book:p.328",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0329",
+      "page": 329,
+      "chapter": "Ch10",
+      "prompt": "P36",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0329",
+        "kind": "book",
+        "ref": "book:p.329",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0330",
+      "page": 330,
+      "chapter": "Ch10",
+      "prompt": "P36",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0330",
+        "kind": "book",
+        "ref": "book:p.330",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0331",
+      "page": 331,
+      "chapter": "Ch10",
+      "prompt": "P36",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0331",
+        "kind": "book",
+        "ref": "book:p.331",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0332",
+      "page": 332,
+      "chapter": "Ch10",
+      "prompt": "P36",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0332",
+        "kind": "book",
+        "ref": "book:p.332",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0333",
+      "page": 333,
+      "chapter": "Ch10",
+      "prompt": "P36",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0333",
+        "kind": "book",
+        "ref": "book:p.333",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0334",
+      "page": 334,
+      "chapter": "Ch10",
+      "prompt": "P36",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0334",
+        "kind": "book",
+        "ref": "book:p.334",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0335",
+      "page": 335,
+      "chapter": "Ch10",
+      "prompt": "P36",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0335",
+        "kind": "book",
+        "ref": "book:p.335",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0336",
+      "page": 336,
+      "chapter": "Ch10",
+      "prompt": "P36",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0336",
+        "kind": "book",
+        "ref": "book:p.336",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0337",
+      "page": 337,
+      "chapter": "Ch10",
+      "prompt": "P36",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0337",
+        "kind": "book",
+        "ref": "book:p.337",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0338",
+      "page": 338,
+      "chapter": "Ch10",
+      "prompt": "P36",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0338",
+        "kind": "book",
+        "ref": "book:p.338",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0339",
+      "page": 339,
+      "chapter": "Ch10",
+      "prompt": "P36",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0339",
+        "kind": "book",
+        "ref": "book:p.339",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0340",
+      "page": 340,
+      "chapter": "Ch10",
+      "prompt": "P36",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0340",
+        "kind": "book",
+        "ref": "book:p.340",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0341",
+      "page": 341,
+      "chapter": "Ch10",
+      "prompt": "P36",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0341",
+        "kind": "book",
+        "ref": "book:p.341",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0342",
+      "page": 342,
+      "chapter": "Ch11",
+      "prompt": "P37",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0342",
+        "kind": "book",
+        "ref": "book:p.342",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0343",
+      "page": 343,
+      "chapter": "Ch11",
+      "prompt": "P37",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0343",
+        "kind": "book",
+        "ref": "book:p.343",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0344",
+      "page": 344,
+      "chapter": "Ch11",
+      "prompt": "P37",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0344",
+        "kind": "book",
+        "ref": "book:p.344",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0345",
+      "page": 345,
+      "chapter": "Ch11",
+      "prompt": "P37",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0345",
+        "kind": "book",
+        "ref": "book:p.345",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0346",
+      "page": 346,
+      "chapter": "Ch11",
+      "prompt": "P37",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0346",
+        "kind": "book",
+        "ref": "book:p.346",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0347",
+      "page": 347,
+      "chapter": "Ch11",
+      "prompt": "P37",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0347",
+        "kind": "book",
+        "ref": "book:p.347",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0348",
+      "page": 348,
+      "chapter": "Ch11",
+      "prompt": "P37",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0348",
+        "kind": "book",
+        "ref": "book:p.348",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0349",
+      "page": 349,
+      "chapter": "Ch11",
+      "prompt": "P37",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0349",
+        "kind": "book",
+        "ref": "book:p.349",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0350",
+      "page": 350,
+      "chapter": "Ch11",
+      "prompt": "P37",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0350",
+        "kind": "book",
+        "ref": "book:p.350",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0351",
+      "page": 351,
+      "chapter": "Ch11",
+      "prompt": "P37",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0351",
+        "kind": "book",
+        "ref": "book:p.351",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0352",
+      "page": 352,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0352",
+        "kind": "book",
+        "ref": "book:p.352",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0353",
+      "page": 353,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0353",
+        "kind": "book",
+        "ref": "book:p.353",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0354",
+      "page": 354,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0354",
+        "kind": "book",
+        "ref": "book:p.354",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0355",
+      "page": 355,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0355",
+        "kind": "book",
+        "ref": "book:p.355",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0356",
+      "page": 356,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0356",
+        "kind": "book",
+        "ref": "book:p.356",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0357",
+      "page": 357,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0357",
+        "kind": "book",
+        "ref": "book:p.357",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0358",
+      "page": 358,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0358",
+        "kind": "book",
+        "ref": "book:p.358",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0359",
+      "page": 359,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0359",
+        "kind": "book",
+        "ref": "book:p.359",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0360",
+      "page": 360,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0360",
+        "kind": "book",
+        "ref": "book:p.360",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0361",
+      "page": 361,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0361",
+        "kind": "book",
+        "ref": "book:p.361",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0362",
+      "page": 362,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0362",
+        "kind": "book",
+        "ref": "book:p.362",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0363",
+      "page": 363,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0363",
+        "kind": "book",
+        "ref": "book:p.363",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0364",
+      "page": 364,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0364",
+        "kind": "book",
+        "ref": "book:p.364",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0365",
+      "page": 365,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0365",
+        "kind": "book",
+        "ref": "book:p.365",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0366",
+      "page": 366,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0366",
+        "kind": "book",
+        "ref": "book:p.366",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0367",
+      "page": 367,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0367",
+        "kind": "book",
+        "ref": "book:p.367",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0368",
+      "page": 368,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0368",
+        "kind": "book",
+        "ref": "book:p.368",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0369",
+      "page": 369,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0369",
+        "kind": "book",
+        "ref": "book:p.369",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0370",
+      "page": 370,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0370",
+        "kind": "book",
+        "ref": "book:p.370",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0371",
+      "page": 371,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0371",
+        "kind": "book",
+        "ref": "book:p.371",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0372",
+      "page": 372,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0372",
+        "kind": "book",
+        "ref": "book:p.372",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0373",
+      "page": 373,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0373",
+        "kind": "book",
+        "ref": "book:p.373",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0374",
+      "page": 374,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0374",
+        "kind": "book",
+        "ref": "book:p.374",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0375",
+      "page": 375,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0375",
+        "kind": "book",
+        "ref": "book:p.375",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0376",
+      "page": 376,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0376",
+        "kind": "book",
+        "ref": "book:p.376",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0377",
+      "page": 377,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0377",
+        "kind": "book",
+        "ref": "book:p.377",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0378",
+      "page": 378,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0378",
+        "kind": "book",
+        "ref": "book:p.378",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0379",
+      "page": 379,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0379",
+        "kind": "book",
+        "ref": "book:p.379",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0380",
+      "page": 380,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0380",
+        "kind": "book",
+        "ref": "book:p.380",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0381",
+      "page": 381,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0381",
+        "kind": "book",
+        "ref": "book:p.381",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0382",
+      "page": 382,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0382",
+        "kind": "book",
+        "ref": "book:p.382",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0383",
+      "page": 383,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0383",
+        "kind": "book",
+        "ref": "book:p.383",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0384",
+      "page": 384,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0384",
+        "kind": "book",
+        "ref": "book:p.384",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0385",
+      "page": 385,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0385",
+        "kind": "book",
+        "ref": "book:p.385",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0386",
+      "page": 386,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0386",
+        "kind": "book",
+        "ref": "book:p.386",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0387",
+      "page": 387,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0387",
+        "kind": "book",
+        "ref": "book:p.387",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0388",
+      "page": 388,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0388",
+        "kind": "book",
+        "ref": "book:p.388",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0389",
+      "page": 389,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0389",
+        "kind": "book",
+        "ref": "book:p.389",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0390",
+      "page": 390,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0390",
+        "kind": "book",
+        "ref": "book:p.390",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0391",
+      "page": 391,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0391",
+        "kind": "book",
+        "ref": "book:p.391",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0392",
+      "page": 392,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0392",
+        "kind": "book",
+        "ref": "book:p.392",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0393",
+      "page": 393,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0393",
+        "kind": "book",
+        "ref": "book:p.393",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0394",
+      "page": 394,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0394",
+        "kind": "book",
+        "ref": "book:p.394",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0395",
+      "page": 395,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0395",
+        "kind": "book",
+        "ref": "book:p.395",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0396",
+      "page": 396,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0396",
+        "kind": "book",
+        "ref": "book:p.396",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0397",
+      "page": 397,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0397",
+        "kind": "book",
+        "ref": "book:p.397",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0398",
+      "page": 398,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0398",
+        "kind": "book",
+        "ref": "book:p.398",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0399",
+      "page": 399,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0399",
+        "kind": "book",
+        "ref": "book:p.399",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0400",
+      "page": 400,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0400",
+        "kind": "book",
+        "ref": "book:p.400",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0401",
+      "page": 401,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0401",
+        "kind": "book",
+        "ref": "book:p.401",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0402",
+      "page": 402,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0402",
+        "kind": "book",
+        "ref": "book:p.402",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0403",
+      "page": 403,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0403",
+        "kind": "book",
+        "ref": "book:p.403",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0404",
+      "page": 404,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0404",
+        "kind": "book",
+        "ref": "book:p.404",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0405",
+      "page": 405,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0405",
+        "kind": "book",
+        "ref": "book:p.405",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0406",
+      "page": 406,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0406",
+        "kind": "book",
+        "ref": "book:p.406",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0407",
+      "page": 407,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0407",
+        "kind": "book",
+        "ref": "book:p.407",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0408",
+      "page": 408,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0408",
+        "kind": "book",
+        "ref": "book:p.408",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0409",
+      "page": 409,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0409",
+        "kind": "book",
+        "ref": "book:p.409",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0410",
+      "page": 410,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0410",
+        "kind": "book",
+        "ref": "book:p.410",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0411",
+      "page": 411,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0411",
+        "kind": "book",
+        "ref": "book:p.411",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0412",
+      "page": 412,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0412",
+        "kind": "book",
+        "ref": "book:p.412",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0413",
+      "page": 413,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0413",
+        "kind": "book",
+        "ref": "book:p.413",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0414",
+      "page": 414,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0414",
+        "kind": "book",
+        "ref": "book:p.414",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0415",
+      "page": 415,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0415",
+        "kind": "book",
+        "ref": "book:p.415",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "book.p0416",
+      "page": 416,
+      "chapter": "Ch12",
+      "prompt": "P38-43",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.book.p0416",
+        "kind": "book",
+        "ref": "book:p.416",
+        "status": "unverified"
+      }
+    }
+  ]
+}
