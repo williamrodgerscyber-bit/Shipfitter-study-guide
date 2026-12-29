@@ -1,4 +1,4 @@
-name: tmp-p05-apply
+name: tmp-p05-docs
 
 on:
   push:
@@ -9,60 +9,74 @@ permissions:
   contents: write
 
 jobs:
-  apply:
+  docs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: agent/P05-app-shell
           fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Install dependencies
-        run: npm ci --ignore-scripts
-      - name: Patch small config files
+      - name: Update P05 docs and task record
         run: |
           python3 - <<'PY'
           import json
-          def rep(path, old, new):
-              s = open(path, encoding='utf-8').read()
-              if old not in s:
-                  raise SystemExit(f'missing pattern in {path}: {old[:50]}')
-              open(path, 'w', encoding='utf-8').write(s.replace(old, new, 1))
 
-          if 'app-shell.css' not in open('src/main.tsx', encoding='utf-8').read():
-              rep('src/main.tsx', "import './topic-list.css';", "import './topic-list.css';\nimport './app-shell.css';")
+          dec = open('docs/agent/DECISIONS.md', encoding='utf-8').read()
+          if '## 2026-12-29 — P05 app shell' not in dec:
+              if not dec.endswith('\n'):
+                  dec += '\n'
+              dec += '''\n## 2026-12-29 — P05 app shell\n\n1. New app shell screens are Home, Today, Tracks, Mistakes, Progress, and Settings (`src/components/AppShellScreens.tsx`, `src/app-shell.css`). The app version and build label are `app-shell-p05-2026-12-29-1`.\n2. Tracks use a new pack `data/packs/tracks.json` (17 open title-only tracks: 13 book chapters, 3 blueprint groups, 1 classroom routine) built from the P04 coverage ledger. Schema and validator: `data/schema/tracks.schema.json`, `npm run validate:packs` (CI step). All 447 rows remain unverified placeholders; nothing is invented or drilled as an answer.\n3. New shell screens do not use or show points, levels, locks, scores, streaks, pass/fail, or grades. Every track is open; new-save counts are zero.\n4. Old screens and routes stay reachable: old home at `?view=lessons`, tests, mixed practice, print, topics, and topic pages are linked from Home and Today.\n5. `demo/` and `preview-slice2/` are not rebuilt by P05. P05 is claimed on `agent/P05-app-shell`, draft PR #23.\n'''
+              open('docs/agent/DECISIONS.md', 'w', encoding='utf-8').write(dec)
 
-          if 'app-shell-p05-2026-12-29-1' not in open('index.html', encoding='utf-8').read():
-              rep('index.html', 'content="cockpit-v4-2026-12-29-4"', 'content="app-shell-p05-2026-12-29-1"')
+          cov = open('docs/agent/COVERAGE.md', encoding='utf-8').read()
+          if '## Study tracks pack (P05)' not in cov:
+              if not cov.endswith('\n'):
+                  cov += '\n'
+              cov += '''\n## Study tracks pack (P05)\n\n- `data/packs/tracks.json`: 17 open title-only study tracks built from the P04 ledger: 13 book chapter tracks (pp. 1-39 and 44-416), 3 blueprint group tracks (packet 1-9 = 19 faces, manufacturing 18-21 = 4 faces, installation 10-17 = 8 faces), and 1 classroom routine track. Totals: 17 tracks, 31 blueprint faces, 21 sheets.\n- Schema: `data/schema/tracks.schema.json`. Validator: `npm run validate:packs` (Ajv; CI step). Every track is open (`all_open=yes`) and every row stays an unverified placeholder (447 unverified rows). No value, method, tolerance, or answer is added.\n- Generator: `npm run build:packs` (`scripts/build-tracks-pack.mjs`).\n'''
+              open('docs/agent/COVERAGE.md', 'w', encoding='utf-8').write(cov)
 
-          if 'app-shell-p05-2026-12-29-1' not in open('public/sw.js', encoding='utf-8').read():
-              rep('public/sw.js', "const VERSION = 'v4-cockpit-2026-12-29-4';", "const VERSION = 'app-shell-p05-2026-12-29-1';")
-
-          pkg = json.load(open('package.json', encoding='utf-8'))
-          scripts = pkg['scripts']
-          scripts['validate:packs'] = 'node scripts/validate-packs.mjs'
-          scripts['build:packs'] = 'node scripts/build-tracks-pack.mjs'
-          scripts['check:p05'] = 'node scripts/check-p05-shell.mjs'
-          dev = pkg['devDependencies']
-          dev['@axe-core/playwright'] = '4.14.1'
-          dev['axe-core'] = '4.14.1'
-          pkg['devDependencies'] = dict(sorted(dev.items()))
-          open('package.json', 'w', encoding='utf-8').write(json.dumps(pkg, indent=2) + '\n')
-          print('patched')
+          tasks = json.load(open('docs/agent/TASKS.json', encoding='utf-8'))
+          for t in tasks:
+              if t['id'] == 'P05':
+                  t['status'] = 'done'
+                  t['evidence'] = {
+                      'commands': [
+                          'node scripts/agent-check.mjs',
+                          'node scripts/agent-next.mjs',
+                          'npm run typecheck',
+                          'npm test',
+                          'npm run validate:coverage',
+                          'npm run validate:packs',
+                          'npm run build',
+                          'node scripts/check-p05-shell.mjs'
+                      ],
+                      'results': [
+                          'agent-check: OK tasks=66 demo=61 app=5 cycles=no phase=demo',
+                          'typecheck passed; vitest run src passed 5 files and 83 tests; validate:coverage OK; validate:packs OK tracks=17 book=13 blueprint=3 classroom=1 all_open=yes',
+                          'build passed with label app-shell-p05 and version app-shell-p05-2026-12-29-1; demo/ and preview-slice2/ not rebuilt',
+                          'check-p05-shell: OK P05 shell check: 132 checks passed at 1280x800 and 390x844 (axe WCAG 2.2 AA zero violations on all shell screens, 44px targets, no forbidden words, no overflow, all 17 tracks open, old routes reachable)',
+                          'GitHub Actions CI and Agent Check passed on exact PR head (see PR #23 checks)',
+                          'All 447 coverage rows stay unverified placeholders; no value, method, tolerance, or answer invented; no merge, deploy, branch delete, or private repo1 edit'
+                      ],
+                      'commit': '7bf04f8af4c6efed7581fea166daa07859091c2b',
+                      'pr': 23,
+                      'url': 'https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/23',
+                      'version': 'app-shell-p05-2026-12-29-1',
+                      'screenshots': [],
+                      'unverified_count': 447,
+                      'checker': 'GitHub Actions CI + Agent Check on exact PR head; local Playwright + axe builder check'
+                  }
+          json.dump(tasks, open('docs/agent/TASKS.json', 'w', encoding='utf-8'), indent=2)
+          open('docs/agent/TASKS.json', 'a', encoding='utf-8').write('\n')
+          print('docs updated')
           PY
-      - name: Generate tracks pack and update package lock
-        run: |
-          node scripts/build-tracks-pack.mjs
-          npm install --package-lock-only --ignore-scripts
       - name: Commit and push
         run: |
           git config user.name 'Freebuff'
           git config user.email 'freebuff@local'
-          git add src/main.tsx index.html public/sw.js package.json package-lock.json data/packs/tracks.json
+          git add docs/agent/DECISIONS.md docs/agent/COVERAGE.md docs/agent/TASKS.json docs/agent/progress/P05.md
           if ! git diff --cached --quiet; then
-            git commit -m 'P05: wire shell build version, tracks pack and package lock'
+            git commit -m 'P05: record decisions, coverage note, progress and done evidence'
             git pull --rebase origin agent/P05-app-shell
             git push origin HEAD:agent/P05-app-shell
           else
