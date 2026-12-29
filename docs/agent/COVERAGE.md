@@ -28,3 +28,5 @@ Will 2026-12-23 unresolved workaround: leave unresolved section/assembly flagged
 - `data/coverage/blueprint-ledger.json`: 31 sheet-face rows under 21 numbered sheets. Sheets 6-1..6-3, 7-1..7-5 and 8-1..8-5 are sub-sheets. Sheets 3 and 4 are absent in RevA and their headings are UNVERIFIED (trace status `unverified`).
 - Schema: `data/schema/coverage.schema.json`. Validator: `npm run validate:coverage` (Ajv; CI step). Every row carries a sanitized trace `{trace_id,kind,ref,status}`; a row with no source trace fails validation.
 - All 447 rows are placeholders now: 412 `placeholder` (trace `unverified`), 4 `gap` (trace `gap`), and 31 blueprint `placeholder` (trace `unverified`). None is verified, drilled, or used as an answer key.
+
+Open instructor questions for these gates are tracked in `docs/agent/INSTRUCTOR-QUESTION-PACK.md`. An unanswered question stays open here and keeps its topic title-only and unscored.

@@ -29,3 +29,16 @@ Will's decision: "Anything that he is not sure of just make a title. Not sure in
 2. A missing book or instructor answer is no longer a blocker for building the rest of the game. Record the open question in the instructor question pack, leave the topic as a title-only placeholder, and keep building other topics and screens.
 3. Title-only pages never invent or drill facts, methods, values, tolerances or answers, and never count in scoring, mastery or readiness.
 4. Deep link: `?view=topics&topic=<topic id>`. Back returns to the full topic list (`?view=topics`).
+
+## 2026-12-29 — P03 baseline audit and one source truth
+
+1. One source truth for the app is `src/` on `main`. `demo/` and `preview-slice2/` are build outputs; `preview-slice1/` is frozen history; `proof/` and `docs/proof-cockpit-v4.md` are generated evidence; the look pictures are layout reference only.
+2. AI Studio is retired as a source. No AI Studio project is present in repo2; only `metadata.json` and a `vite.config.ts` comment remain. Do not merge or deploy from a separate AI Studio copy.
+3. All old branches are not kept as active source. They stay as history; merge only open PR #19 and PR #20 with Will's word, and do not delete remote branches without separate cleanup approval.
+4. The audit report is `docs/agent/BASELINE-AUDIT-P03.md`. P03 is claimed on `agent/P03-baseline-audit`, draft PR #21.
+## 2026-12-29 — P02 repo1 corrections and instructor question pack
+
+1. `docs/agent/INSTRUCTOR-QUESTION-PACK.md` is the single public list of open questions for Will, the instructor, or a clearer book/blueprint page. It contains only sanitized questions derived from `docs/agent/COVERAGE.md` and the public title-only rule; no private book, blueprint, handwritten, or source text was copied.
+2. Corrections still happen in private repo1 only. No source value, tolerance, method, answer, or safety rule was changed or promoted in repo2 by P02.
+3. Every open item keeps its topic title-only and unscored under Will's 2026-12-29 rule. An open answer does not block P02, P03, P04, or later build tasks.
+4. P02 is claimed on branch `agent/P02-repo1-corrections`, draft PR #20.
