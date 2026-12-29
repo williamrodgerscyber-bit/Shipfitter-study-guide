@@ -304,7 +304,7 @@ describe('registry validation', () => {
   });
   it('UNVERIFIED => unscored; only source-verified math lessons are exposed as VERIFIED and scored', () => {
     for (const d of DOORS) if (d.source_status === 'UNVERIFIED') expect(d.scored).toBe(false);
-    expect(DOORS.filter((d) => d.scored).map((d) => d.id)).toEqual(['dec-add', 'dec-to-frac']);
+    expect(DOORS.filter((d) => d.scored).map((d) => d.id)).toEqual(['dec-to-frac', 'dec-add']);
     expect(DOORS.filter((d) => d.source_status === 'VERIFIED').map((d) => d.id)).toEqual(['dec-add', 'dec-to-frac']);
     const lockedDecimal = getDoor('dec-to-frac')!;
     expect(lockedDecimal.engine).toBe('math');
