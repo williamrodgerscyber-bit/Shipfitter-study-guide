@@ -136,7 +136,7 @@ export function buildDecToFrac(params: Params): ProblemInst {
     {
       id: 'dissect', tpl: 'dissect', title: 'Dissect the decimal',
       blanks: DISSECT_KEYS.slice(0, p.places).map((key, index) => ({
-        id: 'p' + index, label: key.fraction + ' piece', kind: 'mark' as const,
+        id: 'p' + index, label: 'Key fraction piece', kind: 'mark' as const,
         answer: () => (selected.has('p' + index) ? '1' : ''),
       })),
       firstWrong: (e) => {
