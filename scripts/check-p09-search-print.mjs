@@ -120,7 +120,7 @@ async function checkViewport(viewport) {
     assert.equal(printDisplays.key, 'none', 'only selected document is printed');
     const stylesheetUrls = await page.locator('link[rel="stylesheet"]').evaluateAll((nodes) => nodes.map((node) => node.href));
     const cssText = (await Promise.all(stylesheetUrls.map((url) => page.evaluate(async (href) => fetch(href).then((response) => response.text()), url)))).join('\n');
-    assert.match(cssText, /@page\s*\{\s*size:\s*letter portrait;\s*margin:\s*(?:0?\.5in|36pt|48px);/i, 'print stylesheet specifies US Letter portrait and half-inch margins');
+    assert.match(cssText, /@page[^}]*size:\s*(?:letter portrait|8\.5in 11in)[^}]*margin:\s*(?:0?\.5in|36pt|48px)\s*;?\s*\}/i, 'print stylesheet specifies US Letter portrait and half-inch margins');
     await page.emulateMedia({ media: 'screen' });
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
