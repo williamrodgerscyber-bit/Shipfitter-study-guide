@@ -509,7 +509,7 @@ describe('J0039J three-side extent sample stays honest about the reference confl
     const lesson = buildJobProblem('j0039-test');
     expect(lesson.steps).toHaveLength(4);
     expect(lesson.steps.every((step) => step.blanks[0].kind === 'mark')).toBe(true);
-    expect(door!.source).toContain('classroom · Will clarification');
+    expect(door!.source).toContain('classroom · Will-provided clarification');
     expect(door!.source).toContain('blueprint · Sheet 19 + JSI J0039 pair · status: unverified');
     expect(door!.steps.map((step) => step.instruction).join(' ')).not.toMatch(/J\/E is correct|K\/F is correct/i);
     expect(searchDoors('J0039').some((match) => match.id === 'j0039-test')).toBe(true);
