@@ -66,7 +66,7 @@
     "depends": [
       "P01"
     ],
-    "status": "in_progress",
+    "status": "done",
     "claim": {
       "agent": "Freebuff",
       "branch": "agent/P03-baseline-audit",
@@ -74,7 +74,30 @@
       "expires_at": "2026-12-31T04:11:23.420Z",
       "pr": 21
     },
-    "evidence": null,
+    "evidence": {
+      "commands": [
+        "node scripts/agent-check.mjs",
+        "node scripts/agent-next.mjs",
+        "npm run typecheck",
+        "npm test",
+        "npm run build"
+      ],
+      "results": [
+        "agent-check: OK tasks=66 demo=61 app=5 cycles=no phase=demo",
+        "agent-next after completion on this branch reports NEXT P02 because PR #20 is not merged; P02 is done in PR #20 and P03 does not depend on it",
+        "typecheck passed; vitest run src passed 2 files and 58 tests; build passed",
+        "Audit report docs/agent/BASELINE-AUDIT-P03.md names src/ on main as one source truth and gives keep/merge/retire actions for app files, build outputs, AI Studio, and 16 old remote branches",
+        "Verified main demo/preview-slice2 build label cockpit-v4-2026-12-29-3 and live demo/preview-slice2 match; proof evidence sourceCommit 9032062 is older; preview-slice1 is frozen older Slice 1",
+        "AI Studio is not present in repo2; marked retired as a source; no private source content copied; no remote branch deleted; no deployment or merge"
+      ],
+      "commit": "9b0716991ae40ac8ccd7b65c768475721d4a2ebf",
+      "pr": 21,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/21",
+      "version": "P03 docs only; main build cockpit-v4-2026-12-29-3 unchanged",
+      "screenshots": [],
+      "unverified_count": 21,
+      "checker": "GitHub Actions CI + Agent Check on exact PR head"
+    },
     "acceptance": "One source truth",
     "prompt": "prompts/P03.md",
     "acceptance_sha256": "fa0b055cb2fec54e"
