@@ -47,7 +47,11 @@ async function checkKind(page, url, inputSelector, wrongValue, expected) {
   await page.goto(`${base}${url}`, { waitUntil: 'networkidle' });
   if (inputSelector === 'choice') await page.locator('.ad-opt').nth(1).click();
   else if (inputSelector) await page.locator(inputSelector).first().fill(wrongValue);
+  if (expected === 'Calculator') {
+    assert.equal(await page.getByTestId('guided').getAttribute('data-step-id'), 'calc', 'calculator test is on the calculator step');
+  }
   await page.locator('.ad-check').click();
+  await page.getByTestId('freeze-view').waitFor({ state: 'visible' });
   const kind = page.getByTestId('error-kind');
   await kind.waitFor({ state: 'visible' });
   assert.ok((await kind.innerText()).includes(expected), `expected ${expected} error kind`);
