@@ -71,7 +71,9 @@ export function Scene({ mode, spot }: { mode: SceneMode; spot: string }) {
             <text x="125" y="185" fill="#005ea8" fontSize="14" fontWeight="800" textAnchor="end">RUN 2</text>
             <text x="515" y="185" fill="#005ea8" fontSize="14" fontWeight="800">RUN 3</text>
             <text x="320" y="280" fill="#102a43" fontSize="15" fontWeight="800" textAnchor="middle">FLAT FOURTH EDGE · NO WELD</text>
-            <text x="320" y="330" fill="#334e68" fontSize="14" fontWeight="700" textAnchor="middle">SCHEMATIC · NOT TO SCALE · no real dimensions</text>
+            <text x="320" y="306" fill="#102a43" fontSize="12" fontWeight="700" textAnchor="middle">Sheet 19: J / J0029E · JSI: K / J0029F</text>
+            <text x="320" y="325" fill="#102a43" fontSize="12" fontWeight="800" textAnchor="middle">REFERENCE CONFLICT · UNRESOLVED · STOP AND ASK</text>
+            <text x="320" y="346" fill="#334e68" fontSize="12" fontWeight="700" textAnchor="middle">SCHEMATIC · NOT TO SCALE · no real dimensions</text>
           </>
         );
       } else {
