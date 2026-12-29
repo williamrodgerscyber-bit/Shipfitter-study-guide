@@ -242,9 +242,9 @@ const JOB_FREEZE: Record<string, Record<string, JobFreeze>> = {
     },
     'size-fraction': {
       broken: 'Write the size as a tape fraction: the decimal was not turned into a reduced fraction.',
-      method: 'Write the decimal digits over place value, then divide top and bottom by the same number.',
-      label: '0.5 in',
-      text: '5/10 → ÷5 → 1/2.',
+      method: 'Use the source-checked Dissect the Decimal sequence: count decimal places, choose the matching fraction scale, repeatedly subtract the largest fitting key decimal, record its fraction, convert pieces to one common bottom, add, then reduce if needed.',
+      label: 'SAMPLE decimal',
+      text: 'Use the matching key-decimal list; do not use a place-value denominator shortcut.',
       numbers: true,
     },
     'mark-piece': {

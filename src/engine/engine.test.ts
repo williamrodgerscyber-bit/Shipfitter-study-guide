@@ -4,9 +4,15 @@ import { rat, ratEqual, ratFromDecimal, rationalToDecimal } from './rational';
 import {
   analyzeDecAdd,
   analyzeDecimal,
+  analyzeFracToDec,
+  analyzeFeetInches,
+  buildFeetInches,
   buildDecAdd,
   buildDecToFrac,
+  buildFracToDec,
   buildFracAdd,
+  FEET_INCHES_ADD_TWIN,
+  FEET_INCHES_SUB_TWIN,
   freshParams,
   MATH_IMPLS,
   solvedEntries,
@@ -68,26 +74,28 @@ describe('basic calculator: keys only, left-to-right like a desk calculator', ()
   });
 });
 
-describe('Decimals to Fractions (VERIFIED) engine steps', () => {
-  it('0.375 -> 375/1000, divisor 125, 3/8', () => {
+describe('Decimals to Fractions — Dissect the Decimal (VERIFIED) engine steps', () => {
+  it('0.375 -> 1/4 + 1/8 -> 3/8', () => {
     const p = analyzeDecimal('0.375')!;
-    expect([p.num, p.den, p.div, p.rt, p.rb]).toEqual([375, 1000, 125, 3, 8]);
+    expect([p.num, p.den, p.div, p.rt, p.rb]).toEqual([3, 8, 1, 3, 8]);
+    expect(p.parts.map((part) => part.fraction)).toEqual(['1/4', '1/8']);
   });
   it('has 7 atomic steps in order and every one passes with correct entries', () => {
     const inst = buildDecToFrac({ decimal: '0.375' });
-    expect(inst.steps.map((s) => s.id)).toEqual(['numerator', 'denominator', 'divisor', 'cross', 'reduced-top', 'reduced-bottom', 'calc']);
+    expect(inst.steps.map((s) => s.id)).toEqual(['denominator', 'dissect', 'add-pieces', 'reduce-divisor', 'reduced-top', 'reduced-bottom', 'calc']);
     const e = solveAll(inst);
     inst.steps.forEach((s) => expect(s.firstWrong(e)).toBeNull());
   });
   it('freezes the exact broken box', () => {
     const inst = buildDecToFrac({ decimal: '0.375' });
     const e = solveAll(inst);
-    expect(inst.steps[0].firstWrong({ ...e, num: '0375.' })).toBe('num');
-    expect(inst.steps[1].firstWrong({ ...e, den: '100' })).toBe('den');
-    expect(inst.steps[2].firstWrong({ ...e, div: '5' })).toBe('div');
-    expect(inst.steps[3].firstWrong({ ...e, xDen: '' })).toBe('xDen');
+    expect(inst.steps[0].firstWrong({ ...e, den: '16' })).toBe('den');
+    expect(inst.steps[1].firstWrong({ ...e, p1: '' })).toBe('p1');
+    expect(inst.steps[1].firstWrong({ ...e, rem1: '0.25' })).toBe('rem1');
+    expect(inst.steps[2].firstWrong({ ...e, sumTop: '4' })).toBe('sumTop');
+    expect(inst.steps[3].firstWrong({ ...e, div: '2' })).toBe('div');
     expect(inst.steps[6].firstWrong({ ...e, calc: '' })).toBe('calc');
-    expect(inst.steps[2].fix(e)).toContain('125');
+    expect(inst.steps[2].fix(e)).toContain('common bottom 8');
   });
   it('calculator check uses new top ÷ new bottom', () => {
     const inst = buildDecToFrac({ decimal: '0.375' });
@@ -104,12 +112,103 @@ describe('Decimals to Fractions (VERIFIED) engine steps', () => {
       expect(d).not.toBe('0.625');
       expect(d).not.toBe(prev);
       const p = analyzeDecimal(d)!;
-      expect(p.div).toBeGreaterThan(1);
       expect(p.rt * p.den).toBe(p.num * p.rb);
+      expect(p.parts.length).toBeGreaterThan(0);
       prev = d;
     }
   });
 });
+
+describe('Fractions to Decimals — key-decimal multiplication (VERIFIED)', () => {
+  it('7/32 uses the 0.03125 key decimal, multiplies 3125 by 7, and restores five places', () => {
+    const p = analyzeFracToDec({ numerator: 7, denominator: 32 })!;
+    expect([p.keyDecimal, p.digits, p.places, p.product, p.decimal]).toEqual(['0.03125', '03125', 5, 21875, '0.21875']);
+    expect(buildFracToDec({ numerator: 7, denominator: 32 }).answer).toBe('0.21875');
+  });
+  it('has five source-ordered steps and every step checks the correct entries', () => {
+    const inst = buildFracToDec({ numerator: 7, denominator: 32 });
+    expect(inst.steps.map((s) => s.id)).toEqual(['key-decimal', 'remove-point', 'multiply-numerator', 'restore-point', 'calculator-check']);
+    const e = solveAll(inst);
+    inst.steps.forEach((s) => expect(s.firstWrong(e)).toBeNull());
+    expect(inst.steps[1].firstWrong({ ...e, digits: '312' })).toBe('digits');
+    expect(inst.steps[2].firstWrong({ ...e, product: '2187' })).toBe('product');
+    expect(inst.steps[3].firstWrong({ ...e, result: '0.2187' })).toBe('result');
+  });
+  it('calculator division is a separate exact check', () => {
+    const inst = buildFracToDec({ numerator: 7, denominator: 32 });
+    const e = solveAll(inst);
+    const calc = inst.steps[4].calc!;
+    expect(calc.keys(e)).toEqual(['7', '÷', '3', '2', '=']);
+    expect(runMatches(press(calc.keys(e)).last, calc.keys(e), calc.target(e))).toBe(true);
+  });
+  it('generated problems use only source-table denominators, stay exact, and avoid the twin/recent item', () => {
+    let prev = '';
+    for (let seed = 1; seed <= 200; seed += 1) {
+      const params = freshParams('frac-to-dec', seed * 7919, prev ? [prev] : []);
+      const key = String(params.numerator) + '/' + String(params.denominator);
+      expect(key).not.toBe('7/32');
+      expect(key).not.toBe(prev);
+      expect(analyzeFracToDec(params)).not.toBeNull();
+      prev = key;
+    }
+  });
+});
+
+describe('Feet and Inches — Chapter 1, 1d (VERIFIED)', () => {
+  it('addition adds tenths, carries 10 tenths to inches, regroups 12 inches to feet', () => {
+    const p = analyzeFeetInches(FEET_INCHES_ADD_TWIN)!;
+    expect([p.tenthsSum, p.tenthsCarry, p.tenthsResult, p.inchesSum, p.inchesCarry, p.inchesResult, p.feetResult])
+      .toEqual([12, 1, 2, 14, 1, 2, 9]);
+    const inst = buildFeetInches(FEET_INCHES_ADD_TWIN);
+    expect(inst.doorId).toBe('add-ft-in');
+    expect(inst.answer).toBe('9 ft 2.2 in');
+    const e = solveAll(inst);
+    inst.steps.forEach((s) => expect(s.firstWrong(e)).toBeNull());
+  });
+  it('subtraction keeps the 10-tenths borrow separate from the 12-inch foot borrow', () => {
+    const p = analyzeFeetInches(FEET_INCHES_SUB_TWIN)!;
+    expect([p.tenthsBorrow, p.tenthsResult, p.inchesBorrow, p.inchesResult, p.feetResult])
+      .toEqual([1, 5, 1, 6, 3]);
+    const inst = buildFeetInches(FEET_INCHES_SUB_TWIN);
+    expect(inst.doorId).toBe('sub-ft-in');
+    expect(inst.answer).toBe('3 ft 6.5 in');
+    const e = solveAll(inst);
+    inst.steps.forEach((s) => expect(s.firstWrong(e)).toBeNull());
+  });
+  it('calculator checks convert each measure separately, then combine total inches', () => {
+    const add = buildFeetInches(FEET_INCHES_ADD_TWIN);
+    const addEntries = solveAll(add);
+    expect(add.steps[5].calc!.keys(addEntries)).toEqual(['6', '×', '1', '2', '+', '7', '.', '4', '=']);
+    expect(runMatches(press(add.steps[5].calc!.keys(addEntries)).last, add.steps[5].calc!.keys(addEntries), add.steps[5].calc!.target(addEntries))).toBe(true);
+    const sub = buildFeetInches(FEET_INCHES_SUB_TWIN);
+    const subEntries = solveAll(sub);
+    const finalCalc = sub.steps[sub.steps.length - 1].calc!;
+    expect(finalCalc.keys(subEntries)).toEqual(['7', '4', '.', '3', '−', '3', '1', '.', '8', '=']);
+    expect(runMatches(press(finalCalc.keys(subEntries)).last, finalCalc.keys(subEntries), finalCalc.target(subEntries))).toBe(true);
+  });
+  it('generated addition and subtraction remain valid, seeded, fresh, and operation-specific', () => {
+    let previousAdd = '';
+    let previousSub = '';
+    for (let seed = 1; seed <= 150; seed += 1) {
+      const add = freshParams('add-ft-in', seed * 104729, previousAdd ? [previousAdd] : []);
+      const sub = freshParams('sub-ft-in', seed * 7919, previousSub ? [previousSub] : []);
+      expect(String(add.operation)).toBe('+');
+      expect(String(sub.operation)).toBe('-');
+      expect(analyzeFeetInches(add)).not.toBeNull();
+      expect(analyzeFeetInches(sub)).not.toBeNull();
+      expect(feetKey(add)).not.toBe(feetKey(FEET_INCHES_ADD_TWIN));
+      expect(feetKey(sub)).not.toBe(feetKey(FEET_INCHES_SUB_TWIN));
+      expect(feetKey(add)).not.toBe(previousAdd);
+      expect(feetKey(sub)).not.toBe(previousSub);
+      previousAdd = feetKey(add);
+      previousSub = feetKey(sub);
+    }
+  });
+});
+
+function feetKey(p: Record<string, string | number>): string {
+  return [p.operation, p.topFeet, p.topInches, p.topTenths, p.bottomFeet, p.bottomInches, p.bottomTenths].join('|');
+}
 
 describe('Adding Fractions (UNVERIFIED generic practice) engine steps', () => {
   it('twin 1/6 + 1/3 = 1/2 through all 9 steps', () => {
@@ -263,11 +362,11 @@ describe('Time-Freeze: first miss never gives the answer', () => {
     }
     expect(checked).toBeGreaterThan(500);
   });
-  it('the value box answer itself is never in the first-miss text (num boxes, explicit)', () => {
+  it('the value box answer itself is never in the first-miss text (decimal conversion boxes, explicit)', () => {
     const inst = buildDecToFrac({ decimal: '0.375' });
     const door = getDoor('dec-to-frac')!;
-    for (const [si, bid, ans] of [[0, 'num', '375'], [1, 'den', '1000'], [2, 'div', '125'], [4, 'rt', '3'], [5, 'rb', '8']] as const) {
-      const e = { ...solvedEntries(inst, si), [bid]: '1' };
+    for (const [si, bid, ans, wrong] of [[0, 'den', '8', '9'], [2, 'sumTop', '3', '4'], [4, 'rt', '3', '4'], [5, 'rb', '8', '9']] as const) {
+      const e = { ...solvedEntries(inst, si), [bid]: wrong };
       const text = firstMissText(firstMissFreeze(door, inst, si, bid, e));
       expect(numberTokens(text)).not.toContain(ans);
     }
@@ -281,8 +380,8 @@ describe('Time-Freeze: first miss never gives the answer', () => {
   });
   it('second miss on the same box reveals the value', () => {
     const inst = buildDecToFrac({ decimal: '0.375' });
-    expect(revealValue(inst.steps[2], 'div', {})).toBe('125');
-    expect(inst.steps[2].fix({})).toContain('125');
+    expect(revealValue(inst.steps[3], 'div', {})).toBe('1');
+    expect(inst.steps[3].fix({})).toContain('1');
   });
 });
 
@@ -301,10 +400,15 @@ describe('registry validation', () => {
   it('every door and step has every required field', () => {
     expect(validateRegistry(DOORS)).toEqual([]);
   });
-  it('UNVERIFIED => unscored; only Decimals to Fractions and Adding Decimals are VERIFIED and scored', () => {
+  it('UNVERIFIED => unscored; only source-verified math lessons are exposed as VERIFIED and scored', () => {
     for (const d of DOORS) if (d.source_status === 'UNVERIFIED') expect(d.scored).toBe(false);
-    expect(DOORS.filter((d) => d.scored).map((d) => d.id)).toEqual(['dec-to-frac', 'dec-add']);
-    expect(DOORS.filter((d) => d.source_status === 'VERIFIED').map((d) => d.id)).toEqual(['dec-to-frac', 'dec-add']);
+    expect(DOORS.filter((d) => d.scored).map((d) => d.id)).toEqual(['dec-to-frac', 'frac-to-dec', 'dec-add', 'add-ft-in', 'sub-ft-in']);
+    expect(DOORS.filter((d) => d.source_status === 'VERIFIED').map((d) => d.id)).toEqual(['dec-to-frac', 'frac-to-dec', 'dec-add', 'add-ft-in', 'sub-ft-in']);
+    const lockedDecimal = getDoor('dec-to-frac')!;
+    expect(lockedDecimal.engine).toBe('math');
+    expect(lockedDecimal.scored).toBe(true);
+    expect(lockedDecimal.steps.map((step) => step.id)).toEqual(['denominator', 'dissect', 'add-pieces', 'reduce-divisor', 'reduced-top', 'reduced-bottom', 'calc']);
+    expect(lockedDecimal.source).toContain('pp. 60–61');
   });
   it('Adding Fractions stays playable generic practice, UNVERIFIED, labelled', () => {
     const d = getDoor('frac-add')!;
@@ -312,9 +416,12 @@ describe('registry validation', () => {
     expect(d.status_note).toBe(GENERIC_NOTE);
     expect(d.scored).toBe(false);
   });
-  it('no door teaches a page number as fact (Chapter 1 page range is UNVERIFIED)', () => {
-    for (const d of DOORS) expect(d.source).not.toMatch(/p\.\s*\d|pp\.\s*\d/);
+  it('source page ranges appear only on source-traced doors', () => {
     expect(getDoor('dec-add')!.source).toMatch(/verified by Scout/i);
+    expect(getDoor('dec-to-frac')!.source).toMatch(/pp\. 60–61/);
+    expect(getDoor('frac-to-dec')!.source).toMatch(/pp\. 55–59/);
+    expect(getDoor('add-ft-in')!.source).toMatch(/pp\. 50–51/);
+    expect(getDoor('sub-ft-in')!.source).toMatch(/p\. 52/);
   });
   it('catches a broken entry', () => {
     const bad = { ...getDoor('frac-add')!, scored: true };
@@ -333,6 +440,9 @@ describe('own-words search', () => {
   const first = (q: string) => searchDoors(q)[0]?.id;
   it('reaches the right door first', () => {
     expect(first('decimals into fractions')).toBe('dec-to-frac');
+    expect(first('fractions into decimals')).toBe('frac-to-dec');
+    expect(first('adding feet and inches')).toBe('add-ft-in');
+    expect(first('subtracting feet and inches')).toBe('sub-ft-in');
     expect(first('adding fractions')).toBe('frac-add');
     expect(first('adding decimals')).toBe('dec-add');
     expect(first('spots and dots')).toBe('spots-dots');
@@ -396,7 +506,7 @@ describe('saved data schema v2', () => {
     const m = migrateV1(v1, JSON.stringify({ weak: { '2': 3, '9': 1 }, cleanStreak: 0 }))!;
     expect(m.last).toBe('dec-to-frac');
     expect(m.doors['dec-to-frac'].stage).toBe('solo');
-    expect(m.doors['dec-to-frac'].solo?.entries.num).toBe('25');
+    expect(m.doors['dec-to-frac'].solo?.entries.num).toBe('25'); // Legacy v1 fields are preserved for migration compatibility.
     expect(m.doors['dec-to-frac'].solo?.done.slice(0, 3)).toEqual([true, true, false]);
     expect(m.ledger).toEqual({ 'dec-to-frac.denominator': 3 });
   });

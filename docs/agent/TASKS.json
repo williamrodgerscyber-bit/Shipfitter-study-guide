@@ -504,9 +504,39 @@
       "P08",
       "P09"
     ],
-    "status": "todo",
+    "status": "done",
     "claim": null,
-    "evidence": null,
+    "evidence": {
+      "commands": [
+        "npm ci",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npm run check:p06",
+        "npm run check:p07",
+        "npm run check:p08",
+        "npm run check:p09",
+        "npm run check:p10",
+        "node scripts/agent-check.mjs"
+      ],
+      "results": [
+        "CI run 52641033053 passed on code/evidence head f12e0a4f2ecee29673c1127ec91bf5d708ff12cc: npm ci, typecheck, all unit tests, coverage ledger, study-track pack validation, production build, and all browser checks P06–P10.",
+        "Browser checks passed at desktop 1280×800 and phone 390×844, including axe accessibility validation, one-question lesson runner, closed hints, distinct error kinds, progressive hint fade, storage export/import/restore, ranked search, separate worksheet and answer-key print jobs, and local 3D/WebGL fallback.",
+        "Agent Check pull_request run 52641033052 passed on the same code/evidence head; task-state and prompt-hash validation passed.",
+        "frac-to-dec verified from Chapter 1 pp.55–59; add-ft-in verified from pp.50–51; sub-ft-in verified from p.52; dec-to-frac remainder checks strengthened. All examples are random-only; generated denominators stay within the source table.",
+        "The P09 print regression allowlist now includes all five current verified math generators. Worksheet and answer key remain separate print jobs.",
+        "Acceptance hash 221b8738a867cb2a unchanged. No private scans, blueprint/book assets, exercise answers, or secrets added. Public demo not deployed."
+      ],
+      "commit": "f12e0a4f2ecee29673c1127ec91bf5d708ff12cc",
+      "pr": 31,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/31",
+      "version": null,
+      "screenshots": [],
+      "unverified_count": 447,
+      "checker": "GitHub Actions Agent Check pull_request run 52641033052; CI run 52641033053"
+    },
     "acceptance": "Random blank seed match",
     "prompt": "prompts/P12.md",
     "acceptance_sha256": "221b8738a867cb2a"

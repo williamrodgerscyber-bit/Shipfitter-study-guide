@@ -346,7 +346,7 @@ export function MathCockpitShell({
             </button>
           ))}
         </div>
-        <div className="ad-sheet-body">{sheetContent}</div>
+        <div className="ad-sheet-body" role="region" aria-label={`${TAB_LABEL[activeTab]} panel`} tabIndex={0}>{sheetContent}</div>
       </section>
 
       <nav className="ad-bottom-nav" aria-label="Step navigation">

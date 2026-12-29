@@ -2,7 +2,6 @@
   "meta": {
     "title": "Shipfitter Trainer — Complete Math & Blueprint Topic Master List",
     "version": "1.1",
-    "purpose": "Step 5 door order map. Data only; no screen reads this file yet.",
     "purpose": "Math and blueprint topic map. Read by the demo's Math topics screen; a map only, never the book.",
     "scoringRule": "Will's Shipfitting Fundamentals textbook and his blueprints are the source of truth. A topic is scored only after its method is verified against them.",
     "registryNote": "registry_id links a topic to its door in src/engine/registry.ts when one is VERIFIED there. The registry stays the source of what is scored in the app."
@@ -49,17 +48,19 @@
           "id": "add-ft-in",
           "title": "Adding Feet and Inches",
           "group": "core-math",
-          "source_status": "UNVERIFIED",
-          "scored": false,
-          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+          "source_status": "VERIFIED",
+          "scored": true,
+          "note": "VERIFIED: Chapter 1, pp. 50–51. Add tenths, carry each 10 tenths as 1 inch, add whole inches, carry each 12 inches as 1 foot, then add feet. Calculator check converts each measure to total inches.",
+          "registry_id": "add-ft-in"
         },
         {
           "id": "sub-ft-in",
           "title": "Subtracting Feet and Inches",
           "group": "core-math",
-          "source_status": "UNVERIFIED",
-          "scored": false,
-          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+          "source_status": "VERIFIED",
+          "scored": true,
+          "note": "VERIFIED: Chapter 1, p. 52. Borrow 10 tenths as 1 inch only when tenths require it; borrow 12 whole inches as 1 foot only when adjusted whole inches require it. Calculator check converts each measure to total inches.",
+          "registry_id": "sub-ft-in"
         },
         {
           "id": "tenths-tape",
@@ -71,11 +72,12 @@
         },
         {
           "id": "frac-to-dec",
-          "title": "Fraction to Decimal Conversion",
+          "title": "Fraction to Decimal Conversion (Key-decimal multiplication)",
           "group": "core-math",
-          "source_status": "UNVERIFIED",
-          "scored": false,
-          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+          "source_status": "VERIFIED",
+          "scored": true,
+          "note": "VERIFIED: Chapter 1, pp. 55–59. By-hand route multiplies the key-decimal digits by the numerator and restores the original decimal places; calculator division is a separate check only.",
+          "registry_id": "frac-to-dec"
         },
         {
           "id": "dec-to-frac",
@@ -83,8 +85,8 @@
           "group": "core-math",
           "source_status": "VERIFIED",
           "scored": true,
-          "registry_id": "dec-to-frac",
-          "note": "VERIFIED method · scored (matches registry door 'dec-to-frac')"
+          "note": "VERIFIED: Chapter 1, pp. 60–61. Uses the source-checked Dissect the Decimal sequence; generated examples are random and limited to exact halves-through-32nds values.",
+          "registry_id": "dec-to-frac"
         },
         {
           "id": "mixed-convert-first",

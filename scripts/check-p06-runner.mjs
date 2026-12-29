@@ -27,7 +27,7 @@ async function checkViewport(viewport) {
   try {
     const context = await browser.newContext({ viewport });
     const page = await context.newPage();
-    await page.goto(`${base}/?door=dec-to-frac&stage=guided`, { waitUntil: 'networkidle' });
+    await page.goto(`${base}/?door=dec-add&stage=guided`, { waitUntil: 'networkidle' });
     await page.locator('[data-active-question="true"]').waitFor();
 
     assert.equal(await page.locator('[data-active-question="true"]').count(), 1, 'one active question is visible');

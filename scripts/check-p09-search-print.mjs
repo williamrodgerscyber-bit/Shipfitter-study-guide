@@ -89,7 +89,8 @@ async function checkViewport(viewport) {
     assert.ok((await page.locator('[data-print-doc="worksheet"] .p09-print-question').count()) === 6);
     assert.ok((await page.locator('[data-print-doc="key"] .p09-print-key-answer').count()) === 6);
     const printableDoorIds = await page.locator('[data-print-doc="worksheet"] .p09-print-question').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-door-id')));
-    assert.ok(printableDoorIds.every((id) => id === 'dec-to-frac' || id === 'dec-add'), 'worksheet uses verified generators only');
+    const verifiedGeneratorIds = new Set(['dec-to-frac', 'frac-to-dec', 'dec-add', 'add-ft-in', 'sub-ft-in']);
+    assert.ok(printableDoorIds.every((id) => verifiedGeneratorIds.has(id)), 'worksheet uses verified generators only');
     assert.ok((await page.locator('.p09-print-controls').innerText()).includes('answer key is not secret'));
     await axeClean(page, `Print preview ${viewport.width}x${viewport.height}`);
 

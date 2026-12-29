@@ -135,7 +135,7 @@ async function checkViewport(viewport) {
 
     await context.close();
 
-    await checkKind(browser, viewport, '/?door=dec-to-frac&stage=guided&step=1', 'dec-to-frac', '[data-blank="num"]', '999', 'Arithmetic', 'arithmetic');
+    await checkKind(browser, viewport, '/?door=dec-to-frac&stage=guided&step=1', 'dec-to-frac', '[data-blank="den"]', '999', 'Arithmetic', 'arithmetic');
     await checkKind(browser, viewport, '/?door=dec-to-frac&stage=guided&step=7', 'dec-to-frac', null, '', 'Calculator', 'calculator');
     await checkKind(browser, viewport, '/?door=dec-to-frac&stage=solo', 'dec-to-frac', '[data-blank="rt"]', '3', 'Order', 'order');
     await checkKind(browser, viewport, '/?door=manufacturing&stage=guided&step=2', 'manufacturing', '.ad-num-in', '99', 'Unit', 'unit');

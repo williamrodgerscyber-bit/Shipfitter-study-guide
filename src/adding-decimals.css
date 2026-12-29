@@ -28,6 +28,9 @@
 }
 
 .ad-cockpit {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   --ad-panel: rgba(11, 25, 49, 0.9);
   --ad-line: rgba(80, 124, 188, 0.58);
   --ad-cyan: #45dbff;
@@ -1223,8 +1226,9 @@
 
 /* bottom navigation */
 .ad-bottom-nav {
-  position: sticky;
-  bottom: 0;
+  position: static;
+  bottom: auto;
+  margin-top: auto;
   z-index: 6;
   display: grid;
   grid-template-columns: 1.04fr 0.82fr 0.96fr 1.22fr;
@@ -2788,4 +2792,31 @@
 /* Test Readiness: the spotlight pill must not cover the START MIXED DRILL button. */
 .ad-cockpit[data-testid="test-screen"] .ad-spot-pill {
   display: none;
+}
+
+
+/* Frozen feedback can expand the cockpit on a phone. Keep the action row in
+   normal flow so it cannot cover the help-tab touch targets above it. */
+@media (max-width: 600px) {
+  .ad-cockpit[data-frozen="true"] .ad-bottom-nav {
+    position: relative;
+    bottom: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .ad-cockpit[data-frozen="true"] .ad-sheet-body {
+    max-height: 128px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ad-cockpit:not([data-door="dec-add"]) .ad-sheet-body {
+    max-height: 128px;
+  }
+  .ad-cockpit:not([data-door="dec-add"]) .ad-bottom-nav {
+    position: relative;
+    bottom: auto;
+    z-index: auto;
+  }
 }

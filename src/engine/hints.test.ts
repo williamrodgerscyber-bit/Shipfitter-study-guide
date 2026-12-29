@@ -7,8 +7,8 @@ import { numberTokens } from './freeze';
 
 describe('lesson hint ladder', () => {
   it('is available only for verified math lessons and uses a different-number example', () => {
-    const door = getDoor('dec-to-frac')!;
-    const inst = buildProblem(door.id, { decimal: '0.375' });
+    const door = getDoor('dec-add')!;
+    const inst = buildProblem(door.id, { x: '4.75', y: '2.6' });
     const hints = buildLessonHintLadder(door, inst, 0, {});
 
     expect(hints).not.toBeNull();
@@ -22,8 +22,8 @@ describe('lesson hint ladder', () => {
   });
 
   it('fades the hint ladder from full help to clue-only and then no hints', () => {
-    const door = getDoor('dec-to-frac')!;
-    const inst = buildProblem(door.id, { decimal: '0.375' });
+    const door = getDoor('dec-add')!;
+    const inst = buildProblem(door.id, { x: '4.75', y: '2.6' });
     const hints = buildLessonHintLadder(door, inst, 0, {})!;
     expect(visibleHintSteps(hints, 3).map((item) => item.label)).toEqual(['Clue', 'First step', 'Parallel example']);
     expect(visibleHintSteps(hints, 2).map((item) => item.label)).toEqual(['Clue', 'First step']);
@@ -52,7 +52,7 @@ describe('lesson hint ladder', () => {
     expect(buildLessonHintLadder(door, inst, 0, {})).toBeNull();
 
     const math = getDoor('dec-to-frac')!;
-    const mathInst = buildProblem(math.id, { decimal: '0.375' });
+    const mathInst = buildProblem(math.id, {});
     expect(buildLessonHintLadder(math, mathInst, 99, {})).toBeNull();
   });
 });

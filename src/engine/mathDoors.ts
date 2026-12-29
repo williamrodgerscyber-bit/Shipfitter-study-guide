@@ -44,35 +44,66 @@ export interface DecToFracParts {
   decimal: string;
   digits: string;
   places: number;
-  num: number;
   den: number;
+  num: number;
   div: number;
   rt: number;
   rb: number;
+  parts: { decimal: string; fraction: string; numerator: number; id: string }[];
 }
 
+const DISSECT_KEYS = [
+  { decimal: '0.5', fraction: '1/2', denominator: 2 },
+  { decimal: '0.25', fraction: '1/4', denominator: 4 },
+  { decimal: '0.125', fraction: '1/8', denominator: 8 },
+  { decimal: '0.0625', fraction: '1/16', denominator: 16 },
+  { decimal: '0.03125', fraction: '1/32', denominator: 32 },
+] as const;
+
+/** Only accept decimals exactly representable by the book's matching halves-to-32nds scale. */
 export function analyzeDecimal(input: string): DecToFracParts | null {
-  const m = /^0?\.(\d{1,4})$/.exec(String(input).trim());
+  const m = /^0?\.(\d{1,5})$/.exec(String(input).trim());
   if (!m) return null;
   const digits = m[1];
-  const num = Number.parseInt(digits, 10);
-  if (num <= 0) return null;
   const places = digits.length;
-  const den = 10 ** places;
-  const div = gcdInt(num, den);
-  return { decimal: `0.${digits}`, digits, places, num, den, div, rt: num / div, rb: den / div };
+  const den = 2 ** places;
+  const decimalNumerator = Number.parseInt(digits, 10);
+  const scale10 = 10 ** places;
+  const scaled = (decimalNumerator * den) / scale10;
+  if (!Number.isInteger(scaled) || scaled <= 0 || scaled >= den) return null;
+  let remaining = scaled;
+  const parts: DecToFracParts['parts'] = [];
+  DISSECT_KEYS.slice(0, places).forEach((key, index) => {
+    const weight = den / key.denominator;
+    if (remaining >= weight) {
+      parts.push({ decimal: key.decimal, fraction: key.fraction, numerator: weight, id: 'p' + index });
+      remaining -= weight;
+    }
+  });
+  if (remaining !== 0) return null;
+  const div = gcdInt(scaled, den);
+  return {
+    decimal: '0.' + digits,
+    digits,
+    places,
+    den,
+    num: scaled,
+    div,
+    rt: scaled / div,
+    rb: den / div,
+    parts,
+  };
 }
 
 export const DEC_TO_FRAC_TWIN: Params = { decimal: '0.625' };
 
 export function genDecToFrac(rnd: () => number, avoid: string[]): Params {
-  for (let i = 0; i < 200; i += 1) {
-    const places = pick(rnd, [1, 2, 2, 3, 3, 3]);
-    const n = intBetween(rnd, 1, 10 ** places - 1);
-    if (n % 10 === 0) continue;
-    const decimal = `0.${String(n).padStart(places, '0')}`;
-    const p = analyzeDecimal(decimal)!;
-    if (p.div === 1) continue; // keep reduce + cross-out steps meaningful
+  for (let i = 0; i < 300; i += 1) {
+    const places = pick(rnd, [1, 2, 2, 3, 3, 4, 4, 5]);
+    const den = 2 ** places;
+    const n = intBetween(rnd, 1, den - 1);
+    const digits = String((n * 10 ** places) / den).padStart(places, '0');
+    const decimal = '0.' + digits;
     if (avoid.includes(decimal)) continue;
     return { decimal };
   }
@@ -81,70 +112,96 @@ export function genDecToFrac(rnd: () => number, avoid: string[]): Params {
 
 export function buildDecToFrac(params: Params): ProblemInst {
   const p = analyzeDecimal(String(params.decimal)) ?? analyzeDecimal('0.375')!;
-  const zeros = p.places === 1 ? 'one zero' : `${p.places} zeros`;
+  const selected = new Set(p.parts.map((part) => part.id));
+  let dissectRemaining = p.num;
+  const dissectRemainders = DISSECT_KEYS.slice(0, p.places).map((key) => {
+    const weight = p.den / key.denominator;
+    if (dissectRemaining >= weight) dissectRemaining -= weight;
+    return fixedText(rat(dissectRemaining, p.den), p.places);
+  });
+  const pieceRows: PaperRow[] = DISSECT_KEYS.slice(0, p.places).map((key, index) => ({
+    id: 'r-piece-' + index,
+    kind: 'line',
+    fromStep: 1,
+    cells: [t(key.decimal + ' = ' + key.fraction), b('p' + index), t('remainder'), b('rem' + index)],
+  }));
   const paper: PaperRow[] = [
-    { id: 'r-frac', kind: 'line', fromStep: 0, cells: [f(b('num', 'xNum'), b('den', 'xDen'), 'frac'), op('÷'), b('div')] },
-    { id: 'r-marks', kind: 'marks', fromStep: 3, cells: [b('xNum'), b('xDen')] },
-    { id: 'r-red', kind: 'line', fromStep: 4, cells: [op('='), f(b('rt'), b('rb'), 'reduced')] },
+    { id: 'r-source', kind: 'line', fromStep: 0, cells: [t(p.decimal), op('='), f(b('sumTop'), b('den'), 'sum')] },
+    ...pieceRows,
+    { id: 'r-reduced', kind: 'line', fromStep: 3, cells: [op('='), f(b('rt'), b('rb'), 'reduced'), op('÷'), b('div')] },
   ];
   const steps: StepInst[] = [
     {
-      id: 'numerator', tpl: 'numerator', title: 'Write the numerator',
-      blanks: [{ id: 'num', label: 'Top box', kind: 'num', answer: () => String(p.num) }],
-      firstWrong: (e) => (eqInt(e.num, p.num) ? null : 'num'),
-      show: () => `${p.decimal}: the digits after the point are ${p.digits}. Write ${p.num} on top. Drop the point.`,
-      fix: () => `Look only at the digits after the point in ${p.decimal}: ${p.digits}. Write ${p.num} in the top box, with no point.`,
-      spot: ['prompt'],
-    },
-    {
-      id: 'denominator', tpl: 'denominator', title: 'Write the denominator',
-      blanks: [{ id: 'den', label: 'Bottom box', kind: 'num', answer: () => String(p.den) }],
+      id: 'denominator', tpl: 'denominator', title: 'Choose the fraction denominator',
+      blanks: [{ id: 'den', label: 'Fraction bottom', kind: 'num', answer: () => String(p.den) }],
       firstWrong: (e) => (eqInt(e.den, p.den) ? null : 'den'),
-      show: () => `${p.decimal} has ${p.places} decimal place${p.places === 1 ? '' : 's'}. 1 with ${zeros} = ${p.den}. Write ${p.den} under the slash.`,
-      fix: () => `Count the decimal places in ${p.decimal}: ${p.places}. Write 1 with ${zeros}: ${p.den}.`,
+      show: () => p.places + ' decimal place' + (p.places === 1 ? '' : 's') + ' means ' + p.den + 'ths. Write ' + p.den + ' as the common bottom.',
+      fix: () => 'Count the digits after the point: ' + p.places + '. Use the matching fraction scale: ' + p.den + 'ths.',
       spot: ['prompt'],
     },
     {
-      id: 'divisor', tpl: 'divisor', title: 'Write the common divisor',
-      blanks: [{ id: 'div', label: 'Divisor box', kind: 'num', answer: () => String(p.div) }],
+      id: 'dissect', tpl: 'dissect', title: 'Dissect the decimal',
+      blanks: DISSECT_KEYS.slice(0, p.places).flatMap((key, index) => [
+        {
+          id: 'p' + index, label: 'Use this key fraction piece', kind: 'mark' as const,
+          answer: () => (selected.has('p' + index) ? '1' : ''),
+        },
+        {
+          id: 'rem' + index, label: 'Remaining decimal after this row', kind: 'dec' as const,
+          answer: () => dissectRemainders[index],
+        },
+      ]),
+      firstWrong: (e) => {
+        for (let index = 0; index < p.places; index += 1) {
+          if (markOn(e['p' + index]) !== selected.has('p' + index)) return 'p' + index;
+          const entered = ratFromDecimal(String(e['rem' + index] ?? ''));
+          const expected = ratFromDecimal(dissectRemainders[index]);
+          if (!entered || !expected || !ratEqual(entered, expected)) return 'rem' + index;
+        }
+        return null;
+      },
+      show: () => p.decimal + ' = ' + p.parts.map((part) => part.decimal).join(' + ') + '. Subtract each selected key decimal in order and record the remainder after every row.',
+      fix: () => 'Start with the largest key decimal. If it fits, subtract it and record the new remainder; if it does not fit, leave the remainder unchanged. Continue down the key list.',
+      spot: ['prompt'],
+    },
+    {
+      id: 'add-pieces', tpl: 'add-pieces', title: 'Convert pieces and add',
+      blanks: [{ id: 'sumTop', label: 'Added numerator', kind: 'num', answer: () => String(p.num) }],
+      firstWrong: (e) => (eqInt(e.sumTop, p.num) ? null : 'sumTop'),
+      show: () => p.parts.map((part) => part.fraction + ' = ' + part.numerator + '/' + p.den).join('; ') + '. Add the tops: ' + p.num + '/' + p.den + '.',
+      fix: () => 'Convert each recorded key fraction to the common bottom ' + p.den + ', then add the numerators. Keep the common bottom.',
+      spot: ['r-piece-0'],
+    },
+    {
+      id: 'reduce-divisor', tpl: 'reduce-divisor', title: 'Find a common divisor if needed',
+      blanks: [{ id: 'div', label: 'Common divisor', kind: 'num', answer: () => String(p.div) }],
       firstWrong: (e) => (eqInt(e.div, p.div) ? null : 'div'),
-      show: () => `The largest number that divides ${p.num} and ${p.den} is ${p.div}. Write ${p.div}.`,
-      fix: () => `Find the largest number that goes into both ${p.num} and ${p.den} with nothing left over. That is ${p.div}.`,
-      spot: ['frac'],
+      show: () => 'The largest number dividing ' + p.num + ' and ' + p.den + ' evenly is ' + p.div + '. If it is 1, the fraction is already reduced.',
+      fix: () => 'Find the largest whole number that divides both the added top and the common bottom with no remainder. If none larger than 1 works, use 1.',
+      spot: ['sum'],
     },
     {
-      id: 'cross', tpl: 'cross', title: 'Cross out the old numbers',
-      blanks: [
-        { id: 'xNum', label: 'Cross out top', kind: 'mark', answer: () => '1' },
-        { id: 'xDen', label: 'Cross out bottom', kind: 'mark', answer: () => '1' },
-      ],
-      firstWrong: (e) => (!markOn(e.xNum) ? 'xNum' : !markOn(e.xDen) ? 'xDen' : null),
-      show: () => `Cross out ${p.num} and ${p.den}.`,
-      fix: () => `Tap both cross-out buttons: the old top (${p.num}) and the old bottom (${p.den}).`,
-      spot: ['frac'],
-    },
-    {
-      id: 'reduced-top', tpl: 'reduced-top', title: 'Write the reduced top',
-      blanks: [{ id: 'rt', label: 'New top box', kind: 'num', answer: () => String(p.rt) }],
+      id: 'reduced-top', tpl: 'reduced-top', title: 'Reduce the top',
+      blanks: [{ id: 'rt', label: 'Reduced top', kind: 'num', answer: () => String(p.rt) }],
       firstWrong: (e) => (eqInt(e.rt, p.rt) ? null : 'rt'),
-      show: () => `${p.num} ÷ ${p.div} = ${p.rt}. Write ${p.rt} on top.`,
-      fix: () => `Divide the old top by the divisor: ${p.num} ÷ ${p.div} = ${p.rt}.`,
-      spot: ['frac'],
+      show: () => p.num + ' ÷ ' + p.div + ' = ' + p.rt + '. Write the reduced top.',
+      fix: () => 'Divide the added numerator by the common divisor: ' + p.num + ' ÷ ' + p.div + '.',
+      spot: ['sum'],
     },
     {
-      id: 'reduced-bottom', tpl: 'reduced-bottom', title: 'Write the reduced bottom',
-      blanks: [{ id: 'rb', label: 'New bottom box', kind: 'num', answer: () => String(p.rb) }],
+      id: 'reduced-bottom', tpl: 'reduced-bottom', title: 'Reduce the bottom',
+      blanks: [{ id: 'rb', label: 'Reduced bottom', kind: 'num', answer: () => String(p.rb) }],
       firstWrong: (e) => (eqInt(e.rb, p.rb) ? null : 'rb'),
-      show: () => `${p.den} ÷ ${p.div} = ${p.rb}. Write ${p.rb} on the bottom.`,
-      fix: () => `Divide the old bottom by the same divisor: ${p.den} ÷ ${p.div} = ${p.rb}.`,
-      spot: ['frac'],
+      show: () => p.den + ' ÷ ' + p.div + ' = ' + p.rb + '. Use the same divisor on the bottom.',
+      fix: () => 'Divide the common bottom by the same divisor: ' + p.den + ' ÷ ' + p.div + '.',
+      spot: ['sum'],
     },
     {
       id: 'calc', tpl: 'calc', title: 'Verify on the calculator',
       blanks: [{ id: 'calc', label: 'Calculator check', kind: 'calc', answer: () => 'ok' }],
       firstWrong: (e) => (e.calc === 'ok' ? null : 'calc'),
-      show: () => `Press ${p.rt} ÷ ${p.rb} =. The screen shows ${p.decimal}. It matches. Answer: ${p.rt}/${p.rb}.`,
-      fix: () => `Press ${p.rt} ÷ ${p.rb} = on the calculator. The screen must show ${p.decimal}.`,
+      show: () => 'Press ' + p.rt + ' ÷ ' + p.rb + ' =. The screen should show ' + p.decimal + '.',
+      fix: () => 'Enter the reduced top, ÷, the reduced bottom, and =. Compare the screen with ' + p.decimal + '.',
       spot: ['reduced'],
       calc: {
         keys: () => [...keysFor(String(p.rt)), '÷', ...keysFor(String(p.rb)), '='],
@@ -152,8 +209,442 @@ export function buildDecToFrac(params: Params): ProblemInst {
       },
     },
   ];
-  return { doorId: 'dec-to-frac', params: { decimal: p.decimal }, prompt: `${p.decimal} = ? (as a fraction)`, paper, steps, answer: `${p.rt}/${p.rb}` };
+  return { doorId: 'dec-to-frac', params: { decimal: p.decimal }, prompt: p.decimal + ' = ? (as a fraction)', paper, steps, answer: p.rt + '/' + p.rb };
 }
+
+
+/* ================= Fractions to Decimals ================= */
+
+const FRACTION_KEY_DECIMALS: Record<number, { decimal: string; digits: string; places: number }> = {
+  2: { decimal: '0.500', digits: '500', places: 3 },
+  4: { decimal: '0.250', digits: '250', places: 3 },
+  8: { decimal: '0.125', digits: '125', places: 3 },
+  16: { decimal: '0.0625', digits: '0625', places: 4 },
+  32: { decimal: '0.03125', digits: '03125', places: 5 },
+  64: { decimal: '0.015625', digits: '015625', places: 6 },
+};
+
+export interface FracToDecParts {
+  numerator: number;
+  denominator: number;
+  keyDecimal: string;
+  digits: string;
+  places: number;
+  product: number;
+  decimal: string;
+}
+
+function decimalFromIntegerProduct(product: number, places: number): string {
+  const digits = String(product).padStart(places + 1, '0');
+  return digits.slice(0, -places) + '.' + digits.slice(-places);
+}
+
+export function analyzeFracToDec(params: Params): FracToDecParts | null {
+  const numerator = Number(params.numerator);
+  const denominator = Number(params.denominator);
+  const key = FRACTION_KEY_DECIMALS[denominator];
+  if (!Number.isInteger(numerator) || !key || numerator < 1 || numerator >= denominator) return null;
+  const product = Number(key.digits) * numerator;
+  if (!Number.isSafeInteger(product) || product >= 10 ** key.places) return null;
+  return {
+    numerator,
+    denominator,
+    keyDecimal: key.decimal,
+    digits: key.digits,
+    places: key.places,
+    product,
+    decimal: decimalFromIntegerProduct(product, key.places),
+  };
+}
+
+export const FRAC_TO_DEC_TWIN: Params = { numerator: 7, denominator: 32 };
+
+export function genFracToDec(rnd: () => number, avoid: string[]): Params {
+  const denominators = [2, 4, 8, 16, 32, 64];
+  for (let i = 0; i < 400; i += 1) {
+    const denominator = pick(rnd, denominators);
+    const numerator = intBetween(rnd, 1, denominator - 1);
+    const key = numerator + '/' + denominator;
+    if (avoid.includes(key)) continue;
+    return { numerator, denominator };
+  }
+  return { numerator: 5, denominator: 16 };
+}
+
+export function fracToDecKey(p: Params): string {
+  return String(p.numerator) + '/' + String(p.denominator);
+}
+
+export function buildFracToDec(params: Params): ProblemInst {
+  const p = analyzeFracToDec(params) ?? analyzeFracToDec(FRAC_TO_DEC_TWIN)!;
+  const target = rat(p.numerator, p.denominator);
+  const paper: PaperRow[] = [
+    { id: 'r-fraction', kind: 'line', fromStep: 0, cells: [f(t(String(p.numerator)), t(String(p.denominator)), 'fraction'), op('=')] },
+    { id: 'r-key', kind: 'line', fromStep: 0, cells: [t('1/' + p.denominator), op('='), b('keyDecimal')] },
+    { id: 'r-multiply', kind: 'line', fromStep: 1, cells: [b('digits'), op('×'), t(String(p.numerator)), op('='), b('product')] },
+    { id: 'r-result', kind: 'line', fromStep: 3, cells: [b('result')] },
+  ];
+  const steps: StepInst[] = [
+    {
+      id: 'key-decimal', tpl: 'key-decimal', title: 'Find the matching key decimal',
+      blanks: [{ id: 'keyDecimal', label: 'Unit-fraction key decimal', kind: 'dec', answer: () => p.keyDecimal }],
+      firstWrong: (e) => {
+        const entered = ratFromDecimal(String(e.keyDecimal ?? ''));
+        return entered && ratEqual(entered, rat(1, p.denominator)) ? null : 'keyDecimal';
+      },
+      show: () => 'Use the key table: 1/' + p.denominator + ' = ' + p.keyDecimal + '.',
+      fix: () => 'Find the unit fraction with bottom ' + p.denominator + ' in the key-decimal table. Use ' + p.keyDecimal + '.',
+      spot: ['fraction'],
+    },
+    {
+      id: 'remove-point', tpl: 'remove-point', title: 'Remove the decimal point',
+      blanks: [{ id: 'digits', label: 'Digits without decimal point', kind: 'num', answer: () => p.digits }],
+      firstWrong: (e) => (eqInt(e.digits, Number(p.digits)) ? null : 'digits'),
+      show: () => 'Remove the point from ' + p.keyDecimal + ' and write the digits ' + p.digits + '. Keep the number of decimal places in mind: ' + p.places + '.',
+      fix: () => 'Copy the digits from ' + p.keyDecimal + ' without the decimal point. Do not change their order or drop leading zeroes.',
+      spot: ['keyDecimal'],
+    },
+    {
+      id: 'multiply-numerator', tpl: 'multiply-numerator', title: 'Multiply by the fraction numerator',
+      blanks: [{ id: 'product', label: 'Whole-number product', kind: 'num', answer: () => String(p.product) }],
+      firstWrong: (e) => (eqInt(e.product, p.product) ? null : 'product'),
+      show: () => p.digits + ' × ' + p.numerator + ' = ' + p.product + '.',
+      fix: () => 'Multiply the digits without the point (' + p.digits + ') by the numerator (' + p.numerator + '). Keep the product as a whole number for now.',
+      spot: ['digits', 'fraction'],
+    },
+    {
+      id: 'restore-point', tpl: 'restore-point', title: 'Restore the decimal point',
+      blanks: [{ id: 'result', label: 'Decimal result', kind: 'dec', answer: () => p.decimal }],
+      firstWrong: (e) => {
+        const entered = ratFromDecimal(String(e.result ?? ''));
+        return entered && ratEqual(entered, target) ? null : 'result';
+      },
+      show: () => 'Put the point back ' + p.places + ' places from the right: ' + p.decimal + '.',
+      fix: () => 'Count ' + p.places + ' places from the right side of ' + p.product + '. Place the decimal point there, adding a leading zero if needed.',
+      spot: ['product'],
+    },
+    {
+      id: 'calculator-check', tpl: 'calculator-check', title: 'Check by division on the calculator',
+      blanks: [{ id: 'calc', label: 'Calculator check', kind: 'calc', answer: () => 'ok' }],
+      firstWrong: (e) => (e.calc === 'ok' ? null : 'calc'),
+      show: () => 'Press ' + p.numerator + ' ÷ ' + p.denominator + ' =. The screen should agree with ' + p.decimal + '.',
+      fix: () => 'Enter numerator, ÷, denominator, and =. Compare the screen with the decimal you made by hand.',
+      spot: ['fraction', 'result'],
+      calc: {
+        keys: () => [...keysFor(String(p.numerator)), '÷', ...keysFor(String(p.denominator)), '='],
+        target: () => target,
+      },
+    },
+  ];
+  return {
+    doorId: 'frac-to-dec',
+    params: { numerator: p.numerator, denominator: p.denominator },
+    prompt: p.numerator + '/' + p.denominator + ' = ? (as a decimal)',
+    paper,
+    steps,
+    answer: p.decimal,
+  };
+}
+
+
+/* ================= Feet and Inches ================= */
+
+export interface FeetInchesParts {
+  operation: '+' | '-';
+  topFeet: number;
+  topInches: number;
+  topTenths: number;
+  bottomFeet: number;
+  bottomInches: number;
+  bottomTenths: number;
+  tenthsSum: number;
+  tenthsCarry: number;
+  tenthsBorrow: number;
+  tenthsResult: number;
+  inchesSum: number;
+  inchesCarry: number;
+  inchesBorrow: number;
+  inchesResult: number;
+  feetResult: number;
+  topTotalTenths: number;
+  bottomTotalTenths: number;
+  resultTotalTenths: number;
+}
+
+function totalTenths(feet: number, inches: number, tenths: number): number {
+  return feet * 120 + inches * 10 + tenths;
+}
+
+function validFeetInchesValue(p: Params): boolean {
+  const opValue = String(p.operation);
+  const values = [p.topFeet, p.topInches, p.topTenths, p.bottomFeet, p.bottomInches, p.bottomTenths].map(Number);
+  return (opValue === '+' || opValue === '-') &&
+    values.every(Number.isInteger) &&
+    Number(p.topFeet) >= 0 && Number(p.bottomFeet) >= 0 &&
+    Number(p.topInches) >= 0 && Number(p.topInches) <= 11 &&
+    Number(p.bottomInches) >= 0 && Number(p.bottomInches) <= 11 &&
+    Number(p.topTenths) >= 0 && Number(p.topTenths) <= 9 &&
+    Number(p.bottomTenths) >= 0 && Number(p.bottomTenths) <= 9;
+}
+
+export function analyzeFeetInches(params: Params): FeetInchesParts | null {
+  if (!validFeetInchesValue(params)) return null;
+  const operation = String(params.operation) as '+' | '-';
+  const topFeet = Number(params.topFeet);
+  const topInches = Number(params.topInches);
+  const topTenths = Number(params.topTenths);
+  const bottomFeet = Number(params.bottomFeet);
+  const bottomInches = Number(params.bottomInches);
+  const bottomTenths = Number(params.bottomTenths);
+  const topTotal = totalTenths(topFeet, topInches, topTenths);
+  const bottomTotal = totalTenths(bottomFeet, bottomInches, bottomTenths);
+  if (operation === '-' && topTotal < bottomTotal) return null;
+
+  let tenthsSum = 0;
+  let tenthsCarry = 0;
+  let tenthsBorrow = 0;
+  let tenthsResult = 0;
+  let inchesSum = 0;
+  let inchesCarry = 0;
+  let inchesBorrow = 0;
+  let inchesResult = 0;
+  let feetResult = 0;
+
+  if (operation === '+') {
+    tenthsSum = topTenths + bottomTenths;
+    tenthsCarry = Math.floor(tenthsSum / 10);
+    tenthsResult = tenthsSum % 10;
+    inchesSum = topInches + bottomInches + tenthsCarry;
+    inchesCarry = Math.floor(inchesSum / 12);
+    inchesResult = inchesSum % 12;
+    feetResult = topFeet + bottomFeet + inchesCarry;
+  } else {
+    tenthsBorrow = topTenths < bottomTenths ? 1 : 0;
+    tenthsResult = topTenths + (tenthsBorrow ? 10 : 0) - bottomTenths;
+    const topWholeAfterTenthsBorrow = topInches - tenthsBorrow;
+    inchesBorrow = topWholeAfterTenthsBorrow < bottomInches ? 1 : 0;
+    inchesResult = topWholeAfterTenthsBorrow + (inchesBorrow ? 12 : 0) - bottomInches;
+    feetResult = topFeet - inchesBorrow - bottomFeet;
+  }
+  const resultTotal = operation === '+' ? topTotal + bottomTotal : topTotal - bottomTotal;
+  return {
+    operation, topFeet, topInches, topTenths, bottomFeet, bottomInches, bottomTenths,
+    tenthsSum, tenthsCarry, tenthsBorrow, tenthsResult, inchesSum, inchesCarry,
+    inchesBorrow, inchesResult, feetResult, topTotalTenths: topTotal,
+    bottomTotalTenths: bottomTotal, resultTotalTenths: resultTotal,
+  };
+}
+
+export const FEET_INCHES_ADD_TWIN: Params = {
+  operation: '+', topFeet: 6, topInches: 7, topTenths: 4,
+  bottomFeet: 2, bottomInches: 6, bottomTenths: 8,
+};
+export const FEET_INCHES_SUB_TWIN: Params = {
+  operation: '-', topFeet: 6, topInches: 2, topTenths: 3,
+  bottomFeet: 2, bottomInches: 7, bottomTenths: 8,
+};
+
+function feetInchesParamsKey(p: Params): string {
+  return [p.operation, p.topFeet, p.topInches, p.topTenths, p.bottomFeet, p.bottomInches, p.bottomTenths].join('|');
+}
+
+export function genFeetInches(rnd: () => number, avoid: string[], operationFilter?: '+' | '-'): Params {
+  for (let i = 0; i < 500; i += 1) {
+    const operation = operationFilter ?? pick(rnd, ['+', '-'] as const);
+    let top = {
+      feet: intBetween(rnd, 1, 8),
+      inches: intBetween(rnd, 0, 11),
+      tenths: intBetween(rnd, 0, 9),
+    };
+    let bottom = {
+      feet: intBetween(rnd, 0, 5),
+      inches: intBetween(rnd, 0, 11),
+      tenths: intBetween(rnd, 0, 9),
+    };
+    if (operation === '-' && totalTenths(top.feet, top.inches, top.tenths) < totalTenths(bottom.feet, bottom.inches, bottom.tenths)) {
+      [top, bottom] = [bottom, top];
+    }
+    if (operation === '-' && totalTenths(top.feet, top.inches, top.tenths) === totalTenths(bottom.feet, bottom.inches, bottom.tenths)) continue;
+    const params: Params = {
+      operation,
+      topFeet: top.feet, topInches: top.inches, topTenths: top.tenths,
+      bottomFeet: bottom.feet, bottomInches: bottom.inches, bottomTenths: bottom.tenths,
+    };
+    const key = feetInchesParamsKey(params);
+    if (avoid.includes(key)) continue;
+    if (!analyzeFeetInches(params)) continue;
+    return params;
+  }
+  return { ...(operationFilter === '-' ? FEET_INCHES_SUB_TWIN : FEET_INCHES_ADD_TWIN) };
+}
+
+function inchesDecimal(inches: number, tenths: number): string {
+  return String(inches) + '.' + String(tenths);
+}
+
+function feetInchesLabel(feet: number, inches: number, tenths: number): string {
+  return feet + ' ft ' + inchesDecimal(inches, tenths) + ' in';
+}
+
+function calculatorLengthKeys(feet: number, inches: number, tenths: number): string[] {
+  return [
+    ...keysFor(String(feet)), '×', '1', '2', '+',
+    ...keysFor(inchesDecimal(inches, tenths)), '=',
+  ];
+}
+
+export function buildFeetInches(params: Params): ProblemInst {
+  const fallback = String(params.operation) === '-' ? FEET_INCHES_SUB_TWIN : FEET_INCHES_ADD_TWIN;
+  const p = analyzeFeetInches(params) ?? analyzeFeetInches(fallback)!;
+  const topDecimal = inchesDecimal(p.topInches, p.topTenths);
+  const bottomDecimal = inchesDecimal(p.bottomInches, p.bottomTenths);
+  const resultDecimal = inchesDecimal(p.inchesResult, p.tenthsResult);
+  const operator = p.operation === '+' ? '+' : '−';
+  const topValue = rat(p.topTotalTenths, 10);
+  const bottomValue = rat(p.bottomTotalTenths, 10);
+  const resultValue = rat(p.resultTotalTenths, 10);
+  const paper: PaperRow[] = [
+    { id: 'r-top', kind: 'line', fromStep: 0, cells: [t(feetInchesLabel(p.topFeet, p.topInches, p.topTenths), 'topMeasure')] },
+    { id: 'r-bottom', kind: 'line', fromStep: 0, cells: [op(operator), t(feetInchesLabel(p.bottomFeet, p.bottomInches, p.bottomTenths), 'bottomMeasure')] },
+    { id: 'r-rule', kind: 'rule', fromStep: 0, cells: [] },
+    { id: 'r-result', kind: 'line', fromStep: 0, cells: [b('feetResult'), t(' ft '), b('inchesResult'), t('.'), b('tenthsResult'), t(' in')] },
+  ];
+  const steps: StepInst[] = [];
+  if (p.operation === '+') {
+    steps.push({
+      id: 'add-tenths', tpl: 'add-tenths', title: 'Add the tenths',
+      blanks: [{ id: 'tenthsSum', label: 'Tenths sum', kind: 'num', answer: () => String(p.tenthsSum) }],
+      firstWrong: (e) => (eqInt(e.tenthsSum, p.tenthsSum) ? null : 'tenthsSum'),
+      show: () => p.topTenths + ' + ' + p.bottomTenths + ' = ' + p.tenthsSum + ' tenths.',
+      fix: () => 'Add only the tenths digits first: ' + p.topTenths + ' + ' + p.bottomTenths + '.',
+      spot: ['topMeasure', 'bottomMeasure'],
+    });
+    steps.push({
+      id: 'carry-tenths', tpl: 'carry-tenths', title: 'Regroup every 10 tenths as 1 inch',
+      blanks: [
+        { id: 'tenthsCarry', label: 'Whole-inch carry', kind: 'num', answer: () => String(p.tenthsCarry) },
+        { id: 'tenthsResult', label: 'Tenths left', kind: 'num', answer: () => String(p.tenthsResult) },
+      ],
+      firstWrong: (e) => (!eqInt(e.tenthsCarry, p.tenthsCarry) ? 'tenthsCarry' : !eqInt(e.tenthsResult, p.tenthsResult) ? 'tenthsResult' : null),
+      show: () => p.tenthsSum + ' tenths = ' + p.tenthsCarry + ' whole inch' + (p.tenthsCarry === 1 ? '' : 'es') + ' and ' + p.tenthsResult + ' tenths.',
+      fix: () => 'Trade each full group of 10 tenths for 1 whole inch. Keep the leftover tenths: ' + p.tenthsResult + '.',
+      spot: ['r-result'],
+    });
+    steps.push({
+      id: 'add-inches', tpl: 'add-inches', title: 'Add whole inches and the carry',
+      blanks: [{ id: 'inchesSum', label: 'Whole-inch sum', kind: 'num', answer: () => String(p.inchesSum) }],
+      firstWrong: (e) => (eqInt(e.inchesSum, p.inchesSum) ? null : 'inchesSum'),
+      show: () => p.topInches + ' + ' + p.bottomInches + ' + ' + p.tenthsCarry + ' carried inch = ' + p.inchesSum + ' inches.',
+      fix: () => 'Add the whole inches, then include the carried inch from the tenths column: ' + p.topInches + ' + ' + p.bottomInches + ' + ' + p.tenthsCarry + '.',
+      spot: ['topMeasure', 'bottomMeasure'],
+    });
+    steps.push({
+      id: 'carry-inches', tpl: 'carry-inches', title: 'Regroup every 12 inches as 1 foot',
+      blanks: [
+        { id: 'inchesCarry', label: 'Foot carry', kind: 'num', answer: () => String(p.inchesCarry) },
+        { id: 'inchesResult', label: 'Whole inches left', kind: 'num', answer: () => String(p.inchesResult) },
+      ],
+      firstWrong: (e) => (!eqInt(e.inchesCarry, p.inchesCarry) ? 'inchesCarry' : !eqInt(e.inchesResult, p.inchesResult) ? 'inchesResult' : null),
+      show: () => p.inchesSum + ' inches = ' + p.inchesCarry + ' foot' + (p.inchesCarry === 1 ? '' : 's') + ' and ' + p.inchesResult + ' inches.',
+      fix: () => 'Trade each full group of 12 inches for 1 foot. The remainder is ' + p.inchesResult + ' inches.',
+      spot: ['r-result'],
+    });
+    steps.push({
+      id: 'add-feet', tpl: 'add-feet', title: 'Add feet and the foot carry',
+      blanks: [{ id: 'feetResult', label: 'Feet result', kind: 'num', answer: () => String(p.feetResult) }],
+      firstWrong: (e) => (eqInt(e.feetResult, p.feetResult) ? null : 'feetResult'),
+      show: () => p.topFeet + ' + ' + p.bottomFeet + ' + ' + p.inchesCarry + ' carried foot = ' + p.feetResult + ' feet.',
+      fix: () => 'Add the feet, then include the carried foot from the 12-inch regrouping.',
+      spot: ['topMeasure', 'bottomMeasure', 'r-result'],
+    });
+  } else {
+    steps.push({
+      id: 'borrow-tenths', tpl: 'borrow-tenths', title: 'Borrow 1 whole inch only if tenths require it',
+      blanks: [{ id: 'borrowTenths', label: 'Borrow one inch for tenths', kind: 'mark', answer: () => (p.tenthsBorrow ? '1' : '') }],
+      firstWrong: (e) => (markOn(e.borrowTenths) === (p.tenthsBorrow === 1) ? null : 'borrowTenths'),
+      show: () => p.tenthsBorrow ? 'Top tenths ' + p.topTenths + ' is smaller than ' + p.bottomTenths + '. Borrow 1 whole inch = 10 tenths.' : 'Top tenths ' + p.topTenths + ' is large enough. No 10-tenths borrow is needed.',
+      fix: () => p.tenthsBorrow ? 'Because ' + p.topTenths + ' is smaller than ' + p.bottomTenths + ', borrow 1 whole inch and add 10 to the top tenths.' : 'Compare the tenths digits. Since the top is not smaller, subtract them directly; do not borrow.',
+      spot: ['topMeasure', 'bottomMeasure'],
+    });
+    steps.push({
+      id: 'subtract-tenths', tpl: 'subtract-tenths', title: 'Subtract tenths',
+      blanks: [{ id: 'tenthsResult', label: 'Tenths difference', kind: 'num', answer: () => String(p.tenthsResult) }],
+      firstWrong: (e) => (eqInt(e.tenthsResult, p.tenthsResult) ? null : 'tenthsResult'),
+      show: () => (p.topTenths + (p.tenthsBorrow ? 10 : 0)) + ' − ' + p.bottomTenths + ' = ' + p.tenthsResult + ' tenths.',
+      fix: () => p.tenthsBorrow ? 'After borrowing, add 10 tenths to the top: ' + p.topTenths + ' + 10. Then subtract the bottom tenths.' : 'Subtract the bottom tenths from the top tenths.',
+      spot: ['r-result'],
+    });
+    steps.push({
+      id: 'borrow-foot', tpl: 'borrow-foot', title: 'Borrow 1 foot only if whole inches require it',
+      blanks: [{ id: 'borrowFoot', label: 'Borrow one foot for whole inches', kind: 'mark', answer: () => (p.inchesBorrow ? '1' : '') }],
+      firstWrong: (e) => (markOn(e.borrowFoot) === (p.inchesBorrow === 1) ? null : 'borrowFoot'),
+      show: () => {
+        const adjusted = p.topInches - p.tenthsBorrow;
+        return p.inchesBorrow ? 'After the tenths borrow, ' + adjusted + ' whole inches is smaller than ' + p.bottomInches + '. Borrow 1 foot = 12 inches.' : 'After the tenths borrow, ' + adjusted + ' whole inches is enough. No foot borrow is needed.';
+      },
+      fix: () => p.inchesBorrow ? 'After the tenths borrow, compare whole inches. Since the top is smaller, borrow 1 foot as 12 inches.' : 'Compare whole inches after any tenths borrow. Since the top is large enough, do not borrow a foot.',
+      spot: ['topMeasure', 'bottomMeasure'],
+    });
+    steps.push({
+      id: 'subtract-inches', tpl: 'subtract-inches', title: 'Subtract whole inches',
+      blanks: [{ id: 'inchesResult', label: 'Whole-inch difference', kind: 'num', answer: () => String(p.inchesResult) }],
+      firstWrong: (e) => (eqInt(e.inchesResult, p.inchesResult) ? null : 'inchesResult'),
+      show: () => (p.topInches - p.tenthsBorrow + (p.inchesBorrow ? 12 : 0)) + ' − ' + p.bottomInches + ' = ' + p.inchesResult + ' inches.',
+      fix: () => 'Adjust the top inches for the tenths borrow first. If needed, add 12 inches from the foot borrow. Then subtract the bottom whole inches.',
+      spot: ['r-result'],
+    });
+    steps.push({
+      id: 'subtract-feet', tpl: 'subtract-feet', title: 'Subtract feet',
+      blanks: [{ id: 'feetResult', label: 'Feet difference', kind: 'num', answer: () => String(p.feetResult) }],
+      firstWrong: (e) => (eqInt(e.feetResult, p.feetResult) ? null : 'feetResult'),
+      show: () => p.topFeet + ' − ' + p.inchesBorrow + ' borrowed foot − ' + p.bottomFeet + ' = ' + p.feetResult + ' feet.',
+      fix: () => 'Subtract the bottom feet from the top feet, also subtracting 1 foot if you borrowed 12 inches.',
+      spot: ['r-result'],
+    });
+  }
+  const calcSteps: StepInst[] = [
+    {
+      id: 'calculator-top', tpl: 'calculator-top', title: 'Calculator check: convert the top measure to inches',
+      blanks: [{ id: 'calcTop', label: 'Top total-inches check', kind: 'calc', answer: () => 'ok' }],
+      firstWrong: (e) => (e.calcTop === 'ok' ? null : 'calcTop'),
+      show: () => 'Enter ' + p.topFeet + ' × 12 + ' + topDecimal + ' =. The total is ' + (p.topTotalTenths / 10) + ' inches.',
+      fix: () => 'Convert feet first: feet × 12. Then add the inches (including tenths).',
+      spot: ['topMeasure'],
+      calc: { keys: () => calculatorLengthKeys(p.topFeet, p.topInches, p.topTenths), target: () => topValue },
+    },
+    {
+      id: 'calculator-bottom', tpl: 'calculator-bottom', title: 'Calculator check: convert the second measure to inches',
+      blanks: [{ id: 'calcBottom', label: 'Second total-inches check', kind: 'calc', answer: () => 'ok' }],
+      firstWrong: (e) => (e.calcBottom === 'ok' ? null : 'calcBottom'),
+      show: () => 'Enter ' + p.bottomFeet + ' × 12 + ' + bottomDecimal + ' =. The total is ' + (p.bottomTotalTenths / 10) + ' inches.',
+      fix: () => 'Convert the second measure separately: feet × 12, then add its inches (including tenths).',
+      spot: ['bottomMeasure'],
+      calc: { keys: () => calculatorLengthKeys(p.bottomFeet, p.bottomInches, p.bottomTenths), target: () => bottomValue },
+    },
+    {
+      id: 'calculator-result', tpl: 'calculator-result', title: 'Calculator check: combine the total inches',
+      blanks: [{ id: 'calcResult', label: 'Combined total-inches check', kind: 'calc', answer: () => 'ok' }],
+      firstWrong: (e) => (e.calcResult === 'ok' ? null : 'calcResult'),
+      show: () => 'Enter ' + (p.topTotalTenths / 10) + ' ' + operator + ' ' + (p.bottomTotalTenths / 10) + ' =. The result is ' + (p.resultTotalTenths / 10) + ' total inches.',
+      fix: () => 'Use the two total-inch values from the previous calculator checks. Add them for addition or subtract the smaller from the larger for subtraction.',
+      spot: ['r-result'],
+      calc: {
+        keys: () => [...keysFor(String(p.topTotalTenths / 10)), p.operation === '+' ? '+' : '−', ...keysFor(String(p.bottomTotalTenths / 10)), '='],
+        target: () => resultValue,
+      },
+    },
+  ];
+  steps.push(...calcSteps);
+  return {
+    doorId: p.operation === '+' ? 'add-ft-in' : 'sub-ft-in',
+    params: { ...params },
+    prompt: feetInchesLabel(p.topFeet, p.topInches, p.topTenths) + ' ' + operator + ' ' + feetInchesLabel(p.bottomFeet, p.bottomInches, p.bottomTenths),
+    paper,
+    steps,
+    answer: p.feetResult + ' ft ' + resultDecimal + ' in',
+  };
+}
+
 
 /* ================= Adding Fractions ================= */
 
@@ -586,6 +1077,9 @@ export const MATH_IMPLS: Record<string, MathDoorImpl> = {
     gen: (rnd, avoid) => genDecToFrac(rnd, avoid),
     key: (p) => String(p.decimal),
   },
+  'frac-to-dec': { twin: FRAC_TO_DEC_TWIN, build: buildFracToDec, gen: genFracToDec, key: fracToDecKey },
+  'add-ft-in': { twin: FEET_INCHES_ADD_TWIN, build: (p) => buildFeetInches({ ...p, operation: '+' }), gen: (rnd, avoid) => genFeetInches(rnd, avoid, '+'), key: feetInchesParamsKey },
+  'sub-ft-in': { twin: FEET_INCHES_SUB_TWIN, build: (p) => buildFeetInches({ ...p, operation: '-' }), gen: (rnd, avoid) => genFeetInches(rnd, avoid, '-'), key: feetInchesParamsKey },
   'frac-add': { twin: FRAC_ADD_TWIN, build: buildFracAdd, gen: (rnd, avoid) => genFracAdd(rnd, avoid), key: fracAddKey },
   'dec-add': { twin: DEC_ADD_TWIN, build: buildDecAdd, gen: genDecAdd, key: decAddKey },
 };

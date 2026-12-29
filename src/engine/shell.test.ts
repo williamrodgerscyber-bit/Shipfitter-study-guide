@@ -23,7 +23,7 @@ import { DOORS, isScored } from './registry';
 const sampleSave = (): SaveData => {
   const save = emptySave();
   save.last = 'dec-add';
-  save.ledger = { 'dec-add.lineup': 2, 'dec-to-frac.numerator': 1, 'unknown.key': 4 };
+  save.ledger = { 'dec-add.lineup': 2, 'dec-to-frac.dissect': 1, 'unknown.key': 4 };
   save.mastery = {
     'dec-add': { reps: 3, cleanReps: 2, streak: 1 },
     'dec-to-frac': { reps: 1, cleanReps: 0, streak: 0 },
@@ -135,7 +135,7 @@ describe('tracks pack: all open and fresh (P05)', () => {
 describe('shell mistakes and progress use plain words', () => {
   it('maps mistake ledger keys to doors and steps, ignores unknown keys', () => {
     const mistakes = listMistakes(sampleSave());
-    expect(mistakes.map((m) => m.key)).toEqual(['dec-add.lineup', 'dec-to-frac.numerator']);
+    expect(mistakes.map((m) => m.key)).toEqual(['dec-add.lineup', 'dec-to-frac.dissect']);
     expect(mistakes[0]).toMatchObject({ count: 2, doorId: 'dec-add', doorTitle: 'Adding Decimals' });
     expect(mistakes[0].stepTitle).toBeTruthy();
     expect(mistakes[1].count).toBe(1);
@@ -145,7 +145,7 @@ describe('shell mistakes and progress use plain words', () => {
   it('lists practice rows with tries and stage, without score or streak labels', () => {
     const rows = listPractice(sampleSave());
     expect(rows).toEqual([
-      { doorId: 'dec-to-frac', title: 'Decimals to Fractions', attempts: 1, cleanTries: 0, stage: 'Opened' },
+      { doorId: 'dec-to-frac', title: 'Decimals to Fractions (Dissect the Decimal)', attempts: 1, cleanTries: 0, stage: 'Opened' },
       { doorId: 'dec-add', title: 'Adding Decimals', attempts: 3, cleanTries: 2, stage: 'Guided checklist' },
     ]);
     for (const row of rows) {
@@ -160,7 +160,7 @@ describe('shell mistakes and progress use plain words', () => {
 
   it('keeps the built lessons open from their tracks and labels them plainly', () => {
     const math = trackPracticeDoors(getTrack('ch1-math')!);
-    expect(math.filter(isScored).map((d) => d.id).sort()).toEqual(['dec-add', 'dec-to-frac']);
+    expect(math.filter(isScored).map((d) => d.id).sort()).toEqual(['add-ft-in', 'dec-add', 'dec-to-frac', 'frac-to-dec', 'sub-ft-in']);
     expect(trackPracticeDoors(getTrack('front-safety-ppe')!)).toEqual([]);
     expect(trackPracticeDoors(getTrack('blueprint-packet')!).map((d) => d.id)).toEqual(['blueprint']);
     expect(trackPracticeDoors(getTrack('blueprint-manufacturing')!).map((d) => d.id)).toEqual(['manufacturing']);
