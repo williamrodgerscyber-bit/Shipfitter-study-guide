@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/data/schema/coverage.schema.json",
+  "title": "Shipfitter coverage ledger",
+  "description": "Coverage ledger rows for the book (416 page rows: 412 existing pages and pp.40-43 nonexistent) and the blueprint packet (31 sheet-face rows under 21 numbered sheets). Every row must carry a sanitized source trace. UNVERIFIED and gap rows are placeholders only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "ledger", "rows"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "ledger": { "enum": ["book", "blueprint"] },
+    "rows": { "type": "array", "minItems": 1 }
+  },
+  "$defs": {
+    "trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["trace_id", "kind", "ref", "status"],
+      "properties": {
+        "trace_id": { "type": "string", "pattern": "^tr\\.(book|bp)\\.[a-z0-9.-]+$" },
+        "kind": { "enum": ["book", "blueprint", "classroom"] },
+        "ref": { "type": "string", "minLength": 3 },
+        "status": { "enum": ["verified", "unverified", "gap"] }
+      }
+    },
+    "bookRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "page", "chapter", "prompt", "status", "trace"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^book\\.p[0-9]{4}$" },
+        "page": { "type": "integer", "minimum": 1, "maximum": 416 },
+        "chapter": {
+          "enum": ["Front", "Ch1", "Ch2", "Ch3", "Ch4", "Ch5", "Ch6", "Ch7", "Ch8", "Ch9", "Ch10", "Ch11", "Ch12", "gap"]
+        },
+        "prompt": {
+          "anyOf": [
+            { "type": "string", "pattern": "^P[0-9]+(-[0-9]+)?$" },
+            { "type": "null" }
+          ]
+        },
+        "status": { "enum": ["placeholder", "gap"] },
+        "trace": { "$ref": "#/$defs/trace" }
+      }
+    },
+    "blueprintRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sheet", "face", "label", "status", "trace"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^bp\\.s[0-9]{1,2}(-[0-9])?$" },
+        "sheet": { "type": "integer", "minimum": 1, "maximum": 21 },
+        "face": { "type": "string", "pattern": "^[0-9]{1,2}(-[0-9])?$" },
+        "label": { "type": "string", "minLength": 2 },
+        "status": { "const": "placeholder" },
+        "trace": { "$ref": "#/$defs/trace" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "ledger": { "const": "book" } }, "required": ["ledger"] },
+      "then": {
+        "properties": {
+          "rows": { "type": "array", "minItems": 416, "maxItems": 416, "items": { "$ref": "#/$defs/bookRow" } }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "ledger": { "const": "blueprint" } }, "required": ["ledger"] },
+      "then": {
+        "properties": {
+          "rows": { "type": "array", "minItems": 31, "maxItems": 31, "items": { "$ref": "#/$defs/blueprintRow" } }
+        }
+      }
+    }
+  ]
+}

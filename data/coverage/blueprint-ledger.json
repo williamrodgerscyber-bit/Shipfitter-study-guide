@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 1,
+  "ledger": "blueprint",
+  "rows": [
+    {
+      "id": "bp.s1",
+      "sheet": 1,
+      "face": "1",
+      "label": "Title",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s1",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 1 (Title)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s2",
+      "sheet": 2,
+      "face": "2",
+      "label": "Contents",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s2",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 2 (Contents)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s3",
+      "sheet": 3,
+      "face": "3",
+      "label": "Reservations",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s3",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 3 (Reservations; sheet absent in RevA, heading UNVERIFIED)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s4",
+      "sheet": 4,
+      "face": "4",
+      "label": "Revisions",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s4",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 4 (Revisions; sheet absent in RevA, heading UNVERIFIED)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s5",
+      "sheet": 5,
+      "face": "5",
+      "label": "References",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s5",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 5 (References)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s6-1",
+      "sheet": 6,
+      "face": "6-1",
+      "label": "Notes 1",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s6-1",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 6-1 (Notes 1)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s6-2",
+      "sheet": 6,
+      "face": "6-2",
+      "label": "Notes 2",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s6-2",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 6-2 (Notes 2)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s6-3",
+      "sheet": 6,
+      "face": "6-3",
+      "label": "Notes 3",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s6-3",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 6-3 (Notes 3)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s7-1",
+      "sheet": 7,
+      "face": "7-1",
+      "label": "EPL 1",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s7-1",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 7-1 (EPL 1)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s7-2",
+      "sheet": 7,
+      "face": "7-2",
+      "label": "EPL 2",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s7-2",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 7-2 (EPL 2)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s7-3",
+      "sheet": 7,
+      "face": "7-3",
+      "label": "EPL 3",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s7-3",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 7-3 (EPL 3)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s7-4",
+      "sheet": 7,
+      "face": "7-4",
+      "label": "EPL 4",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s7-4",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 7-4 (EPL 4)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s7-5",
+      "sheet": 7,
+      "face": "7-5",
+      "label": "EPL 5",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s7-5",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 7-5 (EPL 5)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s8-1",
+      "sheet": 8,
+      "face": "8-1",
+      "label": "JSI 1",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s8-1",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 8-1 (JSI 1)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s8-2",
+      "sheet": 8,
+      "face": "8-2",
+      "label": "JSI 2",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s8-2",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 8-2 (JSI 2)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s8-3",
+      "sheet": 8,
+      "face": "8-3",
+      "label": "JSI 3",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s8-3",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 8-3 (JSI 3)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s8-4",
+      "sheet": 8,
+      "face": "8-4",
+      "label": "JSI 4",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s8-4",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 8-4 (JSI 4)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s8-5",
+      "sheet": 8,
+      "face": "8-5",
+      "label": "Weld symbols",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s8-5",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 8-5 (Weld symbols)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s9",
+      "sheet": 9,
+      "face": "9",
+      "label": "Isometric",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s9",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 9 (Isometric)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s10",
+      "sheet": 10,
+      "face": "10",
+      "label": "Installation 10",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s10",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 10 (Installation 10)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s11",
+      "sheet": 11,
+      "face": "11",
+      "label": "Installation 11",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s11",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 11 (Installation 11)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s12",
+      "sheet": 12,
+      "face": "12",
+      "label": "Installation 12",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s12",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 12 (Installation 12)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s13",
+      "sheet": 13,
+      "face": "13",
+      "label": "Installation 13",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s13",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 13 (Installation 13)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s14",
+      "sheet": 14,
+      "face": "14",
+      "label": "Installation 14",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s14",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 14 (Installation 14)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s15",
+      "sheet": 15,
+      "face": "15",
+      "label": "Installation 15",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s15",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 15 (Installation 15)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s16",
+      "sheet": 16,
+      "face": "16",
+      "label": "Installation 16",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s16",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 16 (Installation 16)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s17",
+      "sheet": 17,
+      "face": "17",
+      "label": "Installation 17",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s17",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 17 (Installation 17)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s18",
+      "sheet": 18,
+      "face": "18",
+      "label": "Manufacturing 18",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s18",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 18 (Manufacturing 18)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s19",
+      "sheet": 19,
+      "face": "19",
+      "label": "Manufacturing 19",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s19",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 19 (Manufacturing 19)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s20",
+      "sheet": 20,
+      "face": "20",
+      "label": "Manufacturing 20",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s20",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 20 (Manufacturing 20)",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "bp.s21",
+      "sheet": 21,
+      "face": "21",
+      "label": "Manufacturing 21",
+      "status": "placeholder",
+      "trace": {
+        "trace_id": "tr.bp.s21",
+        "kind": "blueprint",
+        "ref": "blueprint:packet RevA sheet 21 (Manufacturing 21)",
+        "status": "unverified"
+      }
+    }
+  ]
+}
