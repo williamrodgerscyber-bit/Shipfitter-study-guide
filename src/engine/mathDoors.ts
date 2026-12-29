@@ -762,6 +762,7 @@ export const MATH_IMPLS: Record<string, MathDoorImpl> = {
     gen: (rnd, avoid) => genDecToFrac(rnd, avoid),
     key: (p) => String(p.decimal),
   },
+  'frac-to-dec': { twin: FRAC_TO_DEC_TWIN, build: buildFracToDec, gen: genFracToDec, key: fracToDecKey },
   'frac-add': { twin: FRAC_ADD_TWIN, build: buildFracAdd, gen: (rnd, avoid) => genFracAdd(rnd, avoid), key: fracAddKey },
   'dec-add': { twin: DEC_ADD_TWIN, build: buildDecAdd, gen: genDecAdd, key: decAddKey },
 };
