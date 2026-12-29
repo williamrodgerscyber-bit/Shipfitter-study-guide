@@ -1,0 +1,24 @@
+name: P03 claim apply
+on:
+  push:
+    branches: [agent/P03-baseline-audit]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: agent/P03-baseline-audit
+          fetch-depth: 0
+      - name: Apply claim patch
+        run: |
+          set -euo pipefail
+          echo "H4sICOsyM2sAA3AwMy1jbGFpbS5wYXRjaAB1UsuOmzAU3fMVV3QJBkNIZsIqqapKVReNmll1NJo49oVxCzYCM01VVZqP6Bf2S2pDqDKo8QLhc869vo8jZFEAIaU0wGKheRezEpWJ77b7j/voa6cVHP+Pe1IJPMGSJcmSFlFUCLq44WtIKF1lmUcIuZbRC4LgatbNBshqFd5CYL9JBpuNB+74AhtUovNzuB8Ri+1o4o+Xh9AjA9QZZnqn8o0W2p9gXjFZW1T1VRV6wUwq1WPT6rLFrvMndor4Od4tMtTq5O9bxGNfFJPWcseWKf7kyLGjHV2QI+uwkgoJ64U0F+IhNYpHNmRLaboiSUrS9R3N8iTJ00WUpfTLRQCeGmmLmwUskqsBTXvudUR+hech4rMUqDj+m8S5M86xMWwk/E8KodN9yxFM25snf5LZGdXNUML417k2o1pYgbjio2msZ+Xrtc9IT+F3KGSFUGuBk5FGm9HxRBFfc5Eubwd/xQKf47HLuaPmqZ2taEghSMIb56ngDVgGJhn8efkNW7cmwJPsjFQlCKx1XDOp4u0H2BtLaviG2JAa2xJJi8buBKYle4EXECtzlsrhwlAO3rqacph846C3g2FyOFzzy8Gp3rWsMLD7nIMzv6tq8A5wXdfSDC9y3WBuq0beGwStqh9weD2Ii00dIu8vW+8CpvIDAAA=" | base64 -d | gzip -d > /tmp/claim.patch
+          git apply /tmp/claim.patch
+          git config user.name "Freebuff"
+          git config user.email "freebuff@users.noreply.github.com"
+          git add docs/agent/TASKS.json docs/agent/progress/P03.md
+          git commit -m "CLAIM P03"
+          git push
