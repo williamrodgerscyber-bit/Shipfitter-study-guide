@@ -783,3 +783,47 @@ html.sf-force-phone .ck-choices {
   flex-direction: column;
   flex-wrap: nowrap;
 }
+
+
+/* P06: optional hint ladder stays collapsed until the learner opens it. */
+.ck-hint-ladder {
+  margin: 12px 0;
+  border: 1px solid rgba(93, 166, 221, 0.55);
+  border-radius: 10px;
+  background: rgba(10, 34, 61, 0.78);
+  color: #e8f2ff;
+  overflow: hidden;
+}
+.ck-hint-ladder summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  cursor: pointer;
+  color: #bde8ff;
+  font-weight: 800;
+  list-style-position: inside;
+}
+.ck-hint-ladder summary:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -3px;
+}
+.ck-hint-list {
+  margin: 0;
+  padding: 0 16px 14px 36px;
+  display: grid;
+  gap: 10px;
+  line-height: 1.5;
+}
+.ck-hint-list li {
+  padding-left: 3px;
+}
+.ck-hint-list strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #8edcff;
+}
+.ck-hint-list span {
+  display: block;
+  overflow-wrap: anywhere;
+}

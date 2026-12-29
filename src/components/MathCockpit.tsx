@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import { calcInit, calcPress, runMatches, type CalcState } from '../engine/basicCalc';
 import { firstMissFreeze, revealValue } from '../engine/freeze';
+import { HintLadder } from './HintLadder';
 import { buildProblem, freshParams, MATH_IMPLS, solvedEntries } from '../engine/mathDoors';
 import { isScored } from '../engine/registry';
 import { newDraft, type DoorSave, type Draft, type Mastery, type Stage } from '../engine/storage';
@@ -486,7 +487,7 @@ export function MathCockpit(props: MathCockpitProps) {
       note = `Watch out: ${tpl.common_trap}`;
       progress = 33 + ((i + 1) / total) * 33;
       panel = (
-        <div data-testid="guided" data-step-id={gStep.id}>
+        <div data-testid="guided" data-step-id={gStep.id} data-active-question="true">
           <div className="ad-problem-strip">
             <strong data-testid="prompt"><PromptText text={guidedInst.prompt} /></strong>
           </div>
@@ -504,6 +505,7 @@ export function MathCockpit(props: MathCockpitProps) {
         </div>
       );
       const fb: ReactNode[] = [];
+      fb.push(<HintLadder key="hint-ladder" door={door} inst={guidedInst} stepIndex={i} entries={g.entries} />);
       if (g.frozen) fb.push(<FreezeView key="freeze" door={door} inst={guidedInst} frozen={g.frozen} entries={g.entries} />);
       if (gStep.calc && !g.done[i]) {
         fb.push(
@@ -963,7 +965,7 @@ export function MathCockpit(props: MathCockpitProps) {
     const beforeEntries: Entries = { ...g.entries };
     gStep.blanks.forEach((b) => (g.done[i] ? delete beforeEntries[b.id] : undefined));
     body = (
-      <div data-testid="guided" data-step-id={gStep.id}>
+      <div data-testid="guided" data-step-id={gStep.id} data-active-question="true">
         {jumpBanner}
         {reading(guidedInst.prompt, gStep.spot.includes('prompt'))}
         <StepBar index={i} total={guidedInst.steps.length} title={gStep.title} done={g.done} />

@@ -1,0 +1,70 @@
+#!/usr/bin/env node
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { setTimeout as delay } from 'node:timers/promises';
+import { chromium } from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+
+const base = 'http://127.0.0.1:4173';
+const server = spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], {
+  stdio: 'ignore',
+  env: process.env,
+});
+
+async function waitForServer() {
+  for (let i = 0; i < 40; i += 1) {
+    try {
+      const response = await fetch(base);
+      if (response.ok) return;
+    } catch {}
+    await delay(500);
+  }
+  throw new Error('Vite preview did not become ready on port 4173.');
+}
+
+async function checkViewport(viewport) {
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const context = await browser.newContext({ viewport });
+    const page = await context.newPage();
+    await page.goto(`${base}/?door=dec-to-frac&stage=guided`, { waitUntil: 'networkidle' });
+    await page.locator('[data-active-question="true"]').waitFor();
+
+    assert.equal(await page.locator('[data-active-question="true"]').count(), 1, 'one active question is visible');
+    const hint = page.getByTestId('hint-ladder');
+    assert.equal(await hint.count(), 1, 'verified math lesson exposes one hint disclosure');
+    assert.equal(await hint.evaluate((node) => node.open), false, 'hint ladder starts closed');
+    assert.equal(await hint.locator('.ck-hint-list').count(), 0, 'hint content is not rendered before the learner asks');
+    assert.equal(await hint.locator('summary').innerText(), 'Need a hint? Show the hint ladder');
+
+    await hint.locator('summary').click();
+    assert.equal(await hint.evaluate((node) => node.open), true, 'learner can open the hint ladder');
+    await hint.locator('.ck-hint-list').waitFor({ state: 'visible' });
+    const hintText = await hint.innerText();
+    for (const label of ['Clue', 'First step', 'Parallel example']) {
+      assert.ok(hintText.includes(label), `hint ladder includes ${label}`);
+    }
+    assert.equal(await page.locator('[data-active-question="true"]').count(), 1, 'opening a hint does not add another question');
+
+    const axe = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    assert.deepEqual(axe.violations, [], `axe violations at ${viewport.width}x${viewport.height}`);
+
+    await page.goto(`${base}/?door=blueprint&stage=guided`, { waitUntil: 'networkidle' });
+    assert.equal(await page.locator('[data-active-question="true"]').count(), 1, 'job runner shows one active sample question');
+    assert.equal(await page.getByTestId('hint-ladder').count(), 0, 'unverified sample lesson receives no method hints');
+    assert.ok((await page.locator('body').innerText()).includes('UNVERIFIED'));
+  } finally {
+    await browser.close();
+  }
+}
+
+try {
+  await waitForServer();
+  await checkViewport({ width: 1280, height: 800 });
+  await checkViewport({ width: 390, height: 844 });
+  process.stdout.write('OK P06 lesson runner: one active question, closed-on-load hint ladder, unverified lessons get no method hints, axe WCAG 2.2 AA at desktop and phone sizes.\\n');
+} finally {
+  server.kill('SIGTERM');
+}

@@ -29,7 +29,7 @@
         "Final task-content head 92fd8c2cc618a20a47e42227e04ecdddd60ed0f1 passed GitHub Actions CI and Agent Check on that exact head.",
         "Latest exact PR head e5d328ca334dac71314ae8f6dfbfdf5b5c228ccc: GitHub Actions CI run 52335236324 passed; Agent Check pull_request run 52335236222 passed; Agent Check push run 52335224962 passed.",
         "P01 completion is documentation/task-governance only. PR remains unmerged; no deployment, app behavior change, or private repo1 edit.",
-        "Specification approval: Will's exact words were \u201cI approve.\u201d on 2026-12-28, approving the whole-system specification addendum only; this was not merge or deployment authorization.",
+        "Specification approval: Will's exact words were “I approve.” on 2026-12-28, approving the whole-system specification addendum only; this was not merge or deployment authorization.",
         "Evidence commit for the owner-approved specification addendum: e5d328ca334dac71314ae8f6dfbfdf5b5c228ccc. Final documentation/task-record PR head at audit review: 158ecdcaf4900778eb0a3b4cf54afb7075ed8f6d; do not conflate the evidence commit with the final PR head.",
         "Hark audit follow-up: corrected Lock 7 line break; recorded Torch/PPE source-derived recognition wording as not approved for public release pending P14A review or independently authored replacement."
       ],
@@ -232,9 +232,40 @@
     "depends": [
       "P05"
     ],
-    "status": "todo",
-    "claim": null,
-    "evidence": null,
+    "status": "done",
+    "claim": {
+      "agent": "ChatGPT",
+      "branch": "agent/P06-lesson-runner",
+      "claimed_at": "2026-12-29T15:31:16.730Z",
+      "expires_at": "2026-12-31T15:31:16.730Z",
+      "pr": 24
+    },
+    "evidence": {
+      "commands": [
+        "npm ci",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npx playwright install --with-deps chromium",
+        "npm run check:p06",
+        "node scripts/agent-check.mjs",
+        "node scripts/agent-next.mjs"
+      ],
+      "results": [
+        "CI 52554653781 passed on the implementation commit; CI 52554947455 passed on the final evidence head. Typecheck, 86 unit tests, coverage, tracks validation, and build passed.",
+        "Playwright check passed at 1280x800 and 390x844: one active question, hints closed until requested, no method hints on unverified Blueprint sample; axe WCAG 2.2 AA zero violations.",
+        "Agent Check 52554947425 passed on the final evidence head; task state and prompt hash validated; agent-next reported P09 as next."
+      ],
+      "commit": "c56afd7c79e0cf31f0eca4cf26b970c88dfe37c4",
+      "pr": 24,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/24",
+      "version": "app-shell-p06-2026-12-29-1",
+      "screenshots": [],
+      "unverified_count": 0,
+      "checker": "GitHub Actions CI + Agent Check on final evidence head; Playwright Chromium + axe WCAG 2.2 AA"
+    },
     "acceptance": "One question hints closed",
     "prompt": "prompts/P06.md",
     "acceptance_sha256": "60985a478da39cb4"

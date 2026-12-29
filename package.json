@@ -17,7 +17,8 @@
     "proof:install": "playwright install chromium",
     "validate:packs": "node scripts/validate-packs.mjs",
     "build:packs": "node scripts/build-tracks-pack.mjs",
-    "check:p05": "node scripts/check-p05-shell.mjs"
+    "check:p05": "node scripts/check-p05-shell.mjs",
+    "check:p06": "node scripts/check-p06-runner.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
