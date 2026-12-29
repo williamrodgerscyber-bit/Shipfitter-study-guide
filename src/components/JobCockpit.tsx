@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { calcInit, calcPress, type CalcState } from '../engine/basicCalc';
 import { buildJobProblem } from '../engine/jobDoors';
+import { classifyErrorKind, ERROR_KIND_DESCRIPTIONS, ERROR_KIND_LABELS } from '../engine/errorKinds';
 import { DOORS, getDoor } from '../engine/registry';
 import { newDraft, type Draft, type Stage } from '../engine/storage';
 import type { DoorEntry, Entries } from '../engine/types';
@@ -356,8 +357,10 @@ export function JobCockpit({ door, draft: saved, initialRoute, onRoute, gate, ma
     if (d.frozen || d.done[i]) return;
     const w = step.firstWrong(d.entries);
     if (w) {
+      const kind = classifyErrorKind(door, inst, i, w, d.entries);
       onIssue(tpl.mistake_ledger_key);
-      setD({ ...d, frozen: { step: i, blank: w }, freezes: d.freezes + 1 });
+      onIssue(`error-kind.${kind}`);
+      setD({ ...d, frozen: { step: i, blank: w, kind }, freezes: d.freezes + 1 });
       return;
     }
     const done = d.done.map((v, k) => (k === i ? true : v));
@@ -538,6 +541,12 @@ export function JobCockpit({ door, draft: saved, initialRoute, onRoute, gate, ma
           <section className="ad-freeze-card" key="freeze" data-testid="freeze-view">
             <div className="ad-freeze-title">
               <span className="ad-fz-dot" aria-hidden="true" /> TIME-FREEZE DIAGNOSTIC
+            </div>
+            <div className="ad-fz-row">
+              <span className="ad-fz-label">Error kind:</span>
+              <span data-testid="error-kind" data-error-kind={d.frozen.kind ?? "arithmetic"}>
+                {ERROR_KIND_LABELS[d.frozen.kind ?? "arithmetic"]} — {ERROR_KIND_DESCRIPTIONS[d.frozen.kind ?? "arithmetic"]}
+              </span>
             </div>
             <div className="ad-fz-row">
               <span className="ad-fz-label ad-fz-red">Broken Step:</span>
