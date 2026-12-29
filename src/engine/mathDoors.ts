@@ -197,6 +197,140 @@ export function buildDecToFrac(params: Params): ProblemInst {
   return { doorId: 'dec-to-frac', params: { decimal: p.decimal }, prompt: p.decimal + ' = ? (as a fraction)', paper, steps, answer: p.rt + '/' + p.rb };
 }
 
+
+/* ================= Fractions to Decimals ================= */
+
+const FRACTION_KEY_DECIMALS: Record<number, { decimal: string; digits: string; places: number }> = {
+  2: { decimal: '0.500', digits: '500', places: 3 },
+  4: { decimal: '0.250', digits: '250', places: 3 },
+  8: { decimal: '0.125', digits: '125', places: 3 },
+  16: { decimal: '0.0625', digits: '0625', places: 4 },
+  32: { decimal: '0.03125', digits: '03125', places: 5 },
+  64: { decimal: '0.015625', digits: '015625', places: 6 },
+};
+
+export interface FracToDecParts {
+  numerator: number;
+  denominator: number;
+  keyDecimal: string;
+  digits: string;
+  places: number;
+  product: number;
+  decimal: string;
+}
+
+function decimalFromIntegerProduct(product: number, places: number): string {
+  const digits = String(product).padStart(places + 1, '0');
+  return digits.slice(0, -places) + '.' + digits.slice(-places);
+}
+
+export function analyzeFracToDec(params: Params): FracToDecParts | null {
+  const numerator = Number(params.numerator);
+  const denominator = Number(params.denominator);
+  const key = FRACTION_KEY_DECIMALS[denominator];
+  if (!Number.isInteger(numerator) || !key || numerator < 1 || numerator >= denominator) return null;
+  const product = Number(key.digits) * numerator;
+  if (!Number.isSafeInteger(product) || product >= 10 ** key.places) return null;
+  return {
+    numerator,
+    denominator,
+    keyDecimal: key.decimal,
+    digits: key.digits,
+    places: key.places,
+    product,
+    decimal: decimalFromIntegerProduct(product, key.places),
+  };
+}
+
+export const FRAC_TO_DEC_TWIN: Params = { numerator: 7, denominator: 32 };
+
+export function genFracToDec(rnd: () => number, avoid: string[]): Params {
+  const denominators = [2, 4, 8, 16, 32, 64];
+  for (let i = 0; i < 400; i += 1) {
+    const denominator = pick(rnd, denominators);
+    const numerator = intBetween(rnd, 1, denominator - 1);
+    const key = numerator + '/' + denominator;
+    if (avoid.includes(key)) continue;
+    return { numerator, denominator };
+  }
+  return { numerator: 5, denominator: 16 };
+}
+
+export function fracToDecKey(p: Params): string {
+  return String(p.numerator) + '/' + String(p.denominator);
+}
+
+export function buildFracToDec(params: Params): ProblemInst {
+  const p = analyzeFracToDec(params) ?? analyzeFracToDec(FRAC_TO_DEC_TWIN)!;
+  const target = rat(p.numerator, p.denominator);
+  const paper: PaperRow[] = [
+    { id: 'r-fraction', kind: 'line', fromStep: 0, cells: [f(t(String(p.numerator)), t(String(p.denominator)), 'fraction'), op('=')] },
+    { id: 'r-key', kind: 'line', fromStep: 0, cells: [t('1/' + p.denominator), op('='), b('keyDecimal')] },
+    { id: 'r-multiply', kind: 'line', fromStep: 1, cells: [b('digits'), op('×'), t(String(p.numerator)), op('='), b('product')] },
+    { id: 'r-result', kind: 'line', fromStep: 3, cells: [b('result')] },
+  ];
+  const steps: StepInst[] = [
+    {
+      id: 'key-decimal', tpl: 'key-decimal', title: 'Find the matching key decimal',
+      blanks: [{ id: 'keyDecimal', label: 'Unit-fraction key decimal', kind: 'dec', answer: () => p.keyDecimal }],
+      firstWrong: (e) => {
+        const entered = ratFromDecimal(String(e.keyDecimal ?? ''));
+        return entered && ratEqual(entered, rat(1, p.denominator)) ? null : 'keyDecimal';
+      },
+      show: () => 'Use the key table: 1/' + p.denominator + ' = ' + p.keyDecimal + '.',
+      fix: () => 'Find the unit fraction with bottom ' + p.denominator + ' in the key-decimal table. Use ' + p.keyDecimal + '.',
+      spot: ['fraction'],
+    },
+    {
+      id: 'remove-point', tpl: 'remove-point', title: 'Remove the decimal point',
+      blanks: [{ id: 'digits', label: 'Digits without decimal point', kind: 'num', answer: () => p.digits }],
+      firstWrong: (e) => (eqInt(e.digits, Number(p.digits)) ? null : 'digits'),
+      show: () => 'Remove the point from ' + p.keyDecimal + ' and write the digits ' + p.digits + '. Keep the number of decimal places in mind: ' + p.places + '.',
+      fix: () => 'Copy the digits from ' + p.keyDecimal + ' without the decimal point. Do not change their order or drop leading zeroes.',
+      spot: ['keyDecimal'],
+    },
+    {
+      id: 'multiply-numerator', tpl: 'multiply-numerator', title: 'Multiply by the fraction numerator',
+      blanks: [{ id: 'product', label: 'Whole-number product', kind: 'num', answer: () => String(p.product) }],
+      firstWrong: (e) => (eqInt(e.product, p.product) ? null : 'product'),
+      show: () => p.digits + ' × ' + p.numerator + ' = ' + p.product + '.',
+      fix: () => 'Multiply the digits without the point (' + p.digits + ') by the numerator (' + p.numerator + '). Keep the product as a whole number for now.',
+      spot: ['digits', 'fraction'],
+    },
+    {
+      id: 'restore-point', tpl: 'restore-point', title: 'Restore the decimal point',
+      blanks: [{ id: 'result', label: 'Decimal result', kind: 'dec', answer: () => p.decimal }],
+      firstWrong: (e) => {
+        const entered = ratFromDecimal(String(e.result ?? ''));
+        return entered && ratEqual(entered, target) ? null : 'result';
+      },
+      show: () => 'Put the point back ' + p.places + ' places from the right: ' + p.decimal + '.',
+      fix: () => 'Count ' + p.places + ' places from the right side of ' + p.product + '. Place the decimal point there, adding a leading zero if needed.',
+      spot: ['product'],
+    },
+    {
+      id: 'calculator-check', tpl: 'calculator-check', title: 'Check by division on the calculator',
+      blanks: [{ id: 'calc', label: 'Calculator check', kind: 'calc', answer: () => 'ok' }],
+      firstWrong: (e) => (e.calc === 'ok' ? null : 'calc'),
+      show: () => 'Press ' + p.numerator + ' ÷ ' + p.denominator + ' =. The screen should agree with ' + p.decimal + '.',
+      fix: () => 'Enter numerator, ÷, denominator, and =. Compare the screen with the decimal you made by hand.',
+      spot: ['fraction', 'result'],
+      calc: {
+        keys: () => [...keysFor(String(p.numerator)), '÷', ...keysFor(String(p.denominator)), '='],
+        target: () => target,
+      },
+    },
+  ];
+  return {
+    doorId: 'frac-to-dec',
+    params: { numerator: p.numerator, denominator: p.denominator },
+    prompt: p.numerator + '/' + p.denominator + ' = ? (as a decimal)',
+    paper,
+    steps,
+    answer: p.decimal,
+  };
+}
+
 /* ================= Adding Fractions ================= */
 
 export const FRAC_ADD_TWIN: Params = { a: 1, b: 6, c: 1, d: 3 };
