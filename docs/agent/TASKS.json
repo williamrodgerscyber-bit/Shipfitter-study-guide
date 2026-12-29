@@ -476,7 +476,7 @@
       "branch": "agent/P11-j0039j-test-lesson",
       "claimed_at": "2026-12-29T22:00:00Z",
       "expires_at": "2026-12-31T22:00:00Z",
-      "pr": 0
+      "pr": 29
     },
     "evidence": null,
     "acceptance": "3 runs highlight fourth dark; conflicts honest",
