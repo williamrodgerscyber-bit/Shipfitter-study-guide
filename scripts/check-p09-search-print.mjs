@@ -112,14 +112,15 @@ async function checkViewport(viewport) {
     const printDisplays = await page.evaluate(() => ({
       worksheet: getComputedStyle(document.querySelector('[data-print-doc="worksheet"]')).display,
       key: getComputedStyle(document.querySelector('[data-print-doc="key"]')).display,
-      pageRule: Array.from(document.styleSheets).flatMap((sheet) => {
+      pageRuleCount: Array.from(document.styleSheets).flatMap((sheet) => {
         try { return Array.from(sheet.cssRules); } catch { return []; }
-      }).find((rule) => rule.type === CSSRule.PAGE_RULE)?.cssText ?? '',
+      }).filter((rule) => rule.cssText?.startsWith('@page')).length,
     }));
     assert.notEqual(printDisplays.worksheet, 'none');
     assert.equal(printDisplays.key, 'none', 'only selected document is printed');
-    assert.ok(printDisplays.pageRule.includes('letter portrait'));
-    assert.ok(printDisplays.pageRule.includes('0.5in'));
+    const stylesheetUrls = await page.locator('link[rel="stylesheet"]').evaluateAll((nodes) => nodes.map((node) => node.href));
+    const cssText = (await Promise.all(stylesheetUrls.map((url) => page.evaluate(async (href) => fetch(href).then((response) => response.text()), url)))).join('\\n');
+    assert.match(cssText, /@page\\s*\\{\\s*size:\\s*letter portrait;\\s*margin:\\s*(?:0?\\.5in|36pt|48px);/i, 'print stylesheet specifies US Letter portrait and half-inch margins');
     await page.emulateMedia({ media: 'screen' });
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
