@@ -95,9 +95,11 @@ function scanBytes(path, buf, context = 'working-tree') {
       item.regex.lastIndex = 0;
       if (item.regex.test(content)) findings.push({ path: normalized, rule: item.id, context });
     }
-    for (const token of provenanceTokens) {
-      if (content.includes(token) && !safeProvenancePath(normalized, token, context)) {
-        findings.push({ path: normalized, rule: 'unallowlisted-provenance-token:' + token, context });
+    if (!context.startsWith('git-history-message')) {
+      for (const token of provenanceTokens) {
+        if (content.includes(token) && !safeProvenancePath(normalized, token, context)) {
+          findings.push({ path: normalized, rule: 'unallowlisted-provenance-token:' + token, context });
+        }
       }
     }
   }
@@ -169,6 +171,19 @@ function scanHistory(root) {
     blobs++;
     const path = paths.get(sha) || '(path unavailable)';
     findings.push(...scanBytes(path, data, 'git-history:' + sha));
+  }
+  if (MANIFEST.history.scanCommitMessages) {
+    const log = execFileSync('git', ['log', '--all', '--format=%H%x00%B%x00'], {
+      cwd: root, encoding: 'utf8', maxBuffer: 128 * 1024 * 1024
+    });
+    const parts = log.split('\0');
+    for (let i = 0; i + 1 < parts.length; i += 2) {
+      const sha = parts[i].trim();
+      const message = parts[i + 1];
+      if (sha && message) {
+        findings.push(...scanBytes('commit-message-' + sha + '.txt', Buffer.from(message), 'git-history-message'));
+      }
+    }
   }
   return { findings, blobs };
 }
