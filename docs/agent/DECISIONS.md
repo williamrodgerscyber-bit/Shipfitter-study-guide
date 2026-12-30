@@ -75,3 +75,11 @@ Will explicitly authorized removing P11 from P14A's dependency list while retain
 3. Artifact 18237121367 was inspected: `demo/index.html` title is Shipfitter Trainer, its build label is `app-shell-p10-2026-12-30-1`, and `demo/sw.js` uses the same service-worker cache version. The exact phone URL is `https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/demo/`.
 4. P14 remains `verify`, not done. The Pages action and artifact are verified, but this execution environment could not directly GET the github.io endpoint or perform a hands-on phone/offline session. Will's phone-side live/offline confirmation remains the final P14 check.
 5. Pages workflow now deploys only when app/build paths change; ledger-only evidence commits do not trigger redundant deployments.
+
+
+## 2026-12-30 — Latest clean-main verification checkpoint
+
+1. The aligned `main` and `clean-main` heads are `9f965f7862edc68c60bd9ce32142cdf3e0a42539`. Full CI run 52741791474, P14A run 52741791562 (zero findings), and Agent Check run 52741791642 all passed on that exact SHA.
+2. The latest Pages deployment remains successful run 52741391374, which deployed SHA `4b616ca6a9e9470e1711d784397727b7b128106d`. The `demo/index.html` and `demo/sw.js` blob SHAs at that deployed commit are byte-identical to the same paths at latest main; the build label and service-worker version are both `app-shell-p10-2026-12-30-1`. The intervening 9f965 commit only changes the Pages path filter and task/decision evidence, not app source or demo assets.
+3. GitHub's Pages deployment job and artifact are successful and verified. Direct GET of the public github.io URL and physical phone/offline use could not be verified in this execution environment. P14 therefore remains `verify`, not `done`, until the actual live phone/offline check is completed.
+4. P11 remains `waiting_owner`/title-only; its acceptance wording/hash and unresolved three-run criterion remain unchanged.
