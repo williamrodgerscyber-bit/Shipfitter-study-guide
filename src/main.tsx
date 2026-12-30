@@ -6,6 +6,7 @@ import './styles-paper.css';
 import './cockpit.css';
 import './adding-decimals.css';
 import './cockpit-v4.css';
+import './fab-location.css';
 import './topic-list.css';
 import './app-shell.css';
 
