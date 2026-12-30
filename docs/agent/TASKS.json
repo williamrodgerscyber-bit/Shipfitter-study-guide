@@ -470,7 +470,7 @@
       "P09",
       "P10"
     ],
-    "status": "in_progress",
+    "status": "done",
     "claim": {
       "agent": "ChatGPT",
       "branch": "agent/P11-rebased-main",
@@ -478,7 +478,39 @@
       "expires_at": "2027-01-01T02:35:00Z",
       "pr": 33
     },
-    "evidence": null,
+    "evidence": {
+      "commands": [
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npx playwright install --with-deps chromium",
+        "npm run check:p06",
+        "npm run check:p07",
+        "npm run check:p08",
+        "npm run check:p09",
+        "npm run check:p10",
+        "npm run check:p11",
+        "npm run check:p13",
+        "node scripts/agent-check.mjs"
+      ],
+      "results": [
+        "GitHub Actions CI run 52664316436 passed on exact code head 66e171a11e10c8a23fa9d3df1fbc2c6332cc7de3.",
+        "GitHub Actions Agent Check run 52664316438 passed on the same exact code head.",
+        "P11 browser gate passed Guided and Twin four-step lesson at 1280x800 and 390x844, axe WCAG 2.2 AA, and no horizontal overflow.",
+        "Three extent runs highlighted; flat fourth edge remains dark and unwelded; J0039 J/E versus K/F remains visible and unresolved; lesson remains unscored.",
+        "P13 FAB browser and accessibility gate also passed on the exact head.",
+        "No private source assets were added. No live phone approval or public deployment is claimed; merge is stacked until P14A privacy gate."
+      ],
+      "commit": "66e171a11e10c8a23fa9d3df1fbc2c6332cc7de3",
+      "pr": 33,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/33",
+      "version": "P11 implementation verified; public integration held for P14A",
+      "screenshots": [],
+      "unverified_count": 447,
+      "checker": "GitHub Actions CI #52664316436 + Agent Check #52664316438 (exact code head)"
+    },
     "acceptance": "3 runs highlight fourth dark; conflicts honest",
     "prompt": "prompts/P11.md",
     "acceptance_sha256": "23690029760eaecf"
