@@ -830,6 +830,18 @@ const FAB_LOCATION_STEPS: StepTemplate[] = [
     common_trap: 'Treating a pictorial or guessed measurement as the location authority.', mistake_ledger_key: 'fab-location.intersection-check',
   },
 ];
+  {
+    id: 'fab-location',
+    title: 'FAB Reference Recognition',
+    desc: 'Identify Frame, Axis, and Buttock reference roles; distinguish the FAB memory aid from the numbered installation order.',
+    aliases: ['fab', 'frame axis buttock', 'frame axis buttock orientation', 'ship location references', 'foundation location references'],
+    door_type: 'spots-dots', section: 'job', engine: 'math',
+    source_status: 'VERIFIED', scored: true,
+    status_note: 'VERIFIED reference recognition · exact spot/dot conventions remain title-only',
+    steps: FAB_LOCATION_STEPS, twin_id: 'fab-location-twin', calculator_key_sequence: null,
+    scene_mode: 'spots-dots', install_gate: false, prerequisite: null, mistake_ledger_key: 'fab-location',
+    source: 'Shipfitting Fundamentals, 9th Edition, Chapter 2a, pp. 63–77 (reference roles); Chapter 12, pp. 400–402 (cell installation sequence). Exact spot/dot assignment conventions and cell-specific values are not taught here.',
+  },
 /* ---------------- Job doors ---------------- */
   {
     id: 'blueprint',
