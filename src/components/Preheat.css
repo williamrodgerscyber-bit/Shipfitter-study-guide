@@ -29,3 +29,12 @@
 .ph .hi-equation>b{color:#ffcf80}
 .ph .hi-equation>span{display:grid;text-align:center;gap:4px}
 .ph .hi-equation strong{border-bottom:2px solid #8ddaca;padding-bottom:4px}
+
+.ph .distance-plot{margin:0;padding:12px;color:#e6f4ff;background:#0b213c;border:1px solid #547297;border-radius:10px;text-align:center}
+.ph .distance-plot svg{display:block;width:100%;max-width:540px;margin:0 auto}
+.ph .distance-plot figcaption{font-weight:700}
+.ph .distance-plot small{color:#c8d9e9;letter-spacing:normal}
+.ph .frame-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:5px;font-variant-numeric:tabular-nums}
+.ph .frame-strip b{grid-column:1/-1}
+.ph .frame-strip span{border:1px solid #527192;padding:7px;border-radius:6px;color:#eaf5ff}
+@media print{.ph .distance-plot,.ph .frame-strip{break-inside:avoid}}

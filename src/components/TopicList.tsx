@@ -1,3 +1,4 @@
+import {frameTopics} from '../engine/frameDistance';
 import {heatTopics} from '../engine/preheat';
 import { useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, Lock, Search, ShieldCheck } from 'lucide-react';
@@ -23,7 +24,7 @@ export function TopicList({ onHome, onOpen, onOpenTopic }: TopicListProps) {
   const q = normTopic(query);
   const total = ALL_TOPICS.length;
   const built = ALL_TOPICS.filter(isTopicBuilt).length;
-  const practice=Object.keys(heatTopics).length+1;
+  const practice=Object.keys(heatTopics).length+1+Object.keys(frameTopics).length;
   const waiting = total - built - practice;
 
   const filtered = useMemo(() => {
@@ -57,7 +58,7 @@ export function TopicList({ onHome, onOpen, onOpenTopic }: TopicListProps) {
         </span>
         <h1 id="tl-title">Every math topic in the book &amp; blueprint</h1>
         <p>
-          {total} topics in {TOPIC_GROUPS.length} groups. Every topic opens a page. Preheating and heat input use fictional practice data. Title-only topics have no drills yet.
+          {total} topics in {TOPIC_GROUPS.length} groups. Every topic opens a page. Applied math uses fictional practice data. Title-only topics have no drills yet.
         </p>
       </section>
 
@@ -101,7 +102,8 @@ export function TopicList({ onHome, onOpen, onOpenTopic }: TopicListProps) {
               <div className="tl-list">
                 {g.topics.map((t) => {
                   const input=t.id==='heat-input-formula';
-                  const available=input||heatTopics[t.id]!==undefined;
+                  const frame=frameTopics[t.id]!==undefined;
+                  const available=frame||input||heatTopics[t.id]!==undefined;
                   const tag = available ? {text:'PRACTICE',tone:'practice'} : topicTag(t);
                   const door = getDoorForTopic(t);
                   return (
@@ -114,7 +116,7 @@ export function TopicList({ onHome, onOpen, onOpenTopic }: TopicListProps) {
                             {tag.text}
                           </span>
                         </span>
-                        <span className="tl-row-note">{input?'Chapter 7 · Joules per inch, long division and calculator checks':available?'Chapter 5 · Worked steps and notebook drills':topicNote(t)}</span>
+                        <span className="tl-row-note">{frame?'Frames and axes · Worked examples and paper drills':input?'Chapter 7 · Joules per inch, long division and calculator checks':available?'Chapter 5 · Worked steps and notebook drills':topicNote(t)}</span>
                       </span>
                       {door ? (
                         <button

@@ -771,7 +771,7 @@ export const DOORS: readonly DoorEntry[] = [
   mathPlaceholder('welds', 'Welds & Backing Straps', 'Weld size, length, pitch, count, backing.', ['weld', 'welds', 'backing strap', 'backing', 'pitch'], 'book-math', 'weld and backing rules'),
   mathPlaceholder('heat-input', 'Heat input math', 'Calculate joules per inch with amps, volts and one-minute travel.', ['heat input', 'amps', 'volts', 'travel speed', 'joules', 'J/in'], 'book-math', 'heat-input limits'),
   mathPlaceholder('preheat', 'Preheating math', 'Practice with fictional charts and readings.', ['preheat', 'preheating', 'thickest member', 'interpass', 'temperature limits'], 'book-math', 'preheat and heat input'),
-  mathPlaceholder('frames', 'Frame Lines & Offsets', 'Counting frame spaces, offsets.', ['frames', 'frame lines', 'offsets', 'frame spacing', 'counting spaces'], 'book-math', 'frame spacing and offsets'),
+  mathPlaceholder('frames', 'Frames & axis distances', 'Count gaps and apply offsets. Compare marks from a common reference.', ['frames', 'frame lines', 'offsets', 'frame spacing', 'counting spaces', 'reference lines', 'main axis', 'axis distances', 'AMA', 'BMA', 'buttock lines', 'water lines', 'port', 'starboard', 'centerline'], 'book-math', 'frame spacing and offsets'),
   mathPlaceholder('geometry', 'Layout Geometry', 'Square, radius, equal divisions, angles.', ['geometry', 'layout', '3-4-5', 'square', 'radius', 'equal divisions'], 'book-math', 'layout geometry'),
   mathPlaceholder('chains', 'Blueprint Math & Chains', 'Missing lengths, gaps, EPL / JSI quantities.', ['dimension chains', 'missing length', 'gaps', 'epl', 'jsi', 'tolerances', 'jacking'], 'book-math', 'blueprint chain rules and tolerances'),
 
