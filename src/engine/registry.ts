@@ -854,15 +854,15 @@ const FAB_LOCATION_STEPS: StepTemplate[] = [
 ];
   {
     id: 'fab-location',
-    title: 'FAB Reference Recognition',
-    desc: 'Identify Frame, Axis, and Buttock reference roles; distinguish the FAB memory aid from the numbered installation order.',
-    aliases: ['fab', 'frame axis buttock', 'frame axis buttock orientation', 'ship location references', 'foundation location references'],
+    title: 'Frame · Axis · Buttock (FAB) — Location Decoder',
+    desc: 'Decode a random location address using view direction, Frame, Main Axis, Buttock / vertical centerline, and existing structure. Keep classroom FAB order distinct from the book’s four-reference exact location. Exact 12a spots-and-dots semantics remain a gap.',
+    aliases: ['fab', 'frame axis buttock', 'frame axis buttock coordinates', 'spots and dots fab', 'fab location', 'ship location references', 'foundation location references', 'frame line', 'main axis', 'buttock line', 'existing structure'],
     door_type: 'spots-dots', section: 'job', engine: 'math',
     source_status: 'VERIFIED', scored: true,
-    status_note: 'VERIFIED reference recognition · exact spot/dot conventions remain title-only',
+    status_note: 'VERIFIED coordinate references · exact 12a spot/dot method remains title-only',
     steps: FAB_LOCATION_STEPS, twin_id: 'fab-location-twin', calculator_key_sequence: null,
-    scene_mode: 'spots-dots', install_gate: false, prerequisite: null, mistake_ledger_key: 'fab-location',
-    source: 'Shipfitting Fundamentals, 9th Edition, Chapter 2a, pp. 63–77 (reference roles); Chapter 12, pp. 400–402 (cell installation sequence). Exact spot/dot assignment conventions and cell-specific values are not taught here.',
+    scene_mode: 'ship-reference', install_gate: false, prerequisite: null, mistake_ledger_key: 'fab-location',
+    source: 'Shipfitting Fundamentals, 9th Edition, Chapter 2, §§2a–2b, pp. 63–77 (reference-line definitions and exact-location references); Chapter 12, §12d, p. 401 (installation order); P13 classroom lock (packet/EPL/blueprint verification and marking sequence). Exact 12a spots-and-dots semantics, pp. 353–358, are not taught here.',
   },
 /* ---------------- Job doors ---------------- */
   {
