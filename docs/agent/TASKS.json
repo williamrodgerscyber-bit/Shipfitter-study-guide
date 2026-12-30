@@ -634,8 +634,14 @@
       "P12",
       "P13"
     ],
-    "status": "todo",
-    "claim": null,
+    "status": "in_progress",
+    "claim": {
+      "agent": "ChatGPT",
+      "branch": "agent/P14A-privacy-gate",
+      "claimed_at": "2026-12-30T02:45:00Z",
+      "expires_at": "2027-01-01T02:45:00Z",
+      "pr": null
+    },
     "evidence": null,
     "acceptance": "Allowlist manifest + deny-scan repo/output/history + canary planted-file fails + no source maps/EXIF; repo2 treated public",
     "acceptance_sha256": "609932cd52dd279c",
