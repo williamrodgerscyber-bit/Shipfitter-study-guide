@@ -1143,6 +1143,7 @@ export function buildFabLocation(params: Params): ProblemInst {
     { id: 'r-axis', kind: 'line', fromStep: 0, cells: [t('MAIN AXIS'), b('axisFeet'), t('ft'), b('axisAma'), t('AMA'), b('axisBma'), t('BMA')] },
     { id: 'r-buttock', kind: 'line', fromStep: 0, cells: [t('BUTTOCK / CL'), b('buttockFeet'), t('ft'), b('buttockPort'), t('PORT'), b('buttockStarboard'), t('STARBOARD')] },
     { id: 'r-existing', kind: 'line', fromStep: 0, cells: [t('EXISTING STRUCTURE'), b('existingValue'), t(p.existingUnit + ' from structure')] },
+    { id: 'r-existing-unit', kind: 'line', fromStep: 5, cells: [t('PRINTED UNIT'), b('existingUnit')] },
     { id: 'r-address', kind: 'line', fromStep: 0, cells: [t('ADDRESS'), b('frame'), t('·'), b('axisFeet'), t('ft'), b('axisAma'), t('·'), b('buttockFeet'), t('ft'), b('buttockPort'), t('CL'), t('·'), b('existingValue'), t(p.existingUnit + ' existing')] },
   ];
   const steps: StepInst[] = [
@@ -1194,6 +1195,14 @@ export function buildFabLocation(params: Params): ProblemInst {
       firstWrong: (e) => (eqInt(e.existingValue, p.existingValue) ? null : 'existingValue'),
       show: () => p.existingValue + ' ' + p.existingUnit + ' from the named existing structure is the fourth book reference. A location is not exact until the frame, Main Axis, centerline, and existing structure references are all determined.',
       fix: () => 'Do not stop at three references. The book requires the distance from existing structure as the fourth part of an exact location.',
+      spot: ['reference-existing'],
+    },
+    {
+      id: 'existing-unit', tpl: 'existing-unit', title: 'Keep the existing-structure unit',
+      blanks: [{ id: 'existingUnit', label: 'Printed unit', kind: 'choice', options: ['ft', 'in'], answer: () => p.existingUnit }],
+      firstWrong: (e) => (e.existingUnit === p.existingUnit ? null : 'existingUnit'),
+      show: () => 'The sample distance is ' + p.existingValue + ' ' + p.existingUnit + '. Keep the printed unit; do not silently convert it.',
+      fix: () => 'Read the unit printed beside the existing-structure distance. Keep feet or inches exactly as shown unless the drawing or task requires a conversion.',
       spot: ['reference-existing'],
     },
     {
