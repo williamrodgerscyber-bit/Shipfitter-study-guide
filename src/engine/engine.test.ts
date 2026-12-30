@@ -460,7 +460,7 @@ describe('FAB reference recognition — source-verified coordinate subset', () =
     const twin = buildFabLocation(FAB_LOCATION_TWIN);
     expect(twin.doorId).toBe('fab-location');
     expect(twin.steps.map((step) => step.id)).toEqual([
-      'view-direction', 'frame', 'axis', 'buttock', 'existing-structure', 'classroom-order', 'book-four-references', 'verify',
+      'view-direction', 'frame', 'axis', 'buttock', 'existing-structure', 'existing-unit', 'classroom-order', 'book-four-references', 'verify',
     ]);
     expect(twin.prompt).toContain('FR 42');
     expect(twin.prompt).toContain('3 ft AMA');
@@ -469,19 +469,19 @@ describe('FAB reference recognition — source-verified coordinate subset', () =
     expect(twin.steps.map((step) => step.tpl)).toEqual(twin.steps.map((step) => step.id));
 
     const params = freshParams('fab-location', 88421, [MATH_IMPLS['fab-location'].key(FAB_LOCATION_TWIN)]);
-    expect(['LOOKING FORWARD', 'LOOKING AFT']).toContain(params.viewDirection);
+    expect(['LOOKING FORWARD', 'LOOKING AFT']).toContain(params.view);
     expect(Number.isInteger(Number(params.frame))).toBe(true);
     expect(Number.isInteger(Number(params.axisFeet))).toBe(true);
-    expect(['AMA', 'BMA']).toContain(params.axisDirection);
+    expect(['AMA', 'BMA']).toContain(params.axisSide);
     expect([4, 8, 12]).toContain(Number(params.buttockFeet));
-    expect(['PORT', 'STARBOARD']).toContain(params.buttockDirection);
+    expect(['PORT', 'STARBOARD']).toContain(params.buttockSide);
     expect(['ft', 'in']).toContain(params.existingUnit);
     expect(Number.isInteger(Number(params.existingValue))).toBe(true);
     expect(MATH_IMPLS['fab-location'].key(params)).not.toBe(MATH_IMPLS['fab-location'].key(FAB_LOCATION_TWIN));
 
     const drill = buildFabLocation(params);
-    expect(drill.steps).toHaveLength(8);
-    expect(drill.steps.flatMap((step) => step.blanks).every((blank) => blank.kind !== 'choice')).toBe(true);
+    expect(drill.steps).toHaveLength(9);
+    expect(drill.steps.flatMap((step) => step.blanks).filter((blank) => blank.kind === 'choice').map((blank) => blank.id)).toEqual(['existingUnit']);
     expect(drill.steps[0].blanks.map((blank) => blank.id)).toEqual(['viewForward', 'viewAft']);
     expect(drill.steps[2].blanks.map((blank) => blank.kind)).toEqual(['num', 'mark', 'mark']);
     expect(drill.steps[3].blanks.map((blank) => blank.kind)).toEqual(['num', 'mark', 'mark']);
@@ -490,6 +490,7 @@ describe('FAB reference recognition — source-verified coordinate subset', () =
     expect(drill.steps[1].firstWrong({ ...solved, frame: '999' })).toBe('frame');
     expect(drill.steps[2].firstWrong({ ...solved, axisAma: '', axisBma: '1' })).toBe('axisAma');
     expect(drill.steps[3].firstWrong({ ...solved, buttockPort: '', buttockStarboard: '1' })).toBe('buttockPort');
+    expect(drill.steps[5].firstWrong({ ...solved, existingUnit: 'wrong' })).toBe('existingUnit');
     expect(getDoor('fab-location')?.scene_mode).toBe('ship-reference');
   });
 
