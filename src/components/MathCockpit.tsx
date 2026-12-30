@@ -1033,7 +1033,7 @@ export function MathCockpit(props: MathCockpitProps) {
           blankView={g.done[i] ? (id) => (stepHas(guidedInst, i, id) ? 'empty' : (bmap.get(id) ?? 0) < i ? 'filled' : 'hidden') : viewLive}
           frozenBlank={g.frozen?.blank}
           spot={gStep.spot}
-          onChange={setEntry}
+          onChange={setGuidedEntry}
           label={`BEFORE · Step ${i + 1}`}
           testId="paper-live"
         />
