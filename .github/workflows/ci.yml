@@ -46,7 +46,5 @@ jobs:
         run: npm run check:p10
       - name: Check J0039 three-side extent and unresolved reference conflict
         run: npm run check:p11
-      - name: Check J0039 three-side extent and unresolved reference conflict
-        run: npm run check:p11
       - name: Check FAB location decoder, classroom workflow, and mobile access
         run: npm run check:p13
