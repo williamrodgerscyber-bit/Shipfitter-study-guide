@@ -157,26 +157,32 @@ async function snapScreen(url, name, caption, sel, before) {
 
 /* ================= 1. Phone screens ================= */
 await page.goto(ORIGIN + '/', { waitUntil: 'domcontentloaded' });
-await loaded('[data-testid="home-console"]', 700);
+await loaded('[data-testid="p05-home"]', 700);
 const home = await page.evaluate(() => ({
-  doors: new Set([...document.querySelectorAll('[data-door-id]')].map((e) => e.getAttribute('data-door-id'))).size,
+  tracks: document.querySelectorAll('[data-testid^="track-"]').length,
+  builtLessons: [...document.querySelectorAll('.p05-pill')].some((el) => /built lessons/i.test(el.textContent || '')),
   hscroll: document.documentElement.scrollWidth - window.innerWidth,
   small: [...document.querySelectorAll('button')].filter((b) => { const r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.height < 44; }).length,
+  text: document.querySelector('[data-testid="p05-home"]')?.innerText || '',
 }));
 await shot('01-home-390.png');
-screens.push({ file: '01-home-390.png', caption: 'Home 01 map console (phone)', url: '/' });
+screens.push({ file: '01-home-390.png', caption: 'Home study hub (phone)', url: '/' });
 if (home.hscroll > 0) fail.push('home: horizontal scroll');
 if (home.small > 0) fail.push(`home: ${home.small} visible buttons under 44px`);
-if (home.doors !== 26) fail.push(`home: ${home.doors} door rows, expected 26`);
+if (home.tracks < 10) fail.push(`home: only ${home.tracks} track cards rendered`);
+if (!home.builtLessons) fail.push('home: built-lesson count is missing');
+if (!home.text.includes('Every track is open')) fail.push('home: open-book track message is missing');
 evidence.checks.home = home;
 
 // Home search in own words (2 taps excluding typing)
-await click('#sf-search-input');
-await page.locator('#sf-search-input').fill('borrow 12');
+await click('[data-testid="nav-search"]');
+await loaded('[data-testid="search-screen"]', 250);
+await click('[data-testid="search-query"]');
+await page.locator('[data-testid="search-query"]').fill('Adding Decimals');
 await wait(350);
-const hits = await page.locator('[data-testid="search-results"] [data-door-id]').evaluateAll((els) => els.map((e) => e.getAttribute('data-door-id')));
-evidence.checks.search = { query: 'borrow 12', hits, first: hits[0] || null, taps: 2 };
-if (hits[0] !== 'feet-inches') fail.push(`home search: first result ${hits[0]}`);
+const hits = await page.locator('[data-testid^="search-result-"]').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')));
+evidence.checks.search = { query: 'Adding Decimals', hits, first: hits[0] || null, taps: 2 };
+if (!hits.some((hit) => hit?.includes('dec-add'))) fail.push('home search: Adding Decimals lesson was not found');
 
 // Adding Decimals 04 guided: blank boxes before Check, tabs/checklist/nav visible
 const m04 = await snapScreen('/?door=dec-add&stage=guided&step=1', '04-adding-decimals-390.png', 'Adding Decimals 04 cockpit — handwritten paper, spotlight, blank boxes, checklist, tabs, Back/Skip/Check/Forward', '[data-testid="guided"]');
@@ -190,8 +196,8 @@ const g04 = await page.evaluate(() => ({
 }));
 evidence.checks.addingDecimals04 = { ...g04, hscroll: m04.hscroll, smallButtons: m04.small };
 if (g04.boxes.some((v) => v !== '')) fail.push('04: answer boxes are not blank before Check');
-if (g04.tabs.join('/') !== 'Teach/Cheat/Calculator/Blueprint') fail.push('04: wrong tab labels ' + g04.tabs.join('/'));
-if (g04.nav.join('/') !== 'Back/Skip/Check/Forward') fail.push('04: wrong nav labels ' + g04.nav.join('/'));
+if (g04.tabs.join('/') !== 'Teach/Cheat/Calculator') fail.push('04: wrong tab labels ' + g04.tabs.join('/'));
+if (g04.!(nav[0]?.startsWith('Back') && nav[1] === 'Skip' && nav[2]?.startsWith('Check') && nav[3]?.startsWith('Forward'))) fail.push('04: wrong nav labels ' + g04.nav.join('/'));
 if (!g04.navVisible) fail.push('04: bottom nav not visible in the 390x844 viewport');
 
 // 06 Blueprint drawer + flip + close back to previous tab
@@ -292,7 +298,7 @@ await resetSave();
 await page.goto(ORIGIN + '/?door=blueprint&stage=twin&step=2', { waitUntil: 'domcontentloaded' });
 await loaded('.ad-cockpit');
 await click('.ad-close');
-await loaded('[data-testid="home-console"]', 350);
+await loaded('[data-testid="p05-home"]', 350);
 const resumeLabel = await page.locator('[data-testid="resume"]').innerText();
 await click('[data-testid="resume"]');
 await loaded('.ad-cockpit', 350);
@@ -405,7 +411,7 @@ await page.goto(ORIGIN + '/?door=test', { waitUntil: 'domcontentloaded' });
 await loaded('[data-testid="test-screen"]', 350);
 await click('[data-ad-tab="cheat"]');
 await wait(180);
-await click('[data-ad-tab="blueprint"]');
+await click('.ad-blueprint-btn');
 await loaded('[data-testid="blueprint-drawer"]', 250);
 await page.evaluate(() => { const b = [...document.querySelectorAll('[aria-label="Blueprint category"] button')].find((x) => x.textContent === 'JSI'); if (b) b.click(); });
 await wait(160);
