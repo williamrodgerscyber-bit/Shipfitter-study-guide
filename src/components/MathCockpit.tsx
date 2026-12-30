@@ -11,6 +11,7 @@ import { MathCockpitShell } from './MathCockpitShell';
 import { Calculator, KeySequence } from './Calculator';
 import { BlueprintDrawer, BottomSheet, CheatPanel, Checklist, Coach, DoorHeader, InstructionCard, StepBar, TeachPanel, type SheetTab } from './CockpitParts';
 import { Paper, type BlankView } from './Paper';
+import { SceneViewer } from './Scenes';
 
 export interface MathCockpitProps {
   door: DoorEntry;
@@ -848,8 +849,10 @@ export function MathCockpit(props: MathCockpitProps) {
             : isDecAdd
               ? 'Align decimal points & fill trailing zero before adding.'
               : door.id === 'dec-to-frac'
-                ? 'Decimal digits over place value, then reduce.'
-                : 'Common bottom, rename, tops, reduce, check. UNVERIFIED generic practice.'
+                ? 'Dissect the decimal with the matching key fractions, combine, reduce if needed, and verify.'
+                : door.id === 'fab-location'
+                  ? 'Frame = fore/aft · Axis = AMA/BMA height · Buttock = off-centerline. FAB is a memory aid; follow the numbered cell sequence.'
+                  : 'Common bottom, rename, tops, reduce, check. UNVERIFIED generic practice.'
         }
         leadText={leadText}
         panel={panel}
@@ -923,10 +926,13 @@ export function MathCockpit(props: MathCockpitProps) {
   );
 
   const reading = (prompt: string, spotPrompt: boolean) => (
-    <div className={`ck-reading${spotPrompt ? ' is-spot' : ''}`} aria-label="Problem, reading form">
-      <span className="ck-sub">Problem</span>
-      <span className="ck-prompt" data-testid="prompt">{prompt}</span>
-    </div>
+    <>
+      <div className={`ck-reading${spotPrompt ? ' is-spot' : ''}`} aria-label="Problem, reading form">
+        <span className="ck-sub">Problem</span>
+        <span className="ck-prompt" data-testid="prompt">{prompt}</span>
+      </div>
+      {door.id === 'fab-location' && <SceneViewer mode="spots-dots" spot="" />}
+    </>
   );
 
   let body: ReactElement;
