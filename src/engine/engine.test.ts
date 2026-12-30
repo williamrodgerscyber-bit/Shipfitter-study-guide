@@ -481,17 +481,19 @@ describe('FAB reference recognition — source-verified coordinate subset', () =
 
     const drill = buildFabLocation(params);
     expect(drill.steps).toHaveLength(9);
-    expect(drill.steps.flatMap((step) => step.blanks).filter((blank) => blank.kind === 'choice').map((blank) => blank.id)).toEqual(['existingUnit']);
+    expect(drill.steps.flatMap((step) => step.blanks).every((blank) => blank.kind !== 'choice')).toBe(true);
     expect(drill.steps[0].blanks.map((blank) => blank.id)).toEqual(['viewForward', 'viewAft']);
     expect(drill.steps[2].blanks.map((blank) => blank.kind)).toEqual(['num', 'mark', 'mark']);
     expect(drill.steps[3].blanks.map((blank) => blank.kind)).toEqual(['num', 'mark', 'mark']);
+    expect(drill.steps[5].blanks.map((blank) => blank.kind)).toEqual(['mark', 'mark']);
     const solved = solvedEntries(drill);
     drill.steps.forEach((step) => expect(step.firstWrong(solved)).toBeNull());
-    expect(drill.steps[1].firstWrong({ ...solved, frame: '999' })).toBe('frame');
-    expect(drill.steps[2].firstWrong({ ...solved, axisAma: '', axisBma: '1' })).toBe('axisAma');
-    expect(drill.steps[3].firstWrong({ ...solved, buttockPort: '', buttockStarboard: '1' })).toBe('buttockPort');
-    expect(drill.steps[5].firstWrong({ ...solved, existingUnit: 'wrong' })).toBe('existingUnit');
-    expect(drill.steps[5].firstWrong({ ...solved, existingUnit: 'wrong' })).toBe('existingUnit');
+
+    const twinSolved = solvedEntries(twin);
+    expect(twin.steps[1].firstWrong({ ...twinSolved, frame: '999' })).toBe('frame');
+    expect(twin.steps[2].firstWrong({ ...twinSolved, axisAma: '', axisBma: '1' })).toBe('axisAma');
+    expect(twin.steps[3].firstWrong({ ...twinSolved, buttockPort: '', buttockStarboard: '1' })).toBe('buttockPort');
+    expect(twin.steps[5].firstWrong({ ...twinSolved, existingFt: '', existingIn: '1' })).toBe('existingFt');
     expect(getDoor('fab-location')?.scene_mode).toBe('ship-reference');
   });
 
