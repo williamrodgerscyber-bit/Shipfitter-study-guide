@@ -207,8 +207,8 @@
         {
           "id": "trace.blueprint.trng987654",
           "kind": "blueprint",
-          "ref": "TRNG987654 blueprint package source sheets are not present in repo1 sources/blueprints; no assembly-specific spot/dot values or answers are available for public study content.",
-          "status": "gap"
+          "ref": "TRNG987654 / ABCD234 training packet scans are present in private repo1 sources/blueprints (SRC-008/SRC-009) with a sheet map. This is a separate course package, not the textbook 12a method; no package-specific callouts, dimensions, or assignment answers are copied into public study content.",
+          "status": "verified"
         }
       ],
       "display": "title-only",
