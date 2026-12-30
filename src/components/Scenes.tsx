@@ -184,7 +184,7 @@ export function Scene({ mode, spot }: { mode: SceneMode; spot: string }) {
       break;
     case 'ship-reference':
     case 'spots-dots':
-      label = 'FAB reference key: Frame = fore/aft, Axis / Main Axis = AMA/BMA height, Buttock = off-centerline; the book's full location may also require an existing-structure reference. Abstract coordinate diagram only, not to scale, no spot/dot assignments.';
+      label = "FAB reference key: Frame = fore/aft, Axis / Main Axis = AMA/BMA height, Buttock = off-centerline; the book's full location may also require an existing-structure reference. Abstract coordinate diagram only, not to scale, no spot/dot assignments.";
       body = (
         <>
           <rect x="35" y="35" width="570" height="300" rx="12" fill="#0b1d33" stroke="#38d6f5" strokeWidth="2" />
