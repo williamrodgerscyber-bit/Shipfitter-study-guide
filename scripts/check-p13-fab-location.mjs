@@ -48,6 +48,8 @@ async function checkStep(page, expectedId, fill) {
         value: el instanceof HTMLInputElement || el instanceof HTMLSelectElement ? el.value : null,
         pressed: el.getAttribute('aria-pressed'),
         disabled: el instanceof HTMLButtonElement ? el.disabled : null,
+        text: el.textContent?.trim() ?? '',
+        view: el.getAttribute('data-blank-view'),
       })),
     );
     const error = page.getByTestId('error-kind');
@@ -138,8 +140,18 @@ async function checkViewport(viewport) {
       await page.getByTestId('paper-live').locator(`[data-blank="${axis[2] === 'AMA' ? 'axisAma' : 'axisBma'}"]`).click();
     });
     await checkStep(page, 'buttock', async () => {
-      await page.getByTestId('paper-live').locator('input[data-blank="buttockFeet"]').fill(buttock[1]);
-      await page.getByTestId('paper-live').locator(`[data-blank="${buttock[2] === 'PORT' ? 'buttockPort' : 'buttockStarboard'}"]`).click();
+      const feet = page.getByTestId('paper-live').locator('input[data-blank="buttockFeet"]');
+      await feet.fill(buttock[1]);
+      assert.equal(await feet.inputValue(), buttock[1], 'Buttock feet entry is visible before check');
+      const sideId = buttock[2] === 'PORT' ? 'buttockPort' : 'buttockStarboard';
+      const otherId = sideId === 'buttockPort' ? 'buttockStarboard' : 'buttockPort';
+      const mark = page.getByTestId('paper-live').locator(`[data-blank="${sideId}"]`);
+      const other = page.getByTestId('paper-live').locator(`[data-blank="${otherId}"]`);
+      assert.equal(await mark.getAttribute('data-blank-view'), 'active', 'Buttock side mark is the active blank');
+      if (await other.getAttribute('aria-pressed') === 'true') await other.click();
+      if (await mark.getAttribute('aria-pressed') !== 'true') await mark.click();
+      assert.equal(await mark.getAttribute('aria-pressed'), 'true', 'Buttock side mark records the selected side');
+      assert.equal(await other.getAttribute('aria-pressed'), 'false', 'Only one Buttock side is selected');
     });
     await checkStep(page, 'existing-structure', async () => {
       await page.getByTestId('paper-live').locator('input[data-blank="existingValue"]').fill(existing[1]);
