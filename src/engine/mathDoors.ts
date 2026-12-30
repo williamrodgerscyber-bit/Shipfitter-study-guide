@@ -1247,6 +1247,7 @@ export function buildDecAdd(params: Params): ProblemInst {
 /* ================= FAB: Frame / Axis / Buttock recognition ================= */
 
 export const FAB_LOCATION_TWIN: Params = {
+  viewDirection: 'LOOKING FORWARD',
   frameDirection: 'AFT',
   axisDirection: 'AMA',
   buttockDirection: 'PORT',
@@ -1254,11 +1255,12 @@ export const FAB_LOCATION_TWIN: Params = {
 };
 
 function fabLocationKey(p: Params): string {
-  return [p.frameDirection, p.axisDirection, p.buttockDirection, p.optionSeed].join('|');
+  return [p.viewDirection, p.frameDirection, p.axisDirection, p.buttockDirection, p.optionSeed].join('|');
 }
 
 function validFabLocation(p: Params): boolean {
-  return ['FWD', 'AFT'].includes(String(p.frameDirection))
+  return ['LOOKING FORWARD', 'LOOKING AFT'].includes(String(p.viewDirection))
+    && ['FWD', 'AFT'].includes(String(p.frameDirection))
     && ['AMA', 'BMA'].includes(String(p.axisDirection))
     && ['PORT', 'STBD'].includes(String(p.buttockDirection))
     && Number.isInteger(Number(p.optionSeed))
@@ -1268,6 +1270,7 @@ function validFabLocation(p: Params): boolean {
 export function genFabLocation(rnd: () => number, avoid: string[]): Params {
   for (let i = 0; i < 500; i += 1) {
     const p: Params = {
+      viewDirection: pick(rnd, ['LOOKING FORWARD', 'LOOKING AFT']),
       frameDirection: pick(rnd, ['FWD', 'AFT']),
       axisDirection: pick(rnd, ['AMA', 'BMA']),
       buttockDirection: pick(rnd, ['PORT', 'STBD']),
@@ -1291,49 +1294,60 @@ function shuffledOptions(answer: string, distractors: string[], seed: number): s
 export function buildFabLocation(params: Params): ProblemInst {
   const p = validFabLocation(params) ? params : FAB_LOCATION_TWIN;
   const seed = Number(p.optionSeed);
+  const viewAnswer = 'Read the printed view direction; keep PORT / STBD labels';
   const frameAnswer = 'Frame line';
-  const axisAnswer = 'Axis / Main Axis';
-  const buttockAnswer = 'Buttock line';
-  const lineOrder = 'Frame → Axis → Buttock';
-  const installOrder = 'Proper cell → orient FWD / AFT / PORT / STBD → Frame → Axis → Buttock → intersection';
-  const intersectionAnswer = 'The intersection of the Frame, Axis, and Buttock references';
+  const axisAnswer = 'Main Axis / Axis reference';
+  const buttockAnswer = 'Buttock / vertical centerline reference';
+  const existingAnswer = 'Distance from the named existing structure';
+  const classroomOrderAnswer = 'Frame → Axis → Buttock → Orientation (FAB memory aid)';
+  const fourReferencesAnswer = 'Frame → Main Axis → vertical centerline / Buttock → existing structure';
+  const verifyAnswer = 'View label + units + direction + all references + instructor check';
   const makeChoice = (
     id: string, title: string, options: string[], answer: string, explanation: string, spot: string,
   ): StepInst => ({
     id, tpl: id, title,
-    blanks: [{ id: 'answer-' + id, label: 'Choose the reference or order', kind: 'choice', options, answer: () => answer }],
+    blanks: [{ id: 'answer-' + id, label: 'Choose the correct reference or check', kind: 'choice', options, answer: () => answer }],
     firstWrong: (e) => (e['answer-' + id] === answer ? null : 'answer-' + id),
     show: () => answer + '. ' + explanation,
     fix: () => explanation + ' The correct selection is ' + answer + '.',
     spot: [spot],
   });
   const steps: StepInst[] = [
-    makeChoice('frame-reference', 'Identify the Frame reference', shuffledOptions(frameAnswer, [axisAnswer, buttockAnswer], seed + 11), frameAnswer,
-      'Frame identifies the fore-and-aft position; this sample address is ' + p.frameDirection + ' of the named frame reference.', 'frame'),
-    makeChoice('axis-reference', 'Identify the Axis reference', shuffledOptions(axisAnswer, [frameAnswer, buttockAnswer], seed + 23), axisAnswer,
-      'Axis / Main Axis identifies the above-or-below height reference; this sample address is ' + p.axisDirection + ' of the Main Axis.', 'axis'),
-    makeChoice('buttock-reference', 'Identify the Buttock reference', shuffledOptions(buttockAnswer, [frameAnswer, axisAnswer], seed + 37), buttockAnswer,
-      'Buttock identifies the off-centerline reference; this sample address is ' + p.buttockDirection + ' of the vertical centerline.', 'buttock'),
-    makeChoice('fab-order', 'Use the FAB memory order', shuffledOptions(lineOrder, ['Axis → Frame → Buttock', 'Buttock → Axis → Frame'], seed + 41), lineOrder,
-      'FAB names the three reference families in the memory order Frame, Axis, Buttock.', 'fab-order'),
-    makeChoice('installation-order', 'Follow the numbered installation order', shuffledOptions(installOrder, [
-      'Proper cell → Frame → Axis → Buttock → orient → intersection',
-      'Orient → Buttock → Axis → Frame → proper cell',
-    ], seed + 53), installOrder,
-      'The numbered classroom installation sequence confirms the proper cell, orients FWD/AFT/PORT/STBD, then lays out Frame, Axis, and Buttock. The FAB phrase is a memory aid, not a reason to reverse that action order.', 'install-order'),
-    makeChoice('intersection-check', 'Check the location', shuffledOptions(intersectionAnswer, [
-      'The pictorial by itself', 'A guessed tape-measure value',
-    ], seed + 67), intersectionAnswer,
-      'The three identified reference lines meet at the foundation location. Stop if the drawing, assignment, or instructor does not confirm the required references.', 'intersection'),
+    makeChoice('view-direction', 'Read the view direction first', shuffledOptions(viewAnswer, [
+      'Assume page-left is always PORT', 'Ignore the view label and use the nearest edge',
+    ], seed + 7), viewAnswer,
+      'The printed view direction is ' + p.viewDirection + '. Read it before interpreting page-left or page-right; retain the PORT / STBD labels.', 'view-direction'),
+    makeChoice('frame', 'Identify the Frame reference', shuffledOptions(frameAnswer, [axisAnswer, buttockAnswer], seed + 11), frameAnswer,
+      'Frame establishes the fore-and-aft position; this sample direction is ' + p.frameDirection + ' of the named frame reference. Do not assume frame spacing.', 'frame'),
+    makeChoice('axis', 'Read height from the Main Axis', shuffledOptions(axisAnswer, [frameAnswer, buttockAnswer], seed + 23), axisAnswer,
+      'Main Axis is the reference origin for vertical measurements; this sample direction is ' + p.axisDirection + '. AMA is above and BMA is below.', 'axis'),
+    makeChoice('buttock', 'Read the Buttock / centerline reference', shuffledOptions(buttockAnswer, [frameAnswer, axisAnswer], seed + 37), buttockAnswer,
+      'Buttock lines are parallel to the vertical centerline and define the off-centerline reference; this sample side is ' + p.buttockDirection + '.', 'buttock'),
+    makeChoice('existing-structure', 'Check the existing-structure reference', shuffledOptions(existingAnswer, [
+      'The nearest edge of the sample plate', 'A remembered dimension from another job',
+    ], seed + 41), existingAnswer,
+      'The book’s general exact-location system also includes a distance from named existing structure when the drawing calls for it. This recognition drill supplies no distance.', 'existing-structure'),
+    makeChoice('classroom-order', 'Use the FAB memory aid', shuffledOptions(classroomOrderAnswer, [
+      'Frame → Buttock → Axis → Orientation', 'Orientation → Buttock → Axis → Frame (memory aid)',
+    ], seed + 53), classroomOrderAnswer,
+      'FAB recalls Frame, Axis, Buttock, Orientation. This is the memory aid; the numbered physical installation sequence orients the part before laying out the three references.', 'classroom-order'),
+    makeChoice('book-four-references', 'Verify the book’s full location references', shuffledOptions(fourReferencesAnswer, [
+      'Frame → Water Line → Base Line → pictorial', 'Buttock → Frame → guessed offset → weld symbol',
+    ], seed + 67), fourReferencesAnswer,
+      'The book’s general exact-location method includes Frame, Main Axis, vertical centerline / Buttock, and existing structure. The exact 12a spot/dot assignment method remains a separate gap.', 'book-four-references'),
+    makeChoice('verify', 'Cross-check the view, units, and full address', shuffledOptions(verifyAnswer, [
+      'Trust the pictorial and scale the drawing', 'Check only the frame number',
+    ], seed + 79), verifyAnswer,
+      'Check the printed view, units, directions, every required reference, and instructor review. Never scale the drawing or fill a missing value by guess.', 'verify'),
   ];
   const paper: PaperRow[] = [{
     id: 'r-fab-address', kind: 'line', fromStep: 0,
-    cells: [t('SAMPLE direction words only · ' + p.frameDirection + ' / ' + p.axisDirection + ' / ' + p.buttockDirection)],
+    cells: [t('SAMPLE direction words only · ' + p.viewDirection + ' · ' + p.frameDirection + ' / ' + p.axisDirection + ' / ' + p.buttockDirection)],
   }];
   return {
     doorId: 'fab-location',
-    params: { frameDirection: p.frameDirection, axisDirection: p.axisDirection, buttockDirection: p.buttockDirection, optionSeed: seed },
-    prompt: 'Identify the three ship references and follow the classroom installation sequence. SAMPLE direction words only; no real coordinates or spot/dot assignments.',
+    params: { viewDirection: p.viewDirection, frameDirection: p.frameDirection, axisDirection: p.axisDirection, buttockDirection: p.buttockDirection, optionSeed: seed },
+    prompt: 'Identify the ship reference roles and check the full location address. SAMPLE direction words only; no dimensions, frame spacing, tolerances, or exact spot/dot assignments.',
     paper, steps, answer: '',
   };
 }
