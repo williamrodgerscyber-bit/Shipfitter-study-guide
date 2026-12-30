@@ -68,7 +68,6 @@ export function firstMissFreeze(door: DoorEntry, inst: ProblemInst, stepIdx: num
   if (!impl) return { broken, method, examples };
   // Rule constants written in the method itself (e.g. "10 or more", "write 1") are the method, not a leak.
   const ruleTokens = new Set(numberTokens(method));
- // verified four-foot Buttock-line spacing is a rule, not an answer leak
   const leakedValues = leakValues(step, blankId, e);
   const banned = new Set(leakedValues.filter((v) => !ruleTokens.has(v)));
   const curKey = impl.key(inst.params);
