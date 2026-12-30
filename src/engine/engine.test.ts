@@ -455,30 +455,55 @@ describe('own-words search', () => {
   });
 });
 
-describe('FAB reference recognition — source-checked subset', () => {
-  it('builds the canonical reference chain with random direction words and shuffled choices', () => {
+describe('FAB reference recognition — source-verified coordinate subset', () => {
+  it('builds the four-reference location decoder with one question at a time', () => {
     const twin = buildFabLocation(FAB_LOCATION_TWIN);
     expect(twin.doorId).toBe('fab-location');
-    expect(twin.steps.map((s) => s.id)).toEqual([
+    expect(twin.steps.map((step) => step.id)).toEqual([
       'view-direction', 'frame', 'axis', 'buttock', 'existing-structure', 'classroom-order', 'book-four-references', 'verify',
     ]);
+    expect(twin.prompt).toContain('FR 42');
+    expect(twin.prompt).toContain('3 ft AMA');
+    expect(twin.prompt).toContain('8 ft PORT CL');
+    expect(twin.prompt).toContain('2 ft from existing structure');
+    expect(twin.steps.map((step) => step.tpl)).toEqual(twin.steps.map((step) => step.id));
+
     const params = freshParams('fab-location', 88421, [MATH_IMPLS['fab-location'].key(FAB_LOCATION_TWIN)]);
     expect(['LOOKING FORWARD', 'LOOKING AFT']).toContain(params.viewDirection);
-    expect(['FWD', 'AFT']).toContain(params.frameDirection);
+    expect(Number.isInteger(Number(params.frame))).toBe(true);
+    expect(Number.isInteger(Number(params.axisFeet))).toBe(true);
     expect(['AMA', 'BMA']).toContain(params.axisDirection);
-    expect(['PORT', 'STBD']).toContain(params.buttockDirection);
+    expect([4, 8, 12]).toContain(Number(params.buttockFeet));
+    expect(['PORT', 'STARBOARD']).toContain(params.buttockDirection);
+    expect(['ft', 'in']).toContain(params.existingUnit);
+    expect(Number.isInteger(Number(params.existingValue))).toBe(true);
     expect(MATH_IMPLS['fab-location'].key(params)).not.toBe(MATH_IMPLS['fab-location'].key(FAB_LOCATION_TWIN));
+
     const drill = buildFabLocation(params);
     expect(drill.steps).toHaveLength(8);
-    for (const step of drill.steps) {
-      expect(step.blanks).toHaveLength(1);
-      expect(step.blanks[0].kind).toBe('choice');
-      expect(step.blanks[0].options).toHaveLength(3);
-      expect(new Set(step.blanks[0].options).size).toBe(3);
-    }
+    expect(drill.steps.flatMap((step) => step.blanks).every((blank) => blank.kind !== 'choice')).toBe(true);
+    expect(drill.steps[0].blanks.map((blank) => blank.id)).toEqual(['viewForward', 'viewAft']);
+    expect(drill.steps[2].blanks.map((blank) => blank.kind)).toEqual(['num', 'mark', 'mark']);
+    expect(drill.steps[3].blanks.map((blank) => blank.kind)).toEqual(['num', 'mark', 'mark']);
     const solved = solvedEntries(drill);
     drill.steps.forEach((step) => expect(step.firstWrong(solved)).toBeNull());
-    expect(drill.prompt).toContain('no dimensions');
+    expect(drill.steps[1].firstWrong({ ...solved, frame: '999' })).toBe('frame');
+    expect(drill.steps[2].firstWrong({ ...solved, axisAma: '', axisBma: '1' })).toBe('axisAma');
+    expect(drill.steps[3].firstWrong({ ...solved, buttockPort: '', buttockStarboard: '1' })).toBe('buttockPort');
+    expect(getDoor('fab-location')?.scene_mode).toBe('ship-reference');
+  });
+
+  it('generates only valid Buttock intervals and preserves the printed existing-structure unit', () => {
+    for (let seed = 1; seed <= 120; seed += 1) {
+      const params = freshParams('fab-location', seed * 7919, []);
+      expect([4, 8, 12]).toContain(Number(params.buttockFeet));
+      expect(['ft', 'in']).toContain(params.existingUnit);
+      if (params.existingUnit === 'ft') expect(Number(params.existingValue)).toBeGreaterThanOrEqual(1);
+      if (params.existingUnit === 'in') expect(Number(params.existingValue)).toBeGreaterThanOrEqual(6);
+      const inst = buildFabLocation(params);
+      expect(inst.answer).toContain(String(params.existingUnit));
+      expect(inst.steps.every((step) => step.firstWrong(solvedEntries(inst)) === null)).toBe(true);
+    }
   });
 });
 describe('job doors use the same step contract', () => {
