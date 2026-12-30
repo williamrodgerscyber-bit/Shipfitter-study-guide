@@ -70,7 +70,14 @@ export function firstMissFreeze(door: DoorEntry, inst: ProblemInst, stepIdx: num
   const ruleTokens = new Set(numberTokens(method));
   const banned = new Set(leakValues(step, blankId, e).filter((v) => !ruleTokens.has(v)));
   const curKey = impl.key(inst.params);
-  const sameNums = (a: string, b: string) => numberTokens(a).sort().join(' ') === numberTokens(b).sort().join(' ');
+  const sameNums = (a: string, b: string) => {
+    const aNums = numberTokens(a);
+    const bNums = numberTokens(b);
+    if (aNums.length === 0 && bNums.length === 0) {
+      return a.trim().replace(/\s+/g, ' ').toLowerCase() === b.trim().replace(/\s+/g, ' ').toLowerCase();
+    }
+    return aNums.sort().join(' ') === bNums.sort().join(' ');
+  };
   const curShow = step.show(solvedEntries(inst, stepIdx));
   const ok = (text: string) => !numberTokens(text).some((tok) => banned.has(tok));
   // Carry: show both outcomes (one carry, one no carry) so the example never decides this column.
