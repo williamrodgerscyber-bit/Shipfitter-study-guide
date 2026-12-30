@@ -1,3 +1,4 @@
+import {borrowSkill} from '../engine/mixedLength';
 import {useEffect,useState} from 'react';
 import {batch,skills} from '../engine/notebook';
 import './Notebook.css';
@@ -8,7 +9,7 @@ export function Notebook(){
   const [hour,setHour]=useState(hourNow);
   const [now,setNow]=useState(hourNow);
   const [round,setRound]=useState(0);
-  const [focus,setFocus]=useState(0);
+  const [focus,setFocus]=useState(borrowSkill);
   const [stage,setStage]=useState(0);
   const [index,setIndex]=useState(0);
   const [shown,show]=useState(false);
@@ -34,12 +35,27 @@ export function Notebook(){
       <small>{stage===0?'WORKED EXAMPLE':'ON PAPER'} · {index+1} / {set.length}</small>
       <h3>{p.ask}</h3>
       {stage<2&&<><p><b>Recognize</b> {p.recognize}</p><p><b>Procedure & why</b> {p.why}</p></>}
-      {stage===1&&<p>Write the setup with units. Work each column, record the result, then check it in reverse.</p>}
+      {stage===1&&'work' in p&&<div className="nb-guide">
+        <b>Copy these headings on paper</b>
+        <p>Feet | Whole inches | Fraction of an inch</p>
+        <p>1. Rewrite both fractions with a common denominator.</p>
+        <p>2. {focus===9?'Carry full inches first, then full feet.':'Compare inches including fractions. Mark each trade on the top row.'}</p>
+        <p>3. Work right to left. Reduce the fraction. Reverse the operation to check.</p>
+      </div>}
+      {stage===1&&!('work' in p)&&<p>Write the setup with units. Work each column, record the result, then check it in reverse.</p>}
       {stage===1&&focus===4&&<p>Key inches · 0.5 = 1/2 · 0.25 = 1/4 · 0.125 = 1/8 · 0.0625 = 1/16 · 0.03125 = 1/32</p>}
       {stage>=2&&<p>Write your operation, reason, work and units. Verify before revealing.</p>}
       {stage>0&&<button className="p05-btn" aria-expanded={shown} onClick={()=>show(!shown)}>{shown?'Hide work':'Check my paper'}</button>}
       {(stage===0||shown)&&<div className="nb-work">
-        <p><b>By hand</b> {p.hand}</p><p><b>Calculator keys</b> {p.keys}</p>
+        {'work' in p?<><b>By hand</b>
+          <table><caption>Paper setup · common denominator</caption>
+            <thead><tr>{['Line','Feet','Inches','Fraction'].map(h=><th key={h}>{h}</th>)}</tr></thead>
+            <tbody>{p.work.rows.map(([label,...values])=><tr key={label}><th scope="row">{label}</th>{values.map((v,i)=><td key={i}>{v}</td>)}</tr>)}</tbody>
+          </table>
+          <ol>{p.work.hand.map(s=><li key={s}>{s}</li>)}</ol>
+          <b>Calculator keys</b>
+          <ol className="nb-keys">{p.work.keys.map(s=><li key={s}>{s}</li>)}</ol>
+        </>:<><p><b>By hand</b> {p.hand}</p><p><b>Calculator keys</b> {p.keys}</p></>}
         <p><b>Result</b> {p.answer}</p><p><b>Verify</b> {p.check}</p>
       </div>}
     </article>
