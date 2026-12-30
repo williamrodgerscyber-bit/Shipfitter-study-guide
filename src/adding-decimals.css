@@ -2857,3 +2857,51 @@
   font-size: 11px;
   line-height: 1.4;
 }
+
+
+/* P14 phone viewport: keep step navigation visible while the paper/help panels scroll. */
+@media (max-width: 640px) {
+  .sf-dec-cockpit-shell {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .sf-dec-cockpit-shell .sf-wrap {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .sf-dec-cockpit-shell .ad-cockpit {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .sf-dec-cockpit-shell .ad-hand {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sf-dec-cockpit-shell .ad-sheet {
+    flex: 0 0 auto;
+    max-height: 245px;
+    overflow: hidden;
+  }
+
+  .sf-dec-cockpit-shell .ad-sheet-body,
+  .sf-dec-cockpit-shell .ad-sheet[data-tab="calc"] .ad-sheet-body {
+    min-height: 0;
+    max-height: 150px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sf-dec-cockpit-shell .ad-bottom-nav {
+    flex: 0 0 auto;
+    margin-top: auto;
+  }
+}
