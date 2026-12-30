@@ -53,5 +53,5 @@ npm run proof      # regenerate proof/ + docs/proof-cockpit-v4.md from demo/
 - `demo/` and `preview-slice2/` are matching build outputs. `npm run build` writes `dist/`; copy `dist/` to both. Never edit them by hand.
 - `preview-slice1/` is frozen history. `proof/` and `docs/proof-cockpit-v4.md` are generated evidence. `THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/` is layout reference only.
 - AI Studio is retired as a source. No AI Studio project is in this repo. The app has no AI, no API key and no network call.
-- The private repo1 `shipfitting-study-system` is the book/blueprint source only. It is not the app source.
+- A separate private source repository holds book/blueprint material only. It is not the app source; no private source assets are stored here.
 - Full baseline audit: [`docs/agent/BASELINE-AUDIT-P03.md`](docs/agent/BASELINE-AUDIT-P03.md).
