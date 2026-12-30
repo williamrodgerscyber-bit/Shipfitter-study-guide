@@ -156,13 +156,23 @@ export function Scene({ mode, spot }: { mode: SceneMode; spot: string }) {
             <text x="482" y="279" fill="#6fb7ff" fontSize="15" fontWeight="800">PORT / STBD</text>
             <text x="482" y="300" fill="#6fb7ff" fontSize="14">BUTTOCK</text>
           </g>
-          <g className={hi('fab-order')}>
-            <text x="55" y="60" fill="#f2f7ff" fontSize="15" fontWeight="800">FAB = Frame · Axis · Buttock · Orientation</text>
+          <g className={hi('view-direction')}>
+            <text x="55" y="60" fill="#f2f7ff" fontSize="14" fontWeight="800">READ VIEW LABEL FIRST · FWD / AFT / PORT / STBD</text>
           </g>
-          <g className={hi('install-order')}>
-            <text x="320" y="326" fill="#f2f7ff" fontSize="13" textAnchor="middle">Action order: cell → orient → Frame → Axis → Buttock → intersection</text>
+          <g className={hi('classroom-order')}>
+            <text x="55" y="82" fill="#f2f7ff" fontSize="14" fontWeight="800">FAB MEMORY AID = Frame · Axis · Buttock · Orientation</text>
           </g>
-          <text x="320" y="355" fill="#a9c2dd" fontSize="13" textAnchor="middle">ABSTRACT REFERENCE KEY · NOT TO SCALE · no real coordinates / spot rules</text>
+          <g className={hi('existing-structure')}>
+            <text x="480" y="320" fill="#6fb7ff" fontSize="12" textAnchor="end">Existing structure</text>
+            <text x="480" y="336" fill="#6fb7ff" fontSize="11" textAnchor="end">when called out</text>
+          </g>
+          <g className={hi('book-four-references')}>
+            <text x="320" y="326" fill="#f2f7ff" fontSize="12" textAnchor="middle">Full address: Frame · Main Axis · Buttock / CL · existing structure</text>
+          </g>
+          <g className={hi('verify')}>
+            <text x="320" y="346" fill="#a9c2dd" fontSize="12" textAnchor="middle">Check view · units · direction · instructor · never scale</text>
+          </g>
+          <text x="320" y="359" fill="#a9c2dd" fontSize="10" textAnchor="middle">ABSTRACT REFERENCE KEY · NOT TO SCALE · no spot/dot values</text>
         </>
       );
       break;
