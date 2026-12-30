@@ -10,7 +10,7 @@ import { MathCockpit } from './components/MathCockpit';
 import { nextHelpAmount } from './engine/hints';
 import { MixedRunner, PrintScreen, TestScreen } from './components/TestScreen';
 import { buildJobProblem } from './engine/jobDoors';
-import { freshParams, MATH_IMPLS } from './engine/mathDoors';
+import { jobPracticeParams, jobPracticeMatches } from './engine/mathDoors';
 import { getDoor } from './engine/registry';
 import { exportSave, hasBackup, importSave, loadSave, resetSave, restoreBackup, writeSave, type DoorSave, type Draft, type SaveData, type Stage } from './engine/storage';
 import { APP_VERSION } from './version';
@@ -387,6 +387,7 @@ export default function App() {
     const door = getDoor(view.id)!;
     if (door.engine === 'math') {
       const jump = view.jump && save.jump && save.jump.mathDoor === door.id ? save.jump : null;
+      const original = jump ? buildJobProblem(jump.jobId).steps[jump.step]?.needsMath : undefined;
       main = (
         <MathCockpit
           key={`${door.id}:${jump ? 'jump' : 'study'}:${nonce}`}
@@ -396,6 +397,7 @@ export default function App() {
           initialRoute={route}
           onRoute={onRoute}
           fixedParams={jump?.params}
+          originalJobParams={original?.door === door.id ? original.params : undefined}
           jumpDraft={jump?.draft ?? null}
           jumpLabel={jump ? `Math for ${getDoor(jump.jobId)?.title} · Step ${jump.step + 1}. Your job step is saved.` : undefined}
           help={save.help[door.id] ?? 3}
@@ -430,10 +432,8 @@ export default function App() {
             const need = buildJobProblem(door.id).steps[step].needsMath;
             if (!need) return;
             update((s) => {
-              const impl = MATH_IMPLS[need.door];
-              const original = impl.key(need.params);
-              const same = s.jump && s.jump.jobId === door.id && s.jump.step === step && s.jump.mathDoor === need.door && impl.key(s.jump.params) !== original && (!s.jump.draft || impl.key(s.jump.draft.params) !== original);
-              return { ...s, jump: same ? s.jump : { jobId: door.id, step, mathDoor: need.door, params: freshParams(need.door, Date.now() >>> 0, [original]), draft: null } };
+              const same = s.jump && s.jump.jobId === door.id && s.jump.step === step && s.jump.mathDoor === need.door && !jobPracticeMatches(need.door, need.params, s.jump.params) && (!s.jump.draft || !jobPracticeMatches(need.door, need.params, s.jump.draft.params));
+              return { ...s, jump: same ? s.jump : { jobId: door.id, step, mathDoor: need.door, params: jobPracticeParams(need.door, need.params, Date.now() >>> 0), draft: null } };
             });
             openJump(need.door);
           }}

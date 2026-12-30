@@ -1313,3 +1313,32 @@ export function solvedEntries(inst: ProblemInst, upTo = inst.steps.length): Entr
   });
   return e;
 }
+
+/** Distinct synthetic teaching example: never the original job, even after resume.
+ * Normalize decimal spellings and swapped/reduced fraction addends.
+ * Never reuse the original numeric answer either.
+ */
+export function jobPracticeMatches(doorId: string, original: Params, candidate: Params): boolean {
+  const impl = MATH_IMPLS[doorId];
+  if (impl.key(original) === impl.key(candidate)) return true;
+  const a = impl.build(original), b = impl.build(candidate);
+  return a.answer === b.answer;
+}
+export function jobPracticeParams(doorId: string, original: Params, seed: number, recent: string[] = []): Params {
+  const impl = MATH_IMPLS[doorId];
+  const avoid = [impl.key(original), ...recent];
+  for (let i = 0; i < 128; i++) {
+    const p = freshParams(doorId, (seed + Math.imul(i, 2654435761)) >>> 0, avoid);
+    if (!avoid.includes(impl.key(p)) && !jobPracticeMatches(doorId, original, p)) return p;
+  }
+  // Relax only recent repetition, never the original-job exclusion.
+  for (let i = 0; i < 128; i++) {
+    const p = freshParams(doorId, i, [impl.key(original)]);
+    if (!jobPracticeMatches(doorId, original, p)) return p;
+  }
+  throw new Error('No distinct practice example is available for this topic.');
+}
+/** First remaining calculator step, independent of the step-template name. */
+export function pendingCalculatorStep(inst: ProblemInst, done: boolean[]): number {
+  return inst.steps.findIndex((s, i) => !!s.calc && !done[i]);
+}

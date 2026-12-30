@@ -3,7 +3,7 @@ import { calcInit, calcPress, runMatches, type CalcState } from '../engine/basic
 import { firstMissFreeze, revealValue } from '../engine/freeze';
 import { classifyErrorKind, ERROR_KIND_DESCRIPTIONS, ERROR_KIND_LABELS } from '../engine/errorKinds';
 import { HintLadder } from './HintLadder';
-import { buildProblem, freshParams, MATH_IMPLS, solvedEntries } from '../engine/mathDoors';
+import { buildProblem, freshParams, MATH_IMPLS, solvedEntries, jobPracticeParams, jobPracticeMatches, pendingCalculatorStep } from '../engine/mathDoors';
 import { isScored } from '../engine/registry';
 import { newDraft, type DoorSave, type Draft, type Mastery, type Stage } from '../engine/storage';
 import type { DoorEntry, Entries, Params, ProblemInst, StepTemplate } from '../engine/types';
@@ -22,6 +22,7 @@ export interface MathCockpitProps {
   /** Report the exact stage and step so the URL stays shareable. */
   onRoute?: (r: { stage: Stage; step: number }) => void;
   fixedParams?: Params;
+  originalJobParams?: Params;
   jumpDraft?: Draft | null;
   jumpLabel?: string;
   help: number;
@@ -170,18 +171,22 @@ export function MathCockpit(props: MathCockpitProps) {
     const len = buildProblem(door.id, impl.twin).steps.length;
     return Math.max(0, Math.min(len - 1, wanted));
   });
+  const generatePractice = (s: number, avoid: string[], focus?: string) => mode === 'jump' && props.originalJobParams ? jobPracticeParams(door.id, props.originalJobParams, s, avoid) : freshParams(door.id, s, avoid, focus);
   const [guided, setGuided] = useState<Draft>(() => {
     let d: Draft;
     if (mode === 'jump') {
-      const inst = buildProblem(door.id, props.fixedParams);
-      d = props.jumpDraft && JSON.stringify(props.jumpDraft.params) === JSON.stringify(inst.params) ? props.jumpDraft : newDraft(inst.params, inst.steps.length);
+      const original = props.originalJobParams;
+      const candidate = buildProblem(door.id, props.fixedParams);
+      const unsafe = original && jobPracticeMatches(door.id, original, candidate.params);
+      const inst = unsafe ? buildProblem(door.id, generatePractice(initSeed, [])) : candidate;
+      d = !unsafe && props.jumpDraft && JSON.stringify(props.jumpDraft.params) === JSON.stringify(inst.params) ? props.jumpDraft : newDraft(inst.params, inst.steps.length);
     } else if (props.save?.guided) {
       d = props.save.guided;
     } else {
       const p = freshParams(door.id, nextSeed(initSeed), recent);
       d = newDraft(p, buildProblem(door.id, p).steps.length);
     }
-    return withRouteStep(d, routeStage === 'guided' ? routeStep : undefined);
+    return withRouteStep(d, mode !== 'jump' && routeStage === 'guided' ? routeStep : undefined);
   });
   const [solo, setSolo] = useState<Draft>(() => {
     if (mode === 'test') {
@@ -229,7 +234,7 @@ export function MathCockpit(props: MathCockpitProps) {
   const setDraft = stage === 'solo' ? setSolo : setGuided;
   const bmap = useMemo(() => blankStepMap(inst), [inst]);
   const ballSteps = useMemo(() => blankStepsAll(inst), [inst]);
-  const calcIndex = inst.steps.findIndex((s, i) => !!s.calc && !draft.done[i]);
+  const calcIndex = pendingCalculatorStep(inst, draft.done);
 
   const setEntry = (id: string, value: string) => setDraft((d) => (d.frozen ? d : { ...d, entries: { ...d.entries, [id]: value } }));
   const setGuidedEntry = (id: string, value: string) => setGuided((d) => (d.frozen ? d : { ...d, entries: { ...d.entries, [id]: value } }));
@@ -387,7 +392,7 @@ export function MathCockpit(props: MathCockpitProps) {
   };
   const newGuided = () => {
     const ns = nextSeed(seed ^ 0x9e3779b9);
-    const p = freshParams(door.id, ns, [...recent, impl.key(guided.params)]);
+    const p = generatePractice(ns, [...recent, impl.key(guided.params)]);
     setSeed(ns);
     setGuided(newDraft(p, buildProblem(door.id, p).steps.length));
   };
@@ -398,7 +403,7 @@ export function MathCockpit(props: MathCockpitProps) {
     const focus = fr ? tplOf(inst.steps[fr.step].tpl).mistake_ledger_key : undefined;
     const ns = nextSeed(seed ^ 0x2545f491);
     const nr = [...recent, impl.key(draft.params)].slice(-6);
-    const p = freshParams(door.id, ns, nr, focus);
+    const p = generatePractice(ns, nr, focus);
     setSeed(ns);
     setRecent(nr);
     setCalc(calcInit());
