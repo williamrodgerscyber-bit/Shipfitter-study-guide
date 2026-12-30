@@ -203,9 +203,16 @@ export function scanRepository(root = process.cwd(), options = {}) {
     const build = scanDirectory(buildRoot, MANIFEST);
     scanned += build.files;
     findings.push(...build.findings.map((x) => ({ ...x, context: 'generated-output' })));
+  } else {
+    findings.push({ path: MANIFEST.pagesOutput.generatedBuildRoot, rule: 'generated-build-missing', context: 'allowlist' });
   }
   for (const item of MANIFEST.pagesOutput.roots) {
-    if (!existsSync(join(root, item))) findings.push({ path: item, rule: 'missing-published-root', context: 'allowlist' });
+    const publishedRoot = join(root, item);
+    if (!existsSync(publishedRoot)) {
+      findings.push({ path: item, rule: 'missing-published-root', context: 'allowlist' });
+    } else if (walk(publishedRoot, root).length === 0) {
+      findings.push({ path: item, rule: 'empty-published-root', context: 'allowlist' });
+    }
   }
   for (const item of MANIFEST.pagesOutput.rootFiles) {
     if (!existsSync(join(root, item))) findings.push({ path: item, rule: 'missing-published-root-file', context: 'allowlist' });
