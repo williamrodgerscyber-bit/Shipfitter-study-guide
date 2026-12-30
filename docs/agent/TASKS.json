@@ -1627,15 +1627,47 @@
     "depends": [
       "P14A"
     ],
-    "status": "in_progress",
+    "status": "verify",
     "claim": {
       "agent": "Hark",
       "branch": "agent/F-RFR-01-rfr-placeholder",
       "claimed_at": "Wed 2026-12-30 4:45 PM EST (UTC-05:00)",
       "expires_at": "Fri 2027-01-01 4:45 PM EST (UTC-05:00)",
-      "pr": null
+      "pr": 46
     },
-    "evidence": null,
+    "evidence": {
+      "commands": [
+        "npm ci",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "node scripts/agent-check.mjs",
+        "npm run build",
+        "npm run check:p06",
+        "npm run check:p07",
+        "npm run check:p08",
+        "npm run check:p09",
+        "npm run check:p10",
+        "npm run check:p13",
+        "npm run check:p14a",
+        "grep -rE 'RFR 77|RFR 65|77/65|RFR77|rfr-77' dist",
+        "Playwright Chromium (mobile, touch, DPR 2.6) on vite preview at 412x915 and 360x800"
+      ],
+      "results": [
+        "Local: typecheck clean; 12 test files / 137 tests passed; coverage, packs and agent-check OK; build OK; check:p06/p07/p08/p09/p10/p13/p14a all passed (axe WCAG 2.2 AA included).",
+        "dist grep: zero matches in every built file (index.html, JS, sw.js).",
+        "Played at 412 and 360: Home, Tracks topic map, the placeholder topic page, Test, Manufacturing and Blueprint job doors (teach + Blueprint drawer) and Installation render with no RFR text and no horizontal scroll; placeholder reads 'Frame-web exception — waiting on instructor' (topic) and 'Frame-web exception: waiting on instructor — not taught, not scored.' (drawer/flags).",
+        "No other wording, math, scoring, data or VERIFIED/UNVERIFIED change."
+      ],
+      "commit": "5b74ce3a74d1d65f261d22a99f2b7829a406a27e",
+      "pr": 46,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/46",
+      "version": "app-shell-p15-2026-12-30-11",
+      "screenshots": [],
+      "unverified_count": 0,
+      "checker": "GitHub Actions CI + Agent Check on the exact PR head"
+    },
     "acceptance": "No RFR 77/65 numbers or conflict in learner UI or bundle; neutral frame-web placeholder only, title-only, unscored, not drilled",
     "prompt": "prompts/F-RFR-01.md",
     "acceptance_sha256": "c8afcaa8ed4e05f6"
