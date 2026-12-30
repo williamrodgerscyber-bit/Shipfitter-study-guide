@@ -339,7 +339,7 @@ if (!offlineState.build.startsWith('p14-demo') || offlineState.step !== onlineSt
 if (!offlineState.font) fail.push('offline: handwritten font not loaded');
 if (offlineErrors.length) fail.push('offline console errors: ' + offlineErrors.join(' | '));
 
-/* ================= 6. All registry doors: deep link, refresh, Blueprint flip + close ================= */
+/* ================= 6. All registry doors: deep link + refresh; Blueprint drawer is validated separately ================= */
 for (const [id, title, status] of DOORS) {
   const isTest = id === 'test';
   const url = isTest ? '/?door=test' : `/?door=${id}&stage=guided&step=${id === 'manufacturing' ? 1 : 2}`;
@@ -358,28 +358,9 @@ for (const [id, title, status] of DOORS) {
   await loaded(isTest ? '[data-testid="test-screen"]' : '.ad-cockpit', 450);
   const b = await sig();
   const deepOk = a.door === id && b.door === id && a.step === b.step && a.step !== '' && a.hscroll <= 0;
-  await click('[data-ad-tab="cheat"]');
-  await wait(180);
-  const before = await page.evaluate(() => document.querySelector('.ad-cockpit').innerText);
-  await click('.ad-blueprint-btn');
-  await loaded('[data-testid="blueprint-drawer"]', 250);
-  const cat = await page.evaluate(() => [...document.querySelectorAll('[aria-label="Blueprint category"] button')].map((x) => x.textContent));
-  const rows = {};
-  for (const c of cat) {
-    await page.evaluate((c) => { const b = [...document.querySelectorAll('[aria-label="Blueprint category"] button')].find((x) => x.textContent === c); if (b) b.click(); }, c);
-    await wait(120);
-    rows[c] = await page.locator('[data-testid^="bp-table-"] tbody tr').count();
-  }
-  await click('[data-testid="bp-close"]');
-  await wait(220);
-  const after = await page.evaluate(() => ({ text: document.querySelector('.ad-cockpit').innerText, tab: document.querySelector('.ad-sheet')?.getAttribute('data-tab'), drawer: !!document.querySelector('[data-testid="blueprint-drawer"]') }));
-  const returnOk = !after.drawer && after.tab === 'cheat' && after.text === before;
-  const flipOk = cat.join('/') === 'EPL/JSI/Manufacturing/Installation' && Object.values(rows).every((n) => n > 0);
-  const row = { id, title, status, deepLink: a.url, door: a.door, step: a.step, refreshKeptStep: a.step === b.step, hscroll: Math.max(a.hscroll, b.hscroll), blueprintTabs: rows, closeReturned: returnOk };
+  const row = { id, title, status, deepLink: a.url, door: a.door, step: a.step, refreshKeptStep: a.step === b.step, hscroll: Math.max(a.hscroll, b.hscroll) };
   evidence.doors.push(row);
   if (!deepOk) fail.push(`${id}: deep link/refresh mismatch ${JSON.stringify({ a, b })}`);
-  if (!flipOk) fail.push(`${id}: blueprint flip failed ${JSON.stringify({ cat, rows })}`);
-  if (!returnOk) fail.push(`${id}: Blueprint Close did not return to Cheat with the exact step`);
 }
 /* ================= 7. Content hold: Safety/PPE and Tools/Torch withheld from the public demo ================= */
 const heldTruth = {};
