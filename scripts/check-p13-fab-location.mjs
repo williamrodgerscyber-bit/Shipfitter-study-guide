@@ -34,7 +34,26 @@ async function checkStep(page, expectedId, fill) {
   await guided.waitFor({ state: 'visible' });
   assert.equal(await guided.getAttribute('data-step-id'), expectedId, `expected guided step ${expectedId}`);
   await fill();
+  await page.waitForTimeout(80);
   await page.locator('.ad-check').click();
+  try {
+    await page.waitForFunction(() => {
+      const button = document.querySelector('.ad-forward');
+      return !!button && !button.disabled;
+    }, null, { timeout: 5000 });
+  } catch {
+    const blanks = await page.getByTestId('paper-live').locator('[data-blank]').evaluateAll((els) =>
+      els.map((el) => ({
+        id: el.getAttribute('data-blank'),
+        value: el instanceof HTMLInputElement || el instanceof HTMLSelectElement ? el.value : null,
+        pressed: el.getAttribute('aria-pressed'),
+        disabled: el instanceof HTMLButtonElement ? el.disabled : null,
+      })),
+    );
+    const error = page.getByTestId('error-kind');
+    const kind = await error.count() ? await error.getAttribute('data-error-kind') : null;
+    throw new Error(`FAB ${expectedId} did not pass: blanks=${JSON.stringify(blanks)} errorKind=${kind}`);
+  }
   await page.locator('.ad-forward').click();
 }
 
