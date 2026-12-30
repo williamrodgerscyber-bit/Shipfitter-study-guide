@@ -195,5 +195,12 @@
     "scanAllReachableBlobs": true,
     "scanAllReachablePaths": true,
     "note": "History is scanned for forbidden assets, secrets, canary markers, source maps, and image metadata. Safe provenance strings above are metadata exceptions only, not permission to add source content."
-  }
+  },
+  "allowedBinaryExtensions": [
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".woff2"
+  ],
+  "unknownBinaryPolicy": "deny"
 }
