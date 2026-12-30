@@ -233,6 +233,26 @@ export function MathCockpit(props: MathCockpitProps) {
 
   const setEntry = (id: string, value: string) => setDraft((d) => (d.frozen ? d : { ...d, entries: { ...d.entries, [id]: value } }));
 
+  const fabVisual = (spot: string) => door.id === 'fab-location' ? (
+    <>
+      <SceneViewer mode="ship-reference" spot={spot} />
+      <section className="ad-fab-classroom-sequence" data-testid="fab-classroom-sequence" aria-label="Verified classroom cell marking sequence">
+        <h3>Classroom cell sequence</h3>
+        <ol>
+          <li>Confirm the packet, EPL, and blueprint agree.</li>
+          <li>Verify each piece mark, material, quantity, and thickness.</li>
+          <li>Mark the reference, weld symbol, letter, and arrow at the exact place and direction shown.</li>
+          <li>Reusable wood: masking tape must already be applied. Metal: use paint pen. Never use tape or chalk on metal.</li>
+          <li>Stop for the teacher check before layout.</li>
+          <li>Install the classroom spots/dots sequence: centerline → Main Axis → tolerance → cross → fit → weld points → bulkhead.</li>
+          <li>Stop for the teacher check after layout.</li>
+          <li>Break down the cell and repeat for the next assembly.</li>
+        </ol>
+        <p>Classroom sequence only. Exact Chapter 12 §12a spot/dot definitions remain title-only and are not taught by this lesson.</p>
+      </section>
+    </>
+  ) : null;
+
   const freeze = (d: Draft, step: number, blank: string): Draft => {
     const kind = classifyErrorKind(door, inst, step, blank, d.entries);
     props.onIssue(tplOf(inst.steps[step].tpl).mistake_ledger_key);
@@ -452,6 +472,7 @@ export function MathCockpit(props: MathCockpitProps) {
           <div className="ad-problem-strip">
             <strong data-testid="prompt"><PromptText text={twinInst.prompt} /></strong>
           </div>
+          {fabVisual(s.spot[0] ?? '')}
           <Paper
             inst={twinInst}
             entries={after}
@@ -499,6 +520,7 @@ export function MathCockpit(props: MathCockpitProps) {
           <div className="ad-problem-strip">
             <strong data-testid="prompt"><PromptText text={guidedInst.prompt} /></strong>
           </div>
+          {fabVisual(gStep.spot[0] ?? '')}
           <Paper
             inst={guidedInst}
             entries={g.entries}
@@ -629,6 +651,7 @@ export function MathCockpit(props: MathCockpitProps) {
           <div className="ad-problem-strip">
             <strong data-testid="prompt"><PromptText text={soloInst.prompt} /></strong>
           </div>
+          {fabVisual(frozenStep?.spot[0] ?? 'reference-view')}
           <Paper
             inst={soloInst}
             entries={s.entries}
