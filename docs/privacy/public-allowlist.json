@@ -64,19 +64,6 @@
       "pattern": "\\bABCD[0-9]{3}\\b"
     }
   ],
-  "historyProvenancePaths": [
-    "README.md",
-    "AGENTS.md",
-    "docs/agent/README.md",
-    "docs/agent/COVERAGE.md",
-    "docs/agent/DECISIONS.md",
-    "docs/agent/BASELINE-AUDIT-P03.md",
-    "docs/agent/progress/P12.md",
-    "docs/agent/progress/P13.md",
-    "data/packs/chapter-12.json",
-    "docs/shipfitter-complete-locks.md",
-    "docs/CONTINUE-SHIPFITTER-APP.md"
-  ],
   "imageMetadata": {
     "denyJpegExif": true,
     "denyPngExifChunk": true,

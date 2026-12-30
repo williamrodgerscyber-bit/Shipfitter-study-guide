@@ -6,12 +6,6 @@ import { join } from 'node:path';
 import { scanRepository, scanDirectory } from './privacy-scan.mjs';
 
 const result = scanRepository(process.cwd());
-assert.equal(
-  result.findings.length,
-  0,
-  'P14A privacy scan findings:\n' + JSON.stringify(result.findings, null, 2)
-);
-
 const temp = mkdtempSync(join(tmpdir(), 'shipfitter-privacy-canary-'));
 try {
   const marker = ['SHIPFITTER', 'PRIVATE_SOURCE_CANARY', '7D9C4E2A'].join('_');
@@ -32,8 +26,10 @@ try {
   assert.ok(scanDirectory(referenceDir).findings.some((finding) => finding.rule === 'private-package-reference'), 'The scanner must reject a planted private-reference pattern.');
 } finally { rmSync(referenceDir, { recursive: true, force: true }); }
 
-console.log(
-  'OK P14A: allowlisted Pages roots verified; repository and generated output scanned; ' +
-  result.historyBlobs + ' reachable Git-history blobs scanned; no denied assets, secrets, ' +
-  'source maps, EXIF, or unallowlisted provenance tokens; planted canary rejected.'
-);
+console.log('P14A canary checks: PASS (private-source marker and synthetic private-reference marker rejected).');
+if (result.findings.length) {
+  console.error('P14A privacy scan findings (' + result.findings.length + '):\n' + JSON.stringify(result.findings, null, 2));
+  process.exitCode = 1;
+} else {
+  console.log('OK P14A: allowlist, repository/output/history scan, canary, source-map, and image-metadata checks passed.');
+}
