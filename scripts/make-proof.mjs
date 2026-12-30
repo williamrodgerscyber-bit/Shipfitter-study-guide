@@ -394,7 +394,7 @@ for (const id of ['safety', 'tools']) {
 }
 evidence.checks.contentHold = heldTruth;
 for (const [id, r] of Object.entries(heldTruth)) if (r.guided || r.heldWords) fail.push(`${id}: held door or wording still reachable in the public demo`);
-/* ================= 8. Test Readiness Blueprint TAB returns to exact previous tab ================= */
+/* ================= 8. Test Readiness Blueprint drawer returns to exact previous tab ================= */
 await resetSave();
 await page.goto(ORIGIN + '/?door=test', { waitUntil: 'domcontentloaded' });
 await loaded('[data-testid="test-screen"]', 350);
@@ -412,7 +412,7 @@ const testBpTab = await page.evaluate(() => ({
   title: document.querySelector('.ad-title-row h1')?.textContent || '',
 }));
 evidence.checks.testBlueprintTab = testBpTab;
-if (testBpTab.tab !== 'cheat' || testBpTab.drawer || testBpTab.title !== 'Test Readiness') fail.push(`Test Blueprint tab did not return to Cheat: ${JSON.stringify(testBpTab)}`);
+if (testBpTab.tab !== 'cheat' || testBpTab.drawer || testBpTab.title !== 'Test Readiness') fail.push(`Test Blueprint drawer did not return to Cheat: ${JSON.stringify(testBpTab)}`);
 
 /* ================= 8b. Job math jump: fresh rep must return to job numbers first ================= */
 await resetSave();
@@ -567,7 +567,7 @@ ${process.env.PROOF_LOCAL_CHECKS === '1' ? `<div class="k"><span class="ok">npm 
 <li>Installation opens after the Manufacturing checklist (gate seed); no real tolerances shown.</li>
 <li>Offline reload at <code>${esc(evidence.checks.offline.offlineState.url)}</code>: build ${esc(evidence.checks.offline.offlineState.build)}, step ${esc(evidence.checks.offline.offlineState.step)}, handwritten font loaded, console errors: ${evidence.checks.offline.consoleErrors.length}.</li>
 <li>05 proof captures both Solo Blank and Time-Freeze (first miss shows method + different numbers, Retry).</li>
-<li>Test Readiness: Cheat → Blueprint <b>tab</b> → flip JSI → Close returns to Cheat (exact previous tab).</li>
+<li>Test Readiness: Cheat → Blueprint drawer → flip JSI → Close returns to Cheat (exact previous tab).</li>
 <li>Job math jump after a second miss + Fresh rep: the fresh rep gates back to the job numbers before returning; the job step shows the original job answer only after the job numbers are solved.</li>
 <li>Cache upgrade with an owned old cache present: page loads the requested dec-add step (no deadlock); old own-scope cache deleted; <code>sf-paper-shell-v4</code>, other-folder <code>sf-trainer</code> and other-scope <code>sf-cockpit-v2</code> caches preserved.</li>
 <li>Content hold: Safety / PPE and Tools / Torch doors are withheld from the public demo; their deep links open no lesson and show no held wording.</li>
