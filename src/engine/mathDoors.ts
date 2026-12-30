@@ -820,7 +820,7 @@ export function buildFrameAxisButtock(params: Params): ProblemInst {
     },
   ];
   return {
-    doorId: 'frame-axis-buttock',
+    doorId: 'fab-location',
     params: { ...params },
     prompt: 'SAMPLE ONLY · ' + p.view + ' · FR ' + p.frame + ' / ' + p.axisFeet + ' ft ' + p.axisSide + ' / ' + p.buttockFeet + ' ft ' + p.buttockSide + ' CL / ' + p.existingValue + ' ' + p.existingUnit + ' from existing structure. Decode the location references; do not scale the schematic.',
     paper,
@@ -1357,7 +1357,7 @@ export const MATH_IMPLS: Record<string, MathDoorImpl> = {
   'frac-to-dec': { twin: FRAC_TO_DEC_TWIN, build: buildFracToDec, gen: genFracToDec, key: fracToDecKey },
   'add-ft-in': { twin: FEET_INCHES_ADD_TWIN, build: (p) => buildFeetInches({ ...p, operation: '+' }), gen: (rnd, avoid) => genFeetInches(rnd, avoid, '+'), key: feetInchesParamsKey },
   'sub-ft-in': { twin: FEET_INCHES_SUB_TWIN, build: (p) => buildFeetInches({ ...p, operation: '-' }), gen: (rnd, avoid) => genFeetInches(rnd, avoid, '-'), key: feetInchesParamsKey },
-  'frame-axis-buttock': { twin: FRAME_AXIS_BUTTOCK_TWIN, build: buildFrameAxisButtock, gen: genFrameAxisButtock, key: frameAxisButtockKey },
+  'fab-location': { twin: FRAME_AXIS_BUTTOCK_TWIN, build: buildFrameAxisButtock, gen: genFrameAxisButtock, key: frameAxisButtockKey },
   'frac-add': { twin: FRAC_ADD_TWIN, build: buildFracAdd, gen: (rnd, avoid) => genFracAdd(rnd, avoid), key: fracAddKey },
   'dec-add': { twin: DEC_ADD_TWIN, build: buildDecAdd, gen: genDecAdd, key: decAddKey },
 };
