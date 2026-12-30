@@ -485,7 +485,7 @@ const upgrade = await upPage.evaluate(async () => ({
 }));
 evidence.checks.cacheUpgrade = upgrade;
 const upKeys = upgrade.keys;
-if (!upKeys.some((k) => k.startsWith('sf-trainer:/:v4-cockpit'))) fail.push('cache upgrade: new own cache missing');
+if (!upKeys.some((k) => k.startsWith('sf-trainer:/:p14-demo-2026-12-30-1'))) fail.push('cache upgrade: new own cache missing');
 if (upKeys.includes('sf-trainer:/:old') || upKeys.includes(`sf-cockpit-v2:${ORIGIN}/`)) fail.push('cache upgrade: old own-scope cache not cleaned');
 if (!upKeys.includes('sf-paper-shell-v4')) fail.push('cache upgrade: deleted preview-slice1 shared cache');
 if (!upKeys.includes('other-app-cache') || !upKeys.includes('sf-trainer:/preview-slice2/:keep') || !upKeys.includes(`sf-cockpit-v2:${ORIGIN}/preview-slice1/`)) fail.push('cache upgrade: deleted another folder cache');
