@@ -14,7 +14,7 @@ Draft PR: #21
 - `demo/` and `preview-slice2/` are build outputs. Never edit them by hand. Rebuild with `npm run build`, copy `dist/` to both, and run `npm run proof` only when proof evidence is needed.
 - `AI Studio` is retired as a source. No AI Studio project is present in this repo. Only two traces remain: `metadata.json` and a `vite.config.ts` comment about HMR in AI Studio. The app has no AI, no API key and no network call. Do not import or merge from a separate AI Studio copy.
 - If Will has a separate AI Studio version outside this repo, it is reference only. Any useful wording or layout must be rewritten into `src/` through a task branch and checked before it becomes part of the app.
-- The private repo1 `shipfitting-study-system` remains the book/blueprint source only. It is not the app source and is not edited from app tasks.
+- A separate private source repository remains the book/blueprint source only. It is not the app source and is not edited from app tasks.
 
 ## What exists now on `main`
 

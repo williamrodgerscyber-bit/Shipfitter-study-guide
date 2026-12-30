@@ -2,7 +2,7 @@
 
 ## 2026-12-28 — P01 app-repository reconciliation
 
-Scope: public app repository `williamrodgerscyber-bit/Shipfitter-study-guide`. The private `shipfitting-study-system` repository remains the source for book/blueprint material only and is not edited or used for app-task claims.
+Scope: public app repository `williamrodgerscyber-bit/Shipfitter-study-guide`. A separate private source repository remains the source for book/blueprint material only and is not edited or used for app-task claims.
 
 1. **Task authority:** `AGENTS.md`, `STATE.json`, `TASKS.json`, `LOCKS.md`, `COVERAGE.md`, `DEFAULTS.md` and the computed prompt are authoritative. Work only the `agent-next` task or an unexpired claim. P01 is claimed in this repository on `agent/P01-reconcile-app-plan`, draft PR #14.
 2. **Build/proof:** `npm run build` creates `dist/` only. Synchronize `dist/` to both `demo/` and `preview-slice2/` before `npm run proof`. Proof checks local three-tree parity and regenerates proof artifacts; it does not copy folders or verify live GitHub Pages. `preview-slice1/` remains an older build.
@@ -17,7 +17,7 @@ Scope: public app repository `williamrodgerscyber-bit/Shipfitter-study-guide`. T
 
 No other book fact, blueprint fact, instructor clarification, safety value, tolerance or test pass standard was promoted by this documentation reconciliation.
 
-11. **Resolved Chapter 1 page-range flag:** public `docs/agent/COVERAGE.md` previously marked the Chapter 1 range UNVERIFIED because two summaries conflicted. The private repo1 source trace `quality-control/SOURCE-TRACE-CHAPTER-1-2026-12-25.md` reconciles the range as pp. 44–61, with p. 62 identified as the Chapter 2 title page. The public coverage line now records only that sanitized result and its private trace path. No page content, exercise answers or source images were copied. All other open gates remain in `COVERAGE.md` until their own source/instructor evidence closes them.
+11. **Resolved Chapter 1 page-range flag:** public `docs/agent/COVERAGE.md` previously marked the Chapter 1 range UNVERIFIED because two summaries conflicted. A private source review reconciles the range as pp. 44–61, with p. 62 identified as the Chapter 2 title page. The public coverage line records only the sanitized result; no private source path or identifier is published. No page content, exercise answers or source images were copied. All other open gates remain in `COVERAGE.md` until their own source/instructor evidence closes them.
 
 
 

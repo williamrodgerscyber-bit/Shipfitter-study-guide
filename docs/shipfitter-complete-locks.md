@@ -4,7 +4,7 @@ Read date for all sources: 2026-12-28. Flags: `verified live` = read in research
 
 ## Current gate (2026-12-28)
 
-- Target repository: `williamrodgerscyber-bit/Shipfitter-study-guide` (public app/demo repo). The separate private `shipfitting-study-system` repository is the book/blueprint source only. Do not edit or claim app tasks in repo1; never copy private book, blueprint, handwritten or secret material into repo2.
+- Target repository: `williamrodgerscyber-bit/Shipfitter-study-guide` (public app/demo repo). A separate private source repository is the book/blueprint source only. Do not edit or claim app tasks there; never copy private book, blueprint, handwritten or secret material into this public app repository.
 - `main`: `166b962cc077c35dac714dd09c6129b999080d65`.
 - PR #12 `fix/hark2-main`: `6c906051e438fed7590e8ae25077eae0c55bb7de`. Five GitHub check-runs on this exact head are green: CodeQL, Analyze JavaScript/TypeScript, Analyze Actions, and two `check` runs. No Hark review, PR review, or review comments are recorded.
 - The committed `docs/proof-cockpit-v4.md` and `proof/evidence.json` identify `sourceCommit=bf29774e6b9e6f52423af6d959ec8b028309a015`, not PR #12 head `6c90605`. The recorded asset hashes may match the local build trees, but the source-commit label is stale and must be regenerated from the exact commit before it is called current.
@@ -273,7 +273,7 @@ These environments are separate products/stages and must not be treated as inter
 5. **Private desktop ZIP:** a privately distributed, offline personal-use package, not a public download or installer for the first release. It is produced only after P59 final demo approval and P60 freeze/tag, following P61/P62 and Will's P63 laptop acceptance. It must be self-contained and tested offline on the approved target environment.
 
 **Repository and content boundary**
-- `shipfitting-study-system` remains the private textbook/blueprint source repository. It is the authority for source truth, not the app delivery repository.
+- The separate private source repository remains the textbook/blueprint source of truth, not the app delivery repository.
 - `Shipfitter-study-guide` remains the public app/demo repository. It may contain only code and learning assets approved for public viewing; never place raw textbook pages, blueprint scans, handwritten notes, personal data or secrets there.
 - A “private” ZIP describes controlled distribution, not encryption or a secrecy guarantee: anyone who receives the ZIP may inspect or copy its contents. Therefore the ZIP must also contain only assets safe to disclose.
 - The P14A privacy gate applies before **any public deployment**, including a public Test Lab or per-PR preview. Test Lab success does not approve production; production approval does not make private source content safe to include.
@@ -317,7 +317,7 @@ Rule: if a blocker is book/instructor/owner, the correct engineering output is a
 ## Could not verify / current evidence limits
 
 - The app source was inspected at PR #12 head `6c90605` for the current component, engine, service-worker, build, proof and CI state. This plan is an acceptance specification, not certification that all 14 locks pass.
-- Chapter 1's page range is no longer an open gap: private repo1 source trace `quality-control/SOURCE-TRACE-CHAPTER-1-2026-12-25.md` reconciles pp. 44–61, with p. 62 as the Chapter 2 title page. The public coverage register was corrected with that sanitized result. Other book/blueprint gaps remain open unless their own source trace and human decision are recorded.
+- Chapter 1's page range is no longer an open gap: a private source trace reconciles pp. 44–61, with p. 62 as the Chapter 2 title page. The public coverage register was corrected with that sanitized result; no private source path is published. Other book/blueprint gaps remain open unless their own source trace and human decision are recorded.
 - The actual GAP test format/syllabus/date/grading/cut score, the owner phone's exact OS/browser, an iPhone Safari tester/device, and the laptop OS/browser remain unverified. Do not claim those checks passed.
 - The last recorded preview status says asset hashes matched, but this P01 run could not independently fetch GitHub Pages. A fresh live hash report is still required after an explicitly requested preview deployment.
 - WCAG final Recommendation text was reached via index PR snapshot + secondary AA summaries, not live-read in full; ISTQB, AERA/APA/NCME, DORA/Fowler and Safari-storage points rely on secondary summaries of the primary documents (flagged `index` above).

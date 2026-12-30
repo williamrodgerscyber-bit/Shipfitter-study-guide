@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "repositoryPolicy": "public",
+  "purpose": "Explicit public-file boundary for the Shipfitter Study Guide repository and its GitHub Pages output. All tracked repository files are public; no private source scans, handwritten notes, credentials, or unreleased source material may be committed.",
+  "pagesOutput": {
+    "workflow": ".github/workflows/pages.yml",
+    "roots": [
+      "demo/",
+      "preview-slice1/",
+      "preview-slice2/",
+      "proof/"
+    ],
+    "rootFiles": [
+      "index.html",
+      ".nojekyll"
+    ],
+    "generatedBuildRoot": "dist/",
+    "note": "The Pages workflow copies exactly these roots and root files. The full repository is also treated as public."
+  },
+  "deniedPaths": [
+    "(^|/)\\.env($|/)",
+    "(^|/)(?:private|sources|uploads|secrets|raw-source)(?:/|$)",
+    "(^|/)[^/]*\\.(?:pdf|doc|docx|xls|xlsx|ppt|pptx|heic|tif|tiff|psd|ai|pem|key|p12|pfx|p7b|p7c|zip|7z|rar|exe|msi|dmg)$",
+    "(^|/)[^/]*\\.map$",
+    "(^|/)(?:book|study|quality-control|handwritten|scans|blueprints)(?:/|$)"
+  ],
+  "deniedContentPatterns": [
+    {
+      "id": "private-canary",
+      "pattern": "SHIPFITTER_PRIVATE_SOURCE_CANARY_[A-Z0-9]{8}"
+    },
+    {
+      "id": "private-key-header",
+      "pattern": "-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"
+    },
+    {
+      "id": "github-token",
+      "pattern": "\\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9_]{20,}\\b"
+    },
+    {
+      "id": "github-pat",
+      "pattern": "\\bgithub_pat_[A-Za-z0-9_]{20,}\\b"
+    },
+    {
+      "id": "aws-access-key",
+      "pattern": "\\bAKIA[0-9A-Z]{16}\\b"
+    },
+    {
+      "id": "openai-secret",
+      "pattern": "\\bsk-[A-Za-z0-9]{24,}\\b"
+    },
+    {
+      "id": "credential-assignment",
+      "pattern": "(?i)\\b(?:api[_-]?key|client[_-]?secret|password|access[_-]?token)\\b\\s*[:=]\\s*['\\\"][^'\\\"\\s]{20,}['\\\"]"
+    }
+  ],
+  "safeProvenance": [
+    {
+      "path": "README.md",
+      "tokens": [
+        "shipfitting-study-system"
+      ],
+      "reason": "Repository name only; no private repository link, content, or asset.",
+      "historyOnly": true
+    },
+    {
+      "path": "docs/agent/COVERAGE.md",
+      "tokens": [
+        "TRNG987654",
+        "ABCD234",
+        "SRC-008",
+        "SRC-009",
+        "sources/blueprints"
+      ],
+      "reason": "Provenance-only exclusion statements; no scan, drawing, dimensions, or answer content.",
+      "historyOnly": true
+    },
+    {
+      "path": "docs/agent/progress/P13.md",
+      "tokens": [
+        "TRNG987654",
+        "ABCD234",
+        "SRC-008",
+        "SRC-009",
+        "sources/blueprints"
+      ],
+      "reason": "Provenance-only exclusion statements; no scan, drawing, dimensions, or answer content.",
+      "historyOnly": true
+    },
+    {
+      "path": "data/packs/chapter-12.json",
+      "tokens": [
+        "TRNG987654",
+        "ABCD234",
+        "SRC-008",
+        "SRC-009",
+        "sources/blueprints"
+      ],
+      "reason": "Sanitized trace metadata only; explicitly states the package is separate and its contents are not copied.",
+      "historyOnly": true
+    },
+    {
+      "path": "docs/agent/DECISIONS.md",
+      "tokens": [
+        "shipfitting-study-system",
+        "quality-control/SOURCE-TRACE-CHAPTER-1-2026-12-25.md"
+      ],
+      "reason": "Historical source-repository and private trace-path references only; current public documentation is redacted.",
+      "historyOnly": true
+    },
+    {
+      "path": "docs/agent/BASELINE-AUDIT-P03.md",
+      "tokens": [
+        "shipfitting-study-system"
+      ],
+      "reason": "Historical repository-name reference only; current public documentation is redacted.",
+      "historyOnly": true
+    },
+    {
+      "path": "docs/agent/progress/P13.md",
+      "tokens": [
+        "f69dcc26fa6d94bd3f9c176db8df21e9341a698f",
+        "study/2a-lines-of-the-ship.md",
+        "study/2b-reference-system.md",
+        "book/sections/02a-2f-chapter-2-part-1.md",
+        "study/shipfitting-project/shipfitting-blueprint-handbook.md",
+        "study/chapter-11-12/chapter-12-rest-book-decoder.md",
+        "study/procedure-order-sheet.md",
+        "study/complete-finish/cell-decoder.md",
+        "TRNG987654",
+        "ABCD234",
+        "sources/blueprints",
+        "SRC-008",
+        "SRC-009"
+      ],
+      "reason": "Historical provenance metadata only; current progress is sanitized and contains no private source path, commit, package identifier, or scan.",
+      "historyOnly": true
+    },
+    {
+      "path": "data/packs/chapter-12.json",
+      "tokens": [
+        "book/sections/02a-2f-chapter-2-part-1.md",
+        "TRNG987654",
+        "ABCD234",
+        "sources/blueprints",
+        "SRC-008",
+        "SRC-009"
+      ],
+      "reason": "Historical trace metadata only; current public pack contains no private source path or package identifier.",
+      "historyOnly": true
+    },
+    {
+      "path": "docs/agent/COVERAGE.md",
+      "tokens": [
+        "quality-control/SOURCE-TRACE-CHAPTER-1-2026-12-25.md",
+        "TRNG987654",
+        "ABCD234",
+        "sources/blueprints",
+        "SRC-008",
+        "SRC-009"
+      ],
+      "reason": "Historical provenance metadata only; current coverage ledger contains sanitized source boundaries.",
+      "historyOnly": true
+    },
+    {
+      "path": "docs/privacy/public-allowlist.json",
+      "tokens": [
+        "shipfitting-study-system",
+        "TRNG987654",
+        "ABCD234",
+        "SRC-008",
+        "SRC-009",
+        "sources/blueprints",
+        "quality-control/SOURCE-TRACE-CHAPTER-1-2026-12-25.md",
+        "f69dcc26fa6d94bd3f9c176db8df21e9341a698f",
+        "study/2a-lines-of-the-ship.md",
+        "study/2b-reference-system.md",
+        "book/sections/02a-2f-chapter-2-part-1.md",
+        "study/shipfitting-project/shipfitting-blueprint-handbook.md",
+        "study/chapter-11-12/chapter-12-rest-book-decoder.md",
+        "study/procedure-order-sheet.md",
+        "study/complete-finish/cell-decoder.md"
+      ],
+      "reason": "This manifest records narrow historical-only metadata exceptions; no private source assets or contents are allowed.",
+      "historyOnly": true
+    },
+    {
+      "path": "docs/agent/progress/P12.md",
+      "tokens": [
+        "shipfitting-study-system",
+        "quality-control/SOURCE-TRACE-CHAPTER-1-2026-12-25.md"
+      ],
+      "reason": "Historical provenance-only repository/path references; current progress file is sanitized.",
+      "historyOnly": true
+    },
+    {
+      "path": "docs/shipfitter-complete-locks.md",
+      "tokens": [
+        "shipfitting-study-system",
+        "quality-control/SOURCE-TRACE-CHAPTER-1-2026-12-25.md"
+      ],
+      "reason": "Historical provenance-only repository/path references; current document is sanitized.",
+      "historyOnly": true
+    },
+    {
+      "path": "docs/CONTINUE-SHIPFITTER-APP.md",
+      "tokens": [
+        "shipfitting-study-system"
+      ],
+      "reason": "Historical repository-name reference only; current document is sanitized.",
+      "historyOnly": true
+    },
+    {
+      "path": "AGENTS.md",
+      "tokens": [
+        "shipfitting-study-system"
+      ],
+      "reason": "Historical repository-name reference only; current agent instructions are sanitized.",
+      "historyOnly": true
+    },
+    {
+      "path": "docs/agent/README.md",
+      "tokens": [
+        "shipfitting-study-system"
+      ],
+      "reason": "Historical repository-name reference only; current agent README is sanitized.",
+      "historyOnly": true
+    }
+  ],
+  "imageMetadata": {
+    "denyJpegExif": true,
+    "denyPngExifChunk": true,
+    "denyWebpExifChunk": true,
+    "denySourceMaps": true,
+    "denySourceMappingUrl": true
+  },
+  "history": {
+    "scanAllReachableBlobs": true,
+    "scanAllReachablePaths": true,
+    "note": "History is scanned for forbidden assets, secrets, canary markers, source maps, and image metadata. Safe provenance strings above are metadata exceptions only, not permission to add source content.",
+    "scanCommitMessages": true
+  },
+  "allowedBinaryExtensions": [
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".woff2"
+  ],
+  "unknownBinaryPolicy": "deny",
+  "nonAuthoritativeDesignReferences": [
+    {
+      "root": "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/",
+      "readme": "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/README.md",
+      "purpose": "Legacy visual/layout mockups only; not source evidence or training content.",
+      "constraints": "Values, formulas, page labels, identifiers, material labels, and workflow text are not authoritative. Any score, accuracy, streak, completion, or scoring-breakdown UI is deprecated and prohibited by current LOCKS.md."
+    }
+  ],
+  "reviewedPublicAssetSets": [
+    {
+      "root": "demo/",
+      "purpose": "Built trainer output; scanned for denied file types, secrets, source-map references, and image metadata."
+    },
+    {
+      "root": "preview-slice1/",
+      "purpose": "Historical public demo build; scanned under the same rules."
+    },
+    {
+      "root": "preview-slice2/",
+      "purpose": "Current preview build; scanned under the same rules."
+    },
+    {
+      "root": "proof/",
+      "purpose": "Playwright UI screenshots and proof index; not book or blueprint source scans."
+    },
+    {
+      "root": "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/",
+      "purpose": "Legacy user-provided visual mockups only; not training content or source evidence; README explicitly deprecates mock values and score/streak UI."
+    },
+    {
+      "root": "public/icons/",
+      "purpose": "Trainer application icons only."
+    }
+  ],
+  "historyCanaryExceptions": [
+    {
+      "path": "docs/privacy/public-allowlist.json",
+      "blobSha": "39e539aa18b75ce1ccb4cac010be3dd4200f9d2b",
+      "reason": "Initial manifest version contained the canary literal as a test pattern. This was metadata only, not a planted file or source material; current manifest uses a non-self-matching pattern and the actual canary exists only in a temporary test directory."
+    }
+  ],
+  "historyExifExceptions": [
+    {
+      "path": "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/03-tape-borrowing-cockpit.jpg",
+      "blobSha": "18c1d79c756d51e44485dcf098b1a8d050185824",
+      "reason": "Historical legacy UI mockup JPEG. EXIF inspection found only ImageUniqueID tag 0xA420 and no GPS, owner, camera, or date fields; current working-tree image is rewritten without EXIF."
+    },
+    {
+      "path": "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/04-adding-decimals-cockpit.jpg",
+      "blobSha": "2d4aaccf67ab5eeafe70bca8fbe58000df9e5be9",
+      "reason": "Historical legacy UI mockup JPEG. EXIF inspection found only ImageUniqueID tag 0xA420 and no GPS, owner, camera, or date fields; current working-tree image is rewritten without EXIF."
+    },
+    {
+      "path": "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/05-solo-blank-time-freeze.jpg",
+      "blobSha": "bb77ebf96fd6efae446a415deba60a261437b4b8",
+      "reason": "Historical legacy UI mockup JPEG. EXIF inspection found only ImageUniqueID tag 0xA420 and no GPS, owner, camera, or date fields; current working-tree image is rewritten without EXIF."
+    },
+    {
+      "path": "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/06-blueprint-drawer.jpg",
+      "blobSha": "cb8ef863c8a1417de1ea5f7da7a2299e1c969dc5",
+      "reason": "Historical legacy UI mockup JPEG. EXIF inspection found only ImageUniqueID tag 0xA420 and no GPS, owner, camera, or date fields; current working-tree image is rewritten without EXIF."
+    },
+    {
+      "path": "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/07-manufacturing-labeling-corrected.jpg",
+      "blobSha": "a3f567f9a24eea798e1ecab5100b897c9a8e799e",
+      "reason": "Historical legacy UI mockup JPEG. EXIF inspection found only ImageUniqueID tag 0xA420 and no GPS, owner, camera, or date fields; current working-tree image is rewritten without EXIF."
+    },
+    {
+      "path": "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/09-spots-and-dots.jpg",
+      "blobSha": "1786a4f9d49f5be476b72551d6321aac2d91ce5d",
+      "reason": "Historical legacy UI mockup JPEG. EXIF inspection found only ImageUniqueID tag 0xA420 and no GPS, owner, camera, or date fields; current working-tree image is rewritten without EXIF."
+    },
+    {
+      "path": "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/10-safety-ppe.jpg",
+      "blobSha": "2584e6875fef371c0672616627d06bfd1848f6b6",
+      "reason": "Historical legacy UI mockup JPEG. EXIF inspection found only ImageUniqueID tag 0xA420 and no GPS, owner, camera, or date fields; current working-tree image is rewritten without EXIF."
+    },
+    {
+      "path": "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/11-test-readiness.jpg",
+      "blobSha": "996d91826b4230c277dfb6912587071d4d1f5672",
+      "reason": "Historical legacy UI mockup JPEG. EXIF inspection found only ImageUniqueID tag 0xA420 and no GPS, owner, camera, or date fields; current working-tree image is rewritten without EXIF."
+    }
+  ],
+  "historyBundleExceptions": [
+    {
+      "path": "hark2-fix.bundle",
+      "blobSha": "61ffb723a52c87ed5af4ddae0311c31084afd889",
+      "reason": "Historical HARK audit Git bundle; allowed only for recursive internal Git-history scan."
+    },
+    {
+      "path": "hark2-main.bundle",
+      "blobSha": "c7d82e62c6e79915d0362040f59fd4144e0e7794",
+      "reason": "Historical HARK audit Git bundle; allowed only for recursive internal Git-history scan."
+    }
+  ]
+}

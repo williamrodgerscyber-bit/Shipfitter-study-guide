@@ -634,9 +634,50 @@
       "P12",
       "P13"
     ],
-    "status": "todo",
-    "claim": null,
-    "evidence": null,
+    "status": "done",
+    "claim": {
+      "agent": "ChatGPT",
+      "branch": "agent/P14A-privacy-gate",
+      "claimed_at": "2026-12-30T02:45:00Z",
+      "expires_at": "2027-01-01T02:45:00Z",
+      "pr": 34
+    },
+    "evidence": {
+      "commands": [
+        "npm ci",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npm run check:p06",
+        "npm run check:p07",
+        "npm run check:p08",
+        "npm run check:p09",
+        "npm run check:p10",
+        "npm run check:p11",
+        "npm run check:p13",
+        "npm run check:p14a",
+        "node scripts/agent-check.mjs",
+        "node scripts/agent-next.mjs"
+      ],
+      "results": [
+        "Full CI run 52667533552 passed on exact head fb6c29e0f484622f35de180d4568caa61892d260: typecheck, unit tests, coverage validation, pack validation, production build, P06–P13 browser/accessibility checks, and P14A privacy check all passed.",
+        "Dedicated P14A Privacy Gate run 52667530105 (push) and 52667533566 (pull_request) passed on the same exact head. The scanner covered the current repository, generated dist output, all reachable Git history, commit messages, and both historical Git bundles.",
+        "The scanner processed 1,284 reachable Git-history blobs and recursively verified/fetched/scanned both historical HARK Git bundles. No denied assets, secrets, source maps, current EXIF, or unallowlisted provenance references were found.",
+        "The planted private-source canary was rejected by the scanner as required.",
+        "Eight legacy design-reference JPEGs were rewritten without EXIF. The prior historical blobs were inspected: only ImageUniqueID metadata was present, with no GPS, owner, camera, or date fields; exact historical blob exceptions are pinned in the manifest.",
+        "Current public docs were sanitized of private repository names and source paths. Historical-only provenance exceptions are path/token-scoped and do not permit current-tree references or private assets.",
+        "No public deployment or main-branch merge was performed in P14A. Deployment remains gated on an active P14 claim."
+      ],
+      "commit": "fb6c29e0f484622f35de180d4568caa61892d260",
+      "pr": 34,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/34",
+      "version": "P14A privacy gate passed; deployment held for P14 claim",
+      "screenshots": [],
+      "unverified_count": 447,
+      "checker": "CI 52667533552 + Agent Check 52667533533 + P14A Privacy Gate 52667530105/52667533566 (exact head)"
+    },
     "acceptance": "Allowlist manifest + deny-scan repo/output/history + canary planted-file fails + no source maps/EXIF; repo2 treated public",
     "acceptance_sha256": "609932cd52dd279c",
     "prompt": "prompts/P14A.md"
@@ -1039,7 +1080,7 @@
   },
   {
     "id": "P39",
-    "title": "Ch12b TRNG packet EPL JSI tolerances",
+    "title": "Ch12b separate training package EPL JSI tolerances",
     "phase": "demo",
     "depends": [
       "P16",

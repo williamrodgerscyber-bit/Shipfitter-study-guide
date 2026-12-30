@@ -12,7 +12,7 @@ When Will says "continue shipfitter app", any AI must:
 
 ## Current gate — 2026-12-28
 
-- Repository: [williamrodgerscyber-bit/Shipfitter-study-guide](https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide). This is the public app/demo repository. The separate private `shipfitting-study-system` repository is the book/blueprint source only; do not edit it, claim tasks in it, or copy private source material into this repository.
+- Repository: [williamrodgerscyber-bit/Shipfitter-study-guide](https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide). This is the public app/demo repository. A separate private source repository holds book/blueprint evidence only; do not edit it, claim app tasks there, or copy private source material into this repository.
 - `main`: `166b962cc077c35dac714dd09c6129b999080d65`.
 - PR #12 `fix/hark2-main`: `6c906051e438fed7590e8ae25077eae0c55bb7de`. Five GitHub check-runs on that exact head report success. No Hark review or review comments are recorded.
 - PR #13 is an older draft continuation plan and is marked **SUPERSEDED — do not merge**. The corrected P01 plan is in draft PR #14, branch `agent/P01-reconcile-app-plan`; P01 is marked `done` with evidence in `TASKS.json` and `docs/agent/progress/P01.md`. The 48-hour claim is retained as the audit record. PR #14 is not merged.
