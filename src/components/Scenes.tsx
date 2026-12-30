@@ -130,20 +130,39 @@ export function Scene({ mode, spot }: { mode: SceneMode; spot: string }) {
       );
       break;
     case 'spots-dots':
-      label = 'Sample plate with a line labelled CL, the plate edge, and a frame line.';
+      label = 'FAB reference key: Frame = fore/aft, Axis / Main Axis = AMA/BMA height reference, Buttock = off-centerline reference. Abstract coordinate diagram only; not a ship drawing, not to scale, and no spot/dot dimensions or assignments.';
       body = (
         <>
-          <rect x="60" y="60" width="520" height="220" fill="#9fb3c8" stroke="#f2f7ff" strokeWidth="2" className={hi('edge')} />
-          <g className={hi('find-centerline')}>
-            <line x1="320" y1="50" x2="320" y2="290" stroke="#102a43" strokeWidth="3" strokeDasharray="16 6 4 6" />
-            <text x="332" y="80" fill="#102a43" fontSize="20" fontWeight="800">CL</text>
+          <rect x="35" y="35" width="570" height="300" rx="12" fill="#0b1d33" stroke="#38d6f5" strokeWidth="2" />
+          <circle cx="320" cy="180" r="7" fill="#ffb020" className={hi('intersection')} />
+          <text x="334" y="169" fill="#ffb020" fontSize="14" fontWeight="700">reference origin</text>
+          <g className={hi('frame')}>
+            <line x1="105" y1="180" x2="535" y2="180" stroke="#35d99a" strokeWidth="4" />
+            <path d="M105 180 l14 -8 v16 z M535 180 l-14 -8 v16 z" fill="#35d99a" />
+            <text x="105" y="155" fill="#35d99a" fontSize="17" fontWeight="800">FWD</text>
+            <text x="535" y="155" fill="#35d99a" fontSize="17" fontWeight="800" textAnchor="end">AFT</text>
+            <text x="320" y="211" fill="#35d99a" fontSize="16" fontWeight="800" textAnchor="middle">FRAME · fore / aft</text>
           </g>
-          <line x1="160" y1="60" x2="160" y2="280" stroke="#2f7fe0" strokeWidth="2" strokeDasharray="7 6" />
-          <text x="166" y="270" fill="#102a43" fontSize="14">frame line</text>
-          {[220, 420].map((x) => (
-            <circle key={x} cx={x} cy="170" r="6" fill="#102a43" />
-          ))}
-          <text x="320" y="320" fill="#a9c2dd" fontSize="15" textAnchor="middle">Sample marks only. Spot / dot / tolerance rules UNVERIFIED.</text>
+          <g className={hi('axis')}>
+            <line x1="320" y1="75" x2="320" y2="285" stroke="#ffb020" strokeWidth="4" />
+            <path d="M320 75 l-8 14 h16 z M320 285 l-8 -14 h16 z" fill="#ffb020" />
+            <text x="338" y="87" fill="#ffb020" fontSize="15" fontWeight="800">AMA</text>
+            <text x="338" y="285" fill="#ffb020" fontSize="15" fontWeight="800">BMA</text>
+            <text x="350" y="110" fill="#ffb020" fontSize="14">AXIS / MAIN AXIS</text>
+          </g>
+          <g className={hi('buttock')}>
+            <line x1="320" y1="180" x2="470" y2="285" stroke="#6fb7ff" strokeWidth="4" />
+            <path d="M470 285 l-17 -2 l9 -13 z" fill="#6fb7ff" />
+            <text x="482" y="279" fill="#6fb7ff" fontSize="15" fontWeight="800">PORT / STBD</text>
+            <text x="482" y="300" fill="#6fb7ff" fontSize="14">BUTTOCK</text>
+          </g>
+          <g className={hi('fab-order')}>
+            <text x="55" y="60" fill="#f2f7ff" fontSize="15" fontWeight="800">FAB = Frame · Axis · Buttock · Orientation</text>
+          </g>
+          <g className={hi('install-order')}>
+            <text x="320" y="326" fill="#f2f7ff" fontSize="13" textAnchor="middle">Action order: cell → orient → Frame → Axis → Buttock → intersection</text>
+          </g>
+          <text x="320" y="355" fill="#a9c2dd" fontSize="13" textAnchor="middle">ABSTRACT REFERENCE KEY · NOT TO SCALE · no real coordinates / spot rules</text>
         </>
       );
       break;
