@@ -1,7 +1,7 @@
 /* Shipfitter Trainer - offline app shell. Same-origin requests only. */
-// Cache names are owned per app folder, e.g. "sf-trainer:/demo/:v4-cockpit".
+// Cache names are owned per app folder, e.g. "sf-trainer:/demo/:app-shell-p14-2026-12-30-1".
 // Version bump + full same-folder wipe: a stale chalkboard shell can never survive an update.
-const VERSION = 'v4-cockpit-2026-12-29-4';
+const VERSION = 'app-shell-p14-2026-12-30-1';
 const SCOPE_PATH = new URL(self.registration.scope).pathname;
 const PREFIX = `sf-trainer:${SCOPE_PATH}:`;
 const CACHE = `${PREFIX}${VERSION}`;
@@ -106,9 +106,8 @@ self.addEventListener('activate', (event) => {
       // Wipe only this app folder's older caches. Never another folder's trainer cache.
       await Promise.all(oldKeys.map((key) => caches.delete(key)));
       await self.clients.claim();
-      // First load after a deploy: the old page was served by the old worker and has no new reload code.
-      // Do NOT await client.navigate() inside activate: navigation waits for activation to finish and deadlocks.
-      // Let activate resolve first, then reload controlled pages from a macrotask.
+      // Let the app shell perform one guarded reload after activation. The message and
+      // controllerchange listener share a reload guard, avoiding competing navigations.
       if (oldKeys.length) {
         const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
         setTimeout(() => {
@@ -117,10 +116,7 @@ self.addEventListener('activate', (event) => {
             try {
               client.postMessage({ type: 'SW_UPDATED' });
             } catch {
-              // Old pages may not listen; navigation below still handles them.
-            }
-            if (typeof client.navigate === 'function') {
-              client.navigate(client.url).catch(() => undefined);
+              // A page that cannot receive the message can refresh on its next visit.
             }
           });
         }, 0);
