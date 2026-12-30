@@ -110,11 +110,11 @@ function ContinueCard({
       )}
       <div className="p05-btn-row">
         {fresh ? (
-          <button type="button" className="p05-btn p05-btn-primary" onClick={() => onOpenDoor('dec-add')}>
+          <button type="button" className="p05-btn p05-btn-primary" data-testid="start-built-lesson" onClick={() => onOpenDoor('dec-add')}>
             Start Adding Decimals
           </button>
         ) : (
-          <button type="button" className="p05-btn p05-btn-primary" onClick={onContinue}>
+          <button type="button" className="p05-btn p05-btn-primary" data-testid="resume" onClick={onContinue}>
             Continue lesson
           </button>
         )}
