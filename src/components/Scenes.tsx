@@ -475,7 +475,7 @@ function BoatSceneCanvas({ mode, selectedSpot, rotation, zoom, ready, onReady, o
       }
       runtimeRef.current = null;
     };
-  }, [onReady, onFallback]);
+  }, [mode, onReady, onFallback]);
 
   useEffect(() => {
     const runtime = runtimeRef.current;
