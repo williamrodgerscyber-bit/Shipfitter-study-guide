@@ -91,8 +91,8 @@ function scanBytes(path, buf, context = 'working-tree') {
   if (!isText && MANIFEST.unknownBinaryPolicy === 'deny' && !MANIFEST.allowedBinaryExtensions.includes(ext)) {
     findings.push({ path: normalized, rule: 'unallowlisted-binary', context });
   }
-  if (isText) {
-    const content = buf.toString('utf8');
+  if (ext !== '.woff2') {
+    const content = buf.toString('latin1');
     if (MANIFEST.imageMetadata.denySourceMappingUrl && /sourceMappingURL\s*=/.test(content)) {
       findings.push({ path: normalized, rule: 'source-map-reference', context });
     }
