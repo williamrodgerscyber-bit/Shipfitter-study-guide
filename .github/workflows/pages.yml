@@ -2,7 +2,7 @@ name: Deploy public demo and proof to GitHub Pages
 
 on:
   push:
-    branches: [clean-main]
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -74,7 +74,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Build sanitized Shipfitter demo for Pages"
             npm run check:p14a
-            git push origin HEAD:refs/heads/clean-main
+            git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
           fi
 
       - name: Configure Pages

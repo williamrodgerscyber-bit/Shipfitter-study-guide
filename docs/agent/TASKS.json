@@ -600,9 +600,9 @@
     "status": "in_progress",
     "claim": {
       "agent": "ChatGPT",
-      "branch": "clean-main",
-      "claimed_at": "2026-12-30T11:32:00.000Z",
-      "expires_at": "2026-12-31T11:32:00.000Z",
+      "branch": "main",
+      "claimed_at": "2026-12-30T11:33:00.000Z",
+      "expires_at": "2026-12-31T11:33:00.000Z",
       "pr": null
     },
     "evidence": null,
