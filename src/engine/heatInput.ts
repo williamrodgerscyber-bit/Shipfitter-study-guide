@@ -23,7 +23,9 @@ export function calculation(amps:number,volts:number,tenths:number){
   const decimal=tenths%10!==0;
   const top=decimal?joules*10:joules, bottom=decimal?tenths:travel;
   const {lines,whole,remainder}=divideOnPaper(top,bottom);
-  const exact=whole+(remainder?' '+remainder+'/'+bottom:'')+' J/in';
+  let divisor=bottom, rest=remainder;
+  while(rest){const next=divisor%rest;divisor=rest;rest=next}
+  const exact=whole+(remainder?' '+remainder/divisor+'/'+bottom/divisor:'')+' J/in';
   const display=remainder&&top*10000%bottom!==0?'≈ '+(top/bottom).toFixed(4):String(top/bottom);
   const tens=volts-volts%10, ones=volts%10;
   const hand=[
@@ -33,8 +35,12 @@ export function calculation(amps:number,volts:number,tenths:number){
     'Find the energy for one minute. '+watts+' × 6 = '+watts*6+'. Append one zero for × 60 to get '+joules+' J.',
     decimal?'Clear the decimal by multiplying both numbers by 10. '+joules+' ÷ '+travel+' becomes '+top+' ÷ '+bottom+'. The quotient stays the same.':'Divide '+joules+' J by '+travel+' inches. Keep every quotient digit, including zeros.',
     ...lines,
-    remainder?'The remainder is '+remainder+'. Keep it over the divisor for an exact result. '+whole+' + '+remainder+'/'+bottom+' J/in. Keep the full value until the end.':'The remainder is zero. Write '+whole+' J/in.'
+    remainder?'The remainder is '+remainder+'. Keep it over the divisor for an exact result. '+whole+' + '+remainder+'/'+bottom+' J/in. '+(divisor>1?'Divide the fraction top and bottom by '+divisor+' to get '+exact+'. ':'')+'Keep the full value until the end.':'The remainder is zero. Write '+whole+' J/in.'
   ];
+  if(remainder){
+    const next=remainder*10, digit=Math.floor(next/bottom);
+    hand.push('For a decimal, place the point after '+whole+' and bring down a zero. '+next+' ÷ '+bottom+' gives '+digit+' tenths with '+next%bottom+' left. '+(next%bottom?'Repeat for each decimal place required.':'Stop here because the remainder is zero.'));
+  }
   const keys=['C   '+amps+' × '+volts+' = '+watts+' W',
     'Continue   × 60 = '+joules+' J',
     'Continue   ÷ '+travel+' =  → '+display+' J/in. Use the original travel entry here.'];

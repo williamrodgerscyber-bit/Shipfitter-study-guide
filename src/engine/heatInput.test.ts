@@ -37,3 +37,9 @@ it('varies one quantity, uses the correct direction and keeps limits separate',(
 it('always gives a remainder when practicing remainders',()=>{
   for(let i=0;i<400;i++)expect(inputCard(3,i*4001,i%10).answer).toMatch(/\d+\/\d+ J\/in/);
 });
+
+it('reduces the exact remainder and teaches the first decimal digit',()=>{
+  const c=calculation(125,21,96);
+  expect(c.exact).toBe('16406 1/4 J/in');
+  expect(c.hand.join(' ')).toContain('2 tenths with 48 left');
+});
