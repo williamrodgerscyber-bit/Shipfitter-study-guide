@@ -100,3 +100,8 @@ jobs:
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verify live HTTPS demo and offline PWA
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: node scripts/check-p14-live.mjs "$PAGE_URL"
