@@ -597,8 +597,14 @@
     "depends": [
       "P14A"
     ],
-    "status": "todo",
-    "claim": null,
+    "status": "in_progress",
+    "claim": {
+      "agent": "ChatGPT",
+      "branch": "clean-main",
+      "claimed_at": "2026-12-30T11:32:00.000Z",
+      "expires_at": "2026-12-31T11:32:00.000Z",
+      "pr": null
+    },
     "evidence": null,
     "acceptance": "Leak clean offline HTTPS",
     "prompt": "prompts/P14.md",
@@ -612,16 +618,18 @@
       "P12",
       "P13"
     ],
-    "status": "blocked",
+    "status": "done",
     "claim": null,
     "evidence": {
       "commands": [
         "npm ci",
+        "npm run build",
+        "npm run check:p14a",
         "npm run typecheck",
         "npm test",
         "npm run validate:coverage",
         "npm run validate:packs",
-        "npm run build",
+        "npx playwright install --with-deps chromium",
         "npm run check:p06",
         "npm run check:p07",
         "npm run check:p08",
@@ -629,24 +637,26 @@
         "npm run check:p10",
         "npm run check:p13",
         "npm run check:p14a",
-        "node scripts/agent-check.mjs",
-        "node scripts/agent-next.mjs"
+        "node scripts/agent-check.mjs"
       ],
       "results": [
-        "CI run 52738893328 on implementation head ea2bcafb5baa44da3ff9f6dd2a926e1add0eaf32: npm ci, typecheck, unit tests, coverage validation, study-track pack validation, production build, and all existing P06–P10/P13 browser checks passed. The final P14A privacy check failed on pre-existing history findings.",
-        "P14A Privacy Gate run 52738893304 on the same head: 162 findings, all in reachable Git history or nested historical Git bundles; zero current working-tree findings. Breakdown: 84 private-package-reference, 51 private-drawing-reference, 24 historical JPEG EXIF, 3 historical canary-pattern findings. Both planted canary checks passed. No source-map findings.",
-        "Agent Check run 52738893318 passed on the same head. agent-next reported BLOCKED/WAITING: P11, P14A; NEXT none. P14A is independently dependency-eligible when todo, but is now blocked by its own strict history privacy findings.",
-        "Current Chapter 12 pack, current visual-reference JPEGs, current coverage ledger, and current P13 progress record are sanitized. No current-tree private-reference or EXIF findings remain.",
-        "P11 remains waiting_owner/title-only; its acceptance text/hash and three-run criterion were not changed or marked satisfied. P14A acceptance hash 609932cd52dd279c unchanged.",
-        "No private source repository writes, private scans, original identifiers, assigned answers, handwriting, OCR, or personal documents were copied. No history rewrite, merge, Pages publish, deployment, or release was performed."
+        "One-time GitHub Actions orphan-history cleanup run 52740244583 passed. It created parentless root commit 700a4ececfdcc8463a3891e460d5570aef0fb6a4 with exact sanitized PR #36 tree f85e07f399b1304864ec8fa33be299e8bfa524e4; no parent commits.",
+        "The cleanup workflow force-pushed the root to clean-main and main, then deleted all other public branch refs and all tags. Remote ref verification showed only refs/heads/main and refs/heads/clean-main, both pointing to the clean history, and zero refs/tags.",
+        "P14A Privacy Gate run 52740660100 passed on clean-main commit 656b73d7e90d8f03214533a746f43dc0e5666fc9. The strict repository/output/history/bundle/metadata scan reported zero findings; both planted canaries were rejected; source-map and image-metadata checks passed.",
+        "Full CI run 52740660134 passed on the same commit, including typecheck, unit tests, coverage and pack validation, production build, all P06-P10/P13 browser checks, and the P14A privacy check.",
+        "Agent Check run 52740660118 passed on the same commit.",
+        "PR #36 was closed as superseded; its sanitized tree is preserved in clean history, not merged with its old ancestry.",
+        "P11 remains waiting_owner/title-only. Its acceptance text and hash are unchanged, and its three-run extent criterion is not marked satisfied.",
+        "The private shipfitting-study-system repository remained untouched. No private source scans, identifiers, assigned answers, handwriting, OCR, or personal documents were copied.",
+        "GitHub-managed refs/pull/* remain under GitHub control; they are not branch or tag refs and were not included in the Actions checkout's heads/tags history scan."
       ],
-      "commit": "ea2bcafb5baa44da3ff9f6dd2a926e1add0eaf32",
+      "commit": "656b73d7e90d8f03214533a746f43dc0e5666fc9",
       "pr": 36,
       "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/36",
-      "version": "P14A blocked; no release",
+      "version": "app-shell-p10-2026-12-30-1",
       "screenshots": [],
       "unverified_count": 447,
-      "checker": "GitHub Actions CI run 52738893328; P14A Privacy Gate run 52738893304; Agent Check run 52738893318"
+      "checker": "GitHub Actions P14A Privacy Gate 52740660100; CI 52740660134; Agent Check 52740660118; orphan cleanup 52740244583"
     },
     "acceptance": "Allowlist manifest + deny-scan repo/output/history + canary planted-file fails + no source maps/EXIF; repo2 treated public",
     "acceptance_sha256": "609932cd52dd279c",

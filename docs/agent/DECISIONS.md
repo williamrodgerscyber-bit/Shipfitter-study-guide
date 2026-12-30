@@ -55,3 +55,14 @@ Will's decision: "Anything that he is not sure of just make a title. Not sure in
 ## 2026-12-30 — Owner-authorized P14A independence from held P11
 
 Will explicitly authorized removing P11 from P14A's dependency list while retaining P11 as `waiting_owner`/held and title-only. Rationale: LOCKS.md already states that title-only topics and steps never block the build or other lessons. P14A is a repository privacy gate and does not require the unresolved P11 J0039J three-run extent lesson. P14A therefore depends only on completed P12 and P13. P11's acceptance text and acceptance hash remain unchanged; its three-run criterion is not marked satisfied, and no P11 lesson content is promoted. The owner authorization changes task eligibility only; it is not authorization to merge, deploy, publish, or release.
+
+
+## 2026-12-30 — P14A clean-history pass and P14 deployment preparation
+
+1. Will authorized a public-repository history rewrite using GitHub Actions and the Actions-provided `GITHUB_TOKEN`; the private `shipfitting-study-system` repository remained read-only and untouched.
+2. GitHub Actions cleanup run 52740244583 created root commit `700a4ececfdcc8463a3891e460d5570aef0fb6a4` with no parents and exact tree `f85e07f399b1304864ec8fa33be299e8bfa524e4`, matching the sanitized PR #36 head tree. It force-updated `clean-main` and `main`, then removed all other public branch refs and all tags.
+3. Final ref audit showed only `refs/heads/main` and `refs/heads/clean-main`, both on the clean history, and no tag refs. GitHub-managed `refs/pull/*` remain controlled by GitHub; they are not branch/tag refs and were not fetched by the Actions checkout heads/tags refspec used by P14A.
+4. P14A Privacy Gate run 52740660100 passed on `656b73d7e90d8f03214533a746f43dc0e5666fc9` with zero findings. Both planted canaries were rejected; source-map and image-metadata checks passed.
+5. Full CI run 52740660134 and Agent Check run 52740660118 passed on the same commit. P14A is marked done with the exact run evidence. P14 is claimed on `clean-main` for the public Pages build/deployment and live verification.
+6. PR #36 was closed as superseded by clean history, not merged. Its sanitized tree was preserved exactly; the old commit ancestry is no longer reachable through public branch/tag refs.
+7. P11 remains `waiting_owner` and title-only. Its acceptance wording/hash and three-run criterion remain unchanged and unsatisfied.
