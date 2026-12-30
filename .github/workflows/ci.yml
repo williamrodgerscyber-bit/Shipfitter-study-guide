@@ -14,7 +14,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,10 +32,12 @@ jobs:
         run: npm run validate:coverage
       - name: Validate study tracks pack
         run: npm run validate:packs
-      - name: Build
-        run: npm run build
+      - name: Build and synchronize public demo
+        run: npm run build:demo
       - name: Install Chromium for lesson runner check
         run: npx playwright install --with-deps chromium
+      - name: Generate phone proof and offline PWA checks
+        run: npm run proof
       - name: Check one-question lesson runner and closed hints
         run: npm run check:p06
       - name: Check distinct error kinds and progressive hint fade
