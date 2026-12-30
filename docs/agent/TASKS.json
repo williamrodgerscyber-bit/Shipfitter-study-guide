@@ -719,7 +719,7 @@
     "title": "Generators checkers parser units",
     "phase": "demo",
     "depends": [
-      "P15"
+      "P14A"
     ],
     "status": "todo",
     "claim": null,
@@ -733,7 +733,7 @@
     "title": "Calculator scratchpad by-hand",
     "phase": "demo",
     "depends": [
-      "P15"
+      "P14A"
     ],
     "status": "todo",
     "claim": null,
@@ -747,7 +747,7 @@
     "title": "Search synonyms filters print centre",
     "phase": "demo",
     "depends": [
-      "P15"
+      "P14A"
     ],
     "status": "todo",
     "claim": null,
@@ -761,7 +761,7 @@
     "title": "Glossary confusion reference framework",
     "phase": "demo",
     "depends": [
-      "P15"
+      "P14A"
     ],
     "status": "todo",
     "claim": null,
@@ -775,7 +775,7 @@
     "title": "Front Safety PPE pp1-39",
     "phase": "demo",
     "depends": [
-      "P15",
+      "P14A",
       "P16",
       "P18",
       "P19"
@@ -809,7 +809,7 @@
     "title": "Ch2 Lines Reference exercises",
     "phase": "demo",
     "depends": [
-      "P15",
+      "P14A",
       "P16",
       "P18",
       "P19"
@@ -826,7 +826,7 @@
     "title": "Ch2 Alphabet Orthographic",
     "phase": "demo",
     "depends": [
-      "P15",
+      "P14A",
       "P16",
       "P18",
       "P19"
@@ -843,7 +843,7 @@
     "title": "Ch2 Weld symbols sizing decoder",
     "phase": "demo",
     "depends": [
-      "P15",
+      "P14A",
       "P16",
       "P18",
       "P19"
@@ -895,7 +895,7 @@
     "title": "Ch2 Blueprint format words",
     "phase": "demo",
     "depends": [
-      "P15",
+      "P14A",
       "P16",
       "P18",
       "P19"
@@ -912,7 +912,7 @@
     "title": "Ch3 Materials and Shapes 3a-3g",
     "phase": "demo",
     "depends": [
-      "P15",
+      "P14A",
       "P16",
       "P18",
       "P19"
@@ -946,7 +946,7 @@
     "title": "Ch5 Preheat assessment types",
     "phase": "demo",
     "depends": [
-      "P15",
+      "P14A",
       "P16",
       "P18",
       "P19"
@@ -980,7 +980,7 @@
     "title": "Ch7 Pulse Arc Welding 7a-7h",
     "phase": "demo",
     "depends": [
-      "P15",
+      "P14A",
       "P16",
       "P18",
       "P19"
@@ -1014,7 +1014,7 @@
     "title": "Ch8 Job Ticket",
     "phase": "demo",
     "depends": [
-      "P15",
+      "P14A",
       "P16",
       "P18",
       "P19"
@@ -1031,7 +1031,7 @@
     "title": "Ch9 Work Package",
     "phase": "demo",
     "depends": [
-      "P15",
+      "P14A",
       "P16",
       "P18",
       "P19"
@@ -1065,7 +1065,7 @@
     "title": "Ch11 Layout squaring",
     "phase": "demo",
     "depends": [
-      "P15",
+      "P14A",
       "P16",
       "P18",
       "P19"
@@ -1083,7 +1083,7 @@
     "phase": "demo",
     "depends": [
       "P13",
-      "P15",
+      "P14A",
       "P16",
       "P18",
       "P19"
@@ -1437,7 +1437,8 @@
     "title": "WILL GATE final demo approval",
     "phase": "demo",
     "depends": [
-      "P58"
+      "P58",
+      "P15"
     ],
     "status": "todo",
     "claim": null,

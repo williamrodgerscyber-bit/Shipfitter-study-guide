@@ -9,3 +9,6 @@ Will 2026-12-29: anything Hark is not sure of gets a title only in the game. A t
 
 
 P14A owner authorization — 2026-12-30: P14A is an independent privacy-control task and must not depend on P11. P11 remains `waiting_owner` and title-only until its separate three-run extent criterion is supported by an owner-approved source decision. Its hold must not block unrelated build/privacy work. This dependency change does not satisfy or alter P11 acceptance.
+
+
+Owner authorization — 2026-12-30: Will authorized autonomous development, merge and deployment and directed that rough ideas be treated as design vision. P15 remains an exact-version personal acceptance gate; it no longer blocks parallel demo development. Former P15 development dependencies now require P14A instead. P59 still requires P15 and P58; no personal phone acceptance is inferred. P14 remains verify until actual HTTPS/offline evidence. All public deployment privacy controls and final release gates remain intact.

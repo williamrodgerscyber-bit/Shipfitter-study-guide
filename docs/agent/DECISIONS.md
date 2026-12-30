@@ -94,3 +94,6 @@ Will explicitly authorized removing P11 from P14A's dependency list while retain
 5. The phone demo URL is `https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/demo/`. Pages action success and artifact contents are confirmed. A direct live HTTPS GET could not be performed: web viewer marked the URL inaccessible and the execution container's HTTPS request failed DNS resolution with `Temporary failure in name resolution`. This is not evidence of a site failure; it means public-network/phone/offline verification remains open. P14 stays `verify`, not `done`.
 6. P14A remains `done` with exact run evidence. P11 remains `waiting_owner`, claim null, and title-only; its acceptance wording/hash and unsatisfied three-run criterion are unchanged.
 7. The private `shipfitting-study-system` repository remains untouched/read-only.
+
+
+Owner authorization — 2026-12-30: Will authorized autonomous development, merge and deployment and directed that rough ideas be treated as design vision. P15 remains an exact-version personal acceptance gate; it no longer blocks parallel demo development. Former P15 development dependencies now require P14A instead. P59 still requires P15 and P58; no personal phone acceptance is inferred. P14 remains verify until actual HTTPS/offline evidence. All public deployment privacy controls and final release gates remain intact.
