@@ -841,3 +841,25 @@ html.sf-force-phone .ck-choices {
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
+
+/* Math-first paper: keep written values separate from fields and spotlight overlays. */
+.mf-procedure { padding: .65rem; overflow-wrap: anywhere; line-height: 1.45; }
+.mf-procedure p { margin: .35rem 0 .65rem; }
+.mf-procedure ol { padding-inline-start: 1.4rem; }
+.mf-operations { margin-top: .8rem; line-height: 1.5; }
+.mf-operations summary { cursor: pointer; min-height: 44px; display: list-item; padding-block: .55rem; }
+.mf-operations dt { font-weight: 700; }
+.mf-operations dd { margin: 0 0 .55rem; }
+.ad-hand .pp-mark.is-on { color: #b8f5d0; background: #194a3a; }
+@media (max-width: 600px) {
+  .ad-hand { min-width: 0; overflow-x: auto; }
+  .ad-hand .pp-paper { max-width: 100%; overflow-x: auto; }
+  .ad-hand .pp-line { flex-wrap: wrap; gap: 5px; align-items: center; min-height: 44px; }
+  .ad-hand .pp-line .pp-t, .ad-hand .pp-line .pp-ref, .ad-hand .pp-line .pp-op { font-size: 23px; line-height: 1.2; max-width: 100%; overflow-wrap: anywhere; }
+  .ad-hand .pp-line .pp-box { min-width: 44px; width: auto; max-width: 100%; flex: 0 1 94px; font-size: 21px; line-height: 1.2; }
+  .ad-hand .pp-line input.pp-box { width: 94px; }
+  .ad-hand .pp-line .pp-frac .pp-box { width: 54px; flex: none; }
+  .ad-hand .pp-line .pp-box, .ad-hand .pp-line .pp-t, .ad-hand .pp-line .pp-op { transform: none; }
+  .ad-hand .ad-spot-pill { position: static; margin: 8px 0 0; max-width: 100%; font-size: 10px; }
+  .ad-hand .ad-spot-pill::before { display: none; }
+}

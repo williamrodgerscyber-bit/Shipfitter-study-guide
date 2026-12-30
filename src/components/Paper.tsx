@@ -102,7 +102,7 @@ export function Paper({ inst, entries, upToStep, blankView, frozenBlank, spot = 
           disabled={!live || frozen}
           onClick={() => live && !frozen && onChange!(bl.id, on ? '' : '1')}
         >
-          {on ? `✕ ${bl.label.replace('Cross out', 'Crossed out')}` : bl.label}
+          {on ? `✓ ${bl.label.replace('Cross out', 'Crossed out')}` : bl.label}
         </button>
       );
     }
@@ -172,7 +172,7 @@ export function Paper({ inst, entries, upToStep, blankView, frozenBlank, spot = 
             disabled={!live}
             onClick={() => live && onChange!(c.id, on ? '' : '1')}
           >
-            {on ? `✕ ${bl.label.replace('Cross out', 'Crossed out')}` : bl.label}
+            {on ? `✓ ${bl.label.replace('Cross out', 'Crossed out')}` : bl.label}
           </button>
         );
       })}
