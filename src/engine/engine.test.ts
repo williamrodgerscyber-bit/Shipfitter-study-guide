@@ -662,3 +662,25 @@ describe('saved data schema v2', () => {
     expect(loadSave().last).toBe('dec-add');
   });
 });
+
+describe('J0039J three-side extent sample stays honest about the reference conflict', () => {
+  it('shows three highlighted runs and a dark fourth edge without resolving J/E versus K/F', () => {
+    const door = getDoor('j0039-test');
+    expect(door).not.toBeNull();
+    expect(door!.source_status).toBe('UNVERIFIED');
+    expect(door!.scored).toBe(false);
+    expect(door!.steps.map((step) => step.id)).toEqual([
+      'j0039-run-1',
+      'j0039-run-2',
+      'j0039-run-3',
+      'j0039-flat-edge',
+    ]);
+    const lesson = buildJobProblem('j0039-test');
+    expect(lesson.steps).toHaveLength(4);
+    expect(lesson.steps.every((step) => step.blanks[0].kind === 'mark')).toBe(true);
+    expect(door!.source).toContain('classroom · Will-provided clarification');
+    expect(door!.source).toContain('blueprint · Sheet 19 + JSI J0039 pair · status: unverified');
+    expect(door!.steps.map((step) => step.instruction).join(' ')).not.toMatch(/J\/E is correct|K\/F is correct/i);
+    expect(searchDoors('J0039').some((match) => match.id === 'j0039-test')).toBe(true);
+  });
+});
