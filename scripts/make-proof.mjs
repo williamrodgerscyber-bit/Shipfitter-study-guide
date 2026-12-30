@@ -356,7 +356,7 @@ screens.push({ file: 'offline-390.png', caption: 'Offline reload at a deep link 
 await ctx.setOffline(false);
 const offlineErrors = consoleErrors.slice(errBefore);
 evidence.checks.offline = { onlineStep, offlineState, consoleErrors: offlineErrors };
-if (!offlineState.build.startsWith('p14-demo') || offlineState.step !== onlineStep.step || offlineState.hscroll > 0) fail.push('offline reload did not keep the cockpit and step');
+if (!offlineState.build.startsWith('app-shell-p14-') || offlineState.step !== onlineStep.step || offlineState.hscroll > 0) fail.push('offline reload did not keep the cockpit and step');
 if (!offlineState.font) fail.push('offline: handwritten font not loaded');
 if (offlineErrors.length) fail.push('offline console errors: ' + offlineErrors.join(' | '));
 
@@ -500,7 +500,7 @@ const upgrade = await upPage.evaluate(async () => ({
 }));
 evidence.checks.cacheUpgrade = upgrade;
 const upKeys = upgrade.keys;
-if (!upKeys.some((k) => k.startsWith('sf-trainer:/:p14-demo-2026-12-30-1'))) fail.push('cache upgrade: new own cache missing');
+if (!upKeys.some((k) => k.startsWith('sf-trainer:/:app-shell-p14-2026-12-30-1'))) fail.push('cache upgrade: new own cache missing');
 if (upKeys.includes('sf-trainer:/:old') || upKeys.includes(`sf-cockpit-v2:${ORIGIN}/`)) fail.push('cache upgrade: old own-scope cache not cleaned');
 if (!upKeys.includes('sf-paper-shell-v4')) fail.push('cache upgrade: deleted preview-slice1 shared cache');
 if (!upKeys.includes('other-app-cache') || !upKeys.includes('sf-trainer:/preview-slice2/:keep') || !upKeys.includes(`sf-cockpit-v2:${ORIGIN}/preview-slice1/`)) fail.push('cache upgrade: deleted another folder cache');
@@ -541,7 +541,7 @@ const idx = pageHtml('Shipfitter Trainer — P14 phone proof', `
 <span class="${passCount === DOORS.length ? 'ok' : 'bad'}">${passCount} / ${DOORS.length} doors: deep link + refresh</span>
 <span class="${evidence.checks.jump?.answer ? 'ok' : 'bad'}">math jump + return</span>
 <span class="${evidence.checks.jobResume?.stage === 'twin' ? 'ok' : 'bad'}">job Resume keeps stage</span>
-<span class="${(evidence.checks.offline?.offlineState?.build || '').startsWith('p14-demo') && !(evidence.checks.offline?.consoleErrors?.length) ? 'ok' : 'bad'}">offline reload, zero console errors</span>
+<span class="${(evidence.checks.offline?.offlineState?.build || '').startsWith('app-shell-p14-') && !(evidence.checks.offline?.consoleErrors?.length) ? 'ok' : 'bad'}">offline reload, zero console errors</span>
 <span class="${evidence.checks.cacheUpgrade?.step ? 'ok' : 'bad'}">cache upgrade: no deadlock, own-scope cleanup</span>
 <span class="${evidence.checks.testBlueprintTab?.tab === 'cheat' ? 'ok' : 'bad'}">Test Blueprint drawer returns to Cheat</span>
 <span class="${evidence.checks.soloTimeFreeze?.freeze ? 'ok' : 'bad'}">05 Solo + Time-Freeze</span>
