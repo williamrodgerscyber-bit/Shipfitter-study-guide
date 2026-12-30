@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T03:53:50.182Z",
-  "sourceCommit": "bf32602ea9bc9bac9714a68bd227b533ca971d93",
+  "generatedAt": "2026-12-30T03:57:10.522Z",
+  "sourceCommit": "2eb1ca7107dd4a6f285b9e24f1b2d6d446fc7a37",
   "viewport": "390x844",
   "build": {
     "THIRD-PARTY-NOTICES.txt": {
@@ -70,12 +70,8 @@
       "taps": 2
     },
     "addingDecimals04": {
-      "paper": "14.45 + 0.04 = ?\n.\n+\n.\nSPOTLIGHT:\nPOINT COLUMN",
+      "paper": "7.7 + 6.2 = ?\n.\n+\n.\nSPOTLIGHT:\nPOINT COLUMN",
       "boxes": [
-        "",
-        "",
-        "",
-        "",
         "",
         "",
         "",
@@ -147,11 +143,11 @@
     },
     "offline": {
       "onlineStep": {
-        "step": "add-0",
+        "step": "carry-0",
         "build": "app-shell-p14-2026-12-30-1"
       },
       "offlineState": {
-        "step": "add-0",
+        "step": "carry-0",
         "build": "app-shell-p14-2026-12-30-1",
         "font": true,
         "hscroll": 0,
@@ -200,7 +196,7 @@
         "sf-cockpit-v2:http://127.0.0.1:4173/preview-slice1/",
         "sf-trainer:/:app-shell-p14-2026-12-30-1"
       ],
-      "step": "carry-0",
+      "step": "add-0",
       "controller": true,
       "url": "?door=dec-add&stage=guided&step=3"
     }

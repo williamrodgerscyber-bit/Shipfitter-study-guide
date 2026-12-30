@@ -3,7 +3,7 @@
 Proof index (browsable after merge on GitHub Pages): https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/
 All registry doors: https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/doors/
 
-Source commit built: `bf32602ea9bc9bac9714a68bd227b533ca971d93`. `demo/`, `preview-slice2/` and `dist/` are the same `npm run build` output (SHA-256 below).
+Source commit built: `2eb1ca7107dd4a6f285b9e24f1b2d6d446fc7a37`. `demo/`, `preview-slice2/` and `dist/` are the same `npm run build` output (SHA-256 below).
 
 ## SHA-256 — demo/ = preview-slice2/ = dist/
 
@@ -32,7 +32,7 @@ Source commit built: `bf32602ea9bc9bac9714a68bd227b533ca971d93`. `demo/`, `previ
 - Math jump from Manufacturing step 2: `/?door=dec-to-frac&stage=guided&step=1&jump=1` (keeps `jump=1`); refresh and Resume stay in the jump; finishing returns to Manufacturing step 2 with “Your math answer: 3/8. Now write it here.”.
 - Job Resume keeps the stage and step: `Continue lesson` → stage `twin`, step `find-mark` (and Solo Blank stays Solo Blank).
 - Installation opens only after the Manufacturing checklist (gate seed); fit/weld tolerances stay UNVERIFIED.
-- Offline reload at `?door=dec-add&stage=guided&step=3`: build `app-shell-p14-2026-12-30-1`, step `add-0`, handwritten font loaded, console errors: 0.
+- Offline reload at `?door=dec-add&stage=guided&step=3`: build `app-shell-p14-2026-12-30-1`, step `carry-0`, handwritten font loaded, console errors: 0.
 - 05 proof captures both Solo Blank and Time-Freeze (first miss: broken step, method, different-numbers example, Retry).
 - Test Readiness: Cheat → Blueprint tab → flip JSI → Close returns to Cheat (exact previous tab).
 - Job math jump after a second miss + Fresh rep: the fresh rep gates back to the job numbers before returning; the job step shows the original job answer only after the job numbers are solved.
