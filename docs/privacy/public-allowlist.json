@@ -183,6 +183,48 @@
       ],
       "reason": "This manifest records narrow historical-only metadata exceptions; no private source assets or contents are allowed.",
       "historyOnly": true
+    },
+    {
+      "path": "docs/agent/progress/P12.md",
+      "tokens": [
+        "shipfitting-study-system",
+        "quality-control/SOURCE-TRACE-CHAPTER-1-2026-12-25.md"
+      ],
+      "reason": "Historical provenance-only repository/path references; current progress file is sanitized.",
+      "historyOnly": true
+    },
+    {
+      "path": "docs/shipfitter-complete-locks.md",
+      "tokens": [
+        "shipfitting-study-system",
+        "quality-control/SOURCE-TRACE-CHAPTER-1-2026-12-25.md"
+      ],
+      "reason": "Historical provenance-only repository/path references; current document is sanitized.",
+      "historyOnly": true
+    },
+    {
+      "path": "docs/CONTINUE-SHIPFITTER-APP.md",
+      "tokens": [
+        "shipfitting-study-system"
+      ],
+      "reason": "Historical repository-name reference only; current document is sanitized.",
+      "historyOnly": true
+    },
+    {
+      "path": "AGENTS.md",
+      "tokens": [
+        "shipfitting-study-system"
+      ],
+      "reason": "Historical repository-name reference only; current agent instructions are sanitized.",
+      "historyOnly": true
+    },
+    {
+      "path": "docs/agent/README.md",
+      "tokens": [
+        "shipfitting-study-system"
+      ],
+      "reason": "Historical repository-name reference only; current agent README is sanitized.",
+      "historyOnly": true
     }
   ],
   "imageMetadata": {
@@ -237,6 +279,67 @@
     {
       "root": "public/icons/",
       "purpose": "Trainer application icons only."
+    }
+  ],
+  "historyCanaryExceptions": [
+    {
+      "path": "docs/privacy/public-allowlist.json",
+      "blobSha": "39e539aa18b75ce1ccb4cac010be3dd4200f9d2b",
+      "reason": "Initial manifest version contained the canary literal as a test pattern. This was metadata only, not a planted file or source material; current manifest uses a non-self-matching pattern and the actual canary exists only in a temporary test directory."
+    }
+  ],
+  "historyExifExceptions": [
+    {
+      "path": "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/03-tape-borrowing-cockpit.jpg",
+      "blobSha": "18c1d79c756d51e44485dcf098b1a8d050185824",
+      "reason": "Historical legacy UI mockup JPEG. EXIF inspection found only ImageUniqueID tag 0xA420 and no GPS, owner, camera, or date fields; current working-tree image is rewritten without EXIF."
+    },
+    {
+      "path": "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/04-adding-decimals-cockpit.jpg",
+      "blobSha": "2d4aaccf67ab5eeafe70bca8fbe58000df9e5be9",
+      "reason": "Historical legacy UI mockup JPEG. EXIF inspection found only ImageUniqueID tag 0xA420 and no GPS, owner, camera, or date fields; current working-tree image is rewritten without EXIF."
+    },
+    {
+      "path": "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/05-solo-blank-time-freeze.jpg",
+      "blobSha": "bb77ebf96fd6efae446a415deba60a261437b4b8",
+      "reason": "Historical legacy UI mockup JPEG. EXIF inspection found only ImageUniqueID tag 0xA420 and no GPS, owner, camera, or date fields; current working-tree image is rewritten without EXIF."
+    },
+    {
+      "path": "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/06-blueprint-drawer.jpg",
+      "blobSha": "cb8ef863c8a1417de1ea5f7da7a2299e1c969dc5",
+      "reason": "Historical legacy UI mockup JPEG. EXIF inspection found only ImageUniqueID tag 0xA420 and no GPS, owner, camera, or date fields; current working-tree image is rewritten without EXIF."
+    },
+    {
+      "path": "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/07-manufacturing-labeling-corrected.jpg",
+      "blobSha": "a3f567f9a24eea798e1ecab5100b897c9a8e799e",
+      "reason": "Historical legacy UI mockup JPEG. EXIF inspection found only ImageUniqueID tag 0xA420 and no GPS, owner, camera, or date fields; current working-tree image is rewritten without EXIF."
+    },
+    {
+      "path": "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/09-spots-and-dots.jpg",
+      "blobSha": "1786a4f9d49f5be476b72551d6321aac2d91ce5d",
+      "reason": "Historical legacy UI mockup JPEG. EXIF inspection found only ImageUniqueID tag 0xA420 and no GPS, owner, camera, or date fields; current working-tree image is rewritten without EXIF."
+    },
+    {
+      "path": "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/10-safety-ppe.jpg",
+      "blobSha": "2584e6875fef371c0672616627d06bfd1848f6b6",
+      "reason": "Historical legacy UI mockup JPEG. EXIF inspection found only ImageUniqueID tag 0xA420 and no GPS, owner, camera, or date fields; current working-tree image is rewritten without EXIF."
+    },
+    {
+      "path": "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/11-test-readiness.jpg",
+      "blobSha": "996d91826b4230c277dfb6912587071d4d1f5672",
+      "reason": "Historical legacy UI mockup JPEG. EXIF inspection found only ImageUniqueID tag 0xA420 and no GPS, owner, camera, or date fields; current working-tree image is rewritten without EXIF."
+    }
+  ],
+  "historyBundleExceptions": [
+    {
+      "path": "hark2-fix.bundle",
+      "blobSha": "61ffb723a52c87ed5af4ddae0311c31084afd889",
+      "reason": "Historical HARK audit Git bundle; allowed only for recursive internal Git-history scan."
+    },
+    {
+      "path": "hark2-main.bundle",
+      "blobSha": "c7d82e62c6e79915d0362040f59fd4144e0e7794",
+      "reason": "Historical HARK audit Git bundle; allowed only for recursive internal Git-history scan."
     }
   ]
 }
