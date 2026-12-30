@@ -35,7 +35,7 @@ async function fillNumber(page, id, value) {
   await page.waitForFunction(({ selector, expected }) => {
     const el = document.querySelector(selector);
     return el instanceof HTMLInputElement && el.value === expected;
-  }, { selector: `input[data-blank="${id}"]`, expected: String(value) }, { timeout: 3000 });
+  }, { selector: `[data-testid="paper-live"] input[data-blank="${id}"]`, expected: String(value) }, { timeout: 3000 });
 }
 
 async function selectMark(page, id) {
@@ -43,13 +43,13 @@ async function selectMark(page, id) {
   assert.equal(await mark.getAttribute('data-blank-view'), 'active', `mark ${id} is the active step blank`);
   assert.equal(await mark.isEnabled(), true, `mark ${id} is enabled before entry`);
   if (await mark.getAttribute('aria-pressed') !== 'true') await mark.click();
-  await page.waitForFunction((selector) => document.querySelector(selector)?.getAttribute('aria-pressed') === 'true', `[data-blank="${id}"]`, { timeout: 3000 });
+  await page.waitForFunction((selector) => document.querySelector(selector)?.getAttribute('aria-pressed') === 'true', `[data-testid="paper-live"] [data-blank="${id}"]`, { timeout: 3000 });
 }
 
 async function clearMark(page, id) {
   const mark = page.getByTestId('paper-live').locator(`[data-blank="${id}"]`);
   if (await mark.getAttribute('aria-pressed') === 'true') await mark.click();
-  await page.waitForFunction((selector) => document.querySelector(selector)?.getAttribute('aria-pressed') === 'false', `[data-blank="${id}"]`, { timeout: 3000 });
+  await page.waitForFunction((selector) => document.querySelector(selector)?.getAttribute('aria-pressed') === 'false', `[data-testid="paper-live"] [data-blank="${id}"]`, { timeout: 3000 });
 }
 
 async function checkStep(page, expectedId, fill) {
