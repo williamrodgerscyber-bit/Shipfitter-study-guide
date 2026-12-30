@@ -1061,6 +1061,100 @@ export function buildDecAdd(params: Params): ProblemInst {
   return { doorId: 'dec-add', params: { x: A.x, y: A.y }, prompt: `${A.x} + ${A.y} = ?`, paper, steps, answer: sumText };
 }
 
+/* ================= FAB: Frame / Axis / Buttock recognition ================= */
+
+export const FAB_LOCATION_TWIN: Params = {
+  frameDirection: 'AFT',
+  axisDirection: 'AMA',
+  buttockDirection: 'PORT',
+  optionSeed: 0,
+};
+
+function fabLocationKey(p: Params): string {
+  return [p.frameDirection, p.axisDirection, p.buttockDirection, p.optionSeed].join('|');
+}
+
+function validFabLocation(p: Params): boolean {
+  return ['FWD', 'AFT'].includes(String(p.frameDirection))
+    && ['AMA', 'BMA'].includes(String(p.axisDirection))
+    && ['PORT', 'STBD'].includes(String(p.buttockDirection))
+    && Number.isInteger(Number(p.optionSeed))
+    && Number(p.optionSeed) >= 0;
+}
+
+export function genFabLocation(rnd: () => number, avoid: string[]): Params {
+  for (let i = 0; i < 500; i += 1) {
+    const p: Params = {
+      frameDirection: pick(rnd, ['FWD', 'AFT']),
+      axisDirection: pick(rnd, ['AMA', 'BMA']),
+      buttockDirection: pick(rnd, ['PORT', 'STBD']),
+      optionSeed: intBetween(rnd, 1, 1_000_000),
+    };
+    if (!avoid.includes(fabLocationKey(p))) return p;
+  }
+  return { ...FAB_LOCATION_TWIN, optionSeed: 1 };
+}
+
+function shuffledOptions(answer: string, distractors: string[], seed: number): string[] {
+  const items = [answer, ...distractors];
+  const rnd = mulberry32(seed);
+  for (let i = items.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rnd() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
+}
+
+export function buildFabLocation(params: Params): ProblemInst {
+  const p = validFabLocation(params) ? params : FAB_LOCATION_TWIN;
+  const seed = Number(p.optionSeed);
+  const frameAnswer = 'Frame line';
+  const axisAnswer = 'Axis / Main Axis';
+  const buttockAnswer = 'Buttock line';
+  const lineOrder = 'Frame → Axis → Buttock';
+  const installOrder = 'Proper cell → orient FWD / AFT / PORT / STBD → Frame → Axis → Buttock → intersection';
+  const fabMnemonic = 'Frame, Axis, Buttock, Orientation';
+  const intersectionAnswer = 'The intersection of the Frame, Axis, and Buttock references';
+  const makeChoice = (
+    id: string, title: string, options: string[], answer: string, explanation: string, spot: string,
+  ): StepInst => ({
+    id, tpl: id, title,
+    blanks: [{ id: 'answer-' + id, label: 'Choose the reference or order', kind: 'choice', options, answer: () => answer }],
+    firstWrong: (e) => (e['answer-' + id] === answer ? null : 'answer-' + id),
+    show: () => answer + '. ' + explanation,
+    fix: () => explanation + ' The correct selection is ' + answer + '.',
+    spot: [spot],
+  });
+  const steps: StepInst[] = [
+    makeChoice('frame-reference', 'Identify the Frame reference', shuffledOptions(frameAnswer, [axisAnswer, buttockAnswer], seed + 11), frameAnswer,
+      'Frame identifies the fore-and-aft position; this sample address is ' + p.frameDirection + ' of the named frame reference.', 'frame'),
+    makeChoice('axis-reference', 'Identify the Axis reference', shuffledOptions(axisAnswer, [frameAnswer, buttockAnswer], seed + 23), axisAnswer,
+      'Axis / Main Axis identifies the above-or-below height reference; this sample address is ' + p.axisDirection + ' of the Main Axis.', 'axis'),
+    makeChoice('buttock-reference', 'Identify the Buttock reference', shuffledOptions(buttockAnswer, [frameAnswer, axisAnswer], seed + 37), buttockAnswer,
+      'Buttock identifies the off-centerline reference; this sample address is ' + p.buttockDirection + ' of the vertical centerline.', 'buttock'),
+    makeChoice('fab-order', 'Use the FAB memory order', shuffledOptions(lineOrder, ['Axis → Frame → Buttock', 'Buttock → Axis → Frame'], seed + 41), lineOrder,
+      'FAB names the three reference families in the memory order Frame, Axis, Buttock.', 'fab-order'),
+    makeChoice('installation-order', 'Follow the numbered installation order', shuffledOptions(installOrder, [
+      'Proper cell → Frame → Axis → Buttock → orient → intersection',
+      'Orient → Buttock → Axis → Frame → proper cell',
+    ], seed + 53), installOrder,
+      'The numbered classroom installation sequence confirms the proper cell, orients FWD/AFT/PORT/STBD, then lays out Frame, Axis, and Buttock. The FAB phrase is a memory aid, not a reason to reverse that action order.', 'install-order'),
+    makeChoice('intersection-check', 'Check the location', shuffledOptions(intersectionAnswer, [
+      'The pictorial by itself', 'A guessed tape-measure value',
+    ], seed + 67), intersectionAnswer,
+      'The three identified reference lines meet at the foundation location. Stop if the drawing, assignment, or instructor does not confirm the required references.', 'intersection'),
+  ];
+  const paper: PaperRow[] = [{
+    id: 'r-fab-address', kind: 'line', fromStep: 0,
+    cells: [t('SAMPLE direction words only · ' + p.frameDirection + ' / ' + p.axisDirection + ' / ' + p.buttockDirection)],
+  }];
+  return {
+    doorId: 'fab-location',
+    params: { frameDirection: p.frameDirection, axisDirection: p.axisDirection, buttockDirection: p.buttockDirection, optionSeed: seed },
+    prompt: 'Identify the three ship references and follow the classroom installation sequence. SAMPLE direction words only; no real coordinates or spot/dot assignments.',
+    paper, steps, answer: '',
+  };
+}
 /* ================= Dispatch ================= */
 
 export interface MathDoorImpl {
@@ -1071,6 +1165,7 @@ export interface MathDoorImpl {
 }
 
 export const MATH_IMPLS: Record<string, MathDoorImpl> = {
+  'fab-location': { twin: FAB_LOCATION_TWIN, build: buildFabLocation, gen: genFabLocation, key: fabLocationKey },
   'dec-to-frac': {
     twin: DEC_TO_FRAC_TWIN,
     build: buildDecToFrac,
