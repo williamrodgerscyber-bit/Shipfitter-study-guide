@@ -5,7 +5,7 @@ if (!pageRoot) throw new Error('Usage: node scripts/check-p14-live.mjs <github-p
 if (!pageRoot.startsWith('https://')) throw new Error('The published Pages URL must use HTTPS.');
 
 const demoUrl = new URL('demo/', pageRoot.endsWith('/') ? pageRoot : pageRoot + '/').href;
-const expectedVersion = 'p14-demo-2026-12-30-1';
+const expectedVersion = 'app-shell-p14-2026-12-30-1';
 const failures = [];
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
