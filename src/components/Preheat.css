@@ -1,0 +1,20 @@
+.ph .notebook h1{font-size:clamp(1.45rem,4vw,2rem);margin:0;font-weight:800}
+.ph .notebook article{scroll-margin:16px}
+.ph .notebook article h2{font-size:1.12rem;line-height:1.45;margin:0}
+.ph .notebook table{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums;color:#eef7ff}
+.ph .notebook caption{text-align:left;color:#ffd083;font-weight:bold;margin-bottom:6px}
+.ph .notebook :is(th,td){padding:9px 4px;border:1px solid #557697;text-align:center}
+.ph .notebook th:first-child{width:47%;text-align:left;padding-left:8px}
+.ph .notebook tbody th{font-weight:500}
+.ph .notebook thead{background:#163554}
+.ph .notebook .ph-answer{background:#103d44;color:#e3fffc;padding:12px;border-radius:8px;font-weight:700}
+.ph .notebook .ph-source{font-size:.85rem;color:#bdd2ed}
+.ph .notebook select{width:min(100%,350px);margin:0}
+.ph .notebook label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ph .notebook .nb-work li{overflow-wrap:anywhere}
+@media print{
+ body:has(.ph) .sf-header,.ph button,.ph .nb-tabs,.ph label,.ph .ph-actions,.ph aside{display:none!important}
+ body:has(.ph) :is(.sf-shell,.sf-wrap,.ph,.ph *){color:black!important;background:white!important;box-shadow:none!important;overflow:visible!important;height:auto!important}
+ .ph .notebook,.ph .notebook article,.ph .nb-work{display:block!important;padding:4pt!important;border:0!important}
+ .ph tr,.ph li{break-inside:avoid}
+}

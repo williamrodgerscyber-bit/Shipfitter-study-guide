@@ -41,6 +41,7 @@ function isPlaceholderDoor(door: DoorEntry): boolean {
 }
 
 function doorTag(door: DoorEntry): { text: string; tone: 'ver' | 'unv' } {
+  if (door.id==='preheat') return {text:'Preheating · practice',tone:'unv'};
   if (isScored(door)) return { text: 'VERIFIED · scored', tone: 'ver' };
   if (door.engine === 'math') return { text: 'Playable · UNVERIFIED', tone: 'unv' };
   if (isPlaceholderDoor(door)) return { text: 'WAITS ON THE BOOK · not built', tone: 'unv' };
@@ -52,6 +53,7 @@ function doorTag(door: DoorEntry): { text: string; tone: 'ver' | 'unv' } {
 }
 
 function doorNote(door: DoorEntry): string | null {
+  if (door.id==='preheat') return 'Chapter 5 practice available. Heat input is separate.';
   if (isScored(door)) return null;
   if (isPlaceholderDoor(door)) return 'Not built. Not scored.';
   if (door.engine === 'math') return door.status_note;
@@ -143,7 +145,7 @@ export function HomeScreen({ save, resumeText, onResume, onOpen, onTopics, onExp
   const testDoors = sec('test');
   const builtMath = mathDoors.filter((d) => d.engine === 'math').length;
   const waitMath = mathDoors.filter(isPlaceholderDoor).length;
-  const placeholderList = [...mathDoors.filter(isPlaceholderDoor), ...bookMath].map((d) => d.title);
+  const placeholderList = [...mathDoors.filter(isPlaceholderDoor), ...bookMath.filter(d=>d.id!=='preheat')].map((d) => d.title);
 
   const targetMeta =
     target.engine === 'math'
@@ -299,7 +301,7 @@ export function HomeScreen({ save, resumeText, onResume, onOpen, onTopics, onExp
             </section>
 
             <section className="hc-sec hc-sec-book" aria-labelledby="h-book">
-              <SectionHead icon={<BookOpen size={16} aria-hidden="true" />} title="APPLIED BOOK & BLUEPRINT MATH" note="UNVERIFIED · waits on book" />
+              <SectionHead icon={<BookOpen size={16} aria-hidden="true" />} title="APPLIED BOOK & BLUEPRINT MATH" note="Preheating practice available" />
               <div className="hc-doorlist">
                 {bookMath.map((d) => (
                   <DoorRow key={d.id} door={d} onOpen={onOpen} />
