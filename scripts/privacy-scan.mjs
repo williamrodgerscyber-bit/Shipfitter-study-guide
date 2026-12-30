@@ -138,6 +138,20 @@ function scanHistory(root) {
   } catch (error) {
     return { findings: [{ path: '.git', rule: 'history-unavailable', context: String(error.message) }], blobs: 0 };
   }
+  const historyPathLog = execFileSync('git', ['log', '--all', '--name-only', '--pretty=format:'], {
+    cwd: root, encoding: 'utf8', maxBuffer: 128 * 1024 * 1024
+  });
+  for (const historicalPath of historyPathLog.split(/\r?\n/).filter(Boolean)) {
+    for (const regex of deniedPaths) {
+      regex.lastIndex = 0;
+      if (regex.test(historicalPath)) findings.push({ path: historicalPath, rule: 'denied-history-path', context: 'git-history-path' });
+    }
+    for (const token of provenanceTokens) {
+      if (historicalPath.includes(token) && !safeProvenancePath(historicalPath, token, 'git-history:path')) {
+        findings.push({ path: historicalPath, rule: 'unallowlisted-provenance-path:' + token, context: 'git-history-path' });
+      }
+    }
+  }
   const paths = new Map();
   for (const line of listing.split(/\r?\n/)) {
     if (!line) continue;
