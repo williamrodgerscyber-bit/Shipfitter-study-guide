@@ -1129,6 +1129,7 @@ export function genFabLocation(rnd: () => number, avoid: string[]): Params {
   return { ...FAB_LOCATION_TWIN };
 }
 
+/** Synthetic coordinate-recognition practice only; never use these generated values as real ship dimensions or assigned drawing answers. */
 export function buildFabLocation(params: Params): ProblemInst {
   const p = analyzeFrameAxisButtock(params) ?? analyzeFrameAxisButtock(FAB_LOCATION_TWIN)!;
   const forward = p.view === 'LOOKING FORWARD';
