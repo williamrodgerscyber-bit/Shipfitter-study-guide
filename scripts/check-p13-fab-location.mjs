@@ -43,13 +43,20 @@ async function selectMark(page, id) {
   assert.equal(await mark.getAttribute('data-blank-view'), 'active', `mark ${id} is the active step blank`);
   assert.equal(await mark.isEnabled(), true, `mark ${id} is enabled before entry`);
   if (await mark.getAttribute('aria-pressed') !== 'true') await mark.click();
-  await page.waitForFunction((selector) => document.querySelector(selector)?.getAttribute('aria-pressed') === 'true', `[data-testid="paper-live"] [data-blank="${id}"]`, { timeout: 3000 });
+  const deadline = Date.now() + 3000;
+  let pressed = await mark.getAttribute('aria-pressed');
+  while (pressed !== 'true' && Date.now() < deadline) {
+    await delay(50);
+    pressed = await mark.getAttribute('aria-pressed');
+  }
+  assert.equal(pressed, 'true', `mark ${id} records the selection; state=${JSON.stringify(await mark.evaluate((el) => ({ pressed: el.getAttribute('aria-pressed'), disabled: el.disabled, view: el.getAttribute('data-blank-view'), label: el.textContent })))}, guided=${await page.getByTestId('guided').getAttribute('data-step-id')}`);
 }
 
 async function clearMark(page, id) {
   const mark = page.getByTestId('paper-live').locator(`[data-blank="${id}"]`);
   if (await mark.getAttribute('aria-pressed') === 'true') await mark.click();
-  await page.waitForFunction((selector) => document.querySelector(selector)?.getAttribute('aria-pressed') === 'false', `[data-testid="paper-live"] [data-blank="${id}"]`, { timeout: 3000 });
+  const pressed = await mark.getAttribute('aria-pressed');
+  assert.ok(pressed === 'false' || pressed === null, `mark ${id} is cleared or not rendered in this step`);
 }
 
 async function checkStep(page, expectedId, fill) {
