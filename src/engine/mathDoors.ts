@@ -1138,14 +1138,17 @@ export function buildFabLocation(params: Params): ProblemInst {
     id, label, kind: 'mark' as const, answer: () => (on ? '1' : ''),
   });
   const paper: PaperRow[] = [
-    { id: 'r-view', kind: 'line', fromStep: 0, cells: [t('VIEW'), t(p.view)] },
-    { id: 'r-frame', kind: 'line', fromStep: 0, cells: [t('FRAME'), t('FR'), b('frame')] },
-    { id: 'r-axis', kind: 'line', fromStep: 0, cells: [t('MAIN AXIS'), b('axisFeet'), t('ft'), b('axisAma'), t('AMA'), b('axisBma'), t('BMA')] },
-    { id: 'r-buttock', kind: 'line', fromStep: 0, cells: [t('BUTTOCK / CL'), b('buttockFeet'), t('ft'), b('buttockPort'), t('PORT'), b('buttockStarboard'), t('STARBOARD')] },
-    { id: 'r-existing', kind: 'line', fromStep: 0, cells: [t('EXISTING STRUCTURE'), b('existingValue'), t(p.existingUnit + ' from structure')] },
+    { id: 'r-view', kind: 'line', fromStep: 0, cells: [t('VIEW'), t(p.view), b('viewForward'), t('Looking forward'), b('viewAft'), t('Looking aft')] },
+    { id: 'r-frame', kind: 'line', fromStep: 1, cells: [t('FRAME'), t('FR'), b('frame')] },
+    { id: 'r-axis', kind: 'line', fromStep: 2, cells: [t('MAIN AXIS'), b('axisFeet'), t('ft'), b('axisAma'), t('AMA'), b('axisBma'), t('BMA')] },
+    { id: 'r-buttock', kind: 'line', fromStep: 3, cells: [t('BUTTOCK / CL'), b('buttockFeet'), t('ft'), b('buttockPort'), t('PORT'), b('buttockStarboard'), t('STARBOARD')] },
+    { id: 'r-existing', kind: 'line', fromStep: 4, cells: [t('EXISTING STRUCTURE'), b('existingValue'), t(p.existingUnit + ' from structure')] },
     { id: 'r-existing-unit', kind: 'line', fromStep: 5, cells: [t('PRINTED UNIT'), b('existingUnit')] },
-    { id: 'r-address', kind: 'line', fromStep: 0, cells: [t('ADDRESS'), b('frame'), t('·'), b('axisFeet'), t('ft'), b('axisAma'), t('·'), b('buttockFeet'), t('ft'), b('buttockPort'), t('CL'), t('·'), b('existingValue'), t(p.existingUnit + ' existing')] },
-  ];
+    { id: 'r-classroom-order', kind: 'line', fromStep: 6, cells: [t('FAB ORDER'), b('orderFrame'), t('Frame'), b('orderAxis'), t('Axis'), b('orderButtock'), t('Buttock')] },
+    { id: 'r-book-four', kind: 'line', fromStep: 7, cells: [t('FULL REFERENCES'), b('refFrame'), t('Frame'), b('refAxis'), t('Main Axis'), b('refCenterline'), t('Vertical CL / Buttock'), b('refExisting'), t('Existing structure')] },
+    { id: 'r-verify', kind: 'line', fromStep: 8, cells: [t('FINAL CHECK'), b('viewChecked'), t('View'), b('unitsChecked'), t('Units / directions'), b('fourRefsChecked'), t('All references')] },
+    { id: 'r-address', kind: 'line', fromStep: 0, cells: [t('SAMPLE ADDRESS'), t('FR ' + p.frame + ' · ' + p.axisFeet + ' ft ' + p.axisSide + ' · ' + p.buttockFeet + ' ft ' + p.buttockSide + ' CL · ' + p.existingValue + ' ' + p.existingUnit + ' existing structure')] },
+  ];;
   const steps: StepInst[] = [
     {
       id: 'view-direction', tpl: 'view-direction', title: 'Read the view direction first',
