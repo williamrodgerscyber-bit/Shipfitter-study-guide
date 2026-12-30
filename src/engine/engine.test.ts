@@ -486,7 +486,7 @@ describe('FAB reference recognition — source-verified coordinate subset', () =
     expect(drill.steps[2].blanks.map((blank) => blank.kind)).toEqual(['num', 'mark', 'mark']);
     expect(drill.steps[3].blanks.map((blank) => blank.kind)).toEqual(['num', 'mark', 'mark']);
     expect(drill.steps[5].blanks.map((blank) => blank.kind)).toEqual(['mark', 'mark']);
-    expect(drill.steps[6].blanks.map((blank) => blank.id)).toEqual(['orderFrame', 'orderAxis', 'orderButtock', 'orderOrientation']);
+    expect(drill.steps[6].blanks.map((blank) => blank.id)).toEqual(['orderFrame', 'orderAxis', 'orderButtock']);
     const solved = solvedEntries(drill);
     drill.steps.forEach((step) => expect(step.firstWrong(solved)).toBeNull());
 
@@ -495,7 +495,7 @@ describe('FAB reference recognition — source-verified coordinate subset', () =
     expect(twin.steps[2].firstWrong({ ...twinSolved, axisAma: '', axisBma: '1' })).toBe('axisAma');
     expect(twin.steps[3].firstWrong({ ...twinSolved, buttockPort: '', buttockStarboard: '1' })).toBe('buttockPort');
     expect(twin.steps[5].firstWrong({ ...twinSolved, existingFt: '', existingIn: '1' })).toBe('existingFt');
-    expect(twin.steps[6].firstWrong({ ...twinSolved, orderOrientation: '' })).toBe('orderOrientation');
+    expect(twin.steps[6].firstWrong({ ...twinSolved, orderAxis: '' })).toBe('orderAxis');
     expect(getDoor('fab-location')?.scene_mode).toBe('ship-reference');
   });
 
