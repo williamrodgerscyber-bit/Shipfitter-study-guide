@@ -24,3 +24,8 @@
  .ph .notebook,.ph .notebook article,.ph .nb-work{display:block!important;padding:4pt!important;border:0!important}
  .ph tr,.ph li{break-inside:avoid}
 }
+
+.ph .hi-equation{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:14px;border:1px solid #426581;border-radius:10px;background:#0a1c33;color:#eff8ff}
+.ph .hi-equation>b{color:#ffcf80}
+.ph .hi-equation>span{display:grid;text-align:center;gap:4px}
+.ph .hi-equation strong{border-bottom:2px solid #8ddaca;padding-bottom:4px}

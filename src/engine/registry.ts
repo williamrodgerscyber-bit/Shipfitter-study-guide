@@ -769,6 +769,7 @@ export const DOORS: readonly DoorEntry[] = [
   mathPlaceholder('tenths', 'Tenths of an Inch', 'Tenths of an inch and conversions.', ['tenths', 'tenths of an inch', 'decimal inches'], 'math', 'tenths-of-an-inch work'),
   mathPlaceholder('ruler', 'Engineering Ruler', 'Read the ruler the way the book teaches it.', ['ruler', 'engineering ruler', 'measuring', 'read a ruler', 'scale'], 'book-math', 'ruler reading'),
   mathPlaceholder('welds', 'Welds & Backing Straps', 'Weld size, length, pitch, count, backing.', ['weld', 'welds', 'backing strap', 'backing', 'pitch'], 'book-math', 'weld and backing rules'),
+  mathPlaceholder('heat-input', 'Heat input math', 'Calculate joules per inch with amps, volts and one-minute travel.', ['heat input', 'amps', 'volts', 'travel speed', 'joules', 'J/in'], 'book-math', 'heat-input limits'),
   mathPlaceholder('preheat', 'Preheating math', 'Practice with fictional charts and readings.', ['preheat', 'preheating', 'thickest member', 'interpass', 'temperature limits'], 'book-math', 'preheat and heat input'),
   mathPlaceholder('frames', 'Frame Lines & Offsets', 'Counting frame spaces, offsets.', ['frames', 'frame lines', 'offsets', 'frame spacing', 'counting spaces'], 'book-math', 'frame spacing and offsets'),
   mathPlaceholder('geometry', 'Layout Geometry', 'Square, radius, equal divisions, angles.', ['geometry', 'layout', '3-4-5', 'square', 'radius', 'equal divisions'], 'book-math', 'layout geometry'),
