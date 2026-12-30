@@ -1,3 +1,4 @@
+import {heatTopics} from '../engine/preheat';
 import { useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, Lock, Search, ShieldCheck } from 'lucide-react';
 import {
@@ -22,7 +23,8 @@ export function TopicList({ onHome, onOpen, onOpenTopic }: TopicListProps) {
   const q = normTopic(query);
   const total = ALL_TOPICS.length;
   const built = ALL_TOPICS.filter(isTopicBuilt).length;
-  const waiting = total - built;
+  const practice=Object.keys(heatTopics).length;
+  const waiting = total - built - practice;
 
   const filtered = useMemo(() => {
     if (!q) return TOPIC_GROUPS;
@@ -30,7 +32,7 @@ export function TopicList({ onHome, onOpen, onOpenTopic }: TopicListProps) {
     return TOPIC_GROUPS.map((g) => ({
       ...g,
       topics: g.topics.filter((t) => {
-        const hay = normTopic(`${t.title} ${g.title} ${t.id} ${t.note.replace('LOCKED:', '')}`);
+        const hay = normTopic(`${t.title} ${heatTopics[t.id]!==undefined?'preheating':''} ${g.title} ${t.id} ${t.note.replace('LOCKED:', '')}`);
         return words.every((w) => hay.includes(w));
       }),
     })).filter((g) => g.topics.length > 0);
@@ -45,7 +47,7 @@ export function TopicList({ onHome, onOpen, onOpenTopic }: TopicListProps) {
           <ArrowLeft size={15} aria-hidden="true" /> Home
         </button>
         <span className="tl-count-pill">
-          <ShieldCheck size={12} aria-hidden="true" /> {built} built · {waiting} title only
+          <ShieldCheck size={12} aria-hidden="true" /> {built} built · {practice} practice · {waiting} title only
         </span>
       </div>
 
@@ -55,8 +57,7 @@ export function TopicList({ onHome, onOpen, onOpenTopic }: TopicListProps) {
         </span>
         <h1 id="tl-title">Every math topic in the book &amp; blueprint</h1>
         <p>
-          {total} topics in {TOPIC_GROUPS.length} groups. Every topic opens a page. Only a topic checked against your
-          textbook or blueprint is taught and scored. The rest show the title only and are not scored.
+          {total} topics in {TOPIC_GROUPS.length} groups. Every topic opens a page. Preheating practice uses fictional charts. Title-only topics have no drills yet.
         </p>
       </section>
 
@@ -99,7 +100,8 @@ export function TopicList({ onHome, onOpen, onOpenTopic }: TopicListProps) {
               </div>
               <div className="tl-list">
                 {g.topics.map((t) => {
-                  const tag = topicTag(t);
+                  const available=heatTopics[t.id]!==undefined;
+                  const tag = available ? {text:'PRACTICE',tone:'practice'} : topicTag(t);
                   const door = getDoorForTopic(t);
                   return (
                     <div className={`tl-row${tag.tone === 'ver' ? ' is-ver' : ''}`} key={t.id} data-topic-id={t.id}>
@@ -111,7 +113,7 @@ export function TopicList({ onHome, onOpen, onOpenTopic }: TopicListProps) {
                             {tag.text}
                           </span>
                         </span>
-                        <span className="tl-row-note">{topicNote(t)}</span>
+                        <span className="tl-row-note">{available?'Chapter 5 · Worked steps and notebook drills':topicNote(t)}</span>
                       </span>
                       {door ? (
                         <button
@@ -129,7 +131,7 @@ export function TopicList({ onHome, onOpen, onOpenTopic }: TopicListProps) {
                           data-testid={`open-topic-${t.id}`}
                           onClick={() => onOpenTopic(t.id)}
                         >
-                          TITLE <i aria-hidden="true">▸</i>
+                          {available?'OPEN':'TITLE'} <i aria-hidden="true">▸</i>
                         </button>
                       )}
                     </div>

@@ -1,3 +1,5 @@
+import {Preheat} from './components/Preheat';
+import {heatTopics,heatTrack} from './engine/preheat';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { HomeScreen } from './components/HomeScreen';
 import { ProgressScreen, SearchScreen, SettingsScreen, ShellHome, TodayScreen, TrackScreen, TracksScreen, MistakesScreen, type ShellTarget } from './components/AppShellScreens';
@@ -382,8 +384,12 @@ export default function App() {
       };
     });
 
+  const heatSkill = view.kind === 'topic' ? heatTopics[view.topicId]
+    : (view.kind === 'door' && view.id === 'preheat') || (view.kind === 'track' && view.id === heatTrack) ? 0 : undefined;
   let main;
-  if (view.kind === 'door') {
+  if (heatSkill !== undefined) {
+    main = <Preheat key={heatSkill} initial={heatSkill} back={view.kind === 'topic' ? showTopics : view.kind === 'track' ? () => go('tracks') : home} />;
+  } else if (view.kind === 'door') {
     const door = getDoor(view.id)!;
     if (door.engine === 'math') {
       const jump = view.jump && save.jump && save.jump.mathDoor === door.id ? save.jump : null;
@@ -514,9 +520,9 @@ export default function App() {
     );
   }
 
-  const decAddCockpit = view.kind === 'door' || view.kind === 'test' || view.kind === 'mixed';
-  const homeShell = view.kind === 'lessons' || view.kind === 'topics' || view.kind === 'topic';
-  const appShell =
+  const decAddCockpit = (view.kind === 'door' && heatSkill === undefined) || view.kind === 'test' || view.kind === 'mixed';
+  const homeShell = view.kind === 'lessons' || view.kind === 'topics' || (view.kind === 'topic' && heatSkill === undefined);
+  const appShell = heatSkill !== undefined ||
     view.kind === 'home' ||
     view.kind === 'today' ||
     view.kind === 'search' ||
