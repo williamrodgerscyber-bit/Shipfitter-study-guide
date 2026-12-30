@@ -470,7 +470,7 @@
       "P09",
       "P10"
     ],
-    "status": "waiting_owner",
+    "status": "in_progress",
     "claim": {
       "agent": "ChatGPT",
       "branch": "agent/P11-j0039j-test-lesson",
@@ -478,24 +478,7 @@
       "expires_at": "2026-12-31T22:00:00Z",
       "pr": 29
     },
-    "evidence": {
-      "commands": [
-        "GitHub Actions CI run 52626177959 on b6398bd47db28fa27a94401aa26d95572557e1c6",
-        "GitHub Actions Agent Check run 52626178003 on b6398bd47db28fa27a94401aa26d95572557e1c6"
-      ],
-      "results": [
-        "Both required workflows passed on the exact current PR head.",
-        "Owner clarification required: LOCKS.md requires anything unverified to be title-only; P11 immutable acceptance requires a three-run extent sample that the PR itself labels unverified pending book/instructor confirmation.",
-        "PR #29 converted to draft; no merge or deployment. J0039 J/E vs K/F remains unresolved and stop-and-ask."
-      ],
-      "commit": "b6398bd47db28fa27a94401aa26d95572557e1c6",
-      "pr": 29,
-      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/29",
-      "version": "P11 held; no release",
-      "screenshots": [],
-      "unverified_count": 447,
-      "checker": "GitHub Actions CI + Agent Check (exact PR head)"
-    },
+    "evidence": null,
     "acceptance": "3 runs highlight fourth dark; conflicts honest",
     "prompt": "prompts/P11.md",
     "acceptance_sha256": "23690029760eaecf"
