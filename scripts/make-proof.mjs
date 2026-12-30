@@ -30,30 +30,19 @@ const M36 = Array.from({ length: 8 }, () => true);
 
 const DOORS = [
   ['dec-to-frac', 'Decimals to Fractions', 'VERIFIED · scored'],
-  ['frac-to-dec', 'Fractions to Decimals', 'WAITS ON THE BOOK · not built'],
-  ['frac-add', 'Adding Fractions', 'Playable · UNVERIFIED (generic practice)'],
-  ['frac-sub', 'Subtracting Fractions', 'WAITS ON THE BOOK · not built'],
-  ['frac-mult', 'Multiplying Fractions', 'WAITS ON THE BOOK · not built'],
-  ['frac-div', 'Dividing Fractions', 'WAITS ON THE BOOK · not built'],
+  ['frac-to-dec', 'Fractions to Decimals', 'VERIFIED · scored'],
+  ['frac-add', 'Adding Fractions', 'UNVERIFIED · generic practice only'],
   ['dec-add', 'Adding Decimals', 'VERIFIED · scored'],
-  ['dec-sub', 'Subtracting Decimals', 'WAITS ON THE BOOK · not built'],
-  ['dec-mult', 'Multiplying Decimals', 'WAITS ON THE BOOK · not built'],
-  ['dec-div', 'Dividing Decimals', 'WAITS ON THE BOOK · not built'],
-  ['inches-32nds', 'Inches / Tape / 32nds', 'WAITS ON THE BOOK · not built'],
-  ['feet-inches', 'Feet and Inches', 'WAITS ON THE BOOK · not built'],
-  ['tenths', 'Tenths of an Inch', 'WAITS ON THE BOOK · not built'],
-  ['ruler', 'Engineering Ruler', 'WAITS ON THE BOOK · not built'],
-  ['welds', 'Welds & Backing Straps', 'WAITS ON THE BOOK · not built'],
-  ['preheat', 'Preheat & Heat Input', 'WAITS ON THE BOOK · not built'],
-  ['frames', 'Frame Lines & Offsets', 'WAITS ON THE BOOK · not built'],
-  ['geometry', 'Layout Geometry', 'WAITS ON THE BOOK · not built'],
-  ['chains', 'Blueprint Math & Chains', 'WAITS ON THE BOOK · not built'],
-  ['blueprint', 'Blueprint', 'Shell · UNVERIFIED (SAMPLE package)'],
-  ['manufacturing', 'Manufacturing', 'Book-traced checklist · UNVERIFIED'],
-  ['installation', 'Installation', 'Book-traced checklist · UNVERIFIED (after gate)'],
-  ['spots-dots', 'Spots and Dots', 'Sample shell · UNVERIFIED'],
-  ['boat', 'Boat Scale', 'Shell · UNVERIFIED · 2D schematic'],
-  ['classroom', 'Classroom Cell', 'Shell · UNVERIFIED · picture 08 missing'],
+  ['add-ft-in', 'Adding Feet and Inches', 'VERIFIED · scored'],
+  ['sub-ft-in', 'Subtracting Feet and Inches', 'VERIFIED · scored'],
+  ['fab-location', 'Frame · Axis · Buttock (FAB)', 'VERIFIED · scored'],
+  ['blueprint', 'Blueprint', 'UNVERIFIED · sample package'],
+  ['j0039-test', 'J0039 reference conflict', 'UNVERIFIED · sample only'],
+  ['manufacturing', 'Manufacturing', 'UNVERIFIED · book-traced checklist'],
+  ['installation', 'Installation', 'UNVERIFIED · sample checklist'],
+  ['spots-dots', 'Spots and Dots', 'UNVERIFIED · sample shell'],
+  ['boat', 'Boat Scale', 'UNVERIFIED · 2D schematic'],
+  ['classroom', 'Classroom Cell', 'UNVERIFIED · picture 08 missing'],
   ['test', 'Test Readiness', 'Open-book · GAP unknown · no pass score'],
 ];
 
@@ -350,7 +339,7 @@ if (!offlineState.build.startsWith('p14-demo') || offlineState.step !== onlineSt
 if (!offlineState.font) fail.push('offline: handwritten font not loaded');
 if (offlineErrors.length) fail.push('offline console errors: ' + offlineErrors.join(' | '));
 
-/* ================= 6. All 26 doors: deep link, refresh, Blueprint flip + close ================= */
+/* ================= 6. All registry doors: deep link, refresh, Blueprint flip + close ================= */
 for (const [id, title, status] of DOORS) {
   const isTest = id === 'test';
   const url = isTest ? '/?door=test' : `/?door=${id}&stage=guided&step=${id === 'manufacturing' ? 1 : 2}`;
