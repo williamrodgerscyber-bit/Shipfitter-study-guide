@@ -592,12 +592,12 @@
         },
         {
           "id": "spots-dots-fab",
-          "title": "Spots and Dots (FAB: Frame-Axis-Buttock Coordinates)",
+          "title": "Spots and Dots (exact §12a conventions — title only)",
           "group": "layout-squaring-spots",
-          "source_status": "VERIFIED",
-          "scored": true,
-          "note": "VERIFIED: Frame → Axis → Buttock coordinate references, book four-reference exact-location check, and classroom layout order. This does not teach exact 12a spots/dots conventions; those remain title-only.",
-          "registry_id": "fab-location"
+          "source_status": "UNVERIFIED",
+          "scored": false,
+          "note": "UNVERIFIED GAP: exact Chapter 12 §12a spot/dot symbols, assignment rules, and cumulative-from-datum method remain title-only. Verified Frame/Axis/Buttock reference recognition is a separate lesson.",
+          "registry_id": "spots-dots"
         },
         {
           "id": "spots-dots-cumulative",
