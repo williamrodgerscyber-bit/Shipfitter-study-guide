@@ -136,7 +136,7 @@
       "status": "verified",
       "trace": [
         {
-          "id": "trace.classroom.p13-lock",
+          "id": "trace.classroom.p13-lock.workflow",
           "kind": "classroom",
           "ref": "P13 classroom lock in docs/agent/LOCKS.md; classroom sequence supplied by Will and instructor.",
           "status": "verified"
