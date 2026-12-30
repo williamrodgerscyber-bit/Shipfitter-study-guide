@@ -609,7 +609,6 @@
     "title": "Pre-deploy privacy gate allowlist leak scan canary",
     "phase": "demo",
     "depends": [
-      "P11",
       "P12",
       "P13"
     ],

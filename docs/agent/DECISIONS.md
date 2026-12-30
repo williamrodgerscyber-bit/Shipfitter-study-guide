@@ -50,3 +50,8 @@ Will's decision: "Anything that he is not sure of just make a title. Not sure in
 3. New shell screens do not use or show points, levels, locks, scores, streaks, pass/fail, or grades. Every track is open; new-save counts are zero.
 4. Old screens and routes stay reachable: old home at `?view=lessons`, tests, mixed practice, print, topics, and topic pages are linked from Home and Today.
 5. `demo/` and `preview-slice2/` are not rebuilt by P05. P05 is claimed on `agent/P05-app-shell`, draft PR #23.
+
+
+## 2026-12-30 — Owner-authorized P14A independence from held P11
+
+Will explicitly authorized removing P11 from P14A's dependency list while retaining P11 as `waiting_owner`/held and title-only. Rationale: LOCKS.md already states that title-only topics and steps never block the build or other lessons. P14A is a repository privacy gate and does not require the unresolved P11 J0039J three-run extent lesson. P14A therefore depends only on completed P12 and P13. P11's acceptance text and acceptance hash remain unchanged; its three-run criterion is not marked satisfied, and no P11 lesson content is promoted. The owner authorization changes task eligibility only; it is not authorization to merge, deploy, publish, or release.

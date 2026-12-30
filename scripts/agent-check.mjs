@@ -14,6 +14,7 @@ for(const t of tasks){if(ids.has(t.id))errs.push('dup '+t.id);ids.add(t.id);
  if(t.status==='done'&&!t.evidence)errs.push(t.id+' done without evidence');
  if(t.gate==='will'&&t.status==='done'&&!(t.evidence&&t.evidence.approval))errs.push(t.id+' will gate done without approval record');}
 for(const t of tasks)for(const d of t.depends)if(!ids.has(d))errs.push(t.id+' unknown dep '+d);
+if(by.P11?.status==='waiting_owner'&&by.P14A?.depends.includes('P11'))errs.push('P14A must not depend on title-only waiting_owner P11');
 // cycle check
 const by=Object.fromEntries(tasks.map(t=>[t.id,t]));const seen={},stack=[];
 function dfs(id){if(seen[id]===1)errs.push('cycle '+[...stack,id].join('>'));if(seen[id])return;seen[id]=1;stack.push(id);for(const d of by[id].depends)dfs(d);stack.pop();seen[id]=2}

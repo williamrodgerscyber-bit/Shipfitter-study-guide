@@ -6,3 +6,6 @@ Every-topic: Front Safety/PPE + Ch1-12 + blueprint packet teach/practice/drill p
 Puzzle lock (Will 2026-12-23): EPL + JSI + manufacturing + installation each tell part; teach triangulation in that order, stop on mismatch. 3 SIDES: flat edge bottom unwelded. RFR = reference number; 77/65 conflict UNVERIFIED.
 Unresolved workaround (Will 2026-12-23): flagged UNVERIFIED/not-fully-understood assembly/section stays playable-but-unscored, never blocks build, no chosen answer drilled; Will figures in game, reports, then fix. Remove assembly only if flagging impossible.
 Will 2026-12-29: anything Hark is not sure of gets a title only in the game. A title-only topic or step never blocks the build or the other lessons. Will will figure it out in the game. Never show guessed facts, methods, values or answers for it, and never score it.
+
+
+P14A owner authorization — 2026-12-30: P14A is an independent privacy-control task and must not depend on P11. P11 remains `waiting_owner` and title-only until its separate three-run extent criterion is supported by an owner-approved source decision. Its hold must not block unrelated build/privacy work. This dependency change does not satisfy or alter P11 acceptance.
