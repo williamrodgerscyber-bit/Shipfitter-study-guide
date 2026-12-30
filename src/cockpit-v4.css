@@ -863,3 +863,6 @@ html.sf-force-phone .ck-choices {
   .ad-hand .ad-spot-pill { position: static; margin: 8px 0 0; max-width: 100%; font-size: 10px; }
   .ad-hand .ad-spot-pill::before { display: none; }
 }
+
+/* Explicit error contrast independent of the paper background. */
+.ad-hand .pp-box.is-frozen { background: #641e2b; color: #fff4f5; }
