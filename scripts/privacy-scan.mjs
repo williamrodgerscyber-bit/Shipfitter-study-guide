@@ -87,7 +87,7 @@ function scanBytes(path, buf, context = 'working-tree') {
   if (MANIFEST.imageMetadata.denySourceMaps && ext === '.map') {
     findings.push({ path: normalized, rule: 'source-map-file', context });
   }
-  const isText = !buf.subarray(0, Math.min(buf.length, 4096)).includes(0);
+  const isText = !MANIFEST.allowedBinaryExtensions.includes(ext) && !buf.subarray(0, Math.min(buf.length, 4096)).includes(0);
   if (!isText && MANIFEST.unknownBinaryPolicy === 'deny' && !MANIFEST.allowedBinaryExtensions.includes(ext)) {
     findings.push({ path: normalized, rule: 'unallowlisted-binary', context });
   }
