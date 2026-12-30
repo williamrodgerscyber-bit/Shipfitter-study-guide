@@ -1,6 +1,6 @@
 # THIS IS WHAT I WANT MY DEMO TO LOOK LIKE
 
-<escape>**Legacy visual reference only — not training content or book/blueprint truth.**</escape>
+**Legacy visual reference only — not training content or book/blueprint truth.**
 
 These images are layout and styling references only. Their picture text, values, formulas, page ranges, identifiers, materials, and workflow labels are mock content and must never be treated as EB procedure or source evidence. The current `docs/agent/LOCKS.md`, `COVERAGE.md`, and `DEFAULTS.md` supersede these images.
 
