@@ -41,9 +41,9 @@ Open instructor questions for these gates are tracked in `docs/agent/INSTRUCTOR-
 ## P13 — Blueprint spots demo verify chain
 | Study topic | Status | Evidence / boundary |
 |---|---|---|
-| \`fab-location\` — Frame / Axis / Buttock reference decoder | VERIFIED | Chapter 2 §§2a–2b, pp.63–77; Chapter 12 §12d, p.401; P13 classroom lock. Nine-step random-only coordinate recognition lesson; existing-structure value and printed unit retained as the fourth book reference. No book exercise answers or real ship dimensions. |
+| `fab-location` — Frame / Axis / Buttock reference decoder | VERIFIED | Chapter 2 §§2a–2b, pp.63–77; Chapter 12 §12d, p.401; P13 classroom lock. Nine-step random-only coordinate recognition lesson; existing-structure value and printed unit retained as the fourth book reference. No book exercise answers or real ship dimensions. |
 | Classroom cell marking workflow | VERIFIED classroom sequence | Packet + EPL + blueprint triangulation; piece verification; reference/weld-symbol/letter/arrow marking; wood/metal marking-medium rule; teacher checks; centerline/Main Axis/tolerance/cross/fit/weld-points/bulkhead sequence; breakdown and repeat. This does not define exact 12a spot/dot meanings. |
-| \`spots-dots-cumulative\` — exact 12a spot/dot method | UNVERIFIED · title-only | Chapter 12 §12a, pp.353–358. Exact spot/dot definitions, spacing, cumulative-from-datum rules, and assignment values remain out of drills and answer keys pending exact page and matching blueprint/instructor verification. |
+| `spots-dots-fab` / `spots-dots-cumulative` — exact 12a spot/dot method | UNVERIFIED · title-only | Chapter 12 §12a, pp.353–358. Exact spot/dot symbols, assignment rules, spacing, cumulative-from-datum rules, and assignment values remain out of drills and answer keys pending exact page and matching blueprint/instructor verification. |
 | Frame-web RFR 77 vs RFR 65 | STOP-AND-ASK | Chapter 2 p.66 vs p.73 conflict remains unresolved. Do not select either value or teach a correction. |
 | TRNG987654 assembly-specific values / cell-team details | UNVERIFIED | No controlled packet sheets or assignment-specific values are included in the public app repo. Do not infer cells, teams, tolerances, or foundation locations. |
 
