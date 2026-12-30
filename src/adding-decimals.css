@@ -2820,3 +2820,39 @@
     z-index: auto;
   }
 }
+
+
+/* P13: classroom sequence accompanies the verified FAB coordinate lesson. */
+.ad-fab-classroom-sequence {
+  margin: 10px 0 12px;
+  padding: 12px;
+  border: 1px solid var(--ad-line);
+  border-radius: 12px;
+  background: rgba(11, 25, 49, 0.82);
+  color: var(--ad-ink);
+}
+.ad-fab-classroom-sequence h3 {
+  margin: 0 0 8px;
+  color: var(--ad-cyan);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+.ad-fab-classroom-sequence ol {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 20px;
+}
+.ad-fab-classroom-sequence li {
+  padding-left: 2px;
+  color: var(--ad-ink);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.ad-fab-classroom-sequence p {
+  margin: 9px 0 0;
+  color: var(--ad-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
