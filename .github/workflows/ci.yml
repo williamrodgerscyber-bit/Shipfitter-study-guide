@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -46,3 +48,6 @@ jobs:
         run: npm run check:p10
       - name: Check FAB location decoder, classroom workflow, and mobile access
         run: npm run check:p13
+
+      - name: Check P14A public allowlist, history, canary, and metadata
+        run: npm run check:p14a

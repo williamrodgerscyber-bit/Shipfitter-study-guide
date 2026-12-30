@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "repositoryPolicy": "public",
+  "purpose": "Explicit public-file boundary for this repository and its Pages output. All tracked files are public; private source scans, handwritten notes, credentials, and unreleased source material are prohibited.",
+  "pagesOutput": {
+    "workflow": ".github/workflows/pages.yml",
+    "roots": [
+      "demo/",
+      "preview-slice1/",
+      "preview-slice2/",
+      "proof/"
+    ],
+    "rootFiles": [
+      "index.html",
+      ".nojekyll"
+    ],
+    "generatedBuildRoot": "dist/",
+    "note": "The Pages workflow publishes only the listed roots and root files. The full repository is also treated as public."
+  },
+  "deniedPaths": [
+    "(^|/)\\.env($|/)",
+    "(^|/)(?:private|sources|uploads|secrets|raw-source)(?:/|$)",
+    "(^|/)[^/]*\\.(?:pdf|doc|docx|xls|xlsx|ppt|pptx|heic|tif|tiff|psd|ai|pem|key|p12|pfx|p7b|p7c|zip|7z|rar|exe|msi|dmg)$",
+    "(^|/)[^/]*\\.map$",
+    "(^|/)(?:book|study|quality-control|handwritten|scans|blueprints)(?:/|$)"
+  ],
+  "deniedContentPatterns": [
+    {
+      "id": "private-canary",
+      "pattern": "SHIPFITTER_PRIVATE_SOURCE_CANARY_[A-Z0-9]{8}"
+    },
+    {
+      "id": "private-key-header",
+      "pattern": "-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"
+    },
+    {
+      "id": "github-token",
+      "pattern": "\\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9_]{20,}\\b"
+    },
+    {
+      "id": "github-pat",
+      "pattern": "\\bgithub_pat_[A-Za-z0-9_]{20,}\\b"
+    },
+    {
+      "id": "aws-access-key",
+      "pattern": "\\bAKIA[0-9A-Z]{16}\\b"
+    },
+    {
+      "id": "openai-secret",
+      "pattern": "\\bsk-[A-Za-z0-9]{24,}\\b"
+    },
+    {
+      "id": "credential-assignment",
+      "pattern": "(?i)\\b(?:api[_-]?key|client[_-]?secret|password|access[_-]?token)\\b\\s*[:=]\\s*['\\\"][^'\\\"\\s]{20,}['\\\"]"
+    }
+  ],
+  "privateReferencePatterns": [
+    {
+      "id": "private-package-reference",
+      "pattern": "\\bTRNG[0-9]{6}\\b"
+    },
+    {
+      "id": "private-drawing-reference",
+      "pattern": "\\bABCD[0-9]{3}\\b"
+    }
+  ],
+  "historyProvenancePaths": [
+    "README.md",
+    "AGENTS.md",
+    "docs/agent/README.md",
+    "docs/agent/COVERAGE.md",
+    "docs/agent/DECISIONS.md",
+    "docs/agent/BASELINE-AUDIT-P03.md",
+    "docs/agent/progress/P12.md",
+    "docs/agent/progress/P13.md",
+    "data/packs/chapter-12.json",
+    "docs/shipfitter-complete-locks.md",
+    "docs/CONTINUE-SHIPFITTER-APP.md"
+  ],
+  "imageMetadata": {
+    "denyJpegExif": true,
+    "denyPngExifChunk": true,
+    "denyWebpExifChunk": true,
+    "denySourceMaps": true,
+    "denySourceMappingUrl": true
+  },
+  "history": {
+    "scanAllReachableBlobs": true,
+    "scanAllReachablePaths": true,
+    "scanCommitMessages": true,
+    "note": "All reachable Git blobs, paths, and commit messages are scanned. Historical provenance-pattern exceptions apply only to named legacy text paths and do not permit current-tree matches, assets, source content, values, or answers."
+  },
+  "allowedBinaryExtensions": [
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".woff2"
+  ],
+  "unknownBinaryPolicy": "deny",
+  "historyBundleExceptions": [
+    {
+      "path": "hark2-fix.bundle",
+      "blobSha": "61ffb723a52c87ed5af4ddae0311c31084afd889",
+      "reason": "Historical Git bundle; allowed only for recursive internal history scanning."
+    },
+    {
+      "path": "hark2-main.bundle",
+      "blobSha": "c7d82e62c6e79915d0362040f59fd4144e0e7794",
+      "reason": "Historical Git bundle; allowed only for recursive internal history scanning."
+    }
+  ],
+  "reviewedPublicAssetSets": [
+    {
+      "root": "demo/",
+      "purpose": "Built public trainer output; scanned under the same deny rules."
+    },
+    {
+      "root": "preview-slice1/",
+      "purpose": "Historical public demo build; scanned under the same deny rules."
+    },
+    {
+      "root": "preview-slice2/",
+      "purpose": "Current preview build; scanned under the same deny rules."
+    },
+    {
+      "root": "proof/",
+      "purpose": "UI proof artifacts; not source scans."
+    },
+    {
+      "root": "public/icons/",
+      "purpose": "Trainer application icons only."
+    }
+  ]
+}
