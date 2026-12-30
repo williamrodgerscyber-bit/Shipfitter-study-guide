@@ -56,6 +56,58 @@ export function Scene({ mode, spot }: { mode: SceneMode; spot: string }) {
         </>
       );
       break;
+    case 'ship-reference':
+      label = 'Ship reference schematic: frame plane for fore/aft, Main Axis plane for height, Buttock plane for port/starboard, vertical centerline, and an existing-structure check. Looking direction controls left/right. SAMPLE only; not to scale.';
+      body = (
+        <>
+          <text x="150" y="28" fill="#102a43" fontSize="17" fontWeight="800" textAnchor="middle">SIDE VIEW · FWD / AFT</text>
+          <path d="M 25 170 Q 145 80 275 170 L 275 250 L 25 250 Z" fill="#dbeafe" stroke="#334e68" strokeWidth="2" />
+          <g className={hi('reference-frame')}>
+            <line x1="150" y1="90" x2="150" y2="250" stroke="#005ea8" strokeWidth="5" />
+            <text x="150" y="76" fill="#005ea8" fontSize="14" fontWeight="800" textAnchor="middle">FRAME</text>
+          </g>
+          <g className={hi('reference-axis')}>
+            <line x1="28" y1="180" x2="272" y2="180" stroke="#15803d" strokeWidth="3" strokeDasharray="8 5" />
+            <line x1="28" y1="140" x2="272" y2="140" stroke="#15803d" strokeWidth="4" />
+            <text x="150" y="128" fill="#15803d" fontSize="14" fontWeight="800" textAnchor="middle">SAMPLE AMA / BMA HEIGHT PLANE</text>
+            <text x="150" y="202" fill="#15803d" fontSize="13" fontWeight="700" textAnchor="middle">MAIN AXIS</text>
+          </g>
+          <g className={hi('reference-point')}>
+            <circle cx="150" cy="140" r="8" fill="#ffb020" stroke="#102a43" strokeWidth="2" />
+            <text x="166" y="146" fill="#102a43" fontSize="13" fontWeight="800">sample point</text>
+          </g>
+          <text x="28" y="276" fill="#15803d" fontSize="14" fontWeight="800">← FWD</text>
+          <text x="272" y="276" fill="#b45309" fontSize="14" fontWeight="800" textAnchor="end">AFT →</text>
+
+          <text x="475" y="28" fill="#102a43" fontSize="17" fontWeight="800" textAnchor="middle">CROSS-SECTION · LOOKING FORWARD</text>
+          <circle cx="475" cy="170" r="105" fill="#dbeafe" stroke="#334e68" strokeWidth="2" />
+          <g className={hi('reference-centerline')}>
+            <line x1="475" y1="65" x2="475" y2="275" stroke="#64748b" strokeWidth="3" strokeDasharray="6 5" />
+            <text x="475" y="294" fill="#334e68" fontSize="13" fontWeight="700" textAnchor="middle">VERTICAL CENTERLINE</text>
+          </g>
+          <g className={hi('reference-buttock')}>
+            <line x1="520" y1="75" x2="520" y2="265" stroke="#7c3aed" strokeWidth="5" />
+            <text x="525" y="58" fill="#7c3aed" fontSize="13" fontWeight="800" textAnchor="middle">BUTTOCK</text>
+          </g>
+          <g className={hi('reference-axis')}>
+            <line x1="370" y1="170" x2="580" y2="170" stroke="#15803d" strokeWidth="4" />
+            <text x="475" y="160" fill="#15803d" fontSize="13" fontWeight="800" textAnchor="middle">MAIN AXIS</text>
+          </g>
+          <g className={hi('reference-point')}>
+            <circle cx="520" cy="135" r="8" fill="#ffb020" stroke="#102a43" strokeWidth="2" />
+          </g>
+          <g className={hi('reference-view')}>
+            <text x="370" y="310" fill="#005ea8" fontSize="14" fontWeight="800">PORT ←</text>
+            <text x="580" y="310" fill="#b45309" fontSize="14" fontWeight="800" textAnchor="end">→ STARBOARD</text>
+          </g>
+          <g className={hi('reference-existing')}>
+            <rect x="565" y="112" width="18" height="48" fill="#64748b" />
+            <text x="575" y="96" fill="#334e68" fontSize="12" fontWeight="700" textAnchor="end">EXISTING</text>
+          </g>
+          <text x="320" y="345" fill="#b45309" fontSize="14" fontWeight="800" textAnchor="middle">SAMPLE ONLY · NOT TO SCALE · read the view label before assigning sides</text>
+        </>
+      );
+      break;
     case 'blueprint':
       label = 'Sample practice drawing, not an EB drawing: notes area, front view with part P-1, title block. SAMPLE EPL and JSI tables and chain are in the Blueprint drawer.';
       body = (
@@ -204,7 +256,19 @@ const BOAT_PARTS: BoatPart[] = [
   { id: 'work-piece', label: 'Local workpiece' },
 ];
 
+const REFERENCE_PARTS: BoatPart[] = [
+  { id: 'reference-view', label: 'View direction · port / starboard' },
+  { id: 'reference-frame', label: 'Frame plane · fore / aft' },
+  { id: 'reference-axis', label: 'Main Axis / height plane' },
+  { id: 'reference-centerline', label: 'Vertical centerline' },
+  { id: 'reference-buttock', label: 'Buttock plane · port / starboard' },
+  { id: 'reference-point', label: 'Reference intersection point' },
+  { id: 'reference-existing', label: 'Named existing structure' },
+  { id: 'reference-order', label: 'Frame → Axis → Buttock order' },
+];
+
 type BoatCanvasProps = {
+  mode: 'boat' | 'ship-reference';
   selectedSpot: string;
   rotation: number;
   zoom: number;
@@ -213,7 +277,7 @@ type BoatCanvasProps = {
   onFallback: (reason: string) => void;
 };
 
-function BoatSceneCanvas({ selectedSpot, rotation, zoom, ready, onReady, onFallback }: BoatCanvasProps) {
+function BoatSceneCanvas({ mode, selectedSpot, rotation, zoom, ready, onReady, onFallback }: BoatCanvasProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const runtimeRef = useRef<any>(null);
 
@@ -281,10 +345,29 @@ function BoatSceneCanvas({ selectedSpot, rotation, zoom, ready, onReady, onFallb
           forward: 0x15803d,
           next: 0x4c86ad,
           'work-piece': 0x102a43,
+          'reference-view': 0x15803d,
+          'reference-frame': 0x005ea8,
+          'reference-axis': 0x15803d,
+          'reference-centerline': 0x64748b,
+          'reference-buttock': 0x7c3aed,
+          'reference-point': 0xffb020,
+          'reference-existing': 0x334e68,
+          'reference-order': 0xffb020,
         };
 
         const addPart = (id: string, geometry: any, position: [number, number, number], rotation3d: [number, number, number] = [0, 0, 0]) => {
           const material = new THREE.MeshBasicMaterial({ color: baseColors[id] ?? 0x4c86ad });
+          const mesh = new THREE.Mesh(geometry, material);
+          mesh.position.set(...position);
+          mesh.rotation.set(...rotation3d);
+          group.add(mesh);
+          const existing = partObjects.get(id) ?? [];
+          existing.push(mesh);
+          partObjects.set(id, existing);
+        };
+
+        const addPlane = (id: string, geometry: any, position: [number, number, number], rotation3d: [number, number, number] = [0, 0, 0], opacity = 0.24) => {
+          const material = new THREE.MeshBasicMaterial({ color: baseColors[id] ?? 0x4c86ad, transparent: true, opacity, side: THREE.DoubleSide });
           const mesh = new THREE.Mesh(geometry, material);
           mesh.position.set(...position);
           mesh.rotation.set(...rotation3d);
@@ -324,6 +407,20 @@ function BoatSceneCanvas({ selectedSpot, rotation, zoom, ready, onReady, onFallb
         );
         group.add(arrow);
         partObjects.set('forward', [arrow]);
+
+        if (mode === 'ship-reference') {
+          // Three reference planes meet at a schematic point: frame (fore/aft), height from Main Axis, and Buttock from centerline.
+          // A separate named-structure block shows the book's fourth exact-location reference.
+          addPlane('reference-frame', new THREE.PlaneGeometry(5.2, 5.2), [0.35, 0, 0], [0, Math.PI / 2, 0], 0.30);
+          addPlane('reference-axis', new THREE.PlaneGeometry(6.5, 5.0), [0, 0.55, 0], [Math.PI / 2, 0, 0], 0.28);
+          addPlane('reference-axis', new THREE.PlaneGeometry(6.5, 5.0), [0, 0, 0], [Math.PI / 2, 0, 0], 0.12);
+          addPlane('reference-centerline', new THREE.PlaneGeometry(6.5, 5.2), [0, 0, 0], [0, 0, 0], 0.12);
+          addPlane('reference-buttock', new THREE.PlaneGeometry(6.5, 5.2), [0, 0, 0.85], [0, 0, 0], 0.34);
+          addPart('reference-point', new THREE.SphereGeometry(0.16, 18, 14), [0.35, 0.55, 0.85]);
+          addPart('reference-existing', new THREE.BoxGeometry(0.18, 0.9, 1.2), [1.25, 0.55, 0.85]);
+          partObjects.set('reference-order', partObjects.get('reference-point') ?? []);
+          partObjects.set('reference-view', [arrow]);
+        }
 
         const render = () => {
           if (!renderer || disposed) return;
@@ -399,7 +496,7 @@ function BoatSceneCanvas({ selectedSpot, rotation, zoom, ready, onReady, onFallb
     runtime.render();
   }, [selectedSpot, rotation, zoom, ready]);
 
-  return <div ref={hostRef} className="sc3d-canvas-host" data-testid="boat-3d-canvas" aria-hidden="true" />;
+  return <div ref={hostRef} className="sc3d-canvas-host" data-testid={mode === 'ship-reference' ? 'ship-reference-3d-canvas' : 'boat-3d-canvas'} aria-hidden="true" />;
 }
 
 export function SceneViewer({ mode, spot }: { mode: SceneMode; spot: string }) {
@@ -414,11 +511,12 @@ export function SceneViewer({ mode, spot }: { mode: SceneMode; spot: string }) {
   const handleReady = useCallback(() => setRendererMode('three'), []);
   const handleFallback = useCallback(() => { setRendererMode('svg'); setUse3D(false); }, []);
 
-  if (mode !== 'boat') return <Scene mode={mode} spot={spot} />;
+  if (mode !== 'boat' && mode !== 'ship-reference') return <Scene mode={mode} spot={spot} />;
+  const parts = mode === 'ship-reference' ? REFERENCE_PARTS : BOAT_PARTS;
 
   const handlePartKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let next = index;
-    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % BOAT_PARTS.length;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % parts.length;
     else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index - 1 + BOAT_PARTS.length) % BOAT_PARTS.length;
     else if (event.key === 'Home') next = 0;
     else if (event.key === 'End') next = BOAT_PARTS.length - 1;
@@ -432,7 +530,7 @@ export function SceneViewer({ mode, spot }: { mode: SceneMode; spot: string }) {
     <section
       className="sc3d-viewer"
       data-testid="scene-viewer"
-      data-scene="boat"
+      data-scene={mode}
       data-renderer={rendererMode}
       data-step-id={spot}
       data-selected-part={selectedSpot}
@@ -441,11 +539,11 @@ export function SceneViewer({ mode, spot }: { mode: SceneMode; spot: string }) {
     >
       <div className="sc3d-stage">
         <div className={'sc3d-svg-fallback' + (rendererMode === 'three' ? ' is-hidden' : '')} data-testid="scene-svg-fallback" style={{ transform: fallbackTransform }}>
-          <Scene mode="boat" spot={selectedSpot} />
+          <Scene mode={mode} spot={selectedSpot} />
         </div>
         {use3D && (
           <div className={'sc3d-canvas-layer' + (rendererMode === 'three' ? ' is-visible' : '')} aria-hidden="true">
-            <BoatSceneCanvas selectedSpot={selectedSpot} rotation={rotation} zoom={zoom} ready={rendererMode === 'three'} onReady={handleReady} onFallback={handleFallback} />
+            <BoatSceneCanvas mode={mode} selectedSpot={selectedSpot} rotation={rotation} zoom={zoom} ready={rendererMode === 'three'} onReady={handleReady} onFallback={handleFallback} />
           </div>
         )}
       </div>
@@ -460,10 +558,10 @@ export function SceneViewer({ mode, spot }: { mode: SceneMode; spot: string }) {
         <span className="sc3d-renderer-label">{rendererMode === 'three' ? 'Local 3D' : '2D fallback'}</span>
       </div>
 
-      <div className="sc3d-part-list" role="group" aria-label="Schematic part list" data-testid="scene-part-list">
-        <p>Choose a part to highlight it. Keyboard: arrow keys, Home, End.</p>
+      <div className="sc3d-part-list" role="group" aria-label={mode === 'ship-reference' ? 'Reference plane list' : 'Schematic part list'} data-testid="scene-part-list">
+        <p>{mode === 'ship-reference' ? 'Choose a reference plane or point to highlight it.' : 'Choose a part to highlight it.'} Keyboard: arrow keys, Home, End.</p>
         <div>
-          {BOAT_PARTS.map((part, index) => (
+          {parts.map((part, index) => (
             <button
               key={part.id}
               ref={(node) => { partRefs.current[index] = node; }}
@@ -478,7 +576,7 @@ export function SceneViewer({ mode, spot }: { mode: SceneMode; spot: string }) {
           ))}
         </div>
       </div>
-      <p className="sc3d-notice">Schematic only · not to scale · no real dimensions or fit values.</p>
+      <p className="sc3d-notice">Schematic only · not to scale · no real dimensions or fit values. {mode === 'ship-reference' ? 'Frame / Main Axis / Buttock planes are shown as a reference aid, not a drawing.' : ''}</p>
     </section>
   );
 }
