@@ -206,7 +206,7 @@ const g04 = await page.evaluate(() => ({
 }));
 evidence.checks.addingDecimals04 = { ...g04, hscroll: m04.hscroll, smallButtons: m04.small };
 if (g04.boxes.some((v) => v !== '')) fail.push('04: answer boxes are not blank before Check');
-if (g04.tabs.join('/') !== 'Teach/Cheat/Calculator') fail.push('04: wrong tab labels ' + g04.tabs.join('/'));
+if (g04.tabs.join('/') !== 'Teach/Cheat/Calculator/Blueprint') fail.push('04: wrong tab labels ' + g04.tabs.join('/'));
 if (!(g04.nav[0]?.startsWith('Back') && g04.nav[1] === 'Skip' && g04.nav[2]?.startsWith('Check') && g04.nav[3]?.startsWith('Forward'))) fail.push('04: wrong nav labels ' + g04.nav.join('/'));
 if (!g04.navVisible) fail.push('04: bottom nav not visible in the 390x844 viewport');
 
@@ -360,7 +360,7 @@ if (!offlineState.build.startsWith('p14-demo') || offlineState.step !== onlineSt
 if (!offlineState.font) fail.push('offline: handwritten font not loaded');
 if (offlineErrors.length) fail.push('offline console errors: ' + offlineErrors.join(' | '));
 
-/* ================= 6. All registry doors: deep link + refresh; Blueprint drawer is validated separately ================= */
+/* ================= 6. All registry doors: deep link + refresh; Blueprint tab is validated separately ================= */
 for (const [id, title, status] of DOORS) {
   const isTest = id === 'test';
   const url = isTest ? '/?door=test' : `/?door=${id}&stage=guided&step=${id === 'manufacturing' ? 1 : 2}`;
@@ -396,7 +396,7 @@ for (const id of ['safety', 'tools']) {
 }
 evidence.checks.contentHold = heldTruth;
 for (const [id, r] of Object.entries(heldTruth)) if (r.guided || r.heldWords) fail.push(`${id}: held door or wording still reachable in the public demo`);
-/* ================= 8. Test Readiness Blueprint drawer returns to exact previous tab ================= */
+/* ================= 8. Test Readiness Blueprint tab returns to exact previous tab ================= */
 await resetSave();
 await page.goto(ORIGIN + '/?door=test', { waitUntil: 'domcontentloaded' });
 await loaded('[data-testid="test-screen"]', 350);
@@ -414,7 +414,7 @@ const testBpTab = await page.evaluate(() => ({
   title: document.querySelector('.ad-title-row h1')?.textContent || '',
 }));
 evidence.checks.testBlueprintTab = testBpTab;
-if (testBpTab.tab !== 'cheat' || testBpTab.drawer || testBpTab.title !== 'Test Readiness') fail.push(`Test Blueprint drawer did not return to Cheat: ${JSON.stringify(testBpTab)}`);
+if (testBpTab.tab !== 'cheat' || testBpTab.drawer || testBpTab.title !== 'Test Readiness') fail.push(`Test Blueprint tab did not return to Cheat: ${JSON.stringify(testBpTab)}`);
 
 /* ================= 8b. Job math jump: fresh rep must return to job numbers first ================= */
 await resetSave();
@@ -560,8 +560,8 @@ ${process.env.PROOF_LOCAL_CHECKS === '1' ? `<div class="k"><span class="ok">npm 
 <h2>Checks observed in this run</h2>
 <ul>
 <li>Home: ${home.tracks} track cards, built-lesson count present, no horizontal scroll, ${home.small} buttons under 44px. Search “Adding Decimals” result: <code>${esc(evidence.checks.search.first)}</code>.</li>
-<li>Adding Decimals 04: handwritten paper, blank answer boxes before Check, spotlight, tabs Teach/Cheat/Calculator, separate Blueprint drawer, nav Back/Skip/Check/Forward visible in one screen.</li>
-<li>Blueprint drawer: EPL, JSI, Manufacturing and Installation SAMPLE tables + chain + flags; Close returns to the previous tab and exact step on representative Blueprint and Test Readiness flows.</li>
+<li>Adding Decimals 04: handwritten paper, blank answer boxes before Check, spotlight, tabs Teach/Cheat/Calculator/Blueprint, nav Back/Skip/Check/Forward visible in one screen.</li>
+<li>Blueprint tab: EPL, JSI, Manufacturing and Installation SAMPLE tables + chain + flags; Close returns to the previous tab and exact step on representative Blueprint and Test Readiness flows.</li>
 <li>Calculator collapsed by default; expanded shows only 0–9 . + − × ÷ C ⌫ =.</li>
 <li>Deep link + refresh: ${passCount} / ${DOORS.length} doors kept exact door/stage/step with no horizontal scroll.</li>
 <li>Math jump: <code>${esc(evidence.checks.jump.jumpUrl)}</code> → returns to manufacturing step 2 with “${esc(evidence.checks.jump.answer)}”.</li>
@@ -569,7 +569,7 @@ ${process.env.PROOF_LOCAL_CHECKS === '1' ? `<div class="k"><span class="ok">npm 
 <li>Installation opens after the Manufacturing checklist (gate seed); no real tolerances shown.</li>
 <li>Offline reload at <code>${esc(evidence.checks.offline.offlineState.url)}</code>: build ${esc(evidence.checks.offline.offlineState.build)}, step ${esc(evidence.checks.offline.offlineState.step)}, handwritten font loaded, console errors: ${evidence.checks.offline.consoleErrors.length}.</li>
 <li>05 proof captures both Solo Blank and Time-Freeze (first miss shows method + different numbers, Retry).</li>
-<li>Test Readiness: Cheat → Blueprint drawer → flip JSI → Close returns to Cheat (exact previous tab).</li>
+<li>Test Readiness: Cheat → Blueprint tab → flip JSI → Close returns to Cheat (exact previous tab).</li>
 <li>Job math jump after a second miss + Fresh rep: the fresh rep gates back to the job numbers before returning; the job step shows the original job answer only after the job numbers are solved.</li>
 <li>Cache upgrade with an owned old cache present: page loads the requested dec-add step (no deadlock); old own-scope cache deleted; <code>sf-paper-shell-v4</code>, other-folder <code>sf-trainer</code> and other-scope <code>sf-cockpit-v2</code> caches preserved.</li>
 <li>Content hold: Safety / PPE and Tools / Torch doors are withheld from the public demo; their deep links open no lesson and show no held wording.</li>
@@ -623,7 +623,7 @@ ${mdHashes}
 - Installation opens only after the Manufacturing checklist (gate seed); fit/weld tolerances stay UNVERIFIED.
 - Offline reload at \`${evidence.checks.offline.offlineState.url}\`: build \`${evidence.checks.offline.offlineState.build}\`, step \`${evidence.checks.offline.offlineState.step}\`, handwritten font loaded, console errors: ${evidence.checks.offline.consoleErrors.length}.
 - 05 proof captures both Solo Blank and Time-Freeze (first miss: broken step, method, different-numbers example, Retry).
-- Test Readiness: Cheat → Blueprint drawer → flip JSI → Close returns to Cheat (exact previous tab).
+- Test Readiness: Cheat → Blueprint tab → flip JSI → Close returns to Cheat (exact previous tab).
 - Job math jump after a second miss + Fresh rep: the fresh rep gates back to the job numbers before returning; the job step shows the original job answer only after the job numbers are solved.
 - Cache upgrade with an owned old cache present: page loads the requested dec-add guided step (no deadlock); old own-scope cache deleted; \`sf-paper-shell-v4\`, other-folder \`sf-trainer\` and other-scope \`sf-cockpit-v2\` caches preserved.
 - Content hold: Safety / PPE and Tools / Torch doors are withheld from the public demo; their deep links open no lesson and show no held wording.
