@@ -165,6 +165,7 @@ describe('shell mistakes and progress use plain words', () => {
     expect(trackPracticeDoors(getTrack('blueprint-packet')!).map((d) => d.id)).toEqual(['blueprint']);
     expect(trackPracticeDoors(getTrack('blueprint-manufacturing')!).map((d) => d.id)).toEqual(['manufacturing']);
     expect(trackPracticeDoors(getTrack('blueprint-installation')!).map((d) => d.id)).toEqual(['installation']);
+    expect(trackPracticeDoors(getTrack('ch12-fabrication-assembly')!).map((d) => d.id)).toEqual(['fab-location', 'spots-dots']);
     expect(trackPracticeDoors(getTrack('classroom-build')!).map((d) => d.id)).toEqual(['classroom']);
     for (const door of DOORS) {
       const label = doorLanguage(door);
