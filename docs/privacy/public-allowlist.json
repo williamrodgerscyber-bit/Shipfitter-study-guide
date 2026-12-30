@@ -203,5 +203,13 @@
     ".png",
     ".woff2"
   ],
-  "unknownBinaryPolicy": "deny"
+  "unknownBinaryPolicy": "deny",
+  "nonAuthoritativeDesignReferences": [
+    {
+      "root": "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/",
+      "readme": "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/README.md",
+      "purpose": "Legacy visual/layout mockups only; not source evidence or training content.",
+      "constraints": "Values, formulas, page labels, identifiers, material labels, and workflow text are not authoritative. Any score, accuracy, streak, completion, or scoring-breakdown UI is deprecated and prohibited by current LOCKS.md."
+    }
+  ]
 }
