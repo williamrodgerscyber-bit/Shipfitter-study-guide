@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, existsSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { join, relative, extname, sep } from 'node:path';
+import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
 
 const MANIFEST_PATH = 'docs/privacy/public-allowlist.json';
@@ -17,6 +18,11 @@ const deniedContent = MANIFEST.deniedContentPatterns.map((item) => ({ id: item.i
 const provenance = MANIFEST.safeProvenance || [];
 const provenanceTokens = [...new Set(provenance.flatMap((item) => item.tokens || []))];
 
+function historyException(list, path, context) {
+  if (!context.startsWith('git-history:')) return false;
+  const blobSha = context.slice('git-history:'.length);
+  return (list || []).some((item) => item.path === path && item.blobSha === blobSha);
+}
 function safeProvenancePath(path, token, context) {
   if (path === MANIFEST_PATH) return true;
   if (!context.startsWith('git-history:')) return false;
@@ -76,7 +82,7 @@ function scanBytes(path, buf, context = 'working-tree') {
     }
   }
   if (MANIFEST.imageMetadata.denyJpegExif && (ext === '.jpg' || ext === '.jpeg')) {
-    if (hasJpegExif(buf)) findings.push({ path: normalized, rule: 'jpeg-exif', context });
+    if (hasJpegExif(buf) && !historyException(MANIFEST.historyExifExceptions, normalized, context)) findings.push({ path: normalized, rule: 'jpeg-exif', context });
   }
   if (MANIFEST.imageMetadata.denyPngExifChunk && ext === '.png' && hasPngExif(buf)) {
     findings.push({ path: normalized, rule: 'png-exif', context });
@@ -88,7 +94,8 @@ function scanBytes(path, buf, context = 'working-tree') {
     findings.push({ path: normalized, rule: 'source-map-file', context });
   }
   const isText = !MANIFEST.allowedBinaryExtensions.includes(ext) && !buf.subarray(0, Math.min(buf.length, 4096)).includes(0);
-  if (!isText && MANIFEST.unknownBinaryPolicy === 'deny' && !MANIFEST.allowedBinaryExtensions.includes(ext)) {
+  const allowedHistoricalBundle = ext === '.bundle' && historyException(MANIFEST.historyBundleExceptions, normalized, context);
+  if (!isText && MANIFEST.unknownBinaryPolicy === 'deny' && !MANIFEST.allowedBinaryExtensions.includes(ext) && !allowedHistoricalBundle) {
     findings.push({ path: normalized, rule: 'unallowlisted-binary', context });
   }
   if (ext !== '.woff2') {
@@ -98,7 +105,7 @@ function scanBytes(path, buf, context = 'working-tree') {
     }
     for (const item of deniedContent) {
       item.regex.lastIndex = 0;
-      if (item.regex.test(content)) findings.push({ path: normalized, rule: item.id, context });
+      if (item.regex.test(content) && !(item.id === 'private-canary' && historyException(MANIFEST.historyCanaryExceptions, normalized, context))) findings.push({ path: normalized, rule: item.id, context });
     }
     if (!context.startsWith('git-history-message')) {
       for (const token of provenanceTokens) {
@@ -130,7 +137,23 @@ export function scanDirectory(root, manifest = MANIFEST) {
   }
   return { findings, files: files.length };
 }
-function scanHistory(root) {
+function scanGitBundle(data, path, blobSha) {
+  const temp = mkdtempSync(join(tmpdir(), 'shipfitter-history-bundle-'));
+  const bundleFile = join(temp, 'history.bundle');
+  const repoDir = join(temp, 'bundle.git');
+  try {
+    writeFileSync(bundleFile, data);
+    execFileSync('git', ['bundle', 'verify', bundleFile], { cwd: temp, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    execFileSync('git', ['clone', '--mirror', bundleFile, repoDir], { cwd: temp, encoding: 'utf8', maxBuffer: 128 * 1024 * 1024 });
+    const nested = scanHistory(repoDir, { scanBundles: false });
+    return nested.findings.map((finding) => ({ ...finding, context: 'git-bundle:' + blobSha + ':' + finding.context }));
+  } catch (error) {
+    return [{ path, rule: 'bundle-scan-failed', context: String(error.message) }];
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+}
+function scanHistory(root, options = {}) {
   const findings = [];
   let listing;
   try {
@@ -189,7 +212,11 @@ function scanHistory(root) {
     if (type !== 'blob') continue;
     blobs++;
     const path = paths.get(sha) || '(path unavailable)';
-    findings.push(...scanBytes(path, data, 'git-history:' + sha));
+    const context = 'git-history:' + sha;
+    findings.push(...scanBytes(path, data, context));
+    if (options.scanBundles !== false && path.endsWith('.bundle') && historyException(MANIFEST.historyBundleExceptions, path, context)) {
+      findings.push(...scanGitBundle(data, path, sha));
+    }
   }
   if (MANIFEST.history.scanCommitMessages) {
     const log = execFileSync('git', ['log', '--all', '--format=%H%x00%B%x00'], {
