@@ -80,6 +80,7 @@ try {
       cacheKeys,
       horizontalOverflow: root.scrollWidth - window.innerWidth,
       homeVisible: Boolean(document.querySelector('[data-testid="p05-home"]')),
+      appBuild: document.querySelector('.sf-shell')?.getAttribute('data-build') || '',
     };
   });
   if (!pwa.controller || !pwa.controller.endsWith('/demo/sw.js')) failures.push('The page is not controlled by the demo service worker.');
@@ -87,7 +88,8 @@ try {
   const expectedCache = `sf-trainer:${new URL(pwa.scope).pathname}:${expectedVersion}`;
   if (!pwa.cacheKeys.includes(expectedCache)) failures.push(`Expected offline cache missing: ${expectedCache}`);
   if (pwa.horizontalOverflow > 0) failures.push(`Mobile page has ${pwa.horizontalOverflow}px horizontal overflow.`);
-  if (!pwa.homeVisible) failures.push('Home console did not render.');
+  if (!pwa.homeVisible) failures.push('P05 home screen did not render.');
+  if (pwa.appBuild !== expectedVersion) failures.push('Rendered app build marker does not match the P14 release version.');
 
   const assets = await page.evaluate(() => [...document.querySelectorAll('script[src], link[rel="stylesheet"][href]')]
     .map((element) => element.src || element.href)
