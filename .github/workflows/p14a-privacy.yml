@@ -2,7 +2,7 @@ name: P14A Privacy Gate
 
 on:
   push:
-    branches: [main, 'agent/**']
+    branches: [main, clean-main, 'agent/**']
   pull_request:
     branches: [main, 'agent/**']
   workflow_dispatch:
