@@ -91,7 +91,7 @@ describe('topic master list (data only)', () => {
 
 describe('topic title screens', () => {
   it('every topic resolves to a title screen or a verified door', () => {
-    expect(ALL_TOPICS).toHaveLength(92);
+    expect(ALL_TOPICS).toHaveLength(93);
     for (const t of ALL_TOPICS) {
       expect(getTopic(t.id)).toBe(t);
       expect(getTopicGroup(t)?.title.length).toBeGreaterThan(0);
@@ -106,7 +106,7 @@ describe('topic title screens', () => {
   });
 
   it('only verified topics open a full lesson', () => {
-    expect(ALL_TOPICS.filter(isTopicBuilt).map((t) => t.registry_id).sort()).toEqual(['add-ft-in', 'dec-add', 'dec-to-frac', 'frac-to-dec', 'sub-ft-in']);
+    expect(ALL_TOPICS.filter(isTopicBuilt).map((t) => t.registry_id).sort()).toEqual(['add-ft-in', 'dec-add', 'dec-to-frac', 'fab-location', 'frac-to-dec', 'sub-ft-in']);
   });
 
   it('locked topics stay locked and title-only', () => {
