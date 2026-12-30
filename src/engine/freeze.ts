@@ -103,7 +103,7 @@ export function firstMissFreeze(door: DoorEntry, inst: ProblemInst, stepIdx: num
           if ((want === 'carry') !== carries) continue;
         }
         const text = s.show(exEntries);
-        if (!ok(text) || !ok(ex.prompt) || sameNums(text + ' ' + ex.prompt, curShow + ' ' + inst.prompt)) continue;
+        if (!ok(text) || !ok(ex.prompt) || sameNums(text, curShow)) continue;
         examples.push({ prompt: ex.prompt, text });
         found = true;
         break;
