@@ -138,7 +138,7 @@ export interface HomeProps {
 }
 
 export function ShellHome({ save, resumeText, onContinue, onGo, onOpenDoor, onOpenTrack }: HomeProps) {
-  const fresh = isFreshSave(save);
+  const fresh = isFreshSave(save) && !save.last;
   const counts = shellCounts(save);
   return (
     <div className="p05-screen" data-testid="p05-home">
@@ -230,7 +230,7 @@ export interface TodayProps extends HomeProps {
 }
 
 export function TodayScreen({ save, resumeText, onContinue, onGo, onOpenDoor, onOpenTrack, onMixed }: TodayProps) {
-  const fresh = isFreshSave(save);
+  const fresh = isFreshSave(save) && !save.last;
   const mistakes = listMistakes(save);
   const counts = shellCounts(save);
   return (
@@ -639,7 +639,7 @@ export interface ProgressProps {
 export function ProgressScreen({ save, onGo, onOpenDoor }: ProgressProps) {
   const rows = listPractice(save);
   const counts = shellCounts(save);
-  const fresh = isFreshSave(save);
+  const fresh = isFreshSave(save) && !save.last;
   return (
     <div className="p05-screen" data-testid="p05-progress">
       <header className="p05-page-head">
