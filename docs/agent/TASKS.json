@@ -721,7 +721,7 @@
     "depends": [
       "P14A"
     ],
-    "status": "in_progress",
+    "status": "verify",
     "claim": {
       "agent": "ChatGPT",
       "branch": "agent/P16-math-engine",
@@ -729,7 +729,24 @@
       "expires_at": "2027-01-01T11:56:24Z",
       "pr": 37
     },
-    "evidence": null,
+    "evidence": {
+      "commands": [
+        "npm run typecheck",
+        "npm test",
+        "npm run check:p14a",
+        "node scripts/agent-check.mjs"
+      ],
+      "results": [
+        "Initial PR head bd3a78e passed typecheck, unit tests, build, Agent Check and standalone P14A; full browser CI was in progress at inspection. Candidate adds explicit double-sign rejection and independent range invariants. Exact candidate checks pending."
+      ],
+      "commit": null,
+      "pr": 37,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/37",
+      "version": null,
+      "screenshots": [],
+      "unverified_count": 447,
+      "checker": "GitHub Actions pending exact candidate"
+    },
     "acceptance": "Seed/range tests",
     "prompt": "prompts/P16.md",
     "acceptance_sha256": "2ac47e4e3a54a287"

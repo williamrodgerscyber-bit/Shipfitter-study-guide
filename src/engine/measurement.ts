@@ -6,6 +6,7 @@ export function parseNumber(input: string): Rational | null {
   const s = input.trim();
   const sign = s.startsWith('-') ? -1n : 1n;
   const body = s.replace(/^[+-]/, '');
+  if (/^[+-]/.test(body)) return null;
   const mixed = /^(?:(\d{1,12})\s+)?(\d{1,12})\s*\/\s*(\d{1,12})$/.exec(body);
   if (mixed) {
     const whole = BigInt(mixed[1] ?? '0'), n = BigInt(mixed[2]), d = BigInt(mixed[3]);

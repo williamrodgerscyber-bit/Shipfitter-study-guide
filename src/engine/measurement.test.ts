@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseNumber, parseLength, checkLength } from './measurement';
 import { rat } from './rational';
-import { MATH_IMPLS, freshParams, solvedEntries } from './mathDoors';
+import { MATH_IMPLS, freshParams, solvedEntries, analyzeDecimal, analyzeFracToDec, analyzeFeetInches, analyzeFrameAxisButtock, analyzeDecAdd } from './mathDoors';
 
 describe('P16 exact generic measurement parsing', () => {
   it('supports exact decimals, fractions, mixed values and signed numbers', () => {
@@ -12,7 +12,7 @@ describe('P16 exact generic measurement parsing', () => {
     expect(parseNumber('0.100')).toEqual(rat(1, 10));
   });
   it('rejects invalid or ambiguous inputs', () => {
-    for (const s of ['', '1/0', '1 5/4', '1e3', '1+2', '--2', '1,5', 'Infinity', '9'.repeat(101)]) expect(parseNumber(s)).toBeNull();
+    for (const s of ['', '1/0', '1 5/4', '1e3', '1+2', '--2', '++2', '-+2', '+-2', '1,5', 'Infinity', '9'.repeat(101)]) expect(parseNumber(s)).toBeNull();
     for (const s of ['48', '4 ft 12 in', '4 ft -1 in', '4 ft +1 in', '4 ft 2', '4 cm']) expect(parseLength(s)).toBeNull();
   });
   it('converts explicit feet and inches without floating point', () => {
@@ -39,4 +39,45 @@ describe('P16 seed contract for existing generators', () => {
       }
     });
   }
+});
+
+describe('P16 generated practice range invariants', () => {
+  it('checks independent bounds and arithmetic for all existing generators', () => {
+    for (let seed = 1; seed <= 200; seed++) {
+      const d = analyzeDecimal(String(freshParams('dec-to-frac', seed, []).decimal));
+      expect(d).not.toBeNull();
+      expect(d!.num).toBeGreaterThan(0);
+      expect(d!.num).toBeLessThan(d!.den);
+      expect(parseNumber(d!.decimal)).toEqual(rat(d!.num, d!.den));
+      const f = analyzeFracToDec(freshParams('frac-to-dec', seed, []));
+      expect(f).not.toBeNull();
+      expect([2, 4, 8, 16, 32, 64]).toContain(f!.denominator);
+      expect(parseNumber(f!.decimal)).toEqual(rat(f!.numerator, f!.denominator));
+      for (const id of ['add-ft-in', 'sub-ft-in']) {
+        const m = analyzeFeetInches(freshParams(id, seed, []));
+        expect(m).not.toBeNull();
+        expect(m!.inchesResult).toBeGreaterThanOrEqual(0);
+        expect(m!.inchesResult).toBeLessThan(12);
+        expect(m!.tenthsResult).toBeGreaterThanOrEqual(0);
+        expect(m!.tenthsResult).toBeLessThan(10);
+        expect(m!.feetResult * 120 + m!.inchesResult * 10 + m!.tenthsResult).toBe(m!.resultTotalTenths);
+        expect(m!.resultTotalTenths).toBe(m!.topTotalTenths + (id === 'add-ft-in' ? 1 : -1) * m!.bottomTotalTenths);
+      }
+      const p = freshParams('frac-add', seed, []);
+      expect(Number(p.a)).toBeGreaterThan(0);
+      expect(Number(p.a)).toBeLessThan(Number(p.b));
+      expect(Number(p.c)).toBeGreaterThan(0);
+      expect(Number(p.c)).toBeLessThan(Number(p.d));
+      expect(Number(p.a) * Number(p.d) + Number(p.c) * Number(p.b)).toBeLessThan(Number(p.b) * Number(p.d));
+      const dec = analyzeDecAdd(freshParams('dec-add', seed, []));
+      expect(dec.P).toBeGreaterThanOrEqual(1);
+      expect(dec.P).toBeLessThanOrEqual(2);
+      expect(dec.digits.every(n => n >= 0 && n <= 9)).toBe(true);
+      const fab = analyzeFrameAxisButtock(freshParams('fab-location', seed, []));
+      expect(fab).not.toBeNull();
+      expect(fab!.frame).toBeGreaterThanOrEqual(8);
+      expect(fab!.frame).toBeLessThanOrEqual(48);
+      expect([4, 8, 12]).toContain(fab!.buttockFeet);
+    }
+  });
 });
