@@ -683,7 +683,7 @@
           "group": "recognition",
           "source_status": "VERIFIED",
           "scored": true,
-          "note": "VERIFIED reference roles: Chapter 2a, pp. 63–77; numbered cell installation order: Chapter 12, pp. 400–402. Exact spot/dot conventions, assignment values, and cell-specific dimensions remain title-only.",
+          "note": "VERIFIED coordinate-reference roles: Chapter 2 §§2a–2b, pp.63–77; numbered cell installation order: Chapter 12 §12d, p.401. Exact 12a spot/dot conventions, assignment values, and cell-specific dimensions remain title-only.",
           "registry_id": "fab-location"
         }
       ]
