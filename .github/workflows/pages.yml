@@ -13,8 +13,6 @@ on:
       - 'vite.config.ts'
       - 'scripts/**'
       - 'data/**'
-      - 'demo/**'
-      - 'preview-slice2/**'
       - 'preview-slice1/**'
       - 'proof/**'
       - '.nojekyll'
