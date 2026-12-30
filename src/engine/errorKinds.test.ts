@@ -38,6 +38,20 @@ describe('distinct blank-check error kinds', () => {
     expect(classifyErrorKind(door, inst, index, 'top', { top: '4' })).toBe('unit');
   });
 
+  it('classifies FAB reference, unit, and sequence mistakes without guessing corrections', () => {
+    const door = getDoor('fab-location')!;
+    const inst = buildProblem(door.id, {});
+    expect(classifyErrorKind(door, inst, 0, 'viewForward', {})).toBe('blueprint');
+    expect(classifyErrorKind(door, inst, 1, 'frame', {})).toBe('blueprint');
+    expect(classifyErrorKind(door, inst, 2, 'axisAma', {})).toBe('blueprint');
+    expect(classifyErrorKind(door, inst, 3, 'buttockPort', {})).toBe('blueprint');
+    expect(classifyErrorKind(door, inst, 4, 'existingValue', {})).toBe('blueprint');
+    expect(classifyErrorKind(door, inst, 5, 'existingUnit', {})).toBe('unit');
+    expect(classifyErrorKind(door, inst, 6, 'orderFrame', {})).toBe('order');
+    expect(classifyErrorKind(door, inst, 7, 'refExisting', {})).toBe('blueprint');
+    expect(classifyErrorKind(door, inst, 8, 'viewChecked', {})).toBe('blueprint');
+  });
+
   it('provides a distinct plain-language label and diagnosis for every kind', () => {
     const kinds = ['recognition', 'order', 'calculator', 'arithmetic', 'blueprint', 'unit'] as const;
     expect(new Set(kinds.map((kind) => ERROR_KIND_LABELS[kind])).size).toBe(6);
