@@ -1209,15 +1209,15 @@ export function buildFabLocation(params: Params): ProblemInst {
       spot: ['reference-existing'],
     },
     {
-      id: 'classroom-order', tpl: 'classroom-order', title: 'Use the classroom Frame → Axis → Buttock order',
+      id: 'classroom-order', tpl: 'classroom-order', title: 'Confirm the Frame → Axis → Buttock coordinate order',
       blanks: [
         mark('orderFrame', 'First · Frame', true),
         mark('orderAxis', 'Second · Axis', true),
         mark('orderButtock', 'Third · Buttock', true),
       ],
       firstWrong: (e) => (!markOn(e.orderFrame) ? 'orderFrame' : !markOn(e.orderAxis) ? 'orderAxis' : !markOn(e.orderButtock) ? 'orderButtock' : null),
-      show: () => 'Classroom FAB memory aid: Frame → Axis → Buttock. The physical installation order is different: confirm the cell, orient FWD/AFT/PORT/STARBOARD, then lay out Frame → Axis → Buttock and check the intersection.',
-      fix: () => 'Keep the FAB mnemonic separate from the physical action order. Confirm the cell, orient the part, then lay out Frame → Axis → Buttock. The book may also require the existing-structure reference as the fourth exact-location reference.',
+      show: () => 'The procedure-order sheet gives the coordinate-line sequence: Frame → Axis → Buttock → intersection. The handbook’s FAB memory card also lists Orientation; the numbered p.401 physical installation sequence establishes orientation before line layout. Keep the mnemonic and physical order distinct; follow the numbered drawing/instructor if wording conflicts.',
+      fix: () => 'Use Frame → Axis → Buttock to identify the coordinate lines. Set FWD/AFT/PORT/STARBOARD orientation before physical line layout. Do not treat the handbook memory card as the action sequence; the book may also require the existing-structure reference as the fourth exact-location reference.',
       spot: ['reference-order'],
     },
     {
