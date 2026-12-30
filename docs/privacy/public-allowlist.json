@@ -194,7 +194,8 @@
   "history": {
     "scanAllReachableBlobs": true,
     "scanAllReachablePaths": true,
-    "note": "History is scanned for forbidden assets, secrets, canary markers, source maps, and image metadata. Safe provenance strings above are metadata exceptions only, not permission to add source content."
+    "note": "History is scanned for forbidden assets, secrets, canary markers, source maps, and image metadata. Safe provenance strings above are metadata exceptions only, not permission to add source content.",
+    "scanCommitMessages": true
   },
   "allowedBinaryExtensions": [
     ".jpg",
