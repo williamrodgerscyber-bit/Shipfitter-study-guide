@@ -66,3 +66,12 @@ Will explicitly authorized removing P11 from P14A's dependency list while retain
 5. Full CI run 52740660134 and Agent Check run 52740660118 passed on the same commit. P14A is marked done with the exact run evidence. P14 is claimed on `clean-main` for the public Pages build/deployment and live verification.
 6. PR #36 was closed as superseded by clean history, not merged. Its sanitized tree was preserved exactly; the old commit ancestry is no longer reachable through public branch/tag refs.
 7. P11 remains `waiting_owner` and title-only. Its acceptance wording/hash and three-run criterion remain unchanged and unsatisfied.
+
+
+## 2026-12-30 — P14 Pages deployment and phone verification hold
+
+1. P14A is done after the parentless clean-history rewrite and repeated zero-finding privacy scans. P11 remains `waiting_owner`/title-only with its acceptance text/hash unchanged.
+2. P14 Pages run 52741391374 succeeded on main commit `4b616ca6a9e9470e1711d784397727b7b128106d`. It rebuilt the tracked `demo/` and `preview-slice2/` outputs from `src/`, reran P14A on the generated deployment tree, uploaded the `github-pages` artifact and completed deployment.
+3. Artifact 18237121367 was inspected: `demo/index.html` title is Shipfitter Trainer, its build label is `app-shell-p10-2026-12-30-1`, and `demo/sw.js` uses the same service-worker cache version. The exact phone URL is `https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/demo/`.
+4. P14 remains `verify`, not done. The Pages action and artifact are verified, but this execution environment could not directly GET the github.io endpoint or perform a hands-on phone/offline session. Will's phone-side live/offline confirmation remains the final P14 check.
+5. Pages workflow now deploys only when app/build paths change; ledger-only evidence commits do not trigger redundant deployments.

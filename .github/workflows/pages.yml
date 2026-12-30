@@ -4,6 +4,20 @@ name: Deploy public demo and proof to GitHub Pages
 on:
   push:
     branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'index.html'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'vite.config.ts'
+      - 'scripts/**'
+      - 'data/**'
+      - 'demo/**'
+      - 'preview-slice2/**'
+      - 'preview-slice1/**'
+      - 'proof/**'
+      - '.nojekyll'
   workflow_dispatch:
 
 concurrency:

@@ -597,15 +597,46 @@
     "depends": [
       "P14A"
     ],
-    "status": "in_progress",
+    "status": "verify",
     "claim": {
       "agent": "ChatGPT",
       "branch": "main",
-      "claimed_at": "2026-12-30T11:33:00.000Z",
-      "expires_at": "2026-12-31T11:33:00.000Z",
+      "claimed_at": "2026-12-30T11:35:00.000Z",
+      "expires_at": "2026-12-31T11:35:00.000Z",
       "pr": null
     },
-    "evidence": null,
+    "evidence": {
+      "commands": [
+        "npm ci",
+        "npm run build",
+        "npm run check:p14a",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npx playwright install --with-deps chromium",
+        "npm run check:p06",
+        "npm run check:p07",
+        "npm run check:p08",
+        "npm run check:p09",
+        "npm run check:p10",
+        "npm run check:p13"
+      ],
+      "results": [
+        "GitHub Pages deployment workflow run 52741391374 completed successfully on main commit 4b616ca6a9e9470e1711d784397727b7b128106d. All 13 deployment steps passed: P14A/P14 claim guard, install, build, rebuild tracked demo outputs, strict privacy scan, Pages configure, artifact upload, and deployment.",
+        "The deployment rebuilt demo/ and preview-slice2/ from src/ using the locked npm dependencies, then ran npm run check:p14a on the exact generated deployment tree. The strict scan passed with zero findings; both planted canaries were rejected and source-map/image-metadata checks passed.",
+        "GitHub Pages artifact ID 18237121367 (SHA-256 f796846c738a78ba70b56438f2122db7638844a56868c64d8bc995d1327241d0) was downloaded and inspected. demo/index.html contains title 'Shipfitter Trainer', build label 'app-shell-p10-2026-12-30-1', and the generated hashed JS/CSS assets. demo/sw.js contains service-worker VERSION 'app-shell-p10-2026-12-30-1'.",
+        "GitHub Pages reported successful deployment and environment URL https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/. Phone demo URL: https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/demo/.",
+        "Direct HTTP GET of the github.io endpoint was not available from this execution environment. Deployment status and the exact uploaded Pages artifact were verified; final hands-on phone/offline confirmation remains for Will. P14 is therefore verify, not done."
+      ],
+      "commit": "4b616ca6a9e9470e1711d784397727b7b128106d",
+      "pr": null,
+      "url": "https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/demo/",
+      "version": "app-shell-p10-2026-12-30-1",
+      "screenshots": [],
+      "unverified_count": 447,
+      "checker": "GitHub Pages deploy run 52741391374; artifact 18237121367; P14A run 52741391456; CI run 52741391390; Agent Check run 52741391454"
+    },
     "acceptance": "Leak clean offline HTTPS",
     "prompt": "prompts/P14.md",
     "acceptance_sha256": "a09b716be72969a6"
@@ -648,7 +679,10 @@
         "PR #36 was closed as superseded; its sanitized tree is preserved in clean history, not merged with its old ancestry.",
         "P11 remains waiting_owner/title-only. Its acceptance text and hash are unchanged, and its three-run extent criterion is not marked satisfied.",
         "The private shipfitting-study-system repository remained untouched. No private source scans, identifiers, assigned answers, handwriting, OCR, or personal documents were copied.",
-        "GitHub-managed refs/pull/* remain under GitHub control; they are not branch or tag refs and were not included in the Actions checkout's heads/tags history scan."
+        "GitHub-managed refs/pull/* remain under GitHub control; they are not branch or tag refs and were not included in the Actions checkout's heads/tags history scan.",
+        "Default-branch verification on main commit 4b616ca6a9e9470e1711d784397727b7b128106d: P14A Privacy Gate run 52741391456 passed with zero findings; Agent Check run 52741391454 passed; full CI run 52741391390 passed.",
+        "Pages deployment run 52741391374 also passed the strict P14A scan after rebuilding demo/ and preview-slice2/ from the current source. The uploaded github-pages artifact (ID 18237121367, SHA-256 f796846c738a78ba70b56438f2122db7638844a56868c64d8bc995d1327241d0) contains the Shipfitter Trainer title, build label app-shell-p10-2026-12-30-1, and matching service-worker version.",
+        "The final branch ref audit has main and clean-main aligned; only those two branch refs remain and there are no tag refs. GitHub-managed refs/pull/* remain outside the branch/tag namespace and are not fetched by the Actions checkout heads/tags refspec."
       ],
       "commit": "656b73d7e90d8f03214533a746f43dc0e5666fc9",
       "pr": 36,
