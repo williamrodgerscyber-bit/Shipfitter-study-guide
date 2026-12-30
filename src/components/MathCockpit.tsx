@@ -799,7 +799,7 @@ export function MathCockpit(props: MathCockpitProps) {
       sheetContent = (
         <div className="ad-solo-note">
           <strong>SOLO BLANK</strong>
-          Fresh numbers. No checklist. Open Teach or Cheat if you need help — it marks this rep as with help.
+          Fresh numbers. Work at your pace. Your book, notes and calculator remain available.
         </div>
       );
     } else {
@@ -828,7 +828,13 @@ export function MathCockpit(props: MathCockpitProps) {
       }
       sheetContent = (
         <div className="ad-teach-panel">
-          <div className="ad-teach-kicker">WHAT TO CHECK ON YOUR PAPER</div>
+          <div className="ad-teach-kicker">RECOGNIZE → FOLLOW THE PROCEDURE → REPEAT</div>
+          <div className="mf-procedure">
+            <strong>Recognize the problem</strong><p>{door.desc}</p>
+            <p><strong>Source:</strong> {door.source_status} · {door.source}</p>
+            {teachTpl && <><strong>Why this step matters</strong><p>{teachTpl.why}</p><ol>{teachTpl.procedure_order.map((instruction, index) => <li key={index}>{instruction}</li>)}</ol></>}
+            {door.calculator_key_sequence && <p><strong>Calculator:</strong> {door.calculator_key_sequence}</p>}
+          </div>
           <div className="ad-checklist-card">
             <div className="ad-checklist-head">
               <span aria-hidden="true">✓</span> CHECKLIST
@@ -861,8 +867,8 @@ export function MathCockpit(props: MathCockpitProps) {
         onClose={props.onHome}
         onBlueprint={() => openSheet('blueprint')}
         progress={progress}
-        status={stage === 'solo' ? 'Shop Drill' : door.source_status}
-        statusTone={stage === 'solo' ? 'cyan' : door.source_status === 'VERIFIED' ? 'green' : 'amber'}
+        status={door.source_status}
+        statusTone={door.source_status === 'VERIFIED' ? 'green' : 'amber'}
         timeFreeze={stage === 'solo' && !!solo.frozen}
         frozen={stage === 'solo' && !!solo.frozen}
         spotlightAlert={stage === 'solo' && !!solo.frozen}

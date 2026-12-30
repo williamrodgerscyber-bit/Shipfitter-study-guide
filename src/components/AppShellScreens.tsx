@@ -144,15 +144,39 @@ export function ShellHome({ save, resumeText, onContinue, onGo, onOpenDoor, onOp
     <div className="p05-screen" data-testid="p05-home">
       <section className="p05-hero" aria-labelledby="p05-home-title">
         <span className="p05-kicker">Shipfitter Trainer · Open book</span>
-        <h1 id="p05-home-title">Every track is open.</h1>
+        <h1 id="p05-home-title">Learn the math. Drill the procedure.</h1>
         <p className="p05-lede">
-          Pick any chapter, blueprint sheet or classroom build. Everything opens from the first launch.
+          Start with math: recognize the problem, learn the procedure, follow along, then repeat with new numbers. Blueprint practice applies these skills.
         </p>
         <div className="p05-hero-row">
           <span className="p05-pill p05-pill-open">{fresh ? 'Fresh start' : 'In progress'}</span>
           <span className="p05-pill">{counts.openTracks} tracks open</span>
           <span className="p05-pill">{counts.builtLessons} built lessons</span>
         </div>
+      </section>
+
+      <section className="p05-card" aria-labelledby="math-first-title" data-testid="math-first">
+        <h2 id="math-first-title">Math training — start here</h2>
+        <p>Recognition → procedure and why → worked example → calculator keys → guided drill → independent drill.</p>
+        <p>Use your book, notes and calculator throughout. Repeat with new numbers; no mandatory quiz.</p>
+        <div className="p05-btn-row">
+          {['dec-add', 'dec-to-frac', 'frac-to-dec', 'add-ft-in', 'sub-ft-in', 'fab-location'].map(id => (
+            <button key={id} type="button" className="p05-btn p05-btn-primary" onClick={() => onOpenDoor(id)}>{getDoor(id)?.title}</button>
+          ))}
+          <button type="button" className="p05-btn" onClick={() => onGo('topics')}>All math topics and source status</button>
+        </div>
+        <details className="mf-operations">
+          <summary>When to add, subtract, multiply or divide</summary>
+          <dl>
+            <dt>Add (+)</dt><dd>Combine quantities or adjacent distances into a total.</dd>
+            <dt>Subtract (−)</dt><dd>Find a difference, remaining amount or missing distance.</dd>
+            <dt>Multiply (×)</dt><dd>Scale a quantity or combine repeated equal amounts.</dd>
+            <dt>Divide (÷)</dt><dd>Split into equal amounts or find a unit value.</dd>
+          </dl>
+          <p>For distance: first establish the requested axis, common reference, directions and units. Same-side unsigned offsets from the same origin: subtract for separation. Opposite sides: add for separation. Different origins or axes: establish a common reference before calculating.</p>
+          <p>Expression order and procedural order are different. The built-in basic calculator evaluates successive operations left to right. Finish each intended intermediate calculation with equals before starting the next; do not assume precedence on an unfamiliar calculator.</p>
+          <p>Generic arithmetic guidance, not a verified shipyard layout procedure.</p>
+        </details>
       </section>
 
       <ContinueCard

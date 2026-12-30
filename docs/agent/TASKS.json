@@ -721,14 +721,8 @@
     "depends": [
       "P14A"
     ],
-    "status": "verify",
-    "claim": {
-      "agent": "ChatGPT",
-      "branch": "agent/P16-math-engine",
-      "claimed_at": "2026-12-30T11:56:24Z",
-      "expires_at": "2027-01-01T11:56:24Z",
-      "pr": 37
-    },
+    "status": "done",
+    "claim": null,
     "evidence": {
       "commands": [
         "npm run typecheck",
@@ -737,15 +731,15 @@
         "node scripts/agent-check.mjs"
       ],
       "results": [
-        "Initial PR head bd3a78e passed typecheck, unit tests, build, Agent Check and standalone P14A; full browser CI was in progress at inspection. Candidate adds explicit double-sign rejection and independent range invariants. Exact candidate checks pending."
+        "Exact candidate seed/range, unit, type, build, browser and privacy checks passed. PR 37 merged as 670ac22ef50b26c30d5f0e3eff5817b71021e2a0. Pages run 52750229752 succeeded. Direct live HTTPS remains separately tracked by P14."
       ],
-      "commit": null,
+      "commit": "4c15739b2349809befc8b9d3250f289bd14a0a67",
       "pr": 37,
       "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/37",
       "version": null,
       "screenshots": [],
       "unverified_count": 447,
-      "checker": "GitHub Actions pending exact candidate"
+      "checker": "CI 52745395725; Privacy 52745395763; Agent Check 52745395699; main CI 52750229681; merged 670ac22"
     },
     "acceptance": "Seed/range tests",
     "prompt": "prompts/P16.md",
@@ -758,8 +752,14 @@
     "depends": [
       "P14A"
     ],
-    "status": "todo",
-    "claim": null,
+    "status": "in_progress",
+    "claim": {
+      "agent": "ChatGPT",
+      "branch": "agent/P17-drill-first",
+      "claimed_at": "2026-12-30T12:30:00Z",
+      "expires_at": "2027-01-01T12:30:00Z",
+      "pr": 38
+    },
     "evidence": null,
     "acceptance": "No invented model keys",
     "prompt": "prompts/P17.md",
@@ -803,9 +803,21 @@
       "P18",
       "P19"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
-    "evidence": null,
+    "evidence": {
+      "commands": [],
+      "results": [
+        "Owner explicitly deferred standalone safety/PPE from immediate scope; do not build or make a prerequisite. Existing content preserved."
+      ],
+      "commit": null,
+      "pr": null,
+      "url": null,
+      "version": null,
+      "screenshots": [],
+      "unverified_count": null,
+      "checker": "Owner scope decision"
+    },
     "acceptance": "Safety gate placeholders",
     "prompt": "prompts/P20.md",
     "acceptance_sha256": "81b5afe49ff973e1"
@@ -954,8 +966,7 @@
     "depends": [
       "P16",
       "P18",
-      "P19",
-      "P20"
+      "P19"
     ],
     "status": "todo",
     "claim": null,
@@ -988,8 +999,7 @@
     "depends": [
       "P16",
       "P18",
-      "P19",
-      "P20"
+      "P19"
     ],
     "status": "todo",
     "claim": null,
@@ -1209,7 +1219,6 @@
     "title": "Mixed recognition spaced review mistakes review-due",
     "phase": "demo",
     "depends": [
-      "P20",
       "P21",
       "P22",
       "P23",
