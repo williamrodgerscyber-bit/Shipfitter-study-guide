@@ -127,6 +127,27 @@ const loaded = async (sel, ms = 500) => {
     throw error;
   }
 };
+
+async function waitForServiceWorkerReady(target, label) {
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    try {
+      await target.waitForLoadState('load', { timeout: 30000 });
+      await target.evaluate(() => Promise.race([
+        navigator.serviceWorker.ready.then(() => true),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('service worker ready timeout')), 20000)),
+      ]));
+      await target.waitForFunction(() => Boolean(navigator.serviceWorker.controller), { timeout: 30000 });
+      return;
+    } catch (error) {
+      if (/Execution context was destroyed|navigation|context.*destroyed/i.test(String(error))) {
+        await target.waitForLoadState('load', { timeout: 30000 }).catch(() => {});
+        continue;
+      }
+      throw new Error(`${label}: ${error.message || error}`);
+    }
+  }
+  throw new Error(`${label}: service worker did not settle after update reloads`);
+}
 const click = (sel) => page.evaluate((s) => { const el = document.querySelector(s); if (!el) throw new Error('missing ' + s); el.click(); }, sel);
 const resetSave = () => page.evaluate((k) => localStorage.removeItem(k), STORE_KEY);
 const seedGate = () => page.evaluate(([k, done]) => localStorage.setItem(k, JSON.stringify({ schemaVersion: 2, last: 'manufacturing', lastJump: false, doors: {}, jobs: { manufacturing: { params: {}, step: 0, entries: {}, done, frozen: null, freezes: 0, misses: {}, skipped: false, helped: false, solved: true, revealed: false } }, ledger: {}, mastery: {}, help: {}, jump: null })), [STORE_KEY, M36]);
@@ -321,8 +342,7 @@ screens.push({ file: 'installation-shell-390.png', caption: 'Installation — op
 await resetSave();
 await page.goto(ORIGIN + '/?door=dec-add&stage=guided&step=3', { waitUntil: 'domcontentloaded' });
 await loaded('[data-testid="guided"]');
-await page.waitForLoadState('load', { timeout: 30000 });
-await page.evaluate(() => Promise.race([navigator.serviceWorker.ready.then(() => true), new Promise((_, reject) => setTimeout(() => reject(new Error('service worker did not become ready within 20s')), 20000))]));
+await waitForServiceWorkerReady(page, 'offline proof');
 await wait(600);
 if (!(await page.evaluate(() => !!navigator.serviceWorker.controller))) { await page.reload({ waitUntil: 'domcontentloaded' }); await loaded('[data-testid="guided"]'); await wait(500); }
 const onlineStep = await page.evaluate(() => ({ step: document.querySelector('[data-testid="guided"]')?.getAttribute('data-step-id'), build: document.querySelector('meta[name="shipfitter-build"]')?.getAttribute('content') || '' }));
@@ -470,8 +490,7 @@ await upPage.evaluate(async (origin) => {
 }, ORIGIN);
 await upPage.goto(ORIGIN + '/?door=dec-add&stage=guided&step=3', { waitUntil: 'domcontentloaded', timeout: 15000 });
 await upPage.waitForSelector('[data-testid="guided"]', { timeout: 15000 });
-await upPage.waitForLoadState('load', { timeout: 30000 });
-await upPage.evaluate(() => Promise.race([navigator.serviceWorker.ready.then(() => true), new Promise((_, reject) => setTimeout(() => reject(new Error('upgrade service worker did not become ready within 20s')), 20000))]));
+await waitForServiceWorkerReady(upPage, 'cache upgrade proof');
 await upPage.waitForTimeout(1400);
 const upgrade = await upPage.evaluate(async () => ({
   keys: await caches.keys(),
