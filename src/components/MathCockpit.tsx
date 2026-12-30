@@ -931,7 +931,25 @@ export function MathCockpit(props: MathCockpitProps) {
         <span className="ck-sub">Problem</span>
         <span className="ck-prompt" data-testid="prompt">{prompt}</span>
       </div>
-      {door.id === 'fab-location' && <SceneViewer mode="spots-dots" spot={sceneSpot} />}
+      {door.id === 'fab-location' && (
+        <>
+          <SceneViewer mode="ship-reference" spot={sceneSpot} />
+          <section className="ad-fab-classroom-sequence" data-testid="fab-classroom-sequence" aria-label="Verified classroom cell marking sequence">
+            <h3>Classroom cell sequence</h3>
+            <ol>
+              <li>Confirm the packet, EPL, and blueprint agree.</li>
+              <li>Verify each piece mark, material, quantity, and thickness.</li>
+              <li>Mark the reference, weld symbol, letter, and arrow at the exact place and direction shown.</li>
+              <li>Reusable wood: masking tape must already be applied. Metal: use paint pen. Never use tape or chalk on metal.</li>
+              <li>Stop for the teacher check before layout.</li>
+              <li>Install the classroom spots/dots sequence: centerline → Main Axis → tolerance → cross → fit → weld points → bulkhead.</li>
+              <li>Stop for the teacher check after layout.</li>
+              <li>Break down the cell and repeat for the next assembly.</li>
+            </ol>
+            <p>Classroom sequence only. Exact Chapter 12 §12a spot/dot definitions remain title-only and are not taught by this lesson.</p>
+          </section>
+        </>
+      )}
     </>
   );
 
