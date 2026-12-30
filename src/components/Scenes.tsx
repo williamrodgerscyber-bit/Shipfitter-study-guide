@@ -97,8 +97,9 @@ export function Scene({ mode, spot }: { mode: SceneMode; spot: string }) {
             <circle cx="520" cy="135" r="8" fill="#ffb020" stroke="#102a43" strokeWidth="2" />
           </g>
           <g className={hi('reference-view')}>
-            <text x="370" y="310" fill="#005ea8" fontSize="14" fontWeight="800">PORT ←</text>
-            <text x="580" y="310" fill="#b45309" fontSize="14" fontWeight="800" textAnchor="end">→ STARBOARD</text>
+            <text x="370" y="310" fill="#005ea8" fontSize="13" fontWeight="800">PORT ← · FWD</text>
+            <text x="580" y="310" fill="#b45309" fontSize="13" fontWeight="800" textAnchor="end">AFT · PORT →</text>
+            <text x="475" y="328" fill="#334e68" fontSize="12" fontWeight="700" textAnchor="middle">Looking aft reverses the left / right picture.</text>
           </g>
           <g className={hi('reference-existing')}>
             <rect x="565" y="112" width="18" height="48" fill="#64748b" />
@@ -518,9 +519,9 @@ export function SceneViewer({ mode, spot }: { mode: SceneMode; spot: string }) {
   const handlePartKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let next = index;
     if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % parts.length;
-    else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index - 1 + BOAT_PARTS.length) % BOAT_PARTS.length;
+    else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index - 1 + parts.length) % parts.length;
     else if (event.key === 'Home') next = 0;
-    else if (event.key === 'End') next = BOAT_PARTS.length - 1;
+    else if (event.key === 'End') next = parts.length - 1;
     else return;
     event.preventDefault();
     partRefs.current[next]?.focus();
