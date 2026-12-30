@@ -460,15 +460,16 @@ describe('FAB reference recognition — source-checked subset', () => {
     const twin = buildFabLocation(FAB_LOCATION_TWIN);
     expect(twin.doorId).toBe('fab-location');
     expect(twin.steps.map((s) => s.id)).toEqual([
-      'frame-reference', 'axis-reference', 'buttock-reference', 'fab-order', 'installation-order', 'intersection-check',
+      'view-direction', 'frame', 'axis', 'buttock', 'existing-structure', 'classroom-order', 'book-four-references', 'verify',
     ]);
     const params = freshParams('fab-location', 88421, [MATH_IMPLS['fab-location'].key(FAB_LOCATION_TWIN)]);
+    expect(['LOOKING FORWARD', 'LOOKING AFT']).toContain(params.viewDirection);
     expect(['FWD', 'AFT']).toContain(params.frameDirection);
     expect(['AMA', 'BMA']).toContain(params.axisDirection);
     expect(['PORT', 'STBD']).toContain(params.buttockDirection);
     expect(MATH_IMPLS['fab-location'].key(params)).not.toBe(MATH_IMPLS['fab-location'].key(FAB_LOCATION_TWIN));
     const drill = buildFabLocation(params);
-    expect(drill.steps).toHaveLength(6);
+    expect(drill.steps).toHaveLength(8);
     for (const step of drill.steps) {
       expect(step.blanks).toHaveLength(1);
       expect(step.blanks[0].kind).toBe('choice');
@@ -477,7 +478,7 @@ describe('FAB reference recognition — source-checked subset', () => {
     }
     const solved = solvedEntries(drill);
     drill.steps.forEach((step) => expect(step.firstWrong(solved)).toBeNull());
-    expect(drill.prompt).toContain('no real coordinates');
+    expect(drill.prompt).toContain('no dimensions');
   });
 });
 describe('job doors use the same step contract', () => {
