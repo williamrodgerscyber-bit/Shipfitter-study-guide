@@ -1572,7 +1572,7 @@
     "depends": [
       "P14A"
     ],
-    "status": "in_progress",
+    "status": "verify",
     "claim": {
       "agent": "Hark",
       "branch": "agent/F-P15-03-visual-upgrade",
@@ -1580,7 +1580,42 @@
       "expires_at": "Fri 2027-01-01 11:55 AM EST (UTC-05:00)",
       "pr": 42
     },
-    "evidence": null,
+    "evidence": {
+      "commands": [
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npm run check:p06",
+        "npm run check:p07",
+        "npm run check:p08",
+        "npm run check:p09",
+        "npm run check:p10",
+        "npm run check:p13",
+        "npm run check:p14a",
+        "node scripts/agent-check.mjs",
+        "node scripts/agent-next.mjs",
+        "Playwright Chromium as Android (Pixel 7 UA, is_mobile, has_touch, DPR 2.6) at 412x915 and 360x800"
+      ],
+      "results": [
+        "Local: typecheck, unit tests, validators, build and check:p06/p07/p08/p09/p10/p13/p14a all passed (axe WCAG 2.2 AA included).",
+        "GitHub Actions on head 08c3985be46a05536d4362f61217e85ec85b0f26: CI check, Agent Check, privacy and CodeQL all success.",
+        "Played build, smallest text: lessons/Test/job doors 7-7.5px before, 12px after (uppercase badges only); labels 14px, instructions 16px. Home 12.2px before and 12px after (badges).",
+        "Played build, smallest control: Fraction boxes 54x27 and Close 40x40 (360) before; 44x44 or larger everywhere after at 412 and 360.",
+        "No horizontal scroll on any screen; fixed bottom bars never cover content at max scroll (19-53px clear); a focused field at 360x430 stays above the action bar; Home tab bar hides while typing.",
+        "Home document height 6008px -> 4475px at 412x915 (6424 -> 4958 at 360x800). All 17 tracks and every door stay reachable.",
+        "Offline: service worker controls the page, cache sf-trainer:<folder>:app-shell-p15-2026-12-30-7, offline reload renders the styled cockpit.",
+        "Look only: no wording, math, checking, scoring, data, topic or VERIFIED/UNVERIFIED change; calculator logic untouched (P17)."
+      ],
+      "commit": "08c3985be46a05536d4362f61217e85ec85b0f26",
+      "pr": 42,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/42",
+      "version": "app-shell-p15-2026-12-30-7",
+      "screenshots": [],
+      "unverified_count": 0,
+      "checker": "GitHub Actions CI + Agent Check (exact PR head); Will's phone play pending (P15 gate)"
+    },
     "acceptance": "Look only: text >=12px (labels >=14, instructions >=16), taps >=44px, one app system, no content change",
     "prompt": "prompts/F-P15-03.md",
     "acceptance_sha256": "9603de7d9309f493"
