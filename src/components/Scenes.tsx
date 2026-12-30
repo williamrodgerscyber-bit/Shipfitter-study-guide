@@ -62,11 +62,11 @@ export function Scene({ mode, spot }: { mode: SceneMode; spot: string }) {
         <>
           <text x="150" y="28" fill="#102a43" fontSize="17" fontWeight="800" textAnchor="middle">SIDE VIEW · FWD / AFT</text>
           <path d="M 25 170 Q 145 80 275 170 L 275 250 L 25 250 Z" fill="#dbeafe" stroke="#334e68" strokeWidth="2" />
-          <g className={hi('reference-frame')}>
+          <g data-testid="scene-part-reference-frame" className={hi('reference-frame')}>
             <line x1="150" y1="90" x2="150" y2="250" stroke="#005ea8" strokeWidth="5" />
             <text x="150" y="76" fill="#005ea8" fontSize="14" fontWeight="800" textAnchor="middle">FRAME</text>
           </g>
-          <g className={hi('reference-axis')}>
+          <g data-testid="scene-part-reference-axis" className={hi('reference-axis')}>
             <line x1="28" y1="180" x2="272" y2="180" stroke="#15803d" strokeWidth="3" strokeDasharray="8 5" />
             <line x1="28" y1="140" x2="272" y2="140" stroke="#15803d" strokeWidth="4" />
             <text x="150" y="128" fill="#15803d" fontSize="14" fontWeight="800" textAnchor="middle">SAMPLE AMA / BMA HEIGHT PLANE</text>
@@ -85,7 +85,7 @@ export function Scene({ mode, spot }: { mode: SceneMode; spot: string }) {
             <line x1="475" y1="65" x2="475" y2="275" stroke="#64748b" strokeWidth="3" strokeDasharray="6 5" />
             <text x="475" y="294" fill="#334e68" fontSize="13" fontWeight="700" textAnchor="middle">VERTICAL CENTERLINE</text>
           </g>
-          <g className={hi('reference-buttock')}>
+          <g data-testid="scene-part-reference-buttock" className={hi('reference-buttock')}>
             <line x1="520" y1="75" x2="520" y2="265" stroke="#7c3aed" strokeWidth="5" />
             <text x="525" y="58" fill="#7c3aed" fontSize="13" fontWeight="800" textAnchor="middle">BUTTOCK</text>
           </g>
@@ -181,6 +181,7 @@ export function Scene({ mode, spot }: { mode: SceneMode; spot: string }) {
         </>
       );
       break;
+    case 'ship-reference':
     case 'spots-dots':
       label = 'FAB reference key: Frame = fore/aft, Axis / Main Axis = AMA/BMA height, Buttock = off-centerline; the book's full location may also require an existing-structure reference. Abstract coordinate diagram only, not to scale, no spot/dot assignments.';
       body = (
@@ -211,7 +212,7 @@ export function Scene({ mode, spot }: { mode: SceneMode; spot: string }) {
           <g className={hi('reference-view')}>
             <text x="55" y="60" fill="#f2f7ff" fontSize="14" fontWeight="800">READ VIEW LABEL FIRST · FWD / AFT / PORT / STBD</text>
           </g>
-          <g className={hi('reference-order')}>
+          <g data-testid="fab-classroom-sequence" className={hi('reference-order')}>
             <text x="55" y="82" fill="#f2f7ff" fontSize="14" fontWeight="800">FAB MEMORY AID = Frame · Axis · Buttock · Orientation</text>
           </g>
           <g className={hi('reference-existing')}>
