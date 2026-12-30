@@ -87,6 +87,29 @@ export function Paper({ inst, entries, upToStep, blankView, frozenBlank, spot = 
       view === 'active' || view === 'empty' || spotSet.has(c.id) ? ' is-spot' : ''
     }`;
     if (bl.kind === 'mark') return <span key={key} />; // marks render in their own row
+    if (bl.kind === 'choice') {
+      if (view === 'hidden') return <span key={key} className={`${cls} is-hidden`} aria-hidden="true" />;
+      if (view === 'active' && onChange)
+        return (
+          <select
+            key={key}
+            className={`${cls} pp-choice`}
+            aria-label={bl.label}
+            data-blank={bl.id}
+            value={entries[bl.id] ?? ''}
+            disabled={frozen}
+            onChange={(ev) => onChange(bl.id, ev.target.value)}
+          >
+            <option value="">Choose…</option>
+            {(bl.options ?? []).map((option) => <option key={option} value={option}>{option}</option>)}
+          </select>
+        );
+      return (
+        <span key={key} className={`${cls} pp-choice is-static`} data-blank={bl.id}>
+          {view === 'filled' ? entries[bl.id] || 'Choose…' : 'Choose…'}
+        </span>
+      );
+    }
     if (view === 'hidden') return <span key={key} className={`${cls} is-hidden`} aria-hidden="true" />;
     if (view === 'active' && onChange)
       return (
