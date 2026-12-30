@@ -1216,7 +1216,7 @@ export function buildFabLocation(params: Params): ProblemInst {
         mark('orderButtock', 'Third · Buttock', true),
       ],
       firstWrong: (e) => (!markOn(e.orderFrame) ? 'orderFrame' : !markOn(e.orderAxis) ? 'orderAxis' : !markOn(e.orderButtock) ? 'orderButtock' : null),
-      show: () => 'Sample address: FR ' + p.frame + ' / ' + p.axisFeet + ' ft ' + p.axisSide + ' / ' + p.buttockFeet + ' ft ' + p.buttockSide + ' CL / ' + p.existingValue + ' ' + p.existingUnit + '. The procedure-order sheet gives Frame → Axis → Buttock → intersection. The handbook FAB memory card also lists Orientation; p.401 physical installation sets orientation before line layout. Keep these distinct.',
+      show: () => 'Sample address: FR ' + p.frame + ' / ' + p.axisFeet + ' ft ' + p.axisSide + ' / ' + p.buttockFeet + ' ft ' + p.buttockSide + ' CL / ' + p.existingValue + ' ' + p.existingUnit + '. The classroom FAB memory order is Frame → Axis → Buttock. The physical installation sequence separately confirms the proper cell and orientation before line layout. Keep these distinct.',
       fix: () => 'Use Frame → Axis → Buttock to identify the coordinate references. Confirm the proper cell and orient FWD/AFT/PORT/STARBOARD before physical line layout. Do not treat the memory aid as the action sequence; the book may also require the existing-structure reference as the fourth exact-location reference.',
       spot: ['reference-order'],
     },
