@@ -1,0 +1,15 @@
+.notebook{display:grid;gap:14px;min-width:0}
+.notebook .nb-head,.nb-tabs{display:flex;align-items:center;flex-wrap:wrap;gap:6px;justify-content:space-between}
+.notebook .nb-head h2,.notebook p{margin:0}
+.notebook .nb-head span,.notebook small{color:#ffd083;font-weight:700;letter-spacing:.05em}
+.nb-tabs button,.notebook select{background:#102546;color:#edf5ff;border:1px solid #507298;border-radius:9px;padding:10px 8px;font:inherit;min-height:44px;flex:auto}
+.nb-tabs button{cursor:pointer;font-weight:650}
+.nb-tabs button[aria-pressed=true]{background:#ffc25a;color:#142039;border-color:#ffc25a}
+.notebook select{max-width:100%;margin-left:4px}
+.notebook aside,.notebook article,.nb-work{display:grid;gap:10px;line-height:1.55;overflow-wrap:anywhere}
+.notebook article{border:1px solid #456389;background:#071729;padding:16px;border-radius:12px}
+.notebook article h3{color:#fff;font-size:1.18rem;line-height:1.4;margin:0}
+.notebook article b{color:#85e4dc;display:block}
+.notebook article .p05-btn{justify-self:start}
+.notebook .nb-work{border-top:1px solid #344d6c;padding-top:10px;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.nb-tabs button{flex:1 1 42%}.notebook select{display:block;width:100%;margin:4px 0 0}}

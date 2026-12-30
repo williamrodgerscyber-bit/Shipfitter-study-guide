@@ -1,3 +1,4 @@
+import { Notebook } from './Notebook';
 import { useMemo, useRef, useState } from 'react';
 import type { SaveData } from '../engine/storage';
 import {
@@ -155,8 +156,9 @@ export function ShellHome({ save, resumeText, onContinue, onGo, onOpenDoor, onOp
         </div>
       </section>
 
+      <Notebook />
       <section className="p05-card" aria-labelledby="math-first-title" data-testid="math-first">
-        <h2 id="math-first-title">Math training — start here</h2>
+        <h2 id="math-first-title">More math lessons</h2>
         <p>Recognition → procedure and why → worked example → calculator keys → guided drill → independent drill.</p>
         <p>Use your book, notes and calculator throughout. Repeat with new numbers; no mandatory quiz.</p>
         <div className="p05-btn-row">
