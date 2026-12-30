@@ -1619,5 +1619,25 @@
     "acceptance": "Look only: text >=12px (labels >=14, instructions >=16), taps >=44px, one app system, no content change",
     "prompt": "prompts/F-P15-03.md",
     "acceptance_sha256": "9603de7d9309f493"
+  },
+  {
+    "id": "F-RFR-01",
+    "title": "RFR conflict out of learner UI (neutral frame-web placeholder)",
+    "phase": "demo",
+    "depends": [
+      "P14A"
+    ],
+    "status": "in_progress",
+    "claim": {
+      "agent": "Hark",
+      "branch": "agent/F-RFR-01-rfr-placeholder",
+      "claimed_at": "Wed 2026-12-30 4:45 PM EST (UTC-05:00)",
+      "expires_at": "Fri 2027-01-01 4:45 PM EST (UTC-05:00)",
+      "pr": null
+    },
+    "evidence": null,
+    "acceptance": "No RFR 77/65 numbers or conflict in learner UI or bundle; neutral frame-web placeholder only, title-only, unscored, not drilled",
+    "prompt": "prompts/F-RFR-01.md",
+    "acceptance_sha256": "c8afcaa8ed4e05f6"
   }
 ]

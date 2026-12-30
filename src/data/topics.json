@@ -749,8 +749,8 @@
           "note": "LOCKED: do not teach as fact until verified against book/blueprint"
         },
         {
-          "id": "uv-rfr-77-65",
-          "title": "RFR 77 vs 65",
+          "id": "uv-frame-web-exception",
+          "title": "Frame-web exception — waiting on instructor",
           "group": "unverified-do-not-score",
           "source_status": "UNVERIFIED",
           "scored": false,

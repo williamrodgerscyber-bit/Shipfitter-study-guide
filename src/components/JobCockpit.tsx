@@ -647,8 +647,8 @@ export function JobCockpit({ door, draft: saved, initialRoute, onRoute, gate, ma
               <div className="ad-ref-head">FLAGGED UNSCORED — CONFIRM WITH BOOK / BLUEPRINT / INSTRUCTOR</div>
               <ul className="ad-ref-list">
                 <li>
-                  <b>RFR 77 vs RFR 65</b>
-                  <span>Book pages disagree on the frame line side — do not pick one.</span>
+                  <b>Frame-web exception</b>
+                  <span>Waiting on instructor — not taught, not scored.</span>
                 </li>
                 <li>
                   <b>J0039 J/E vs K/F</b>
