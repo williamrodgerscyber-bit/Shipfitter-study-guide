@@ -470,26 +470,15 @@
       "P09",
       "P10"
     ],
-    "status": "waiting_owner",
-    "claim": null,
-    "evidence": {
-      "commands": [
-        "CI run 52626177959 on P11 PR code head b6398bd47db28fa27a94401aa26d95572557e1c6",
-        "Agent Check run 52626178003 on P11 PR code head b6398bd47db28fa27a94401aa26d95572557e1c6"
-      ],
-      "results": [
-        "Both workflows passed on the P11 code head.",
-        "P11 acceptance requires a three-run extent sample, but LOCKS.md requires any unverified topic to remain title-only. The PR labels the extent clarification unverified pending book/instructor confirmation.",
-        "PR #29 is draft and unmerged. J0039 J/E vs K/F remains unresolved and stop-and-ask. Owner decision is required; acceptance and locks were not edited."
-      ],
-      "commit": "b6398bd47db28fa27a94401aa26d95572557e1c6",
-      "pr": 29,
-      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/29",
-      "version": "P11 held; no release",
-      "screenshots": [],
-      "unverified_count": 447,
-      "checker": "GitHub Actions CI + Agent Check on P11 code head"
+    "status": "in_progress",
+    "claim": {
+      "agent": "ChatGPT",
+      "branch": "agent/P11-rebased-main",
+      "claimed_at": "2026-12-30T02:35:00Z",
+      "expires_at": "2027-01-01T02:35:00Z",
+      "pr": null
     },
+    "evidence": null,
     "acceptance": "3 runs highlight fourth dark; conflicts honest",
     "prompt": "prompts/P11.md",
     "acceptance_sha256": "23690029760eaecf"
