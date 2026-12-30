@@ -46,7 +46,7 @@ describe('distinct blank-check error kinds', () => {
     expect(classifyErrorKind(door, inst, 2, 'axisAma', {})).toBe('blueprint');
     expect(classifyErrorKind(door, inst, 3, 'buttockPort', {})).toBe('blueprint');
     expect(classifyErrorKind(door, inst, 4, 'existingValue', {})).toBe('blueprint');
-    expect(classifyErrorKind(door, inst, 5, 'existingUnit', {})).toBe('unit');
+    expect(classifyErrorKind(door, inst, 5, 'existingFt', {})).toBe('unit');
     expect(classifyErrorKind(door, inst, 6, 'orderFrame', {})).toBe('order');
     expect(classifyErrorKind(door, inst, 7, 'refExisting', {})).toBe('blueprint');
     expect(classifyErrorKind(door, inst, 8, 'viewChecked', {})).toBe('blueprint');
