@@ -1,4 +1,5 @@
 name: Deploy public demo and proof to GitHub Pages
+# Main is the deployment source; the clean-main alias is synchronized after release.
 
 on:
   push:
