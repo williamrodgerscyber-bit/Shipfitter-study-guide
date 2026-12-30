@@ -1,0 +1,162 @@
+#!/usr/bin/env node
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { setTimeout as delay } from 'node:timers/promises';
+import { chromium } from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+
+const base = 'http://127.0.0.1:4173';
+const server = spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], {
+  stdio: 'ignore',
+  env: process.env,
+});
+
+async function waitForServer() {
+  for (let i = 0; i < 40; i += 1) {
+    try {
+      const response = await fetch(base);
+      if (response.ok) return;
+    } catch {}
+    await delay(500);
+  }
+  throw new Error('Vite preview did not become ready on port 4173.');
+}
+
+async function axeClean(page, label) {
+  const result = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  assert.deepEqual(result.violations, [], `axe violations on ${label}`);
+}
+
+async function checkStep(page, expectedId, fill) {
+  const guided = page.getByTestId('guided');
+  await guided.waitFor({ state: 'visible' });
+  assert.equal(await guided.getAttribute('data-step-id'), expectedId, `expected guided step ${expectedId}`);
+  await fill();
+  await page.locator('.ad-check').click();
+  await page.locator('.ad-forward').click();
+}
+
+async function skipStep(page, expectedId) {
+  const guided = page.getByTestId('guided');
+  await guided.waitFor({ state: 'visible' });
+  assert.equal(await guided.getAttribute('data-step-id'), expectedId, `expected guided step ${expectedId}`);
+  await page.locator('.ad-skip').click();
+  await page.locator('.ad-forward').click();
+}
+
+async function checkViewport(viewport) {
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const context = await browser.newContext({ viewport });
+    const page = await context.newPage();
+    await page.goto(`${base}/?view=search`, { waitUntil: 'networkidle' });
+    await page.getByTestId('search-screen').waitFor({ state: 'visible' });
+    await page.getByTestId('search-query').fill('frame axis buttock');
+    await page.getByTestId('search-result-door-fab-location').waitFor({ state: 'visible' });
+    await page.getByTestId('search-result-door-fab-location').getByRole('button', { name: 'Open lesson' }).click();
+    await page.waitForURL(/door=fab-location/);
+    await page.getByTestId('fab-location-cockpit').waitFor({ state: 'visible' });
+
+    const scene = page.getByTestId('scene-viewer');
+    await scene.waitFor({ state: 'visible' });
+    assert.equal(await scene.getAttribute('data-scene'), 'ship-reference');
+    await page.getByTestId('scene-part-reference-frame').waitFor({ state: 'visible' });
+    await page.getByTestId('scene-part-reference-axis').waitFor({ state: 'visible' });
+    await page.getByTestId('scene-part-reference-buttock').waitFor({ state: 'visible' });
+    const classroom = page.getByTestId('fab-classroom-sequence');
+    await classroom.waitFor({ state: 'visible' });
+    const classroomText = await classroom.innerText();
+    assert.match(classroomText, /packet, EPL, and blueprint agree/i);
+    assert.match(classroomText, /Reusable wood: masking tape/i);
+    assert.match(classroomText, /Metal: use paint pen/i);
+    assert.match(classroomText, /Never use tape or chalk on metal/i);
+    assert.match(classroomText, /teacher check/i);
+    assert.match(classroomText, /Break down the cell/i);
+    assert.match(classroomText, /exact Chapter 12 §12a spot\/dot definitions remain title-only/i);
+    await axeClean(page, `FAB twin and classroom workflow ${viewport.width}x${viewport.height}`);
+
+    await page.locator('[data-stage-tab="guided"]').click();
+    let guided = page.getByTestId('guided');
+    await guided.waitFor({ state: 'visible' });
+    assert.equal(await guided.getAttribute('data-step-id'), 'view-direction');
+    const hints = page.getByTestId('hint-ladder');
+    await hints.waitFor({ state: 'visible' });
+    assert.equal(await hints.getAttribute('open'), null, 'hint ladder is closed until requested');
+    assert.equal(await hints.locator('.ck-hint-list').count(), 0, 'hint text is not rendered before opening');
+    const prompt = await guided.getByTestId('prompt').innerText();
+    assert.match(prompt, /SAMPLE ONLY/);
+    const view = prompt.match(/LOOKING (FORWARD|AFT)/)?.[0];
+    const frame = prompt.match(/FR (\d+)/)?.[1];
+    const axis = prompt.match(/MAIN AXIS (\d+) ft (AMA|BMA)/);
+    const buttock = prompt.match(/BUTTOCK (\d+) ft (PORT|STARBOARD) CL/);
+    const existing = prompt.match(/EXISTING STRUCTURE (\d+) (ft|in)/);
+    assert.ok(view && frame && axis && buttock && existing, 'sample address contains all random-only reference fields');
+
+    await checkStep(page, 'view-direction', async () => {
+      const id = view === 'LOOKING FORWARD' ? 'viewForward' : 'viewAft';
+      await page.getByTestId('paper-live').locator(`[data-blank="${id}"]`).click();
+    });
+    await checkStep(page, 'frame', async () => {
+      await page.getByTestId('paper-live').locator('input[data-blank="frame"]').fill(frame);
+    });
+    await checkStep(page, 'axis', async () => {
+      await page.getByTestId('paper-live').locator('input[data-blank="axisFeet"]').fill(axis[1]);
+      await page.getByTestId('paper-live').locator(`[data-blank="${axis[2] === 'AMA' ? 'axisAma' : 'axisBma'}"]`).click();
+    });
+    await checkStep(page, 'buttock', async () => {
+      await page.getByTestId('paper-live').locator('input[data-blank="buttockFeet"]').fill(buttock[1]);
+      await page.getByTestId('paper-live').locator(`[data-blank="${buttock[2] === 'PORT' ? 'buttockPort' : 'buttockStarboard'}"]`).click();
+    });
+    await checkStep(page, 'existing-structure', async () => {
+      await page.getByTestId('paper-live').locator('input[data-blank="existingValue"]').fill(existing[1]);
+    });
+    await checkStep(page, 'existing-unit', async () => {
+      await page.getByTestId('paper-live').locator('select[data-blank="existingUnit"]').selectOption(existing[2]);
+    });
+    await skipStep(page, 'classroom-order');
+    await skipStep(page, 'book-four-references');
+    await checkStep(page, 'verify', async () => {
+      await page.getByTestId('paper-live').locator('[data-blank="viewChecked"]').click();
+      await page.getByTestId('paper-live').locator('[data-blank="unitsChecked"]').click();
+      await page.getByTestId('paper-live').locator('[data-blank="fourRefsChecked"]').click();
+    });
+    await page.getByText('Another Checklist (new numbers)').waitFor({ state: 'visible' });
+    const oldPrompt = prompt;
+    await page.getByRole('button', { name: 'Another Checklist (new numbers)' }).click();
+    guided = page.getByTestId('guided');
+    await guided.waitFor({ state: 'visible' });
+    assert.equal(await guided.getAttribute('data-step-id'), 'view-direction');
+    const newPrompt = await guided.getByTestId('prompt').innerText();
+    assert.notEqual(newPrompt, oldPrompt, 'new checklist uses a changed random address');
+
+    await skipStep(page, 'view-direction');
+    guided = page.getByTestId('guided');
+    assert.equal(await guided.getAttribute('data-step-id'), 'frame');
+    await page.getByTestId('paper-live').locator('input[data-blank="frame"]').fill('999');
+    await page.locator('.ad-check').click();
+    const errorKind = page.getByTestId('error-kind');
+    await errorKind.waitFor({ state: 'visible' });
+    assert.equal(await errorKind.getAttribute('data-error-kind'), 'blueprint', 'wrong frame reference is diagnosed as a blueprint error');
+    await axeClean(page, `FAB guided freeze ${viewport.width}x${viewport.height}`);
+
+    const overflow = await page.evaluate(() => ({
+      client: document.documentElement.clientWidth,
+      scroll: document.documentElement.scrollWidth,
+    }));
+    assert.ok(overflow.scroll <= overflow.client + 1, `horizontal overflow at ${viewport.width}px: ${JSON.stringify(overflow)}`);
+    await context.close();
+  } finally {
+    await browser.close();
+  }
+}
+
+try {
+  await waitForServer();
+  await checkViewport({ width: 1280, height: 800 });
+  await checkViewport({ width: 390, height: 844 });
+  process.stdout.write('P13 FAB location decoder: desktop/mobile, one-field flow, classroom workflow, hint gating, error diagnosis, and axe checks passed.\n');
+} finally {
+  server.kill('SIGTERM');
+}
