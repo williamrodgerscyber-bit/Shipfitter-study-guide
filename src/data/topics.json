@@ -594,9 +594,10 @@
           "id": "spots-dots-fab",
           "title": "Spots and Dots (FAB: Frame-Axis-Buttock Coordinates)",
           "group": "layout-squaring-spots",
-          "source_status": "UNVERIFIED",
-          "scored": false,
-          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+          "source_status": "VERIFIED",
+          "scored": true,
+          "note": "VERIFIED: Frame → Axis → Buttock coordinate references, book four-reference exact-location check, and classroom layout order. This does not teach exact 12a spots/dots conventions; those remain title-only.",
+          "registry_id": "fab-location"
         },
         {
           "id": "spots-dots-cumulative",
@@ -604,7 +605,7 @@
           "group": "layout-squaring-spots",
           "source_status": "UNVERIFIED",
           "scored": false,
-          "note": "UNVERIFIED: method not yet checked against Will's Shipfitting Fundamentals textbook or blueprints."
+          "note": "UNVERIFIED GAP: exact Chapter 12 §12a pp.353–358 spot/dot definitions and cumulative-from-datum spacing are not fully source-checked. Title-only; no practice, score, or answer key."
         },
         {
           "id": "centering-equal-pieces",
