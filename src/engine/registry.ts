@@ -760,7 +760,77 @@ export const DOORS: readonly DoorEntry[] = [
   mathPlaceholder('geometry', 'Layout Geometry', 'Square, radius, equal divisions, angles.', ['geometry', 'layout', '3-4-5', 'square', 'radius', 'equal divisions'], 'book-math', 'layout geometry'),
   mathPlaceholder('chains', 'Blueprint Math & Chains', 'Missing lengths, gaps, EPL / JSI quantities.', ['dimension chains', 'missing length', 'gaps', 'epl', 'jsi', 'tolerances', 'jacking'], 'book-math', 'blueprint chain rules and tolerances'),
 
-  /* ---------------- Job doors ---------------- */
+  /* ---------------- FAB reference recognition: source-verified subset ---------------- */
+
+const FAB_LOCATION_STEPS: StepTemplate[] = [
+  {
+    id: 'frame-reference', title: 'Identify the Frame reference',
+    before_state: 'The sample location includes a fore-and-aft direction.',
+    instruction: 'Choose the reference used to identify the fore-and-aft position.',
+    procedure_order: ['Read the FWD or AFT direction.', 'Identify the named frame reference.', 'Do not invent a frame number or spacing.'],
+    why: 'Frame references establish the fore-and-aft position.',
+    blank_fields: [{ id: 'answer-frame-reference', label: 'Choose the reference', kind: 'choice' }],
+    check: 'Frame is selected for the fore-and-aft coordinate.', after_state: 'The Frame reference is identified.',
+    highlight_target: 'frame', coach_broken_step: 'Use Frame for the fore-and-aft coordinate.',
+    common_trap: 'Using the Axis or Buttock reference for the fore-and-aft coordinate.', mistake_ledger_key: 'fab-location.frame-reference',
+  },
+  {
+    id: 'axis-reference', title: 'Identify the Axis reference',
+    before_state: 'The sample location includes an above-or-below Main Axis direction.',
+    instruction: 'Choose the reference used for height above or below the Main Axis.',
+    procedure_order: ['Read AMA or BMA.', 'Identify the Main Axis / Axis reference.', 'Do not invent a height value.'],
+    why: 'The Main Axis is the reference origin for vertical measurements.',
+    blank_fields: [{ id: 'answer-axis-reference', label: 'Choose the reference', kind: 'choice' }],
+    check: 'Axis / Main Axis is selected for the above-or-below coordinate.', after_state: 'The Axis reference is identified.',
+    highlight_target: 'axis', coach_broken_step: 'Use the Main Axis for the above-or-below height coordinate.',
+    common_trap: 'Using the base line as the Main Axis.', mistake_ledger_key: 'fab-location.axis-reference',
+  },
+  {
+    id: 'buttock-reference', title: 'Identify the Buttock reference',
+    before_state: 'The sample location includes a port-or-starboard off-centerline direction.',
+    instruction: 'Choose the reference family used for the off-centerline location.',
+    procedure_order: ['Face FWD to keep PORT and STBD consistent.', 'Read PORT or STBD.', 'Identify the Buttock reference; do not invent an offset.'],
+    why: 'Buttock lines define the off-centerline reference grid.',
+    blank_fields: [{ id: 'answer-buttock-reference', label: 'Choose the reference', kind: 'choice' }],
+    check: 'Buttock is selected for the off-centerline coordinate.', after_state: 'The Buttock reference is identified.',
+    highlight_target: 'buttock', coach_broken_step: 'Use the Buttock reference for the off-centerline coordinate.',
+    common_trap: 'Confusing a buttock line with the centerline itself.', mistake_ledger_key: 'fab-location.buttock-reference',
+  },
+  {
+    id: 'fab-order', title: 'Use the FAB memory order',
+    before_state: 'The three reference families have been identified.',
+    instruction: 'Select the FAB memory order.',
+    procedure_order: ['F = Frame.', 'A = Axis.', 'B = Buttock.', 'The final letter reminds you to include Orientation.'],
+    why: 'The mnemonic helps recall all three reference families and orientation.',
+    blank_fields: [{ id: 'answer-fab-order', label: 'Choose the reference order', kind: 'choice' }],
+    check: 'Frame → Axis → Buttock is selected.', after_state: 'The FAB memory order is recognized.',
+    highlight_target: 'fab-order', coach_broken_step: 'FAB means Frame, Axis, Buttock, Orientation.',
+    common_trap: 'Treating the mnemonic as the physical installation action order.', mistake_ledger_key: 'fab-location.fab-order',
+  },
+  {
+    id: 'installation-order', title: 'Follow the numbered installation order',
+    before_state: 'The proper cell and orientation must be confirmed before line layout.',
+    instruction: 'Select the numbered classroom installation sequence.',
+    procedure_order: ['Confirm the assigned cell.', 'Orient FWD / AFT / PORT / STBD.', 'Lay out Frame, then Axis, then Buttock.', 'The intersection identifies the foundation location.'],
+    why: 'The book-numbered action sequence places orientation before the three line references; FAB is only the memory aid.',
+    blank_fields: [{ id: 'answer-installation-order', label: 'Choose the action order', kind: 'choice' }],
+    check: 'Cell → orient → Frame → Axis → Buttock → intersection is selected.', after_state: 'The numbered installation order is recognized.',
+    highlight_target: 'install-order', coach_broken_step: 'Use the numbered sequence: proper cell, orient, Frame, Axis, Buttock, intersection.',
+    common_trap: 'Reordering the physical steps to match the FAB mnemonic.', mistake_ledger_key: 'fab-location.installation-order',
+  },
+  {
+    id: 'intersection-check', title: 'Check the location',
+    before_state: 'Frame, Axis, and Buttock references have been identified.',
+    instruction: 'Select what establishes the foundation location.',
+    procedure_order: ['Confirm the proper cell.', 'Confirm orientation.', 'Identify Frame, Axis, and Buttock.', 'Check their intersection with the instructor.'],
+    why: 'The three reference lines intersect at the foundation location.',
+    blank_fields: [{ id: 'answer-intersection-check', label: 'Choose the location check', kind: 'choice' }],
+    check: 'The intersection of the three references is selected.', after_state: 'The reference intersection is recognized; the instructor check remains required.',
+    highlight_target: 'intersection', coach_broken_step: 'The three reference lines meet at the foundation location.',
+    common_trap: 'Treating a pictorial or guessed measurement as the location authority.', mistake_ledger_key: 'fab-location.intersection-check',
+  },
+];
+/* ---------------- Job doors ---------------- */
   {
     id: 'blueprint',
     title: 'Blueprint',
