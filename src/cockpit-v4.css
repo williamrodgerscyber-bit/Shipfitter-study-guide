@@ -865,4 +865,4 @@ html.sf-force-phone .ck-choices {
 }
 
 /* Explicit error contrast independent of the paper background. */
-.ad-hand .pp-box.is-frozen { background: #641e2b; color: #fff4f5; }
+.ad-hand .pp-box.is-frozen { background: #641e2b !important; color: #fff4f5; }
