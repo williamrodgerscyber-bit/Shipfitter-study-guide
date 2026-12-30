@@ -28,12 +28,12 @@
           "status": "verified"
         }
       ],
-      "plainMeaning": "The coordinate-location sequence is Frame → Axis → Buttock → intersection. The handbook’s FAB memory card also lists Orientation, while the procedure-order sheet lists the three coordinate references and the numbered p.401 physical installation sequence establishes orientation before line layout. Keep the mnemonic, coordinate references, and physical action order distinct. The book’s exact location method also includes distance from the named existing structure as a fourth reference.",
+      "plainMeaning": "The classroom FAB memory order is Frame → Axis → Buttock. The numbered p.401 physical installation sequence separately confirms the proper cell and orientation before line layout. Keep the mnemonic and physical action order distinct. The book’s exact location method also includes distance from the named existing structure as a fourth reference.",
       "recognitionClue": "Look for the drawing view label, an FR number, AMA or BMA, PORT or STARBOARD, and a named existing structure. Read the view direction before translating port/starboard into left/right.",
       "expertOrder": [
         "Confirm the assigned cell and the matching installation view; if the cell or view is unclear, stop and ask the instructor.",
         "Read the Lines of Ship and the printed view direction; orient FWD, AFT, PORT, and STARBOARD from the drawing.",
-        "Read the FR number for the fore-and-aft frame reference. Frame spacing varies; do not assume a fixed four-foot frame spacing.",
+        "Read the FR number for the fore-and-aft frame reference. Frame lines vary from 1 to 5 feet apart; do not assume a fixed four-foot interval.",
         "Read height from the Main Axis: AMA is above and BMA is below. Water Lines are horizontal and spaced at four-foot intervals.",
         "Read port/starboard from the vertical centerline and the named Buttock offset. Buttock Lines are parallel to the vertical centerline and spaced at four-foot intervals.",
         "Read the distance and unit from the named existing structure as the fourth book reference.",
