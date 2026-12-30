@@ -42,7 +42,7 @@ export function classifyErrorKind(
   // FAB location mistakes are blueprint-reference errors, except the explicit unit and sequence checks.
   if (door.id === 'fab-location') {
     if (step.tpl === 'classroom-order') return 'order';
-    if (blank?.id === 'existingUnit') return 'unit';
+    if (step.tpl === 'existing-unit' || blank?.id === 'existingFt' || blank?.id === 'existingIn') return 'unit';
     return 'blueprint';
   }
 
