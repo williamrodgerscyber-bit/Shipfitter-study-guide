@@ -26,5 +26,6 @@
     "current_source_maps": 0,
     "current_exif": 0,
     "deployment": "held_for_P14_active_claim"
-  }
+  },
+  "active_task": "P14"
 }
