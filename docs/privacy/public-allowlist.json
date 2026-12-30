@@ -21,7 +21,8 @@
     "(^|/)\\.env($|/)",
     "(^|/)(?:private|sources|uploads|secrets|raw-source)(?:/|$)",
     "(^|/)[^/]*\\.(?:pdf|doc|docx|xls|xlsx|ppt|pptx|heic|tif|tiff|psd|ai|pem|key|p12|pfx|p7b|p7c|zip|7z|rar|exe|msi|dmg)$",
-    "(^|/)[^/]*\\.map$"
+    "(^|/)[^/]*\\.map$",
+    "(^|/)(?:book|study|quality-control|handwritten|scans|blueprints)(?:/|$)"
   ],
   "deniedContentPatterns": [
     {
