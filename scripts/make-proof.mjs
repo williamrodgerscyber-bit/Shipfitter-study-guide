@@ -1,6 +1,6 @@
 /**
  * Proof generator: serves the built demo/ app, drives it with Playwright at 390x844,
- * screenshots every proof screen and all 26 door deep links, checks deep link + refresh +
+ * screenshots every proof screen and every registered door deep link, checks deep link + refresh +
  * Blueprint flip/close + Resume stage + math jump + offline, and writes:
  *   proof/*.png, proof/doors/*.png, proof/doors/index.html, proof/index.html, proof/evidence.json,
  *   docs/proof-cockpit-v4.md
@@ -520,10 +520,10 @@ const shotCss = `.grid a{display:block;cursor:zoom-in}.grid a:focus-visible{outl
 const viewerHtml = `<dialog class="shot-view" id="shot-view" aria-label="Screenshot viewer"><div class="shot-bar"><b id="shot-title"></b><button type="button" class="shot-close" id="shot-close">Close</button></div><div class="shot-scroll"><img id="shot-img" alt=""></div></dialog><script>\n(() => {\n  const d = document.getElementById('shot-view');\n  const img = document.getElementById('shot-img');\n  const title = document.getElementById('shot-title');\n  if (!d || !img || !title) return;\n  document.querySelectorAll('.grid').forEach((g) => {\n    const p = document.createElement('p');\n    p.className = 'note';\n    p.textContent = 'Tap a screenshot to open it full width. Scroll inside the viewer to see the full phone screen.';\n    g.parentNode.insertBefore(p, g);\n  });\n  const shut = () => { if (d.open) d.close(); };\n  document.addEventListener('click', (e) => {\n    const a = e.target && e.target.closest ? e.target.closest('.grid a[href$=".png"]') : null;\n    if (!a) return;\n    e.preventDefault();\n    const href = a.getAttribute('href');\n    const pic = a.querySelector('img');\n    const label = (pic && pic.alt) || href || 'Screenshot';\n    img.src = href;\n    img.alt = label;\n    title.textContent = (href || '').replace('./', '') + ' — ' + label;\n    document.documentElement.style.overflow = 'hidden';\n    if (typeof d.showModal === 'function') d.showModal(); else window.location.href = a.href;\n  });\n  document.getElementById('shot-close').addEventListener('click', shut);\n  d.addEventListener('click', (e) => { if (e.target === d) shut(); });\n  d.addEventListener('close', () => { document.documentElement.style.overflow = ''; img.removeAttribute('src'); });\n})();\n<\/script>`;
 const pageHtml = (title, body) => `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>${css}${shotCss}</style></head><body><main>${body}</main>${viewerHtml}</body></html>\n`;
 
-fs.writeFileSync(path.join(DOORS_DIR, 'index.html'), pageHtml('Proof — all 26 doors', `
+fs.writeFileSync(path.join(DOORS_DIR, 'index.html'), pageHtml('Proof — all registry doors', `
 <p><a href="../index.html">← Proof index</a></p>
-<h1>All 26 doors — 390×844 phone screenshots</h1>
-<p class="note">Every door opened from its deep link, refreshed, and checked: door/stage/step kept, no horizontal scroll, Blueprint drawer flips EPL / JSI / Manufacturing / Installation and Close returns to the same tab and step. Build: <code>demo/</code> = <code>preview-slice2/</code>. Unmerged; not book truth.</p>
+<h1>All registry doors — 390×844 phone screenshots</h1>
+<p class="note">Every registered door opened from its deep link, refreshed, and checked: door/stage/step kept, no horizontal scroll, Blueprint drawer flips EPL / JSI / Manufacturing / Installation and Close returns to the same tab and step. Build: <code>demo/</code> = <code>preview-slice2/</code>. Unmerged; not book truth.</p>
 <div class="k"><span class="${passCount === DOORS.length ? 'ok' : 'bad'}">${passCount} / ${DOORS.length} doors passed deep link + refresh + Blueprint flip/close</span></div>
 <p><a href="../evidence-doors.json">doors evidence (JSON)</a></p>
 <div class="grid">${doorFigs}</div>`));
@@ -531,8 +531,8 @@ fs.writeFileSync(path.join(DOORS_DIR, 'index.html'), pageHtml('Proof — all 26 
 fs.writeFileSync(path.join(PROOF, 'evidence-doors.json'), JSON.stringify(evidence.doors, null, 2) + '\n');
 fs.writeFileSync(path.join(PROOF, 'evidence.json'), JSON.stringify(evidence, null, 2) + '\n');
 
-const idx = pageHtml('Shipfitter Trainer — cockpit v4 phone proof', `
-<h1>Shipfitter Trainer — Slice 2 cockpit v4 proof</h1>
+const idx = pageHtml('Shipfitter Trainer — P14 phone proof', `
+<h1>Shipfitter Trainer — P14 demo phone proof</h1>
 <p class="note">Phone viewport 390×844. Source commit built <code>${esc(SOURCE_SHA)}</code>, generated ${esc(DATE)} by <code>scripts/make-proof.mjs</code> from the built <code>demo/</code> folder. <code>demo/</code>, <code>preview-slice2/</code> and <code>dist/</code> are the same build (hashes below).</p>
 <div class="warn"><b>Unmerged. Not book truth.</b> No merge until Will judges the exact artifact on his phone. Look pictures are reference only. Book-dependent content stays UNVERIFIED, placeholder and unscored. No demo/download claim.</div>
 <div class="k">
@@ -541,7 +541,7 @@ const idx = pageHtml('Shipfitter Trainer — cockpit v4 phone proof', `
 <span class="${evidence.checks.jobResume?.stage === 'twin' ? 'ok' : 'bad'}">job Resume keeps stage</span>
 <span class="${(evidence.checks.offline?.offlineState?.build || '').startsWith('p14-demo') && !(evidence.checks.offline?.consoleErrors?.length) ? 'ok' : 'bad'}">offline reload, zero console errors</span>
 <span class="${evidence.checks.cacheUpgrade?.step ? 'ok' : 'bad'}">cache upgrade: no deadlock, own-scope cleanup</span>
-<span class="${evidence.checks.testBlueprintTab?.tab === 'cheat' ? 'ok' : 'bad'}">Test Blueprint tab returns to Cheat</span>
+<span class="${evidence.checks.testBlueprintTab?.tab === 'cheat' ? 'ok' : 'bad'}">Test Blueprint drawer returns to Cheat</span>
 <span class="${evidence.checks.soloTimeFreeze?.freeze ? 'ok' : 'bad'}">05 Solo + Time-Freeze</span>
 <span class="${Object.values(evidence.checks.contentHold || {}).every((r) => !r.guided && !r.heldWords) ? 'ok' : 'bad'}">Safety / Torch lessons withheld</span>
 <span class="${home.hscroll <= 0 && home.small === 0 ? 'ok' : 'bad'}">Home: no h-scroll, buttons ≥ 44px</span>
@@ -551,14 +551,14 @@ ${fail.length ? `<div class="warn"><b>Failures:</b><ul>${fail.map((f) => `<li>${
 ${process.env.PROOF_LOCAL_CHECKS === '1' ? `<div class="k"><span class="ok">npm run typecheck: exit 0</span><span class="ok">npm test: ${TEST_COUNT ? `${esc(TEST_COUNT)} / ${esc(TEST_COUNT)} passed` : 'passed'}</span><span class="ok">npm run build: exit 0</span></div>` : ''}
 <h2>Build hashes (SHA-256) — demo/ = preview-slice2/ = dist/</h2>
 <table><thead><tr><th>File</th><th>SHA-256</th><th>Bytes</th></tr></thead><tbody>${hashes}</tbody></table>
-<h2>All 26 doors</h2>
-<p><a href="./doors/index.html"><b>Open the all-26-doors proof page →</b></a></p>
+<h2>All registry doors</h2>
+<p><a href="./doors/index.html"><b>Open the registry-door proof page →</b></a></p>
 <h2>Phone screens (390×844)</h2>
 <div class="grid">${screenFigs}</div>
 <h2>Checks observed in this run</h2>
 <ul>
-<li>Home: ${home.doors} door rows, no horizontal scroll, ${home.small} buttons under 44px. Search “borrow 12” first result: <code>${esc(evidence.checks.search.first)}</code>.</li>
-<li>Adding Decimals 04: handwritten paper, blank answer boxes before Check, spotlight, tabs Teach/Cheat/Calculator/Blueprint, nav Back/Skip/Check/Forward visible in one screen.</li>
+<li>Home: ${home.tracks} track cards, built-lesson count present, no horizontal scroll, ${home.small} buttons under 44px. Search “Adding Decimals” result: <code>${esc(evidence.checks.search.first)}</code>.</li>
+<li>Adding Decimals 04: handwritten paper, blank answer boxes before Check, spotlight, tabs Teach/Cheat/Calculator, separate Blueprint drawer, nav Back/Skip/Check/Forward visible in one screen.</li>
 <li>Blueprint drawer on all ${DOORS.length} doors: EPL, JSI, Manufacturing, Installation SAMPLE tables + chain + flags; Close returns to the previous tab and exact step.</li>
 <li>Calculator collapsed by default; expanded shows only 0–9 . + − × ÷ C ⌫ =.</li>
 <li>Deep link + refresh: ${passCount} / ${DOORS.length} doors kept exact door/stage/step with no horizontal scroll.</li>
@@ -589,9 +589,9 @@ ${process.env.PROOF_LOCAL_CHECKS === '1' ? `<div class="k"><span class="ok">npm 
 <li>Real GAP test format, syllabus, date, grading; no pass score.</li>
 <li>Adding Fractions book method.</li>
 <li>Classroom Cell picture 08; real Boat Scale / Classroom Cell dimensions and spacing.</li>
-<li>The 16 placeholder math doors (listed on Home).</li>
+<li>Additional math topics remain placeholders in the coverage register until source evidence is available; no method is invented or taught.</li>
 </ul>
-<p class="note"><a href="./evidence.json">Full machine-readable evidence (JSON)</a> · <a href="./doors/index.html">All 26 doors</a></p>`);
+<p class="note"><a href="./evidence.json">Full machine-readable evidence (JSON)</a> · <a href="./doors/index.html">All registry doors</a></p>`);
 fs.writeFileSync(path.join(PROOF, 'index.html'), idx);
 
 const mdHashes = Object.entries(evidence.build).map(([f, v]) => `| \`${f}\` | \`${v.sha256}\` |`).join('\n');
@@ -599,7 +599,7 @@ const mdDoors = evidence.doors.map((d) => `| ${d.id} | ${d.title} | ${d.status} 
 const doc = `# Cockpit v4 phone proof (${DATE}, unmerged)
 
 Proof index (browsable after merge on GitHub Pages): https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/
-All 26 doors: https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/doors/
+All registry doors: https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/doors/
 
 Source commit built: \`${SOURCE_SHA}\`. \`demo/\`, \`preview-slice2/\` and \`dist/\` are the same \`npm run build\` output (SHA-256 below).
 
@@ -612,8 +612,8 @@ ${mdHashes}
 ## Observed phone proof (390×844, this run)
 
 - Checks failed in this run: ${fail.length}.${fail.length ? '\n- ' + fail.join('\n- ') : ''}
-- Home: ${home.doors} door rows, no horizontal scroll, ${home.small} visible buttons under 44 px; search “borrow 12” first result \`${evidence.checks.search.first}\`.
-- Adding Decimals 04: handwritten paper (SF Hand loaded), blank answer boxes before Check, spotlight, tabs Teach/Cheat/Calculator/Blueprint, nav Back/Skip/Check/Forward visible in one 390×844 screen.
+- Home: ${home.tracks} track cards, built-lesson count present, no horizontal scroll, ${home.small} visible buttons under 44 px; search “Adding Decimals” result \`${evidence.checks.search.first}\`.
+- Adding Decimals 04: handwritten paper (SF Hand loaded), blank answer boxes before Check, spotlight, tabs Teach/Cheat/Calculator, separate Blueprint drawer, nav Back/Skip/Check/Forward visible in one 390×844 screen.
 - Blueprint drawer: EPL, JSI, Manufacturing and Installation SAMPLE tables + chain + flags on all ${DOORS.length} doors; Close returns to the previous tab and exact step (${passCount} / ${DOORS.length} passed deep link + refresh + flip/close).
 - Calculator collapsed by default; expanded keys are exactly \`7 8 9 ÷ 4 5 6 × 1 2 3 − 0 . ⌫ + C =\`.
 - Math jump from Manufacturing step 2: \`${evidence.checks.jump.jumpUrl}\` (keeps \`jump=1\`); refresh and Resume stay in the jump; finishing returns to Manufacturing step 2 with “${evidence.checks.jump.answer}”.
@@ -621,13 +621,13 @@ ${mdHashes}
 - Installation opens only after the Manufacturing checklist (gate seed); fit/weld tolerances stay UNVERIFIED.
 - Offline reload at \`${evidence.checks.offline.offlineState.url}\`: build \`${evidence.checks.offline.offlineState.build}\`, step \`${evidence.checks.offline.offlineState.step}\`, handwritten font loaded, console errors: ${evidence.checks.offline.consoleErrors.length}.
 - 05 proof captures both Solo Blank and Time-Freeze (first miss: broken step, method, different-numbers example, Retry).
-- Test Readiness: Cheat → Blueprint tab → flip JSI → Close returns to Cheat (exact previous tab).
+- Test Readiness: Cheat → Blueprint drawer → flip JSI → Close returns to Cheat (exact previous tab).
 - Job math jump after a second miss + Fresh rep: the fresh rep gates back to the job numbers before returning; the job step shows the original job answer only after the job numbers are solved.
 - Cache upgrade with an owned old cache present: page loads the requested dec-add guided step (no deadlock); old own-scope cache deleted; \`sf-paper-shell-v4\`, other-folder \`sf-trainer\` and other-scope \`sf-cockpit-v2\` caches preserved.
 - Content hold: Safety / PPE and Tools / Torch doors are withheld from the public demo; their deep links open no lesson and show no held wording.
 - Local checks run before screenshots: \`npm run typecheck\`, \`npm test\` (${TEST_COUNT || 'passed'}), \`npm run build\` — all exit 0. CI on the exact head is recorded on the pull request.
 
-## All 26 doors
+## All registry doors
 
 | Door | Title | Status shown | Deep link + refresh | No h-scroll | Blueprint Close returns |
 |---|---|---|---|---|---|
@@ -642,7 +642,7 @@ ${mdDoors}
 - Real GAP test format, syllabus, date and grading; no pass score.
 - Adding Fractions book method.
 - Classroom Cell picture 08; real Boat Scale / Classroom Cell dimensions and spacing.
-- The 16 placeholder math doors listed on Home.
+- Additional math topics remain placeholders until source evidence is available listed on Home.
 
 ## Look fidelity — reference vs current shell (honest limits)
 
