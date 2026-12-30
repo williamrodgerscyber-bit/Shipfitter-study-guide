@@ -285,7 +285,7 @@ export function BlueprintDrawer({ initial = 'epl', onClose }: { initial?: BpCate
           <span className="ad-bp-badge">SAMPLE · REFERENCE ONLY</span>
           <strong>{content.title}</strong>
         </div>
-        <div className="ad-bp-tablewrap">
+        <div className="ad-bp-tablewrap" role="region" aria-label={`${content.title} table`} tabIndex={0}>
           <table className="ad-bp-table" data-testid={`bp-table-${cat}`}>
             <thead>
               <tr>
