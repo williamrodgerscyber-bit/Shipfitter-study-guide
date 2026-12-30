@@ -725,9 +725,9 @@
     "claim": {
       "agent": "ChatGPT",
       "branch": "agent/P16-math-engine",
-      "claimed_at": "2026-12-30T13:00:00Z",
-      "expires_at": "2027-01-01T13:00:00Z",
-      "pr": null
+      "claimed_at": "2026-12-30T11:56:24Z",
+      "expires_at": "2027-01-01T11:56:24Z",
+      "pr": 37
     },
     "evidence": null,
     "acceptance": "Seed/range tests",
