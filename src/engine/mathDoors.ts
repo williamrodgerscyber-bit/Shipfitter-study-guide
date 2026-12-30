@@ -647,188 +647,6 @@ export function buildFeetInches(params: Params): ProblemInst {
 
 
 
-/* ================= Frame · Axis · Buttock (FAB) ================= */
-
-export interface FrameAxisButtockParts {
-  frame: number;
-  axisFeet: number;
-  axisSide: 'AMA' | 'BMA';
-  buttockFeet: number;
-  buttockSide: 'PORT' | 'STARBOARD';
-  existingValue: number;
-  existingUnit: 'ft' | 'in';
-  view: 'LOOKING FORWARD' | 'LOOKING AFT';
-}
-
-export const FRAME_AXIS_BUTTOCK_TWIN: Params = {
-  frame: 42,
-  axisFeet: 3,
-  axisSide: 'AMA',
-  buttockFeet: 8,
-  buttockSide: 'PORT',
-  existingValue: 2,
-  existingUnit: 'ft',
-  view: 'LOOKING FORWARD',
-};
-
-function frameAxisButtockKey(p: Params): string {
-  return [p.frame, p.axisFeet, p.axisSide, p.buttockFeet, p.buttockSide, p.existingValue, p.existingUnit, p.view].join('|');
-}
-
-export function analyzeFrameAxisButtock(params: Params): FrameAxisButtockParts | null {
-  const frame = Number(params.frame);
-  const axisFeet = Number(params.axisFeet);
-  const buttockFeet = Number(params.buttockFeet);
-  const existingValue = Number(params.existingValue);
-  const existingUnit = String(params.existingUnit);
-  const axisSide = String(params.axisSide);
-  const buttockSide = String(params.buttockSide);
-  const view = String(params.view);
-  if (!Number.isInteger(frame) || frame < 1 || frame > 80) return null;
-  if (!Number.isInteger(axisFeet) || axisFeet < 1 || axisFeet > 8) return null;
-  if (axisSide !== 'AMA' && axisSide !== 'BMA') return null;
-  if (![4, 8, 12].includes(buttockFeet) || (buttockFeet % 4) !== 0) return null;
-  if (buttockSide !== 'PORT' && buttockSide !== 'STARBOARD') return null;
-  if (existingUnit !== 'ft' && existingUnit !== 'in') return null;
-  if (!Number.isInteger(existingValue) || existingValue < 1 || existingValue > (existingUnit === 'ft' ? 8 : 96)) return null;
-  if (view !== 'LOOKING FORWARD' && view !== 'LOOKING AFT') return null;
-  return { frame, axisFeet, axisSide, buttockFeet, buttockSide, existingValue, existingUnit: existingUnit as 'ft' | 'in', view };
-}
-
-export function genFrameAxisButtock(rnd: () => number, avoid: string[]): Params {
-  for (let i = 0; i < 500; i += 1) {
-    const params: Params = {
-      frame: intBetween(rnd, 8, 48),
-      axisFeet: intBetween(rnd, 1, 4),
-      axisSide: pick(rnd, ['AMA', 'BMA'] as const),
-      buttockFeet: pick(rnd, [4, 8, 12] as const),
-      buttockSide: pick(rnd, ['PORT', 'STARBOARD'] as const),
-      existingUnit: pick(rnd, ['ft', 'in'] as const),
-      existingValue: 1,
-      view: pick(rnd, ['LOOKING FORWARD', 'LOOKING AFT'] as const),
-    };
-    params.existingValue = params.existingUnit === 'ft' ? intBetween(rnd, 1, 5) : intBetween(rnd, 6, 36);
-    const key = frameAxisButtockKey(params);
-    if (!avoid.includes(key)) return params;
-  }
-  return { ...FRAME_AXIS_BUTTOCK_TWIN };
-}
-
-export function buildFrameAxisButtock(params: Params): ProblemInst {
-  const p = analyzeFrameAxisButtock(params) ?? analyzeFrameAxisButtock(FRAME_AXIS_BUTTOCK_TWIN)!;
-  const forward = p.view === 'LOOKING FORWARD';
-  const axisAma = p.axisSide === 'AMA';
-  const port = p.buttockSide === 'PORT';
-  const mark = (id: string, label: string, on: boolean) => ({
-    id, label, kind: 'mark' as const, answer: () => (on ? '1' : ''),
-  });
-  const paper: PaperRow[] = [
-    { id: 'r-view', kind: 'line', fromStep: 0, cells: [t('VIEW'), t(p.view)] },
-    { id: 'r-frame', kind: 'line', fromStep: 0, cells: [t('FRAME'), t('FR'), b('frame')] },
-    { id: 'r-axis', kind: 'line', fromStep: 0, cells: [t('MAIN AXIS'), b('axisFeet'), t('ft'), b('axisAma'), t('AMA'), b('axisBma'), t('BMA')] },
-    { id: 'r-buttock', kind: 'line', fromStep: 0, cells: [t('BUTTOCK / CL'), b('buttockFeet'), t('ft'), b('buttockPort'), t('PORT'), b('buttockStarboard'), t('STARBOARD')] },
-    { id: 'r-existing', kind: 'line', fromStep: 0, cells: [t('EXISTING STRUCTURE'), b('existingValue'), t(p.existingUnit + ' from structure')] },
-    { id: 'r-address', kind: 'line', fromStep: 0, cells: [t('ADDRESS'), b('frame'), t('·'), b('axisFeet'), t('ft'), b('axisAma'), t('·'), b('buttockFeet'), t('ft'), b('buttockPort'), t('CL'), t('·'), b('existingValue'), t(p.existingUnit + ' existing')] },
-  ];
-  const steps: StepInst[] = [
-    {
-      id: 'view-direction', tpl: 'view-direction', title: 'Read the view direction first',
-      blanks: [mark('viewForward', 'Looking forward', forward), mark('viewAft', 'Looking aft', !forward)],
-      firstWrong: (e) => (markOn(e.viewForward) !== forward ? 'viewForward' : markOn(e.viewAft) !== !forward ? 'viewAft' : null),
-      show: () => forward
-        ? 'The view is LOOKING FORWARD. On the forward-looking cross-section, PORT is left and STARBOARD is right.'
-        : 'The view is LOOKING AFT. The left/right picture orientation reverses; use the printed view label, not a guessed left/right side.',
-      fix: () => 'Read the view label printed on the drawing before assigning port or starboard. Never infer the side from the page edge.',
-      spot: ['reference-view'],
-    },
-    {
-      id: 'frame', tpl: 'frame', title: 'Find the frame reference',
-      blanks: [{ id: 'frame', label: 'Frame number', kind: 'num', answer: () => String(p.frame) }],
-      firstWrong: (e) => (eqInt(e.frame, p.frame) ? null : 'frame'),
-      show: () => 'FR ' + p.frame + ' is the fore-and-aft reference. FWD is toward the bow (lower frame numbers); AFT is toward the stern (higher frame numbers). Frame spacing varies by class; do not assume a fixed 4-foot frame spacing.',
-      fix: () => 'Read the FR label and its number. The frame line is the fore-and-aft station; do not use water-line or buttock spacing as frame spacing.',
-      spot: ['reference-frame'],
-    },
-    {
-      id: 'axis', tpl: 'axis', title: 'Read height from the Main Axis',
-      blanks: [
-        { id: 'axisFeet', label: 'Distance from Main Axis in feet', kind: 'num', answer: () => String(p.axisFeet) },
-        mark('axisAma', 'Above Main Axis · AMA', axisAma),
-        mark('axisBma', 'Below Main Axis · BMA', !axisAma),
-      ],
-      firstWrong: (e) => (!eqInt(e.axisFeet, p.axisFeet) ? 'axisFeet' : markOn(e.axisAma) !== axisAma ? 'axisAma' : markOn(e.axisBma) !== !axisAma ? 'axisBma' : null),
-      show: () => p.axisFeet + ' ft ' + p.axisSide + ' is measured vertically from the horizontal centerline / Main Axis. Water Lines (Axis Lines) are spaced every 4 feet from the Main Axis.',
-      fix: () => 'Use the Main Axis as the origin for vertical measurements. AMA is above; BMA is below. Do not use the Base Line as the vertical origin.',
-      spot: ['reference-axis'],
-    },
-    {
-      id: 'buttock', tpl: 'buttock', title: 'Read the Buttock / centerline offset',
-      blanks: [
-        { id: 'buttockFeet', label: 'Distance from vertical centerline in feet', kind: 'num', answer: () => String(p.buttockFeet) },
-        mark('buttockPort', 'Port of centerline', port),
-        mark('buttockStarboard', 'Starboard of centerline', !port),
-      ],
-      firstWrong: (e) => (!eqInt(e.buttockFeet, p.buttockFeet) ? 'buttockFeet' : markOn(e.buttockPort) !== port ? 'buttockPort' : markOn(e.buttockStarboard) !== !port ? 'buttockStarboard' : null),
-      show: () => p.buttockFeet + ' ft ' + p.buttockSide + ' of the vertical centerline. Buttock Lines are parallel to the vertical centerline and spaced at 4-foot intervals on either side.',
-      fix: () => 'Read PORT or STARBOARD explicitly. Buttock lines are parallel to the vertical centerline; their standard interval is 4 feet. Do not confuse them with horizontal Water Lines.',
-      spot: ['reference-buttock'],
-    },
-    {
-      id: 'existing-structure', tpl: 'existing-structure', title: 'Check the existing-structure reference',
-      blanks: [{ id: 'existingValue', label: 'Existing-structure distance', kind: 'num', answer: () => String(p.existingValue) }],
-      firstWrong: (e) => (eqInt(e.existingValue, p.existingValue) ? null : 'existingValue'),
-      show: () => p.existingValue + ' ' + p.existingUnit + ' from the named existing structure is the fourth book reference. A location is not exact until the frame, Main Axis, centerline, and existing structure references are all determined.',
-      fix: () => 'Do not stop at three references. The book requires the distance from existing structure as the fourth part of an exact location.',
-      spot: ['reference-existing'],
-    },
-    {
-      id: 'classroom-order', tpl: 'classroom-order', title: 'Use the classroom Frame → Axis → Buttock order',
-      blanks: [
-        mark('orderFrame', 'First · Frame', true),
-        mark('orderAxis', 'Second · Axis', true),
-        mark('orderButtock', 'Third · Buttock', true),
-      ],
-      firstWrong: (e) => (!markOn(e.orderFrame) ? 'orderFrame' : !markOn(e.orderAxis) ? 'orderAxis' : !markOn(e.orderButtock) ? 'orderButtock' : null),
-      show: () => 'Classroom layout order: Frame → Axis → Buttock. This is the locked classroom sequence for laying out the coordinate reference.',
-      fix: () => 'Keep the classroom marking order separate from the book’s four-reference exact-location check. The book adds existing structure as reference four.',
-      spot: ['reference-order'],
-    },
-    {
-      id: 'book-four-references', tpl: 'book-four-references', title: 'Verify all four book references',
-      blanks: [
-        mark('refFrame', 'Fore / aft from frame line', true),
-        mark('refAxis', 'Height from Main Axis', true),
-        mark('refCenterline', 'Port / starboard from centerline', true),
-        mark('refExisting', 'Distance from existing structure', true),
-      ],
-      firstWrong: (e) => (!markOn(e.refFrame) ? 'refFrame' : !markOn(e.refAxis) ? 'refAxis' : !markOn(e.refCenterline) ? 'refCenterline' : !markOn(e.refExisting) ? 'refExisting' : null),
-      show: () => 'Book p. 69 exact-location order: frame line → Main Axis → vertical centerline → existing structure. All four references are required.',
-      fix: () => 'Check the four distinct origins: frame line for fore/aft, Main Axis for height, vertical centerline for port/starboard, existing structure for the final distance.',
-      spot: ['reference-point'],
-    },
-    {
-      id: 'verify', tpl: 'verify', title: 'Cross-check the view, units, and full address',
-      blanks: [
-        mark('viewChecked', 'View direction checked', true),
-        mark('unitsChecked', 'Feet and direction labels checked', true),
-        mark('fourRefsChecked', 'All four references present', true),
-      ],
-      firstWrong: (e) => (!markOn(e.viewChecked) ? 'viewChecked' : !markOn(e.unitsChecked) ? 'unitsChecked' : !markOn(e.fourRefsChecked) ? 'fourRefsChecked' : null),
-      show: () => 'SAMPLE address: FR ' + p.frame + ' / ' + p.axisFeet + ' ft ' + p.axisSide + ' / ' + p.buttockFeet + ' ft ' + p.buttockSide + ' CL / ' + p.existingValue + ' ' + p.existingUnit + ' from existing structure. Confirm the view label and all four references.',
-      fix: () => 'Do not guess left/right. Read the view direction, preserve AMA/BMA and PORT/STARBOARD labels, and confirm the fourth reference.',
-      spot: ['reference-point'],
-    },
-  ];
-  return {
-    doorId: 'fab-location',
-    params: { ...params },
-    prompt: 'SAMPLE ONLY · ' + p.view + ' · FR ' + p.frame + ' / ' + p.axisFeet + ' ft ' + p.axisSide + ' / ' + p.buttockFeet + ' ft ' + p.buttockSide + ' CL / ' + p.existingValue + ' ' + p.existingUnit + ' from existing structure. Decode the location references; do not scale the schematic.',
-    paper,
-    steps,
-    answer: 'FR ' + p.frame + ' / ' + p.axisFeet + ' ft ' + p.axisSide + ' / ' + p.buttockFeet + ' ft ' + p.buttockSide + ' CL / ' + p.existingValue + ' ' + p.existingUnit + ' from existing structure',
-  };
-}
-
 /* ================= Adding Fractions ================= */
 
 export const FRAC_ADD_TWIN: Params = { a: 1, b: 6, c: 1, d: 3 };
@@ -1244,113 +1062,188 @@ export function buildDecAdd(params: Params): ProblemInst {
   return { doorId: 'dec-add', params: { x: A.x, y: A.y }, prompt: `${A.x} + ${A.y} = ?`, paper, steps, answer: sumText };
 }
 
-/* ================= FAB: Frame / Axis / Buttock recognition ================= */
+/* ================= Frame · Axis · Buttock (FAB) ================= */
+
+export interface FrameAxisButtockParts {
+  frame: number;
+  axisFeet: number;
+  axisSide: 'AMA' | 'BMA';
+  buttockFeet: number;
+  buttockSide: 'PORT' | 'STARBOARD';
+  existingValue: number;
+  existingUnit: 'ft' | 'in';
+  view: 'LOOKING FORWARD' | 'LOOKING AFT';
+}
 
 export const FAB_LOCATION_TWIN: Params = {
-  viewDirection: 'LOOKING FORWARD',
-  frameDirection: 'AFT',
-  axisDirection: 'AMA',
-  buttockDirection: 'PORT',
-  optionSeed: 0,
+  frame: 42,
+  axisFeet: 3,
+  axisSide: 'AMA',
+  buttockFeet: 8,
+  buttockSide: 'PORT',
+  existingValue: 2,
+  existingUnit: 'ft',
+  view: 'LOOKING FORWARD',
 };
 
 function fabLocationKey(p: Params): string {
-  return [p.viewDirection, p.frameDirection, p.axisDirection, p.buttockDirection, p.optionSeed].join('|');
+  return [p.frame, p.axisFeet, p.axisSide, p.buttockFeet, p.buttockSide, p.existingValue, p.existingUnit, p.view].join('|');
 }
 
-function validFabLocation(p: Params): boolean {
-  return ['LOOKING FORWARD', 'LOOKING AFT'].includes(String(p.viewDirection))
-    && ['FWD', 'AFT'].includes(String(p.frameDirection))
-    && ['AMA', 'BMA'].includes(String(p.axisDirection))
-    && ['PORT', 'STBD'].includes(String(p.buttockDirection))
-    && Number.isInteger(Number(p.optionSeed))
-    && Number(p.optionSeed) >= 0;
+export function analyzeFrameAxisButtock(params: Params): FrameAxisButtockParts | null {
+  const frame = Number(params.frame);
+  const axisFeet = Number(params.axisFeet);
+  const buttockFeet = Number(params.buttockFeet);
+  const existingValue = Number(params.existingValue);
+  const existingUnit = String(params.existingUnit);
+  const axisSide = String(params.axisSide);
+  const buttockSide = String(params.buttockSide);
+  const view = String(params.view);
+  if (!Number.isInteger(frame) || frame < 1 || frame > 80) return null;
+  if (!Number.isInteger(axisFeet) || axisFeet < 1 || axisFeet > 8) return null;
+  if (axisSide !== 'AMA' && axisSide !== 'BMA') return null;
+  if (![4, 8, 12].includes(buttockFeet) || (buttockFeet % 4) !== 0) return null;
+  if (buttockSide !== 'PORT' && buttockSide !== 'STARBOARD') return null;
+  if (existingUnit !== 'ft' && existingUnit !== 'in') return null;
+  if (!Number.isInteger(existingValue) || existingValue < 1 || existingValue > (existingUnit === 'ft' ? 8 : 96)) return null;
+  if (view !== 'LOOKING FORWARD' && view !== 'LOOKING AFT') return null;
+  return { frame, axisFeet, axisSide, buttockFeet, buttockSide, existingValue, existingUnit: existingUnit as 'ft' | 'in', view };
 }
 
 export function genFabLocation(rnd: () => number, avoid: string[]): Params {
   for (let i = 0; i < 500; i += 1) {
-    const p: Params = {
-      viewDirection: pick(rnd, ['LOOKING FORWARD', 'LOOKING AFT']),
-      frameDirection: pick(rnd, ['FWD', 'AFT']),
-      axisDirection: pick(rnd, ['AMA', 'BMA']),
-      buttockDirection: pick(rnd, ['PORT', 'STBD']),
-      optionSeed: intBetween(rnd, 1, 1_000_000),
+    const params: Params = {
+      frame: intBetween(rnd, 8, 48),
+      axisFeet: intBetween(rnd, 1, 4),
+      axisSide: pick(rnd, ['AMA', 'BMA'] as const),
+      buttockFeet: pick(rnd, [4, 8, 12] as const),
+      buttockSide: pick(rnd, ['PORT', 'STARBOARD'] as const),
+      existingUnit: pick(rnd, ['ft', 'in'] as const),
+      existingValue: 1,
+      view: pick(rnd, ['LOOKING FORWARD', 'LOOKING AFT'] as const),
     };
-    if (!avoid.includes(fabLocationKey(p))) return p;
+    params.existingValue = params.existingUnit === 'ft' ? intBetween(rnd, 1, 5) : intBetween(rnd, 6, 36);
+    const key = fabLocationKey(params);
+    if (!avoid.includes(key)) return params;
   }
-  return { ...FAB_LOCATION_TWIN, optionSeed: 1 };
-}
-
-function shuffledOptions(answer: string, distractors: string[], seed: number): string[] {
-  const items = [answer, ...distractors];
-  const rnd = mulberry32(seed);
-  for (let i = items.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(rnd() * (i + 1));
-    [items[i], items[j]] = [items[j], items[i]];
-  }
-  return items;
+  return { ...FAB_LOCATION_TWIN };
 }
 
 export function buildFabLocation(params: Params): ProblemInst {
-  const p = validFabLocation(params) ? params : FAB_LOCATION_TWIN;
-  const seed = Number(p.optionSeed);
-  const viewAnswer = 'Read the printed view direction; keep PORT / STBD labels';
-  const frameAnswer = 'Frame line';
-  const axisAnswer = 'Main Axis / Axis reference';
-  const buttockAnswer = 'Buttock / vertical centerline reference';
-  const existingAnswer = 'Distance from the named existing structure';
-  const classroomOrderAnswer = 'Frame → Axis → Buttock → Orientation (FAB memory aid)';
-  const fourReferencesAnswer = 'Frame → Main Axis → vertical centerline / Buttock → existing structure';
-  const verifyAnswer = 'View label + units + direction + all references + instructor check';
-  const makeChoice = (
-    id: string, title: string, options: string[], answer: string, explanation: string, spot: string,
-  ): StepInst => ({
-    id, tpl: id, title,
-    blanks: [{ id: 'answer-' + id, label: 'Choose the correct reference or check', kind: 'choice', options, answer: () => answer }],
-    firstWrong: (e) => (e['answer-' + id] === answer ? null : 'answer-' + id),
-    show: () => answer + '. ' + explanation,
-    fix: () => explanation + ' The correct selection is ' + answer + '.',
-    spot: [spot],
+  const p = analyzeFrameAxisButtock(params) ?? analyzeFrameAxisButtock(FAB_LOCATION_TWIN)!;
+  const forward = p.view === 'LOOKING FORWARD';
+  const axisAma = p.axisSide === 'AMA';
+  const port = p.buttockSide === 'PORT';
+  const mark = (id: string, label: string, on: boolean) => ({
+    id, label, kind: 'mark' as const, answer: () => (on ? '1' : ''),
   });
-  const steps: StepInst[] = [
-    makeChoice('view-direction', 'Read the view direction first', shuffledOptions(viewAnswer, [
-      'Assume page-left is always PORT', 'Ignore the view label and use the nearest edge',
-    ], seed + 7), viewAnswer,
-      'The printed view direction is ' + p.viewDirection + '. Read it before interpreting page-left or page-right; retain the PORT / STBD labels.', 'view-direction'),
-    makeChoice('frame', 'Identify the Frame reference', shuffledOptions(frameAnswer, [axisAnswer, buttockAnswer], seed + 11), frameAnswer,
-      'Frame establishes the fore-and-aft position; this sample direction is ' + p.frameDirection + ' of the named frame reference. Do not assume frame spacing.', 'frame'),
-    makeChoice('axis', 'Read height from the Main Axis', shuffledOptions(axisAnswer, [frameAnswer, buttockAnswer], seed + 23), axisAnswer,
-      'Main Axis is the reference origin for vertical measurements; this sample direction is ' + p.axisDirection + '. AMA is above and BMA is below.', 'axis'),
-    makeChoice('buttock', 'Read the Buttock / centerline reference', shuffledOptions(buttockAnswer, [frameAnswer, axisAnswer], seed + 37), buttockAnswer,
-      'Buttock lines are parallel to the vertical centerline and define the off-centerline reference; this sample side is ' + p.buttockDirection + '.', 'buttock'),
-    makeChoice('existing-structure', 'Check the existing-structure reference', shuffledOptions(existingAnswer, [
-      'The nearest edge of the sample plate', 'A remembered dimension from another job',
-    ], seed + 41), existingAnswer,
-      'The book’s general exact-location system also includes a distance from named existing structure when the drawing calls for it. This recognition drill supplies no distance.', 'existing-structure'),
-    makeChoice('classroom-order', 'Use the FAB memory aid', shuffledOptions(classroomOrderAnswer, [
-      'Frame → Buttock → Axis → Orientation', 'Orientation → Buttock → Axis → Frame (memory aid)',
-    ], seed + 53), classroomOrderAnswer,
-      'FAB recalls Frame, Axis, Buttock, Orientation. This is the memory aid; the numbered physical installation sequence orients the part before laying out the three references.', 'classroom-order'),
-    makeChoice('book-four-references', 'Verify the book’s full location references', shuffledOptions(fourReferencesAnswer, [
-      'Frame → Water Line → Base Line → pictorial', 'Buttock → Frame → guessed offset → weld symbol',
-    ], seed + 67), fourReferencesAnswer,
-      'The book’s general exact-location method includes Frame, Main Axis, vertical centerline / Buttock, and existing structure. The exact 12a spot/dot assignment method remains a separate gap.', 'book-four-references'),
-    makeChoice('verify', 'Cross-check the view, units, and full address', shuffledOptions(verifyAnswer, [
-      'Trust the pictorial and scale the drawing', 'Check only the frame number',
-    ], seed + 79), verifyAnswer,
-      'Check the printed view, units, directions, every required reference, and instructor review. Never scale the drawing or fill a missing value by guess.', 'verify'),
+  const paper: PaperRow[] = [
+    { id: 'r-view', kind: 'line', fromStep: 0, cells: [t('VIEW'), t(p.view)] },
+    { id: 'r-frame', kind: 'line', fromStep: 0, cells: [t('FRAME'), t('FR'), b('frame')] },
+    { id: 'r-axis', kind: 'line', fromStep: 0, cells: [t('MAIN AXIS'), b('axisFeet'), t('ft'), b('axisAma'), t('AMA'), b('axisBma'), t('BMA')] },
+    { id: 'r-buttock', kind: 'line', fromStep: 0, cells: [t('BUTTOCK / CL'), b('buttockFeet'), t('ft'), b('buttockPort'), t('PORT'), b('buttockStarboard'), t('STARBOARD')] },
+    { id: 'r-existing', kind: 'line', fromStep: 0, cells: [t('EXISTING STRUCTURE'), b('existingValue'), t(p.existingUnit + ' from structure')] },
+    { id: 'r-address', kind: 'line', fromStep: 0, cells: [t('ADDRESS'), b('frame'), t('·'), b('axisFeet'), t('ft'), b('axisAma'), t('·'), b('buttockFeet'), t('ft'), b('buttockPort'), t('CL'), t('·'), b('existingValue'), t(p.existingUnit + ' existing')] },
   ];
-  const paper: PaperRow[] = [{
-    id: 'r-fab-address', kind: 'line', fromStep: 0,
-    cells: [t('SAMPLE direction words only · ' + p.viewDirection + ' · ' + p.frameDirection + ' / ' + p.axisDirection + ' / ' + p.buttockDirection)],
-  }];
+  const steps: StepInst[] = [
+    {
+      id: 'view-direction', tpl: 'view-direction', title: 'Read the view direction first',
+      blanks: [mark('viewForward', 'Looking forward', forward), mark('viewAft', 'Looking aft', !forward)],
+      firstWrong: (e) => (markOn(e.viewForward) !== forward ? 'viewForward' : markOn(e.viewAft) !== !forward ? 'viewAft' : null),
+      show: () => forward
+        ? 'The view is LOOKING FORWARD. On the forward-looking cross-section, PORT is left and STARBOARD is right.'
+        : 'The view is LOOKING AFT. The left/right picture orientation reverses; use the printed view label, not a guessed left/right side.',
+      fix: () => 'Read the view label printed on the drawing before assigning port or starboard. Never infer the side from the page edge.',
+      spot: ['reference-view'],
+    },
+    {
+      id: 'frame', tpl: 'frame', title: 'Find the frame reference',
+      blanks: [{ id: 'frame', label: 'Frame number', kind: 'num', answer: () => String(p.frame) }],
+      firstWrong: (e) => (eqInt(e.frame, p.frame) ? null : 'frame'),
+      show: () => 'FR ' + p.frame + ' is the fore-and-aft reference. FWD is toward the bow (lower frame numbers); AFT is toward the stern (higher frame numbers). Frame spacing varies by class; do not assume a fixed 4-foot frame spacing.',
+      fix: () => 'Read the FR label and its number. The frame line is the fore-and-aft station; do not use water-line or buttock spacing as frame spacing.',
+      spot: ['reference-frame'],
+    },
+    {
+      id: 'axis', tpl: 'axis', title: 'Read height from the Main Axis',
+      blanks: [
+        { id: 'axisFeet', label: 'Distance from Main Axis in feet', kind: 'num', answer: () => String(p.axisFeet) },
+        mark('axisAma', 'Above Main Axis · AMA', axisAma),
+        mark('axisBma', 'Below Main Axis · BMA', !axisAma),
+      ],
+      firstWrong: (e) => (!eqInt(e.axisFeet, p.axisFeet) ? 'axisFeet' : markOn(e.axisAma) !== axisAma ? 'axisAma' : markOn(e.axisBma) !== !axisAma ? 'axisBma' : null),
+      show: () => p.axisFeet + ' ft ' + p.axisSide + ' is measured vertically from the horizontal centerline / Main Axis. Water Lines (Axis Lines) are spaced every 4 feet from the Main Axis.',
+      fix: () => 'Use the Main Axis as the origin for vertical measurements. AMA is above; BMA is below. Do not use the Base Line as the vertical origin.',
+      spot: ['reference-axis'],
+    },
+    {
+      id: 'buttock', tpl: 'buttock', title: 'Read the Buttock / centerline offset',
+      blanks: [
+        { id: 'buttockFeet', label: 'Distance from vertical centerline in feet', kind: 'num', answer: () => String(p.buttockFeet) },
+        mark('buttockPort', 'Port of centerline', port),
+        mark('buttockStarboard', 'Starboard of centerline', !port),
+      ],
+      firstWrong: (e) => (!eqInt(e.buttockFeet, p.buttockFeet) ? 'buttockFeet' : markOn(e.buttockPort) !== port ? 'buttockPort' : markOn(e.buttockStarboard) !== !port ? 'buttockStarboard' : null),
+      show: () => p.buttockFeet + ' ft ' + p.buttockSide + ' of the vertical centerline. Buttock Lines are parallel to the vertical centerline and spaced at 4-foot intervals on either side.',
+      fix: () => 'Read PORT or STARBOARD explicitly. Buttock lines are parallel to the vertical centerline; their standard interval is 4 feet. Do not confuse them with horizontal Water Lines.',
+      spot: ['reference-buttock'],
+    },
+    {
+      id: 'existing-structure', tpl: 'existing-structure', title: 'Check the existing-structure reference',
+      blanks: [{ id: 'existingValue', label: 'Existing-structure distance', kind: 'num', answer: () => String(p.existingValue) }],
+      firstWrong: (e) => (eqInt(e.existingValue, p.existingValue) ? null : 'existingValue'),
+      show: () => p.existingValue + ' ' + p.existingUnit + ' from the named existing structure is the fourth book reference. A location is not exact until the frame, Main Axis, centerline, and existing structure references are all determined.',
+      fix: () => 'Do not stop at three references. The book requires the distance from existing structure as the fourth part of an exact location.',
+      spot: ['reference-existing'],
+    },
+    {
+      id: 'classroom-order', tpl: 'classroom-order', title: 'Use the classroom Frame → Axis → Buttock order',
+      blanks: [
+        mark('orderFrame', 'First · Frame', true),
+        mark('orderAxis', 'Second · Axis', true),
+        mark('orderButtock', 'Third · Buttock', true),
+      ],
+      firstWrong: (e) => (!markOn(e.orderFrame) ? 'orderFrame' : !markOn(e.orderAxis) ? 'orderAxis' : !markOn(e.orderButtock) ? 'orderButtock' : null),
+      show: () => 'Classroom layout order: Frame → Axis → Buttock. This is the locked classroom sequence for laying out the coordinate reference.',
+      fix: () => 'Keep the classroom marking order separate from the book’s four-reference exact-location check. The book adds existing structure as reference four.',
+      spot: ['reference-order'],
+    },
+    {
+      id: 'book-four-references', tpl: 'book-four-references', title: 'Verify all four book references',
+      blanks: [
+        mark('refFrame', 'Fore / aft from frame line', true),
+        mark('refAxis', 'Height from Main Axis', true),
+        mark('refCenterline', 'Port / starboard from centerline', true),
+        mark('refExisting', 'Distance from existing structure', true),
+      ],
+      firstWrong: (e) => (!markOn(e.refFrame) ? 'refFrame' : !markOn(e.refAxis) ? 'refAxis' : !markOn(e.refCenterline) ? 'refCenterline' : !markOn(e.refExisting) ? 'refExisting' : null),
+      show: () => 'Book p. 69 exact-location order: frame line → Main Axis → vertical centerline → existing structure. All four references are required.',
+      fix: () => 'Check the four distinct origins: frame line for fore/aft, Main Axis for height, vertical centerline for port/starboard, existing structure for the final distance.',
+      spot: ['reference-point'],
+    },
+    {
+      id: 'verify', tpl: 'verify', title: 'Cross-check the view, units, and full address',
+      blanks: [
+        mark('viewChecked', 'View direction checked', true),
+        mark('unitsChecked', 'Feet and direction labels checked', true),
+        mark('fourRefsChecked', 'All four references present', true),
+      ],
+      firstWrong: (e) => (!markOn(e.viewChecked) ? 'viewChecked' : !markOn(e.unitsChecked) ? 'unitsChecked' : !markOn(e.fourRefsChecked) ? 'fourRefsChecked' : null),
+      show: () => 'SAMPLE address: FR ' + p.frame + ' / ' + p.axisFeet + ' ft ' + p.axisSide + ' / ' + p.buttockFeet + ' ft ' + p.buttockSide + ' CL / ' + p.existingValue + ' ' + p.existingUnit + ' from existing structure. Confirm the view label and all four references.',
+      fix: () => 'Do not guess left/right. Read the view direction, preserve AMA/BMA and PORT/STARBOARD labels, and confirm the fourth reference.',
+      spot: ['reference-point'],
+    },
+  ];
   return {
     doorId: 'fab-location',
-    params: { viewDirection: p.viewDirection, frameDirection: p.frameDirection, axisDirection: p.axisDirection, buttockDirection: p.buttockDirection, optionSeed: seed },
-    prompt: 'Identify the ship reference roles and check the full location address. SAMPLE direction words only; no dimensions, frame spacing, tolerances, or exact spot/dot assignments.',
-    paper, steps, answer: '',
+    params: { ...params },
+    prompt: 'SAMPLE ONLY · ' + p.view + ' · FR ' + p.frame + ' / ' + p.axisFeet + ' ft ' + p.axisSide + ' / ' + p.buttockFeet + ' ft ' + p.buttockSide + ' CL / ' + p.existingValue + ' ' + p.existingUnit + ' from existing structure. Decode the location references; do not scale the schematic.',
+    paper,
+    steps,
+    answer: 'FR ' + p.frame + ' / ' + p.axisFeet + ' ft ' + p.axisSide + ' / ' + p.buttockFeet + ' ft ' + p.buttockSide + ' CL / ' + p.existingValue + ' ' + p.existingUnit + ' from existing structure',
   };
 }
+
 /* ================= Dispatch ================= */
 
 export interface MathDoorImpl {
@@ -1371,7 +1264,7 @@ export const MATH_IMPLS: Record<string, MathDoorImpl> = {
   'frac-to-dec': { twin: FRAC_TO_DEC_TWIN, build: buildFracToDec, gen: genFracToDec, key: fracToDecKey },
   'add-ft-in': { twin: FEET_INCHES_ADD_TWIN, build: (p) => buildFeetInches({ ...p, operation: '+' }), gen: (rnd, avoid) => genFeetInches(rnd, avoid, '+'), key: feetInchesParamsKey },
   'sub-ft-in': { twin: FEET_INCHES_SUB_TWIN, build: (p) => buildFeetInches({ ...p, operation: '-' }), gen: (rnd, avoid) => genFeetInches(rnd, avoid, '-'), key: feetInchesParamsKey },
-  'fab-location': { twin: FRAME_AXIS_BUTTOCK_TWIN, build: buildFrameAxisButtock, gen: genFrameAxisButtock, key: frameAxisButtockKey },
+
   'frac-add': { twin: FRAC_ADD_TWIN, build: buildFracAdd, gen: (rnd, avoid) => genFracAdd(rnd, avoid), key: fracAddKey },
   'dec-add': { twin: DEC_ADD_TWIN, build: buildDecAdd, gen: genDecAdd, key: decAddKey },
 };
