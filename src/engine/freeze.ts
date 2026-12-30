@@ -68,7 +68,9 @@ export function firstMissFreeze(door: DoorEntry, inst: ProblemInst, stepIdx: num
   if (!impl) return { broken, method, examples };
   // Rule constants written in the method itself (e.g. "10 or more", "write 1") are the method, not a leak.
   const ruleTokens = new Set(numberTokens(method));
-  const banned = new Set(leakValues(step, blankId, e).filter((v) => !ruleTokens.has(v)));
+  if (door.id === 'fab-location') ruleTokens.add('4'); // verified four-foot Buttock-line spacing is a rule, not an answer leak
+  const leakedValues = leakValues(step, blankId, e);
+  const banned = new Set(leakedValues.filter((v) => !ruleTokens.has(v)));
   const curKey = impl.key(inst.params);
   const sameNums = (a: string, b: string) => {
     const aNums = numberTokens(a);
@@ -117,12 +119,14 @@ export function firstMissFreeze(door: DoorEntry, inst: ProblemInst, stepIdx: num
     const axisFeet = Number(p.axisFeet);
     const buttockFeet = Number(p.buttockFeet);
     const existingValue = Number(p.existingValue);
+    const avoidAnswer = new Set(leakedValues);
+    const choose = (values: number[], current: number) => values.find((value) => value !== current && !avoidAnswer.has(String(value))) ?? values.find((value) => !avoidAnswer.has(String(value))) ?? values[0];
     const altParams: Params = {
       ...p,
-      frame: frame === 48 ? 47 : frame + 1,
-      axisFeet: axisFeet === 4 ? 3 : axisFeet + 1,
-      buttockFeet: buttockFeet === 4 ? 8 : buttockFeet === 8 ? 12 : 4,
-      existingValue: existingValue === 1 ? 2 : 1,
+      frame: choose([20, 21, 22, 23, 24, 25], frame),
+      axisFeet: choose([1, 2, 3, 4], axisFeet),
+      buttockFeet: choose([4, 8, 12], buttockFeet),
+      existingValue: choose(p.existingUnit === 'ft' ? [1, 2, 3, 4, 5] : [6, 7, 8, 9, 10], existingValue),
       existingUnit: p.existingUnit === 'ft' ? 'in' : 'ft',
       view: p.view === 'LOOKING FORWARD' ? 'LOOKING AFT' : 'LOOKING FORWARD',
       axisSide: p.axisSide === 'AMA' ? 'BMA' : 'AMA',
