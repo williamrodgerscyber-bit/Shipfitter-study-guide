@@ -29,12 +29,34 @@ async function axeClean(page, label) {
   assert.deepEqual(result.violations, [], `axe violations on ${label}`);
 }
 
+async function fillNumber(page, id, value) {
+  const field = page.getByTestId('paper-live').locator(`input[data-blank="${id}"]`);
+  await field.fill(String(value));
+  await page.waitForFunction(({ selector, expected }) => {
+    const el = document.querySelector(selector);
+    return el instanceof HTMLInputElement && el.value === expected;
+  }, { selector: `input[data-blank="${id}"]`, expected: String(value) }, { timeout: 3000 });
+}
+
+async function selectMark(page, id) {
+  const mark = page.getByTestId('paper-live').locator(`[data-blank="${id}"]`);
+  assert.equal(await mark.getAttribute('data-blank-view'), 'active', `mark ${id} is the active step blank`);
+  assert.equal(await mark.isEnabled(), true, `mark ${id} is enabled before entry`);
+  if (await mark.getAttribute('aria-pressed') !== 'true') await mark.click();
+  await page.waitForFunction((selector) => document.querySelector(selector)?.getAttribute('aria-pressed') === 'true', `[data-blank="${id}"]`, { timeout: 3000 });
+}
+
+async function clearMark(page, id) {
+  const mark = page.getByTestId('paper-live').locator(`[data-blank="${id}"]`);
+  if (await mark.getAttribute('aria-pressed') === 'true') await mark.click();
+  await page.waitForFunction((selector) => document.querySelector(selector)?.getAttribute('aria-pressed') === 'false', `[data-blank="${id}"]`, { timeout: 3000 });
+}
+
 async function checkStep(page, expectedId, fill) {
   const guided = page.getByTestId('guided');
   await guided.waitFor({ state: 'visible' });
   assert.equal(await guided.getAttribute('data-step-id'), expectedId, `expected guided step ${expectedId}`);
   await fill();
-  await page.waitForTimeout(80);
   await page.locator('.ad-check').click();
   try {
     await page.waitForFunction(() => {
@@ -126,46 +148,41 @@ async function checkViewport(viewport) {
 
     await checkStep(page, 'view-direction', async () => {
       const id = view === 'LOOKING FORWARD' ? 'viewForward' : 'viewAft';
-      const mark = page.getByTestId('paper-live').locator(`[data-blank="${id}"]`);
-      assert.equal(await mark.getAttribute('data-blank-view'), 'active', `view-direction mark ${id} is the active step blank`);
-      assert.equal(await mark.isEnabled(), true, `view-direction mark ${id} is enabled before entry`);
-      await mark.click();
-      assert.equal(await mark.getAttribute('aria-pressed'), 'true', `view-direction mark ${id} records the selection`);
+      const other = id === 'viewForward' ? 'viewAft' : 'viewForward';
+      await clearMark(page, other);
+      await selectMark(page, id);
     });
     await checkStep(page, 'frame', async () => {
-      await page.getByTestId('paper-live').locator('input[data-blank="frame"]').fill(frame);
+      await fillNumber(page, 'frame', frame);
     });
     await checkStep(page, 'axis', async () => {
-      await page.getByTestId('paper-live').locator('input[data-blank="axisFeet"]').fill(axis[1]);
-      await page.getByTestId('paper-live').locator(`[data-blank="${axis[2] === 'AMA' ? 'axisAma' : 'axisBma'}"]`).click();
+      await fillNumber(page, 'axisFeet', axis[1]);
+      const id = axis[2] === 'AMA' ? 'axisAma' : 'axisBma';
+      await clearMark(page, id === 'axisAma' ? 'axisBma' : 'axisAma');
+      await selectMark(page, id);
     });
     await checkStep(page, 'buttock', async () => {
-      const feet = page.getByTestId('paper-live').locator('input[data-blank="buttockFeet"]');
-      await feet.fill(buttock[1]);
-      assert.equal(await feet.inputValue(), buttock[1], 'Buttock feet entry is visible before check');
+      await fillNumber(page, 'buttockFeet', buttock[1]);
       const sideId = buttock[2] === 'PORT' ? 'buttockPort' : 'buttockStarboard';
       const otherId = sideId === 'buttockPort' ? 'buttockStarboard' : 'buttockPort';
-      const mark = page.getByTestId('paper-live').locator(`[data-blank="${sideId}"]`);
-      const other = page.getByTestId('paper-live').locator(`[data-blank="${otherId}"]`);
-      assert.equal(await mark.getAttribute('data-blank-view'), 'active', 'Buttock side mark is the active blank');
-      if (await other.getAttribute('aria-pressed') === 'true') await other.click();
-      if (await mark.getAttribute('aria-pressed') !== 'true') await mark.click();
-      assert.equal(await mark.getAttribute('aria-pressed'), 'true', 'Buttock side mark records the selected side');
-      assert.equal(await other.getAttribute('aria-pressed'), 'false', 'Only one Buttock side is selected');
+      await clearMark(page, otherId);
+      await selectMark(page, sideId);
     });
     await checkStep(page, 'existing-structure', async () => {
-      await page.getByTestId('paper-live').locator('input[data-blank="existingValue"]').fill(existing[1]);
+      await fillNumber(page, 'existingValue', existing[1]);
     });
     await checkStep(page, 'existing-unit', async () => {
-      await page.getByTestId('paper-live').locator(`[data-blank="${existing[2] === 'ft' ? 'existingFt' : 'existingIn'}"]`).click();
+      const id = existing[2] === 'ft' ? 'existingFt' : 'existingIn';
+      await clearMark(page, id === 'existingFt' ? 'existingIn' : 'existingFt');
+      await selectMark(page, id);
     });
     await skipStep(page, 'classroom-order');
     await skipStep(page, 'book-four-references');
     guided = page.getByTestId('guided');
     assert.equal(await guided.getAttribute('data-step-id'), 'verify');
-    await page.getByTestId('paper-live').locator('[data-blank="viewChecked"]').click();
-    await page.getByTestId('paper-live').locator('[data-blank="unitsChecked"]').click();
-    await page.getByTestId('paper-live').locator('[data-blank="fourRefsChecked"]').click();
+    await selectMark(page, 'viewChecked');
+    await selectMark(page, 'unitsChecked');
+    await selectMark(page, 'fourRefsChecked');
     await page.locator('.ad-check').click();
     await page.getByRole('button', { name: 'Another Checklist (new numbers)' }).waitFor({ state: 'visible' });
     const oldPrompt = prompt;
