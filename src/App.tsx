@@ -10,7 +10,7 @@ import { MathCockpit } from './components/MathCockpit';
 import { nextHelpAmount } from './engine/hints';
 import { MixedRunner, PrintScreen, TestScreen } from './components/TestScreen';
 import { buildJobProblem } from './engine/jobDoors';
-import { buildProblem } from './engine/mathDoors';
+import { freshParams, MATH_IMPLS } from './engine/mathDoors';
 import { getDoor } from './engine/registry';
 import { exportSave, hasBackup, importSave, loadSave, resetSave, restoreBackup, writeSave, type DoorSave, type Draft, type SaveData, type Stage } from './engine/storage';
 import { APP_VERSION } from './version';
@@ -402,7 +402,7 @@ export default function App() {
           ledger={save.ledger}
           mastery={save.mastery[door.id]}
           onSave={(ds: DoorSave) => update((s) => ({ ...s, doors: { ...s.doors, [door.id]: ds } }))}
-          onJumpDraft={(d: Draft) => update((s) => (s.jump ? { ...s, jump: { ...s.jump, draft: d } } : s))}
+          onJumpDraft={(d: Draft) => update((s) => (s.jump ? { ...s, jump: { ...s.jump, params: d.params, draft: d } } : s))}
           onReturn={() => jump && open(jump.jobId)}
           onIssue={onIssue}
           onRep={(clean) => onRep(door.id, clean)}
@@ -417,12 +417,6 @@ export default function App() {
         const done = pre.steps.map((_, i) => !!pd?.done[i]);
         gate = { open: done.every(Boolean), prereq: pre, done };
       }
-      const j = save.jump;
-      let mathResult: { step: number; answer: string } | null = null;
-      if (j && j.jobId === door.id && j.draft?.solved) {
-        // Use the params actually solved in the jump draft, never stale job params.
-        mathResult = { step: j.step, answer: buildProblem(j.mathDoor, j.draft.params ?? j.params).answer };
-      }
       main = (
         <JobCockpit
           key={`${door.id}:${nonce}`}
@@ -431,14 +425,15 @@ export default function App() {
           initialRoute={route}
           onRoute={onRoute}
           gate={gate}
-          mathResult={mathResult}
           onSave={(d) => update((s) => ({ ...s, jobs: { ...s.jobs, [door.id]: d } }))}
           onDoMath={(step) => {
             const need = buildJobProblem(door.id).steps[step].needsMath;
             if (!need) return;
             update((s) => {
-              const same = s.jump && s.jump.jobId === door.id && s.jump.step === step && s.jump.mathDoor === need.door;
-              return { ...s, jump: same ? s.jump : { jobId: door.id, step, mathDoor: need.door, params: need.params, draft: null } };
+              const impl = MATH_IMPLS[need.door];
+              const original = impl.key(need.params);
+              const same = s.jump && s.jump.jobId === door.id && s.jump.step === step && s.jump.mathDoor === need.door && impl.key(s.jump.params) !== original && (!s.jump.draft || impl.key(s.jump.draft.params) !== original);
+              return { ...s, jump: same ? s.jump : { jobId: door.id, step, mathDoor: need.door, params: freshParams(need.door, Date.now() >>> 0, [original]), draft: null } };
             });
             openJump(need.door);
           }}
