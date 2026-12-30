@@ -98,6 +98,7 @@ export function Paper({ inst, entries, upToStep, blankView, frozenBlank, spot = 
           aria-pressed={on}
           aria-label={bl.label}
           data-blank={bl.id}
+          data-blank-view={view}
           disabled={!live || frozen}
           onClick={() => live && !frozen && onChange!(bl.id, on ? '' : '1')}
         >
