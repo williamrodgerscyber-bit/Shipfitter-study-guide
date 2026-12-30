@@ -86,7 +86,25 @@ export function Paper({ inst, entries, upToStep, blankView, frozenBlank, spot = 
     const cls = `pp-box${c.wide ? ' is-wide' : ''}${inGrid ? ' pp-g' : ''}${crossed(c.crossBy)}${frozen ? ' is-frozen' : ''}${
       view === 'active' || view === 'empty' || spotSet.has(c.id) ? ' is-spot' : ''
     }`;
-    if (bl.kind === 'mark') return <span key={key} />; // marks render in their own row
+    if (bl.kind === 'mark') {
+      if (view === 'hidden') return <span key={key} className="pp-g" />;
+      const on = entries[bl.id] === '1';
+      const live = view === 'active' && !!onChange;
+      return (
+        <button
+          key={key}
+          type="button"
+          className={`pp-mark${on ? ' is-on' : ''}${frozen ? ' is-frozen' : ''}${live || view === 'empty' ? ' is-spot' : ''}`}
+          aria-pressed={on}
+          aria-label={bl.label}
+          data-blank={bl.id}
+          disabled={!live || frozen}
+          onClick={() => live && !frozen && onChange!(bl.id, on ? '' : '1')}
+        >
+          {on ? `✕ ${bl.label.replace('Cross out', 'Crossed out')}` : bl.label}
+        </button>
+      );
+    }
     if (bl.kind === 'choice') {
       if (view === 'hidden') return <span key={key} className={`${cls} is-hidden`} aria-hidden="true" />;
       if (view === 'active' && onChange)
