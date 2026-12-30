@@ -111,6 +111,33 @@ export function firstMissFreeze(door: DoorEntry, inst: ProblemInst, stepIdx: num
       if (found) break;
     }
   }
+  if (examples.length === 0 && door.id === 'fab-location') {
+    const p = inst.params;
+    const frame = Number(p.frame);
+    const axisFeet = Number(p.axisFeet);
+    const buttockFeet = Number(p.buttockFeet);
+    const existingValue = Number(p.existingValue);
+    const altParams: Params = {
+      ...p,
+      frame: frame === 48 ? 47 : frame + 1,
+      axisFeet: axisFeet === 4 ? 3 : axisFeet + 1,
+      buttockFeet: buttockFeet === 4 ? 8 : buttockFeet === 8 ? 12 : 4,
+      existingValue: existingValue === 1 ? 2 : 1,
+      existingUnit: p.existingUnit === 'ft' ? 'in' : 'ft',
+      view: p.view === 'LOOKING FORWARD' ? 'LOOKING AFT' : 'LOOKING FORWARD',
+      axisSide: p.axisSide === 'AMA' ? 'BMA' : 'AMA',
+      buttockSide: p.buttockSide === 'PORT' ? 'STARBOARD' : 'PORT',
+    };
+    const ex = impl.build(altParams);
+    const idx = ex.steps.findIndex((s) => s.tpl === step.tpl);
+    if (idx >= 0) {
+      const s = ex.steps[idx];
+      const text = s.show(solvedEntries(ex, idx));
+      if (ok(text) && ok(ex.prompt) && !sameNums(text, curShow) && ex.prompt !== inst.prompt) {
+        examples.push({ prompt: ex.prompt, text });
+      }
+    }
+  }
   return { broken, method, examples };
 }
 
