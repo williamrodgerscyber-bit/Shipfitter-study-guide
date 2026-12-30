@@ -1564,5 +1564,25 @@
     "acceptance": "Repo1 before repo2",
     "prompt": "prompts/P65.md",
     "acceptance_sha256": "a99c5941fc4a20c3"
+  },
+  {
+    "id": "F-P15-03",
+    "title": "Visual upgrade, look only (readable sizes, tap targets, one app system, shorter Home)",
+    "phase": "demo",
+    "depends": [
+      "P14A"
+    ],
+    "status": "in_progress",
+    "claim": {
+      "agent": "Hark",
+      "branch": "agent/F-P15-03-visual-upgrade",
+      "claimed_at": "Wed 2026-12-30 11:55 AM EST (UTC-05:00)",
+      "expires_at": "Fri 2027-01-01 11:55 AM EST (UTC-05:00)",
+      "pr": 42
+    },
+    "evidence": null,
+    "acceptance": "Look only: text >=12px (labels >=14, instructions >=16), taps >=44px, one app system, no content change",
+    "prompt": "prompts/F-P15-03.md",
+    "acceptance_sha256": "9603de7d9309f493"
   }
 ]
