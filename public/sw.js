@@ -106,9 +106,8 @@ self.addEventListener('activate', (event) => {
       // Wipe only this app folder's older caches. Never another folder's trainer cache.
       await Promise.all(oldKeys.map((key) => caches.delete(key)));
       await self.clients.claim();
-      // First load after a deploy: the old page was served by the old worker and has no new reload code.
-      // Do NOT await client.navigate() inside activate: navigation waits for activation to finish and deadlocks.
-      // Let activate resolve first, then reload controlled pages from a macrotask.
+      // Let the app shell perform one guarded reload after activation. The message and
+      // controllerchange listener share a reload guard, avoiding competing navigations.
       if (oldKeys.length) {
         const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
         setTimeout(() => {
@@ -117,10 +116,7 @@ self.addEventListener('activate', (event) => {
             try {
               client.postMessage({ type: 'SW_UPDATED' });
             } catch {
-              // Old pages may not listen; navigation below still handles them.
-            }
-            if (typeof client.navigate === 'function') {
-              client.navigate(client.url).catch(() => undefined);
+              // A page that cannot receive the message can refresh on its next visit.
             }
           });
         }, 0);
