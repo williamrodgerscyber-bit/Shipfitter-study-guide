@@ -13,7 +13,7 @@ export function problem(skill:number,seed:number,rep=0){
     return Math.floor(state/4294967296*max);
   };
   const card=(ask:string,recognize:string,why:string,hand:string,keys:string,answer:string,check:string)=>
-    ({skill,ask,recognize,why,hand,keys,answer,check});
+    ({skill,ask,recognize,why,hand,keys,answer,check,work:undefined});
   if(skill>=borrowSkill)return mixedLength(skill,pick,rep);
   if(skill===0){
     const a=8+pick(15), b=2+pick(6), mode=pick(4);

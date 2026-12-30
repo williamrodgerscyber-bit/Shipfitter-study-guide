@@ -42,7 +42,7 @@ it('checks each paper result and every trade in exact 32nds',()=>{
   };
   for(const skill of [7,8,9])for(let r=0;r<40;r++){
     for(const p of batch(100+r,r,skill,false)){
-      if(!('work' in p))throw Error('missing work');
+      if(!p.work)throw Error('missing work');
       const [a,b]=p.ask.match(/\d+ ft \d+(?: \d+\/\d+)? in/g)!.map(units);
       expect(units(p.answer)).toBe(a+(skill===9?b:-b));
       if(skill===7)expect(p.work.rows.length).toBe(5);
