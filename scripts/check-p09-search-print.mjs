@@ -80,6 +80,18 @@ async function checkViewport(viewport) {
     await page.waitForURL(/door=dec-to-frac/);
     assert.ok(page.url().includes('door=dec-to-frac'), 'search result opens the selected lesson');
 
+    await page.goto(`${base}/?view=search`, { waitUntil: 'networkidle' });
+    await page.getByTestId('search-query').fill('frame axis buttock');
+    await page.getByTestId('search-result-door-fab-location').waitFor({ state: 'visible' });
+    await page.getByTestId('search-result-door-fab-location').getByRole('button', { name: 'Open lesson' }).click();
+    await page.waitForURL(/door=fab-location/);
+    await page.getByTestId('fab-location-cockpit').waitFor({ state: 'visible' });
+    await page.locator('.sc-wrap svg[aria-label*="FAB reference key"]').waitFor({ state: 'visible' });
+    await page.locator('[data-stage-tab="guided"]').click();
+    await page.getByTestId('guided').waitFor({ state: 'visible' });
+    assert.equal(await page.getByTestId('guided').getAttribute('data-step-id'), 'frame-reference');
+    await axeClean(page, `FAB reference lesson ${viewport.width}x${viewport.height}`);
+
     await page.goto(`${base}/?view=print`, { waitUntil: 'networkidle' });
     await page.getByTestId('print').waitFor({ state: 'visible' });
     const seedBefore = await page.getByTestId('print-seed').innerText();
