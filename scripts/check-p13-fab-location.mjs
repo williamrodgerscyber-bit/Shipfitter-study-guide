@@ -53,7 +53,7 @@ async function checkViewport(viewport) {
     const page = await context.newPage();
     await page.addInitScript(() => { window.__SF_DISABLE_WEBGL__ = true; });
     await page.goto(`${base}/?view=search`, { waitUntil: 'networkidle' });
-    await page.getByTestId('search-screen').waitFor({ state: 'visible' });
+    await page.getByTestId('search-query').waitFor({ state: 'visible' });
     await page.getByTestId('search-query').fill('frame axis buttock');
     await page.getByTestId('search-result-door-fab-location').waitFor({ state: 'visible' });
     await page.getByTestId('search-result-door-fab-location').getByRole('button', { name: 'Open lesson' }).click();
