@@ -259,7 +259,7 @@ const BOAT_PARTS: BoatPart[] = [
 ];
 
 const REFERENCE_PARTS: BoatPart[] = [
-  { id: 'reference-view', label: 'View direction · port / starboard' },
+  { id: 'reference-view', label: 'Orientation arrows · FWD / PORT / STARBOARD' },
   { id: 'reference-frame', label: 'Frame plane · fore / aft' },
   { id: 'reference-axis', label: 'Main Axis / height plane' },
   { id: 'reference-centerline', label: 'Vertical centerline' },
@@ -407,10 +407,31 @@ function BoatSceneCanvas({ mode, selectedSpot, rotation, zoom, ready, onReady, o
           0.35,
           0.18,
         );
+        arrow.userData.baseColor = baseColors.forward;
         group.add(arrow);
         partObjects.set('forward', [arrow]);
 
         if (mode === 'ship-reference') {
+          const portArrow = new THREE.ArrowHelper(
+            new THREE.Vector3(0, 0, 1),
+            new THREE.Vector3(0, 0, 0),
+            1.35,
+            0x005ea8,
+            0.32,
+            0.16,
+          );
+          const starboardArrow = new THREE.ArrowHelper(
+            new THREE.Vector3(0, 0, -1),
+            new THREE.Vector3(0, 0, 0),
+            1.35,
+            0xb45309,
+            0.32,
+            0.16,
+          );
+          portArrow.userData.baseColor = 0x005ea8;
+          starboardArrow.userData.baseColor = 0xb45309;
+          group.add(portArrow);
+          group.add(starboardArrow);
           // Three reference planes meet at a schematic point: frame (fore/aft), height from Main Axis, and Buttock from centerline.
           // A separate named-structure block shows the book's fourth exact-location reference.
           addPlane('reference-frame', new THREE.PlaneGeometry(5.2, 5.2), [0.35, 0, 0], [0, Math.PI / 2, 0], 0.30);
@@ -421,7 +442,7 @@ function BoatSceneCanvas({ mode, selectedSpot, rotation, zoom, ready, onReady, o
           addPart('reference-point', new THREE.SphereGeometry(0.16, 18, 14), [0.35, 0.55, 0.85]);
           addPart('reference-existing', new THREE.BoxGeometry(0.18, 0.9, 1.2), [1.25, 0.55, 0.85]);
           partObjects.set('reference-order', partObjects.get('reference-point') ?? []);
-          partObjects.set('reference-view', [arrow]);
+          partObjects.set('reference-view', [arrow, portArrow, starboardArrow]);
         }
 
         const render = () => {
@@ -489,7 +510,7 @@ function BoatSceneCanvas({ mode, selectedSpot, rotation, zoom, ready, onReady, o
       const selected = id === selectedSpot;
       for (const object of objects) {
         if (object.isArrowHelper) {
-          object.setColor(new runtime.THREE.Color(selected ? 0x16a34a : runtime.baseColors.forward));
+          object.setColor(new runtime.THREE.Color(selected ? 0x16a34a : (object.userData?.baseColor ?? runtime.baseColors.forward)));
         } else if (object.material && object.material.color) {
           object.material.color.setHex(selected ? 0x16a34a : (runtime.baseColors[id] ?? 0x4c86ad));
         }
