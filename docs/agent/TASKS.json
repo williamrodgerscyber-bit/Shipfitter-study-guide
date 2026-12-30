@@ -1045,7 +1045,7 @@
   },
   {
     "id": "P39",
-    "title": "Ch12b TRNG packet EPL JSI tolerances",
+    "title": "Ch12b separate training package EPL JSI tolerances",
     "phase": "demo",
     "depends": [
       "P16",
