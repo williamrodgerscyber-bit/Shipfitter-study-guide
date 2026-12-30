@@ -784,7 +784,7 @@ export const DOORS: readonly DoorEntry[] = [
     source_status: 'VERIFIED', scored: true,
     status_note: 'VERIFIED coordinate references · exact 12a spot/dot method remains title-only',
     steps: FAB_LOCATION_STEPS, twin_id: 'fab-location-twin', calculator_key_sequence: null,
-    scene_mode: 'spots-dots', install_gate: false, prerequisite: null, mistake_ledger_key: 'fab-location',
+    scene_mode: 'ship-reference', install_gate: false, prerequisite: null, mistake_ledger_key: 'fab-location',
     source: 'Shipfitting Fundamentals, 9th Edition, Chapter 2, §§2a–2b, pp. 63–77 (reference-line definitions and exact-location references); Chapter 12, §12d, p. 401 (installation order); P13 classroom lock (packet/EPL/blueprint verification and marking sequence). Exact 12a spots-and-dots semantics, pp. 353–358, are not taught here.',
   },
 /* ---------------- Job doors ---------------- */
