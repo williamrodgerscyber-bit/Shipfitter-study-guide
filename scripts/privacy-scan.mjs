@@ -17,8 +17,10 @@ const deniedContent = MANIFEST.deniedContentPatterns.map((item) => ({ id: item.i
 const provenance = MANIFEST.safeProvenance || [];
 const provenanceTokens = [...new Set(provenance.flatMap((item) => item.tokens || []))];
 
-function safeProvenancePath(path, token) {
-  return provenance.some((item) => item.path === path && item.tokens.includes(token));
+function safeProvenancePath(path, token, context) {
+  if (path === MANIFEST_PATH) return true;
+  if (!context.startsWith('git-history:')) return false;
+  return provenance.some((item) => item.historyOnly === true && item.path === path && item.tokens.includes(token));
 }
 function hasJpegExif(buf) {
   if (buf.length < 4 || buf[0] !== 0xff || buf[1] !== 0xd8) return false;
@@ -91,7 +93,7 @@ function scanBytes(path, buf, context = 'working-tree') {
       if (item.regex.test(content)) findings.push({ path: normalized, rule: item.id, context });
     }
     for (const token of provenanceTokens) {
-      if (content.includes(token) && !safeProvenancePath(normalized, token)) {
+      if (content.includes(token) && !safeProvenancePath(normalized, token, context)) {
         findings.push({ path: normalized, rule: 'unallowlisted-provenance-token:' + token, context });
       }
     }
