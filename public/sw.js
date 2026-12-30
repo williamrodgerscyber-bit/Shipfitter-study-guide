@@ -1,5 +1,5 @@
 /* Shipfitter Trainer - offline app shell. Same-origin requests only. */
-// Cache names are owned per app folder, e.g. "sf-trainer:/demo/:v4-cockpit".
+// Cache names are owned per app folder, e.g. "sf-trainer:/demo/:p14-demo-2026-12-30-1".
 // Version bump + full same-folder wipe: a stale chalkboard shell can never survive an update.
 const VERSION = 'p14-demo-2026-12-30-1';
 const SCOPE_PATH = new URL(self.registration.scope).pathname;
