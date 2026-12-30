@@ -9,6 +9,27 @@ const expectedVersion = 'p14-demo-2026-12-30-1';
 const failures = [];
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+async function waitForServiceWorker(page) {
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    try {
+      await page.waitForLoadState('load', { timeout: 30000 });
+      await page.evaluate(() => Promise.race([
+        navigator.serviceWorker.ready.then(() => true),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('service worker ready timeout')), 20000)),
+      ]));
+      await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), { timeout: 30000 });
+      return;
+    } catch (error) {
+      if (/Execution context was destroyed|navigation|context.*destroyed/i.test(String(error))) {
+        await page.waitForLoadState('load', { timeout: 30000 }).catch(() => {});
+        continue;
+      }
+      throw error;
+    }
+  }
+  throw new Error('Live service worker did not settle after update reloads.');
+}
+
 async function getOk(url, label) {
   let last;
   for (let attempt = 0; attempt < 12; attempt += 1) {
@@ -64,8 +85,7 @@ try {
 
   await page.goto(demoUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForSelector('[data-testid="p05-home"]', { timeout: 45000 });
-  await page.waitForLoadState('load', { timeout: 30000 });
-  await page.evaluate(() => Promise.race([navigator.serviceWorker.ready.then(() => true), new Promise((_, reject) => setTimeout(() => reject(new Error('live service worker did not become ready within 20s')), 20000))]));
+  await waitForServiceWorker(page);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), { timeout: 30000 }).catch(async () => {
     await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
     await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), { timeout: 30000 });
