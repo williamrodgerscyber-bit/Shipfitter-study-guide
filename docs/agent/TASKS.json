@@ -614,7 +614,40 @@
     ],
     "status": "blocked",
     "claim": null,
-    "evidence": null,
+    "evidence": {
+      "commands": [
+        "npm ci",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npm run check:p06",
+        "npm run check:p07",
+        "npm run check:p08",
+        "npm run check:p09",
+        "npm run check:p10",
+        "npm run check:p13",
+        "npm run check:p14a",
+        "node scripts/agent-check.mjs",
+        "node scripts/agent-next.mjs"
+      ],
+      "results": [
+        "CI run 52738893328 on implementation head ea2bcafb5baa44da3ff9f6dd2a926e1add0eaf32: npm ci, typecheck, unit tests, coverage validation, study-track pack validation, production build, and all existing P06–P10/P13 browser checks passed. The final P14A privacy check failed on pre-existing history findings.",
+        "P14A Privacy Gate run 52738893304 on the same head: 162 findings, all in reachable Git history or nested historical Git bundles; zero current working-tree findings. Breakdown: 84 private-package-reference, 51 private-drawing-reference, 24 historical JPEG EXIF, 3 historical canary-pattern findings. Both planted canary checks passed. No source-map findings.",
+        "Agent Check run 52738893318 passed on the same head. agent-next reported BLOCKED/WAITING: P11, P14A; NEXT none. P14A is independently dependency-eligible when todo, but is now blocked by its own strict history privacy findings.",
+        "Current Chapter 12 pack, current visual-reference JPEGs, current coverage ledger, and current P13 progress record are sanitized. No current-tree private-reference or EXIF findings remain.",
+        "P11 remains waiting_owner/title-only; its acceptance text/hash and three-run criterion were not changed or marked satisfied. P14A acceptance hash 609932cd52dd279c unchanged.",
+        "No private source repository writes, private scans, original identifiers, assigned answers, handwriting, OCR, or personal documents were copied. No history rewrite, merge, Pages publish, deployment, or release was performed."
+      ],
+      "commit": "ea2bcafb5baa44da3ff9f6dd2a926e1add0eaf32",
+      "pr": 36,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/36",
+      "version": "P14A blocked; no release",
+      "screenshots": [],
+      "unverified_count": 447,
+      "checker": "GitHub Actions CI run 52738893328; P14A Privacy Gate run 52738893304; Agent Check run 52738893318"
+    },
     "acceptance": "Allowlist manifest + deny-scan repo/output/history + canary planted-file fails + no source maps/EXIF; repo2 treated public",
     "acceptance_sha256": "609932cd52dd279c",
     "prompt": "prompts/P14A.md"
