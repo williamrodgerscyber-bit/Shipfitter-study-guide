@@ -26,7 +26,7 @@
   "deniedContentPatterns": [
     {
       "id": "private-canary",
-      "pattern": "SHIPFITTER_PRIVATE_SOURCE_CANARY_7D9C4E2A"
+      "pattern": "SHIPFITTER_PRIVATE_SOURCE_CANARY_[A-Z0-9]{8}"
     },
     {
       "id": "private-key-header",
