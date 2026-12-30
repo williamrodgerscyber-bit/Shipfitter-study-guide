@@ -1113,7 +1113,6 @@ export function buildFabLocation(params: Params): ProblemInst {
   const buttockAnswer = 'Buttock line';
   const lineOrder = 'Frame → Axis → Buttock';
   const installOrder = 'Proper cell → orient FWD / AFT / PORT / STBD → Frame → Axis → Buttock → intersection';
-  const fabMnemonic = 'Frame, Axis, Buttock, Orientation';
   const intersectionAnswer = 'The intersection of the Frame, Axis, and Buttock references';
   const makeChoice = (
     id: string, title: string, options: string[], answer: string, explanation: string, spot: string,
