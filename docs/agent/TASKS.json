@@ -552,9 +552,40 @@
       "P09",
       "P10"
     ],
-    "status": "todo",
+    "status": "done",
     "claim": null,
-    "evidence": null,
+    "evidence": {
+      "commands": [
+        "npm ci",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npm run check:p06",
+        "npm run check:p07",
+        "npm run check:p08",
+        "npm run check:p09",
+        "npm run check:p10",
+        "npm run check:p13",
+        "node scripts/agent-check.mjs"
+      ],
+      "results": [
+        "CI run 52658357256 passed on exact evidence head d6aaf3b1a9b238ef6eeac7660321d123472f5f9c; typecheck, unit tests, coverage, track/chapter pack validation, production build, and P06–P10 plus P13 browser checks passed.",
+        "P13 browser gate passed at desktop 1280×800 and phone viewport 390×844, including guided Frame/Axis/Buttock and fourth-reference entry, classroom workflow, scene fallback, error diagnosis, keyboard navigation, axe WCAG 2.2 AA, and overflow checks.",
+        "Agent Check run 52658357245 passed on the exact evidence head; task state and prompt hash validation passed.",
+        "FAB recognition is limited to source-verified coordinate references; exact Chapter 12 §12a spots/dots definitions, assignment values, and RFR 77 vs RFR 65 remain title-only or stop-and-ask, unscored.",
+        "PR diff reviewed: sanitized app code, tests, schemas, and documentation only; no private scans, blueprint/book assets, exercise answers, secrets, or real EB dimensions added.",
+        "Automated phone viewport is not physical-device acceptance. Public demo remains unchanged; P14A/P14 privacy and deployment gates and P15 exact-build phone approval remain outstanding."
+      ],
+      "commit": "d6aaf3b1a9b238ef6eeac7660321d123472f5f9c",
+      "pr": 32,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/32",
+      "version": null,
+      "screenshots": [],
+      "unverified_count": 447,
+      "checker": "GitHub Actions CI run 52658357256 + Agent Check run 52658357245 on exact evidence head; Playwright Chromium + axe WCAG 2.2 AA"
+    },
     "acceptance": "Frame Axis Buttock",
     "prompt": "prompts/P13.md",
     "acceptance_sha256": "154d6fc1dd1f2be1"

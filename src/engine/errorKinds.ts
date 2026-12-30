@@ -39,6 +39,13 @@ export function classifyErrorKind(
   if (firstLater >= 0 && (firstCurrent < 0 || firstLater < firstCurrent)) return 'order';
 
   if (blank?.kind === 'calc' || step.calc) return 'calculator';
+  // FAB location mistakes are blueprint-reference errors, except the explicit unit and sequence checks.
+  if (door.id === 'fab-location') {
+    if (step.tpl === 'classroom-order') return 'order';
+    if (step.tpl === 'existing-unit' || blank?.id === 'existingFt' || blank?.id === 'existingIn') return 'unit';
+    return 'blueprint';
+  }
+
 
   const template = door.steps.find((item) => item.id === step.tpl);
   const sourceWords = [

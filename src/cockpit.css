@@ -55,6 +55,24 @@
 .pp-box { min-width: 56px; width: 64px; height: 44px; border-radius: 8px; border: 2px dashed #6b7c8d; background: #fffdf6; color: #13202f; font: inherit; font-size: 1.3rem; font-weight: 800; text-align: center; padding: 0 4px; display: inline-flex; align-items: center; justify-content: center; position: relative; }
 .pp-box.pp-g { min-width: 0; width: 44px; height: 44px; margin: 0; font-size: 1.25rem; }
 .pp-box.is-wide { width: 140px; }
+.pp-box.pp-choice {
+  display: inline-block;
+  width: auto;
+  min-width: 190px;
+  max-width: min(100%, 360px);
+  min-height: 44px;
+  height: auto;
+  padding: 8px 30px 8px 10px;
+  font-size: 0.98rem;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+.pp-box.pp-choice.is-static {
+  display: inline-flex;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .pp-box.is-static { border-style: solid; border-color: transparent; background: transparent; }
 .pp-box.is-hidden { opacity: 0.35; border-style: dotted; }
 .pp-box.is-spot { border: 3px solid #f59e0b; background: #fff7df; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25); }

@@ -11,6 +11,7 @@ import { MathCockpitShell } from './MathCockpitShell';
 import { Calculator, KeySequence } from './Calculator';
 import { BlueprintDrawer, BottomSheet, CheatPanel, Checklist, Coach, DoorHeader, InstructionCard, StepBar, TeachPanel, type SheetTab } from './CockpitParts';
 import { Paper, type BlankView } from './Paper';
+import { SceneViewer } from './Scenes';
 
 export interface MathCockpitProps {
   door: DoorEntry;
@@ -231,6 +232,27 @@ export function MathCockpit(props: MathCockpitProps) {
   const calcIndex = inst.steps.findIndex((s) => s.tpl === 'calc');
 
   const setEntry = (id: string, value: string) => setDraft((d) => (d.frozen ? d : { ...d, entries: { ...d.entries, [id]: value } }));
+  const setGuidedEntry = (id: string, value: string) => setGuided((d) => (d.frozen ? d : { ...d, entries: { ...d.entries, [id]: value } }));
+
+  const fabVisual = (spot: string) => door.id === 'fab-location' ? (
+    <>
+      <SceneViewer mode="ship-reference" spot={spot} />
+      <section className="ad-fab-classroom-sequence" data-testid="fab-classroom-sequence" aria-label="Verified classroom cell marking sequence">
+        <h3>Classroom cell sequence</h3>
+        <ol>
+          <li>Confirm the packet, EPL, and blueprint agree.</li>
+          <li>Verify each piece mark, material, quantity, and thickness.</li>
+          <li>Mark the reference, weld symbol, letter, and arrow at the exact place and direction shown.</li>
+          <li>Reusable wood: masking tape must already be applied. Metal: use paint pen. Never use tape or chalk on metal.</li>
+          <li>Stop for the teacher check before layout.</li>
+          <li>Install the classroom spots/dots sequence: centerline → Main Axis → tolerance → cross → fit → weld points → bulkhead.</li>
+          <li>Stop for the teacher check after layout.</li>
+          <li>Break down the cell and repeat for the next assembly.</li>
+        </ol>
+        <p>Classroom sequence only. Exact Chapter 12 §12a spot/dot definitions remain title-only and are not taught by this lesson.</p>
+      </section>
+    </>
+  ) : null;
 
   const freeze = (d: Draft, step: number, blank: string): Draft => {
     const kind = classifyErrorKind(door, inst, step, blank, d.entries);
@@ -451,6 +473,7 @@ export function MathCockpit(props: MathCockpitProps) {
           <div className="ad-problem-strip">
             <strong data-testid="prompt"><PromptText text={twinInst.prompt} /></strong>
           </div>
+          {fabVisual(s.spot[0] ?? '')}
           <Paper
             inst={twinInst}
             entries={after}
@@ -498,6 +521,7 @@ export function MathCockpit(props: MathCockpitProps) {
           <div className="ad-problem-strip">
             <strong data-testid="prompt"><PromptText text={guidedInst.prompt} /></strong>
           </div>
+          {fabVisual(gStep.spot[0] ?? '')}
           <Paper
             inst={guidedInst}
             entries={g.entries}
@@ -505,7 +529,7 @@ export function MathCockpit(props: MathCockpitProps) {
             blankView={g.done[i] ? viewAfter : viewLive}
             frozenBlank={g.frozen?.blank}
             spot={g.done[i] ? [] : gStep.spot}
-            onChange={setEntry}
+            onChange={setGuidedEntry}
             label={g.done[i] ? 'STEP DONE' : 'YOUR PAPER'}
             testId={g.done[i] ? 'paper-after' : 'paper-live'}
           />
@@ -628,6 +652,7 @@ export function MathCockpit(props: MathCockpitProps) {
           <div className="ad-problem-strip">
             <strong data-testid="prompt"><PromptText text={soloInst.prompt} /></strong>
           </div>
+          {fabVisual(frozenStep?.spot[0] ?? 'reference-view')}
           <Paper
             inst={soloInst}
             entries={s.entries}
@@ -848,8 +873,10 @@ export function MathCockpit(props: MathCockpitProps) {
             : isDecAdd
               ? 'Align decimal points & fill trailing zero before adding.'
               : door.id === 'dec-to-frac'
-                ? 'Decimal digits over place value, then reduce.'
-                : 'Common bottom, rename, tops, reduce, check. UNVERIFIED generic practice.'
+                ? 'Dissect the decimal with the matching key fractions, combine, reduce if needed, and verify.'
+                : door.id === 'fab-location'
+                  ? 'Frame = fore/aft · Axis = AMA/BMA height · Buttock = off-centerline. Check any named existing-structure reference too. FAB is a memory aid; follow the numbered cell sequence.'
+                  : 'Common bottom, rename, tops, reduce, check. UNVERIFIED generic practice.'
         }
         leadText={leadText}
         panel={panel}
@@ -922,11 +949,32 @@ export function MathCockpit(props: MathCockpitProps) {
     </div>
   );
 
-  const reading = (prompt: string, spotPrompt: boolean) => (
-    <div className={`ck-reading${spotPrompt ? ' is-spot' : ''}`} aria-label="Problem, reading form">
-      <span className="ck-sub">Problem</span>
-      <span className="ck-prompt" data-testid="prompt">{prompt}</span>
-    </div>
+  const reading = (prompt: string, spotPrompt: boolean, sceneSpot = '') => (
+    <>
+      <div className={`ck-reading${spotPrompt ? ' is-spot' : ''}`} aria-label="Problem, reading form">
+        <span className="ck-sub">Problem</span>
+        <span className="ck-prompt" data-testid="prompt">{prompt}</span>
+      </div>
+      {door.id === 'fab-location' && (
+        <>
+          <SceneViewer mode="ship-reference" spot={sceneSpot} />
+          <section className="ad-fab-classroom-sequence" data-testid="fab-classroom-sequence" aria-label="Verified classroom cell marking sequence">
+            <h3>Classroom cell sequence</h3>
+            <ol>
+              <li>Confirm the packet, EPL, and blueprint agree.</li>
+              <li>Verify each piece mark, material, quantity, and thickness.</li>
+              <li>Mark the reference, weld symbol, letter, and arrow at the exact place and direction shown.</li>
+              <li>Reusable wood: masking tape must already be applied. Metal: use paint pen. Never use tape or chalk on metal.</li>
+              <li>Stop for the teacher check before layout.</li>
+              <li>Install the classroom spots/dots sequence: centerline → Main Axis → tolerance → cross → fit → weld points → bulkhead.</li>
+              <li>Stop for the teacher check after layout.</li>
+              <li>Break down the cell and repeat for the next assembly.</li>
+            </ol>
+            <p>Classroom sequence only. Exact Chapter 12 §12a spot/dot definitions remain title-only and are not taught by this lesson.</p>
+          </section>
+        </>
+      )}
+    </>
   );
 
   let body: ReactElement;
@@ -941,7 +989,7 @@ export function MathCockpit(props: MathCockpitProps) {
     body = (
       <div data-testid="twin" data-twin-id={door.twin_id ?? ''}>
         <div className="ck-kicker">Watch Twin — a worked example with different numbers. Nothing is scored here.</div>
-        {reading(twinInst.prompt, s.spot.includes('prompt'))}
+        {reading(twinInst.prompt, s.spot.includes('prompt'), s.spot[0] ?? '')}
         <StepBar index={twinStep} total={twinInst.steps.length} title={s.title} done={twinInst.steps.map((_, i) => i < twinStep)} />
         <Paper inst={twinInst} entries={before} upToStep={twinStep} blankView={viewBefore} spot={s.spot} label="BEFORE" />
         <InstructionCard tpl={tpl} action={s.show(before)} />
@@ -975,7 +1023,7 @@ export function MathCockpit(props: MathCockpitProps) {
     body = (
       <div data-testid="guided" data-step-id={gStep.id} data-active-question="true">
         {jumpBanner}
-        {reading(guidedInst.prompt, gStep.spot.includes('prompt'))}
+        {reading(guidedInst.prompt, gStep.spot.includes('prompt'), gStep.spot[0] ?? '')}
         <StepBar index={i} total={guidedInst.steps.length} title={gStep.title} done={g.done} />
         <Checklist titles={guidedInst.steps.map((s) => s.title)} index={i} done={g.done} />
         <Paper
@@ -985,7 +1033,7 @@ export function MathCockpit(props: MathCockpitProps) {
           blankView={g.done[i] ? (id) => (stepHas(guidedInst, i, id) ? 'empty' : (bmap.get(id) ?? 0) < i ? 'filled' : 'hidden') : viewLive}
           frozenBlank={g.frozen?.blank}
           spot={gStep.spot}
-          onChange={setEntry}
+          onChange={setGuidedEntry}
           label={`BEFORE · Step ${i + 1}`}
           testId="paper-live"
         />
@@ -1061,7 +1109,7 @@ export function MathCockpit(props: MathCockpitProps) {
           Solo blank — fresh numbers, no checklist. {isScored(door) ? (mode === 'test' ? 'Scored test rep.' : 'Scored rep.') : 'Practice rep (unscored).'}
           {props.mastery && mode === 'study' && <span className="ck-reps"> Clean reps: {props.mastery.cleanReps} of {props.mastery.reps}</span>}
         </div>
-        {reading(soloInst.prompt, false)}
+        {reading(soloInst.prompt, false, soloInst.steps[solo.step]?.spot[0] ?? '')}
         <Paper inst={soloInst} entries={s.entries} upToStep={Infinity} blankView={viewSolo} frozenBlank={s.frozen?.blank} onChange={setEntry} label="Your paper" testId="paper-solo" />
         {s.frozen && frozenStep && <FreezeView door={door} inst={soloInst} frozen={s.frozen} entries={s.entries} />}
         {s.revealed && !s.solved && calcStep?.calc && (

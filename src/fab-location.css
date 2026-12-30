@@ -1,0 +1,27 @@
+/* P13 FAB location paper: word-heavy rows. The 40px number hand-writing
+   overlapped the tap targets, so this paper uses reading-size text and wraps. */
+.ad-hand .pp-paper:has(> [data-row="r-address"]) .pp-line {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+}
+.ad-hand .pp-paper:has(> [data-row="r-address"]) .pp-t {
+  font-size: 20px;
+  line-height: 1.35;
+  min-width: 0;
+  max-width: 100%;
+  transform: none;
+  text-align: left;
+}
+.ad-hand .pp-paper:has(> [data-row="r-address"]) .pp-line > .pp-t:first-child {
+  flex-basis: 100%;
+}
+.ad-hand .pp-paper:has(> [data-row="r-address"]) .pp-mark {
+  flex: 0 0 auto;
+  max-width: 100%;
+  line-height: 1.3;
+}
+/* Each mark button already shows its own words, so hide the repeat caption. */
+.ad-hand .pp-paper:has(> [data-row="r-address"]) .pp-mark + .pp-t {
+  display: none;
+}

@@ -40,7 +40,7 @@ export function validateRegistry(doors: readonly DoorEntry[]): string[] {
     if (d.engine === 'math') {
       if (!d.twin_id) errors.push(`${at}: math door without twin_id`);
       if (!MATH_IMPLS[d.id]) errors.push(`${at}: math door without a generator`);
-      if (!d.calculator_key_sequence) errors.push(`${at}: math door without calculator_key_sequence`);
+      if (d.door_type === 'math' && !d.calculator_key_sequence) errors.push(`${at}: arithmetic math door without calculator_key_sequence`);
     }
     if (!Array.isArray(d.steps) || d.steps.length === 0) errors.push(`${at}: no steps`);
     const stepIds = new Set<string>();

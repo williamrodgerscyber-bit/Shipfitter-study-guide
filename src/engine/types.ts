@@ -22,6 +22,7 @@ export type SceneMode =
   | 'manufacturing'
   | 'installation'
   | 'spots-dots'
+  | 'ship-reference'
   | 'test';
 
 /** math = full engine (Twin/Guided/Solo), job = walk-through scene, placeholder = waits on the book, test = Test screen. */

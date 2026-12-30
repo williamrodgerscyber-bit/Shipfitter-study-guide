@@ -7,6 +7,8 @@ import {
   analyzeFracToDec,
   analyzeFeetInches,
   buildFeetInches,
+  buildFabLocation,
+  FAB_LOCATION_TWIN,
   buildDecAdd,
   buildDecToFrac,
   buildFracToDec,
@@ -402,8 +404,8 @@ describe('registry validation', () => {
   });
   it('UNVERIFIED => unscored; only source-verified math lessons are exposed as VERIFIED and scored', () => {
     for (const d of DOORS) if (d.source_status === 'UNVERIFIED') expect(d.scored).toBe(false);
-    expect(DOORS.filter((d) => d.scored).map((d) => d.id)).toEqual(['dec-to-frac', 'frac-to-dec', 'dec-add', 'add-ft-in', 'sub-ft-in']);
-    expect(DOORS.filter((d) => d.source_status === 'VERIFIED').map((d) => d.id)).toEqual(['dec-to-frac', 'frac-to-dec', 'dec-add', 'add-ft-in', 'sub-ft-in']);
+    expect(DOORS.filter((d) => d.scored).map((d) => d.id)).toEqual(['dec-to-frac', 'frac-to-dec', 'dec-add', 'add-ft-in', 'sub-ft-in', 'fab-location']);
+    expect(DOORS.filter((d) => d.source_status === 'VERIFIED').map((d) => d.id)).toEqual(['dec-to-frac', 'frac-to-dec', 'dec-add', 'add-ft-in', 'sub-ft-in', 'fab-location']);
     const lockedDecimal = getDoor('dec-to-frac')!;
     expect(lockedDecimal.engine).toBe('math');
     expect(lockedDecimal.scored).toBe(true);
@@ -443,6 +445,7 @@ describe('own-words search', () => {
     expect(first('fractions into decimals')).toBe('frac-to-dec');
     expect(first('adding feet and inches')).toBe('add-ft-in');
     expect(first('subtracting feet and inches')).toBe('sub-ft-in');
+    expect(first('frame axis buttock')).toBe('fab-location');
     expect(first('adding fractions')).toBe('frac-add');
     expect(first('adding decimals')).toBe('dec-add');
     expect(first('spots and dots')).toBe('spots-dots');
@@ -452,6 +455,63 @@ describe('own-words search', () => {
   });
 });
 
+describe('FAB reference recognition — source-verified coordinate subset', () => {
+  it('builds the four-reference location decoder with one question at a time', () => {
+    const twin = buildFabLocation(FAB_LOCATION_TWIN);
+    expect(twin.doorId).toBe('fab-location');
+    expect(twin.steps.map((step) => step.id)).toEqual([
+      'view-direction', 'frame', 'axis', 'buttock', 'existing-structure', 'existing-unit', 'classroom-order', 'book-four-references', 'verify',
+    ]);
+    expect(twin.prompt).toContain('FR 42');
+    expect(twin.prompt).toContain('3 ft AMA');
+    expect(twin.prompt).toContain('8 ft PORT CL');
+    expect(twin.prompt).toContain('2 ft from existing structure');
+    expect(twin.steps.map((step) => step.tpl)).toEqual(twin.steps.map((step) => step.id));
+
+    const params = freshParams('fab-location', 88421, [MATH_IMPLS['fab-location'].key(FAB_LOCATION_TWIN)]);
+    expect(['LOOKING FORWARD', 'LOOKING AFT']).toContain(params.view);
+    expect(Number.isInteger(Number(params.frame))).toBe(true);
+    expect(Number.isInteger(Number(params.axisFeet))).toBe(true);
+    expect(['AMA', 'BMA']).toContain(params.axisSide);
+    expect([4, 8, 12]).toContain(Number(params.buttockFeet));
+    expect(['PORT', 'STARBOARD']).toContain(params.buttockSide);
+    expect(['ft', 'in']).toContain(params.existingUnit);
+    expect(Number.isInteger(Number(params.existingValue))).toBe(true);
+    expect(MATH_IMPLS['fab-location'].key(params)).not.toBe(MATH_IMPLS['fab-location'].key(FAB_LOCATION_TWIN));
+
+    const drill = buildFabLocation(params);
+    expect(drill.steps).toHaveLength(9);
+    expect(drill.steps.flatMap((step) => step.blanks).every((blank) => blank.kind !== 'choice')).toBe(true);
+    expect(drill.steps[0].blanks.map((blank) => blank.id)).toEqual(['viewForward', 'viewAft']);
+    expect(drill.steps[2].blanks.map((blank) => blank.kind)).toEqual(['num', 'mark', 'mark']);
+    expect(drill.steps[3].blanks.map((blank) => blank.kind)).toEqual(['num', 'mark', 'mark']);
+    expect(drill.steps[5].blanks.map((blank) => blank.kind)).toEqual(['mark', 'mark']);
+    expect(drill.steps[6].blanks.map((blank) => blank.id)).toEqual(['orderFrame', 'orderAxis', 'orderButtock']);
+    const solved = solvedEntries(drill);
+    drill.steps.forEach((step) => expect(step.firstWrong(solved)).toBeNull());
+
+    const twinSolved = solvedEntries(twin);
+    expect(twin.steps[1].firstWrong({ ...twinSolved, frame: '999' })).toBe('frame');
+    expect(twin.steps[2].firstWrong({ ...twinSolved, axisAma: '', axisBma: '1' })).toBe('axisAma');
+    expect(twin.steps[3].firstWrong({ ...twinSolved, buttockPort: '', buttockStarboard: '1' })).toBe('buttockPort');
+    expect(twin.steps[5].firstWrong({ ...twinSolved, existingFt: '', existingIn: '1' })).toBe('existingFt');
+    expect(twin.steps[6].firstWrong({ ...twinSolved, orderAxis: '' })).toBe('orderAxis');
+    expect(getDoor('fab-location')?.scene_mode).toBe('ship-reference');
+  });
+
+  it('generates only valid Buttock intervals and preserves the printed existing-structure unit', () => {
+    for (let seed = 1; seed <= 120; seed += 1) {
+      const params = freshParams('fab-location', seed * 7919, []);
+      expect([4, 8, 12]).toContain(Number(params.buttockFeet));
+      expect(['ft', 'in']).toContain(params.existingUnit);
+      if (params.existingUnit === 'ft') expect(Number(params.existingValue)).toBeGreaterThanOrEqual(1);
+      if (params.existingUnit === 'in') expect(Number(params.existingValue)).toBeGreaterThanOrEqual(6);
+      const inst = buildFabLocation(params);
+      expect(inst.answer).toContain(String(params.existingUnit));
+      expect(inst.steps.every((step) => step.firstWrong(solvedEntries(inst)) === null)).toBe(true);
+    }
+  });
+});
 describe('job doors use the same step contract', () => {
   it('every job and placeholder door builds', () => {
     for (const d of DOORS) if (d.engine === 'job' || d.engine === 'placeholder') expect(buildJobProblem(d.id).steps.length).toBe(d.steps.length);

@@ -68,9 +68,17 @@ export function firstMissFreeze(door: DoorEntry, inst: ProblemInst, stepIdx: num
   if (!impl) return { broken, method, examples };
   // Rule constants written in the method itself (e.g. "10 or more", "write 1") are the method, not a leak.
   const ruleTokens = new Set(numberTokens(method));
-  const banned = new Set(leakValues(step, blankId, e).filter((v) => !ruleTokens.has(v)));
+  const leakedValues = leakValues(step, blankId, e);
+  const banned = new Set(leakedValues.filter((v) => !ruleTokens.has(v)));
   const curKey = impl.key(inst.params);
-  const sameNums = (a: string, b: string) => numberTokens(a).sort().join(' ') === numberTokens(b).sort().join(' ');
+  const sameNums = (a: string, b: string) => {
+    const aNums = numberTokens(a);
+    const bNums = numberTokens(b);
+    if (aNums.length === 0 && bNums.length === 0) {
+      return a.trim().replace(/\s+/g, ' ').toLowerCase() === b.trim().replace(/\s+/g, ' ').toLowerCase();
+    }
+    return aNums.sort().join(' ') === bNums.sort().join(' ');
+  };
   const curShow = step.show(solvedEntries(inst, stepIdx));
   const ok = (text: string) => !numberTokens(text).some((tok) => banned.has(tok));
   // Carry: show both outcomes (one carry, one no carry) so the example never decides this column.
@@ -102,6 +110,35 @@ export function firstMissFreeze(door: DoorEntry, inst: ProblemInst, stepIdx: num
         break;
       }
       if (found) break;
+    }
+  }
+  if (examples.length === 0 && door.id === 'fab-location') {
+    const p = inst.params;
+    const frame = Number(p.frame);
+    const axisFeet = Number(p.axisFeet);
+    const buttockFeet = Number(p.buttockFeet);
+    const existingValue = Number(p.existingValue);
+    const avoidAnswer = new Set(leakedValues);
+    const choose = (values: number[], current: number) => values.find((value) => value !== current && !avoidAnswer.has(String(value))) ?? values.find((value) => !avoidAnswer.has(String(value))) ?? values[0];
+    const altParams: Params = {
+      ...p,
+      frame: choose([20, 21, 22, 23, 24, 25], frame),
+      axisFeet: choose([1, 2, 3, 4], axisFeet),
+      buttockFeet: choose([4, 8, 12], buttockFeet),
+      existingValue: choose(p.existingUnit === 'ft' ? [1, 2, 3, 4, 5] : [6, 7, 8, 9, 10], existingValue),
+      existingUnit: p.existingUnit === 'ft' ? 'in' : 'ft',
+      view: p.view === 'LOOKING FORWARD' ? 'LOOKING AFT' : 'LOOKING FORWARD',
+      axisSide: p.axisSide === 'AMA' ? 'BMA' : 'AMA',
+      buttockSide: p.buttockSide === 'PORT' ? 'STARBOARD' : 'PORT',
+    };
+    const ex = impl.build(altParams);
+    const idx = ex.steps.findIndex((s) => s.tpl === step.tpl);
+    if (idx >= 0) {
+      const s = ex.steps[idx];
+      const text = s.show(solvedEntries(ex, idx));
+      if (ok(text) && ok(ex.prompt) && !sameNums(text, curShow) && ex.prompt !== inst.prompt) {
+        examples.push({ prompt: ex.prompt, text });
+      }
     }
   }
   return { broken, method, examples };
