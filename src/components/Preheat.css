@@ -13,6 +13,12 @@
 .ph .notebook label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .ph .notebook .nb-work li{overflow-wrap:anywhere}
 @media print{
+ .ph,.ph *{visibility:visible!important}
+ .ph article:not(:has(.nb-work))::after{content:'Work and verification';display:block;margin-top:18pt;height:2in;border-bottom:1px solid #888}
+ .ph .notebook li,.ph .notebook p{font-size:10pt!important;line-height:1.35!important}
+ .ph .notebook h1{font-size:17pt!important}
+ .ph .notebook article h2{font-size:12pt!important}
+
  body:has(.ph) .sf-header,.ph button,.ph .nb-tabs,.ph label,.ph .ph-actions,.ph aside{display:none!important}
  body:has(.ph) :is(.sf-shell,.sf-wrap,.ph,.ph *){color:black!important;background:white!important;box-shadow:none!important;overflow:visible!important;height:auto!important}
  .ph .notebook,.ph .notebook article,.ph .nb-work{display:block!important;padding:4pt!important;border:0!important}
