@@ -1,3 +1,4 @@
+import {isFrame} from '../engine/frameDistance';
 import {isInput} from '../engine/heatInput';
 import {isHeat} from '../engine/preheat';
 import { Notebook } from './Notebook';
@@ -66,7 +67,7 @@ function TrackCard({ track, onOpenTrack }: TrackCardProps) {
           {trackSections(track) ? ` · ${trackSections(track)}` : ''}
         </span>
       </span>
-      <span className={`p05-pill p05-pill-${status.tone}`}>{isHeat(track.id)||isInput(track.id)?'Math practice':status.text}</span>
+      <span className={`p05-pill p05-pill-${status.tone}`}>{isFrame(track.id)||isHeat(track.id)||isInput(track.id)?'Math practice':status.text}</span>
     </button>
   );
 }
@@ -160,11 +161,12 @@ export function ShellHome({ save, resumeText, onContinue, onGo, onOpenDoor, onOp
 
       <section className="p05-card" aria-label="Applied math">
         <div className="p05-btn-row">
+          <button type="button" className="p05-btn p05-btn-primary" onClick={()=>onOpenDoor('frames')}>Frames &amp; axis distances</button>
           <button type="button" className="p05-btn p05-btn-primary" onClick={()=>onOpenDoor('heat-input')}>Heat input math</button>
           <button type="button" className="p05-btn p05-btn-primary" onClick={()=>onOpenDoor('preheat')}>Preheating math</button>
           <button type="button" className="p05-btn" onClick={()=>onGo('topics')}>All math topics</button>
         </div>
-        <p>Chapter 7 · Calculate joules per inch. Chapter 5 · Compare thicknesses and check temperatures. Work on paper, then verify with calculator keys.</p>
+        <p>Practice spacing, offsets, axis distances, heat input and preheating. Work on paper, then verify with calculator keys.</p>
       </section>
       <Notebook />
       <section className="p05-card" aria-labelledby="math-first-title" data-testid="math-first">
@@ -329,7 +331,7 @@ export function TodayScreen({ save, resumeText, onContinue, onGo, onOpenDoor, on
           </button>
         </div>
         <p className="p05-note">
-          {counts.builtLessons} registered lessons are ready. Chapters 5 and 7 also include unscored math practice. Look for the practice label.
+          {counts.builtLessons} registered lessons are ready. Chapters 5, 7 and 10 also include unscored math practice. Look for the practice label.
         </p>
       </section>
 
@@ -483,10 +485,10 @@ export function SearchScreen({ onGo, onOpenDoor, onOpenTrack }: SearchScreenProp
                     <h2>{entry.title}</h2>
                     <p>{entry.kind === 'track' ? 'Track' : 'Lesson'} · {entry.chapter ?? entry.group ?? 'Reference'}</p>
                   </div>
-                  <span className={`p09-status p09-status-${entry.status}`}>{isHeat(entry.targetId)||isInput(entry.targetId)?'MATH PRACTICE':entry.status.toUpperCase()}</span>
+                  <span className={`p09-status p09-status-${entry.status}`}>{isFrame(entry.targetId)||isHeat(entry.targetId)||isInput(entry.targetId)?'MATH PRACTICE':entry.status.toUpperCase()}</span>
                 </div>
-                <p className="p09-search-source">{isInput(entry.targetId)?'Chapter 7 · Heat input in J/in · pp. 235, 240, 267–268':isHeat(entry.targetId)?'Preheating math · pp. 206–207, 213 · fictional charts. Heat input is separate.':entry.trace ? `Source: ${entry.trace.kind} · ${entry.trace.ref} · ${entry.trace.status}` : `Source: ${entry.sourceText}`}</p>
-                {!isInput(entry.targetId) && !isHeat(entry.targetId) && entry.status !== 'verified' && <p className="p09-search-warning">Placeholder only. Source or method is not verified; this result is not used to generate practice.</p>}
+                <p className="p09-search-source">{isFrame(entry.targetId)?'Frame spacing and axis distances · Chapters 2 and 10 · practice dimensions':isInput(entry.targetId)?'Chapter 7 · Heat input in J/in · pp. 235, 240, 267–268':isHeat(entry.targetId)?'Preheating math · pp. 206–207, 213 · fictional charts. Heat input is separate.':entry.trace ? `Source: ${entry.trace.kind} · ${entry.trace.ref} · ${entry.trace.status}` : `Source: ${entry.sourceText}`}</p>
+                {!isFrame(entry.targetId) && !isInput(entry.targetId) && !isHeat(entry.targetId) && entry.status !== 'verified' && <p className="p09-search-warning">Placeholder only. Source or method is not verified; this result is not used to generate practice.</p>}
                 <div className="p09-search-actions">
                   <button type="button" className="p05-btn" onClick={() => entry.kind === 'track' ? onOpenTrack(entry.targetId) : onOpenDoor(entry.targetId)}>
                     Open {entry.kind === 'track' ? 'track' : 'lesson'}

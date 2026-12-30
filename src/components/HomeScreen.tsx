@@ -41,6 +41,7 @@ function isPlaceholderDoor(door: DoorEntry): boolean {
 }
 
 function doorTag(door: DoorEntry): { text: string; tone: 'ver' | 'unv' } {
+  if (door.id==='frames') return {text:'Distance · practice',tone:'unv'};
   if (door.id==='heat-input') return {text:'Heat input · practice',tone:'unv'};
   if (door.id==='preheat') return {text:'Preheating · practice',tone:'unv'};
   if (isScored(door)) return { text: 'VERIFIED · scored', tone: 'ver' };
@@ -54,6 +55,7 @@ function doorTag(door: DoorEntry): { text: string; tone: 'ver' | 'unv' } {
 }
 
 function doorNote(door: DoorEntry): string | null {
+  if (door.id==='frames') return 'Chapters 2 and 10 · Frame spacing and axis distances.';
   if (door.id==='heat-input') return 'Chapter 7 · Calculate joules per inch and check your work.';
   if (door.id==='preheat') return 'Chapter 5 practice available. Heat input is separate.';
   if (isScored(door)) return null;
@@ -147,7 +149,7 @@ export function HomeScreen({ save, resumeText, onResume, onOpen, onTopics, onExp
   const testDoors = sec('test');
   const builtMath = mathDoors.filter((d) => d.engine === 'math').length;
   const waitMath = mathDoors.filter(isPlaceholderDoor).length;
-  const placeholderList = [...mathDoors.filter(isPlaceholderDoor), ...bookMath.filter(d=>d.id!=='preheat'&&d.id!=='heat-input')].map((d) => d.title);
+  const placeholderList = [...mathDoors.filter(isPlaceholderDoor), ...bookMath.filter(d=>d.id!=='frames'&&d.id!=='preheat'&&d.id!=='heat-input')].map((d) => d.title);
 
   const targetMeta =
     target.engine === 'math'
@@ -303,7 +305,7 @@ export function HomeScreen({ save, resumeText, onResume, onOpen, onTopics, onExp
             </section>
 
             <section className="hc-sec hc-sec-book" aria-labelledby="h-book">
-              <SectionHead icon={<BookOpen size={16} aria-hidden="true" />} title="APPLIED BOOK & BLUEPRINT MATH" note="Preheating and heat input practice" />
+              <SectionHead icon={<BookOpen size={16} aria-hidden="true" />} title="APPLIED BOOK & BLUEPRINT MATH" note="Distance and heat practice" />
               <div className="hc-doorlist">
                 {bookMath.map((d) => (
                   <DoorRow key={d.id} door={d} onOpen={onOpen} />

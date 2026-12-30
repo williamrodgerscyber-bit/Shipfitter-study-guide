@@ -1,3 +1,5 @@
+import {frameCard,frameNames} from '../engine/frameDistance';
+import {DistancePlot} from './DistancePlot';
 import {inputCard,inputNames} from '../engine/heatInput';
 import {useState,useEffect,useRef} from 'react';
 import {heatCard,heatNames} from '../engine/preheat';
@@ -7,7 +9,7 @@ const modes=['Learn','Guided','Independent','Mixed'];
 const hour=()=>Math.floor(Date.now()/3600000);
 const pickSeed=()=>Math.floor(Math.random()*2147483647);
 
-export function AppliedMath({input=false,initial=0,back}:{input?:boolean;initial?:number;back:()=>void}){
+export function AppliedMath({frames=false,input=false,initial=0,back}:{frames?:boolean;input?:boolean;initial?:number;back:()=>void}){
   const [skill,choose]=useState(initial);
   const [stage,setStage]=useState(0);
   const [seed,seedSet]=useState(pickSeed);
@@ -18,9 +20,10 @@ export function AppliedMath({input=false,initial=0,back}:{input?:boolean;initial
   const [hint,setHint]=useState(0);
   const top=useRef<HTMLElement>(null);
   useEffect(()=>{const id=setInterval(()=>setCurrent(hour()),15000);return ()=>clearInterval(id)},[]);
-  const id=stage===3?[7,1,4,3,6,2,5,7,0,7][rep]:skill;
-  const p=(input?inputCard:heatCard)(id,seed+rep*92791,rep);
-  const names=input?inputNames:heatNames;
+  const id=stage===3?(frames?[5,2,6,4,9,3,8,1,7,0]:[7,1,4,3,6,2,5,7,0,7])[rep]:skill;
+  const frame=frames?frameCard(id,seed+rep*92791,stage===3?(seed+rep)%10:rep):null;
+  const p=frame??(input?inputCard:heatCard)(id,seed+rep*92791,rep);
+  const names=frames?frameNames:input?inputNames:heatNames;
   const worked=stage===0||visible;
   function reset(){show(false);setHint(0)}
   function fresh(next=stage){
@@ -32,11 +35,11 @@ export function AppliedMath({input=false,initial=0,back}:{input?:boolean;initial
     top.current?.focus();
     top.current?.scrollIntoView({block:'start'});
   }
-  return <div className="p05-screen ph" data-testid={input?'heat-input':'preheat'}>
+  return <div className="p05-screen ph" data-testid={frames?'frames':input?'heat-input':'preheat'}>
     <button className="p05-back" onClick={back}>← Back</button>
     <section className="p05-card notebook">
-      <div className="nb-head"><h1>{input?'Heat input math':'Preheating math'}</h1><span>Chapter {input?7:5}</span></div>
-      {input?<p>Notebook practice · Fictional readings. For actual limits, check the current technique sheet, Note 4.0. These calculations do not establish weld acceptance.</p>:<p>Paper practice only. All charts and readings here are fictional. Use the current technique sheet or job ticket for real requirements.</p>}
+      <div className="nb-head"><h1>{frames?'Frames & axis distances':input?'Heat input math':'Preheating math'}</h1><span>Chapter {frames?'2 / 10':input?7:5}</span></div>
+      {frames?<p>Practice dimensions only. For a real problem, identify the class first. Use the Virginia chart on p. 328 or the Columbia chart on p. 329. Read each spacing in inches.</p>:input?<p>Notebook practice · Fictional readings. For actual limits, check the current technique sheet, Note 4.0. These calculations do not establish weld acceptance.</p>:<p>Paper practice only. All charts and readings here are fictional. Use the current technique sheet or job ticket for real requirements.</p>}
       <div className="nb-tabs">{modes.map((s,i)=><button key={s} aria-pressed={i===stage} onClick={()=>fresh(i)}>{s}</button>)}</div>
       {stage!==3&&<label>Skill <select value={skill} onChange={e=>{choose(+e.target.value);fresh()}}>{names.map((s,i)=><option key={s} value={i}>{i+1}. {s}</option>)}</select></label>}
       {current>started&&<button className="p05-btn" onClick={()=>fresh()}>Load this hour’s new set</button>}
@@ -46,18 +49,26 @@ export function AppliedMath({input=false,initial=0,back}:{input?:boolean;initial
         <div className="hi-equation"><b>Heat input · J/in</b><span><strong>Amps × Volts × 60</strong><span>Inches traveled in 60 seconds</span></span></div>
         <p>One minute equals 60 seconds. Use that distance once. If the time is missing or different, establish the one-minute travel before using this form.</p>
       </aside>}
-      {stage===0&&!input&&<aside><strong>What is the question asking for?</strong>
+      {stage===0&&frames&&<aside>
+        <strong>Start with the reference</strong>
+        <p>Frame lines → forward or aft. Main axis → above (AMA) or below (BMA). Vertical centerline → port or starboard.</p>
+        <p>For distance, same side of one zero → subtract near from far. Opposite sides → add. For frame offsets, moving toward the other mark shortens the span. Moving away lengthens it.</p>
+        <p>Example: 12 ft AMA is already 12 ft from the main axis. From 4 ft AMA the gap is 12 − 4 = 8 ft. From 4 ft BMA it is 12 + 4 = 16 ft.</p>
+      </aside>}
+      {stage===0&&!frames&&!input&&<aside><strong>What is the question asking for?</strong>
         <p>Minimum → compare thicknesses and look up the row. Pre-weld target → add the stated margin. Interpass reading → check both limits. Distance → subtract ruler positions.</p>
         <p>Page 206 applies the 25 °F margin to the pre-weld zone and surrounding 6–8 inches. The separate temperature check band is 1–3 inches from the edge. Keep those distances separate.</p>
       </aside>}
-      <article tabIndex={-1} ref={top} aria-label={input?'Heat input problem':'Preheating problem'}>
+      <article tabIndex={-1} ref={top} aria-label={frames?'Frame and axis problem':input?'Heat input problem':'Preheating problem'}>
         <small>{stage===0?'WORKED EXAMPLE':'ON PAPER'} · {rep+1} / 10</small>
         <h2>{p.ask}</h2>
+        {frame&&frame.chart.length>0&&<div className="frame-strip"><b>Practice strip · decimal inches</b>{frame.chart.map(line=><span key={line}>{line}</span>)}</div>}
+        {frame?.plot&&(worked||stage===1||hint>0)&&<DistancePlot plot={frame.plot}/>}
         {p.needsChart&&<table><caption>Practice chart · fictional limits</caption>
           <thead><tr><th>Thickness (in)</th><th>Min °F</th><th>Max °F</th></tr></thead>
           <tbody>{p.rows.map(row=><tr key={row.label}><th scope="row">{row.label}</th><td>{row.min}</td><td>{row.max}</td></tr>)}</tbody>
         </table>}
-        {stage===1&&(input?<aside>
+        {stage===1&&(frames?<aside><b>Write on your paper</b><p>Reference → sides → spaces or offsets → operation → units. Sketch the points before touching the calculator.</p></aside>:input?<aside>
           <b>Copy this setup onto paper</b>
           <p>___ A × ___ V = ___ W</p><p>___ W × 60 s = ___ J</p>
           <p>___ J ÷ ___ in = ___ J/in</p><p>Multiply back by the travel distance to check your joules.</p>
