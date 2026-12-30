@@ -11,9 +11,20 @@
   ],
   "next_step_rule": "node scripts/agent-next.mjs: resume unexpired in_progress, else lowest-ID todo in current phase with all depends done; blocked blocks dependents only",
   "privacy_gate": {
-    "status": "in_progress",
+    "status": "done",
     "branch": "agent/P14A-privacy-gate",
     "pr": 34,
-    "acceptance_sha256": "609932cd52dd279c"
+    "commit": "fb6c29e0f484622f35de180d4568caa61892d260",
+    "acceptance_sha256": "609932cd52dd279c",
+    "privacy_gate_run": 52667530105,
+    "privacy_gate_pr_run": 52667533566,
+    "ci_run": 52667533552,
+    "agent_check_run": 52667533533,
+    "history_blobs_scanned": 1284,
+    "historical_bundles_scanned": 2,
+    "canary_rejected": true,
+    "current_source_maps": 0,
+    "current_exif": 0,
+    "deployment": "held_for_P14_active_claim"
   }
 }
