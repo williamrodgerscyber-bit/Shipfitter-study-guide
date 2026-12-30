@@ -1,0 +1,444 @@
+[
+  {
+    "id": "dec-to-frac",
+    "title": "Decimals to Fractions",
+    "status": "VERIFIED · scored",
+    "deepLink": "?door=dec-to-frac&stage=guided&step=2",
+    "door": "dec-to-frac",
+    "step": "denominator",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  },
+  {
+    "id": "frac-to-dec",
+    "title": "Fractions to Decimals",
+    "status": "WAITS ON THE BOOK · not built",
+    "deepLink": "?door=frac-to-dec&stage=guided&step=1",
+    "door": "frac-to-dec",
+    "step": "placeholder",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  },
+  {
+    "id": "frac-add",
+    "title": "Adding Fractions",
+    "status": "Playable · UNVERIFIED (generic practice)",
+    "deepLink": "?door=frac-add&stage=guided&step=2",
+    "door": "frac-add",
+    "step": "rename-first",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  },
+  {
+    "id": "frac-sub",
+    "title": "Subtracting Fractions",
+    "status": "WAITS ON THE BOOK · not built",
+    "deepLink": "?door=frac-sub&stage=guided&step=1",
+    "door": "frac-sub",
+    "step": "placeholder",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  },
+  {
+    "id": "frac-mult",
+    "title": "Multiplying Fractions",
+    "status": "WAITS ON THE BOOK · not built",
+    "deepLink": "?door=frac-mult&stage=guided&step=1",
+    "door": "frac-mult",
+    "step": "placeholder",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  },
+  {
+    "id": "frac-div",
+    "title": "Dividing Fractions",
+    "status": "WAITS ON THE BOOK · not built",
+    "deepLink": "?door=frac-div&stage=guided&step=1",
+    "door": "frac-div",
+    "step": "placeholder",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  },
+  {
+    "id": "dec-add",
+    "title": "Adding Decimals",
+    "status": "VERIFIED · scored",
+    "deepLink": "?door=dec-add&stage=guided&step=2",
+    "door": "dec-add",
+    "step": "add-0",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  },
+  {
+    "id": "dec-sub",
+    "title": "Subtracting Decimals",
+    "status": "WAITS ON THE BOOK · not built",
+    "deepLink": "?door=dec-sub&stage=guided&step=1",
+    "door": "dec-sub",
+    "step": "placeholder",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  },
+  {
+    "id": "dec-mult",
+    "title": "Multiplying Decimals",
+    "status": "WAITS ON THE BOOK · not built",
+    "deepLink": "?door=dec-mult&stage=guided&step=1",
+    "door": "dec-mult",
+    "step": "placeholder",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  },
+  {
+    "id": "dec-div",
+    "title": "Dividing Decimals",
+    "status": "WAITS ON THE BOOK · not built",
+    "deepLink": "?door=dec-div&stage=guided&step=1",
+    "door": "dec-div",
+    "step": "placeholder",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  },
+  {
+    "id": "inches-32nds",
+    "title": "Inches / Tape / 32nds",
+    "status": "WAITS ON THE BOOK · not built",
+    "deepLink": "?door=inches-32nds&stage=guided&step=1",
+    "door": "inches-32nds",
+    "step": "placeholder",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  },
+  {
+    "id": "feet-inches",
+    "title": "Feet and Inches",
+    "status": "WAITS ON THE BOOK · not built",
+    "deepLink": "?door=feet-inches&stage=guided&step=1",
+    "door": "feet-inches",
+    "step": "placeholder",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  },
+  {
+    "id": "tenths",
+    "title": "Tenths of an Inch",
+    "status": "WAITS ON THE BOOK · not built",
+    "deepLink": "?door=tenths&stage=guided&step=1",
+    "door": "tenths",
+    "step": "placeholder",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  },
+  {
+    "id": "ruler",
+    "title": "Engineering Ruler",
+    "status": "WAITS ON THE BOOK · not built",
+    "deepLink": "?door=ruler&stage=guided&step=1",
+    "door": "ruler",
+    "step": "placeholder",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  },
+  {
+    "id": "welds",
+    "title": "Welds & Backing Straps",
+    "status": "WAITS ON THE BOOK · not built",
+    "deepLink": "?door=welds&stage=guided&step=1",
+    "door": "welds",
+    "step": "placeholder",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  },
+  {
+    "id": "preheat",
+    "title": "Preheat & Heat Input",
+    "status": "WAITS ON THE BOOK · not built",
+    "deepLink": "?door=preheat&stage=guided&step=1",
+    "door": "preheat",
+    "step": "placeholder",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  },
+  {
+    "id": "frames",
+    "title": "Frame Lines & Offsets",
+    "status": "WAITS ON THE BOOK · not built",
+    "deepLink": "?door=frames&stage=guided&step=1",
+    "door": "frames",
+    "step": "placeholder",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  },
+  {
+    "id": "geometry",
+    "title": "Layout Geometry",
+    "status": "WAITS ON THE BOOK · not built",
+    "deepLink": "?door=geometry&stage=guided&step=1",
+    "door": "geometry",
+    "step": "placeholder",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  },
+  {
+    "id": "chains",
+    "title": "Blueprint Math & Chains",
+    "status": "WAITS ON THE BOOK · not built",
+    "deepLink": "?door=chains&stage=guided&step=1",
+    "door": "chains",
+    "step": "placeholder",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  },
+  {
+    "id": "blueprint",
+    "title": "Blueprint",
+    "status": "Shell · UNVERIFIED (SAMPLE package)",
+    "deepLink": "?door=blueprint&stage=guided&step=2",
+    "door": "blueprint",
+    "step": "find-mark",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  },
+  {
+    "id": "manufacturing",
+    "title": "Manufacturing",
+    "status": "Book-traced checklist · UNVERIFIED",
+    "deepLink": "?door=manufacturing&stage=guided&step=1",
+    "door": "manufacturing",
+    "step": "match-piece",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  },
+  {
+    "id": "installation",
+    "title": "Installation",
+    "status": "Book-traced checklist · UNVERIFIED (after gate)",
+    "deepLink": "?door=installation&stage=guided&step=2",
+    "door": "installation",
+    "step": "offset-total",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  },
+  {
+    "id": "spots-dots",
+    "title": "Spots and Dots",
+    "status": "Sample shell · UNVERIFIED",
+    "deepLink": "?door=spots-dots&stage=guided&step=2",
+    "door": "spots-dots",
+    "step": "rules",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  },
+  {
+    "id": "boat",
+    "title": "Boat Scale",
+    "status": "Shell · UNVERIFIED · 2D schematic",
+    "deepLink": "?door=boat&stage=guided&step=2",
+    "door": "boat",
+    "step": "forward",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  },
+  {
+    "id": "classroom",
+    "title": "Classroom Cell",
+    "status": "Shell · UNVERIFIED · picture 08 missing",
+    "deepLink": "?door=classroom&stage=guided&step=2",
+    "door": "classroom",
+    "step": "forward",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  },
+  {
+    "id": "test",
+    "title": "Test Readiness",
+    "status": "Open-book · GAP unknown · no pass score",
+    "deepLink": "?door=test",
+    "door": "test",
+    "step": "Test Readiness",
+    "refreshKeptStep": true,
+    "hscroll": 0,
+    "blueprintTabs": {
+      "EPL": 3,
+      "JSI": 3,
+      "Manufacturing": 7,
+      "Installation": 5
+    },
+    "closeReturned": true
+  }
+]

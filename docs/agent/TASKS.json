@@ -1,0 +1,1488 @@
+[
+  {
+    "id": "P01",
+    "title": "Reconcile report/gates/repo split/demo subset/prompt template",
+    "phase": "demo",
+    "depends": [],
+    "status": "done",
+    "claim": {
+      "agent": "ChatGPT",
+      "branch": "agent/P01-reconcile-app-plan",
+      "claimed_at": "2026-12-28T15:53:22.686Z",
+      "expires_at": "2026-12-30T15:53:22.686Z",
+      "pr": 14
+    },
+    "evidence": {
+      "commands": [
+        "npm run typecheck",
+        "npm test",
+        "npm run build",
+        "node scripts/agent-check.mjs",
+        "node scripts/agent-next.mjs"
+      ],
+      "results": [
+        "GitHub Actions CI run 52331889982 passed on exact change head a2cc28f8d8c4f96125db51857f1a469c5dd8ff84.",
+        "GitHub Actions Agent Check pull_request run 52331887231 passed on the same head.",
+        "GitHub Actions Agent Check push run 52331882802 passed on the same head.",
+        "P01 claim, task graph, prompt paths and acceptance hashes passed agent-check; agent-next ran in the workflow.",
+        "No app behavior, build artifacts, proof screenshots, live preview or public deployment changed.",
+        "Final task-content head 92fd8c2cc618a20a47e42227e04ecdddd60ed0f1 passed GitHub Actions CI and Agent Check on that exact head.",
+        "Latest exact PR head e5d328ca334dac71314ae8f6dfbfdf5b5c228ccc: GitHub Actions CI run 52335236324 passed; Agent Check pull_request run 52335236222 passed; Agent Check push run 52335224962 passed.",
+        "P01 completion is documentation/task-governance only. PR remains unmerged; no deployment, app behavior change, or private repo1 edit.",
+        "Specification approval: Will's exact words were “I approve.” on 2026-12-28, approving the whole-system specification addendum only; this was not merge or deployment authorization.",
+        "Evidence commit for the owner-approved specification addendum: e5d328ca334dac71314ae8f6dfbfdf5b5c228ccc. Final documentation/task-record PR head at audit review: 158ecdcaf4900778eb0a3b4cf54afb7075ed8f6d; do not conflate the evidence commit with the final PR head.",
+        "Hark audit follow-up: corrected Lock 7 line break; recorded Torch/PPE source-derived recognition wording as not approved for public release pending P14A review or independently authored replacement."
+      ],
+      "commit": "e5d328ca334dac71314ae8f6dfbfdf5b5c228ccc",
+      "pr": 14,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/14",
+      "version": "P01 documentation/workflow setup; app version unchanged",
+      "screenshots": [],
+      "unverified_count": 11,
+      "checker": "GitHub Actions CI + Agent Check (exact PR head)"
+    },
+    "acceptance": "No stale resolved UNVERIFIED; decision log",
+    "prompt": "prompts/P01.md",
+    "acceptance_sha256": "6d587ba410a1dd10"
+  },
+  {
+    "id": "P02",
+    "title": "Repo1 corrections + instructor question pack",
+    "phase": "demo",
+    "depends": [
+      "P01"
+    ],
+    "status": "done",
+    "claim": {
+      "agent": "Freebuff",
+      "branch": "agent/P02-repo1-corrections",
+      "claimed_at": "2026-12-29T03:59:43.746Z",
+      "expires_at": "2026-12-31T03:59:43.746Z",
+      "pr": 20
+    },
+    "evidence": {
+      "commands": [
+        "node scripts/agent-check.mjs",
+        "node scripts/agent-next.mjs",
+        "npm run typecheck",
+        "npm test",
+        "npm run build"
+      ],
+      "results": [
+        "agent-check: OK tasks=66 demo=61 app=5 cycles=no phase=demo",
+        "agent-next after completion reports NEXT P03 Audit existing demo/main/AI Studio keep-merge-retire baseline prompt docs/agent/prompts/P03.md",
+        "typecheck passed; vitest run src passed 2 files and 58 tests; build passed",
+        "Added docs/agent/INSTRUCTOR-QUESTION-PACK.md with 21 sanitized open questions with answer blocks for instructor/date/source",
+        "Corrections stay in private repo1 only; no source value, method, tolerance, answer, or safety rule changed or promoted in repo2",
+        "No app code, demo folder, proof file, or deployment changed; no private source text or image copied"
+      ],
+      "commit": "e2fb9a8e3017d9d9e6ee8afac9ba9b0fc9b39398",
+      "pr": 20,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/20",
+      "version": "P02 docs only; app version unchanged",
+      "screenshots": [],
+      "unverified_count": 21,
+      "checker": "GitHub Actions CI + Agent Check on exact PR head"
+    },
+    "acceptance": "Corrections repo1 only",
+    "prompt": "prompts/P02.md",
+    "acceptance_sha256": "996576e88faf547e"
+  },
+  {
+    "id": "P03",
+    "title": "Audit existing demo/main/AI Studio keep-merge-retire baseline",
+    "phase": "demo",
+    "depends": [
+      "P01"
+    ],
+    "status": "done",
+    "claim": {
+      "agent": "Freebuff",
+      "branch": "agent/P03-baseline-audit",
+      "claimed_at": "2026-12-29T04:11:23.420Z",
+      "expires_at": "2026-12-31T04:11:23.420Z",
+      "pr": 21
+    },
+    "evidence": {
+      "commands": [
+        "node scripts/agent-check.mjs",
+        "node scripts/agent-next.mjs",
+        "npm run typecheck",
+        "npm test",
+        "npm run build"
+      ],
+      "results": [
+        "agent-check: OK tasks=66 demo=61 app=5 cycles=no phase=demo",
+        "agent-next after completion on this branch reports NEXT P02 because PR #20 is not merged; P02 is done in PR #20 and P03 does not depend on it",
+        "typecheck passed; vitest run src passed 2 files and 58 tests; build passed",
+        "Audit report docs/agent/BASELINE-AUDIT-P03.md names src/ on main as one source truth and gives keep/merge/retire actions for app files, build outputs, AI Studio, and 16 old remote branches",
+        "Verified main demo/preview-slice2 build label cockpit-v4-2026-12-29-3 and live demo/preview-slice2 match; proof evidence sourceCommit 9032062 is older; preview-slice1 is frozen older Slice 1",
+        "AI Studio is not present in repo2; marked retired as a source; no private source content copied; no remote branch deleted; no deployment or merge"
+      ],
+      "commit": "9b0716991ae40ac8ccd7b65c768475721d4a2ebf",
+      "pr": 21,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/21",
+      "version": "P03 docs only; main build cockpit-v4-2026-12-29-3 unchanged",
+      "screenshots": [],
+      "unverified_count": 21,
+      "checker": "GitHub Actions CI + Agent Check on exact PR head"
+    },
+    "acceptance": "One source truth",
+    "prompt": "prompts/P03.md",
+    "acceptance_sha256": "fa0b055cb2fec54e"
+  },
+  {
+    "id": "P04",
+    "title": "Coverage ledger 416+31 schema validator placeholders",
+    "phase": "demo",
+    "depends": [
+      "P01"
+    ],
+    "status": "done",
+    "claim": {
+      "agent": "Freebuff",
+      "branch": "agent/P04-coverage-ledger",
+      "claimed_at": "2026-12-29T04:22:12.000Z",
+      "expires_at": "2026-12-31T04:22:12.000Z",
+      "pr": 22
+    },
+    "evidence": {
+      "commands": [
+        "node scripts/agent-check.mjs",
+        "node scripts/agent-next.mjs",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run build"
+      ],
+      "results": [
+        "agent-check: OK tasks=66 demo=61 app=5 cycles=no phase=demo",
+        "agent-next after completion on this branch reports NEXT P02 because PR #20 (P02) is not merged; P04 depends only on P01 and also waits for P03 only at P05",
+        "typecheck passed; vitest run src passed 3 files and 68 tests (58 existing + 10 P04 coverage tests); build passed with unchanged -4 assets",
+        "validate:coverage: OK book=416 existing=412 gap=4 blueprint_faces=31 blueprint_sheets=21 source_missing=fail",
+        "Book ledger data/coverage/book-ledger.json has 416 rows: 412 existing pages pp.1-39 and 44-416 plus 4 gap rows pp.40-43; chapter counts and prompt column match COVERAGE.md",
+        "Blueprint ledger data/coverage/blueprint-ledger.json has 31 sheet-face rows under 21 numbered sheets (6-1..6-3, 7-1..7-5, 8-1..8-5); sheets 3 and 4 are marked absent/heading UNVERIFIED in trace refs",
+        "JSON Schema data/schema/coverage.schema.json is checked with Ajv; validator rejects missing/empty source trace and wrong counts; CI runs npm run validate:coverage",
+        "All 447 rows are placeholders with sanitized traces: 412 existing pages unverified, 4 gap pages gap, 31 blueprint faces unverified; none verified, drilled or answer key",
+        "No app behavior changed; demo/ and preview-slice2/ not rebuilt; no private source copied; no deploy or merge"
+      ],
+      "commit": "b24d57340f375977a73bccfed19b610299563721",
+      "pr": 22,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/22",
+      "version": "P04 data/validator only; app build cockpit-v4-2026-12-29-4 unchanged",
+      "screenshots": [],
+      "unverified_count": 447,
+      "checker": "GitHub Actions CI + Agent Check on exact PR head"
+    },
+    "acceptance": "412+4+31; no source=fail",
+    "prompt": "prompts/P04.md",
+    "acceptance_sha256": "641de1e937012b5a"
+  },
+  {
+    "id": "P05",
+    "title": "App shell/home/today/mistakes/progress/settings tracks all open no XP lock",
+    "phase": "demo",
+    "depends": [
+      "P03",
+      "P04"
+    ],
+    "status": "done",
+    "claim": {
+      "agent": "Freebuff",
+      "branch": "agent/P05-app-shell",
+      "claimed_at": "2026-12-29T14:42:00.000Z",
+      "expires_at": "2026-12-31T14:42:00.000Z",
+      "pr": 23
+    },
+    "evidence": {
+      "commands": [
+        "node scripts/agent-check.mjs",
+        "node scripts/agent-next.mjs",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "node scripts/check-p05-shell.mjs"
+      ],
+      "results": [
+        "agent-check: OK tasks=66 demo=61 app=5 cycles=no phase=demo",
+        "typecheck passed; vitest run src passed 5 files and 83 tests; validate:coverage OK; validate:packs OK tracks=17 book=13 blueprint=3 classroom=1 all_open=yes",
+        "build passed with label app-shell-p05 and version app-shell-p05-2026-12-29-1; demo/ and preview-slice2/ not rebuilt",
+        "check-p05-shell: OK P05 shell check: 132 checks passed at 1280x800 and 390x844 (axe WCAG 2.2 AA zero violations on all shell screens, 44px targets, no forbidden words, no overflow, all 17 tracks open, old routes reachable)",
+        "GitHub Actions CI and Agent Check passed on exact PR head (see PR #23 checks)",
+        "All 447 coverage rows stay unverified placeholders; no value, method, tolerance, or answer invented; no merge, deploy, branch delete, or private repo1 edit"
+      ],
+      "commit": "7bf04f8af4c6efed7581fea166daa07859091c2b",
+      "pr": 23,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/23",
+      "version": "app-shell-p05-2026-12-29-1",
+      "screenshots": [],
+      "unverified_count": 447,
+      "checker": "GitHub Actions CI + Agent Check on exact PR head; local Playwright + axe builder check"
+    },
+    "acceptance": "All open fresh",
+    "prompt": "prompts/P05.md",
+    "acceptance_sha256": "5975aef3bb6567a6"
+  },
+  {
+    "id": "P06",
+    "title": "Lesson runner chain",
+    "phase": "demo",
+    "depends": [
+      "P05"
+    ],
+    "status": "done",
+    "claim": {
+      "agent": "ChatGPT",
+      "branch": "agent/P06-lesson-runner",
+      "claimed_at": "2026-12-29T15:31:16.730Z",
+      "expires_at": "2026-12-31T15:31:16.730Z",
+      "pr": 24
+    },
+    "evidence": {
+      "commands": [
+        "npm ci",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npx playwright install --with-deps chromium",
+        "npm run check:p06",
+        "node scripts/agent-check.mjs",
+        "node scripts/agent-next.mjs"
+      ],
+      "results": [
+        "CI 52554653781 passed on the implementation commit; CI 52554947455 passed on the final evidence head. Typecheck, 86 unit tests, coverage, tracks validation, and build passed.",
+        "Playwright check passed at 1280x800 and 390x844: one active question, hints closed until requested, no method hints on unverified Blueprint sample; axe WCAG 2.2 AA zero violations.",
+        "Agent Check 52554947425 passed on the final evidence head; task state and prompt hash validated; agent-next reported P09 as next."
+      ],
+      "commit": "c56afd7c79e0cf31f0eca4cf26b970c88dfe37c4",
+      "pr": 24,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/24",
+      "version": "app-shell-p06-2026-12-29-1",
+      "screenshots": [],
+      "unverified_count": 0,
+      "checker": "GitHub Actions CI + Agent Check on final evidence head; Playwright Chromium + axe WCAG 2.2 AA"
+    },
+    "acceptance": "One question hints closed",
+    "prompt": "prompts/P06.md",
+    "acceptance_sha256": "60985a478da39cb4"
+  },
+  {
+    "id": "P07",
+    "title": "Blank checker error feedback hint fade",
+    "phase": "demo",
+    "depends": [
+      "P06"
+    ],
+    "status": "done",
+    "claim": {
+      "agent": "ChatGPT",
+      "branch": "agent/P07-error-feedback",
+      "claimed_at": "2026-12-29T15:43:44.908Z",
+      "expires_at": "2026-12-31T15:43:44.908Z",
+      "pr": 25
+    },
+    "evidence": {
+      "commands": [
+        "npm ci",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npx playwright install --with-deps chromium",
+        "npm run check:p06",
+        "npm run check:p07",
+        "node scripts/agent-check.mjs",
+        "node scripts/agent-next.mjs"
+      ],
+      "results": [
+        "CI 52559944120 passed on the implementation head and CI 52560390825 passed on the final evidence head; 7 test files and 94 tests passed; coverage, tracks validation, and build passed.",
+        "Playwright passed at 1280x800 and 390x844: all six error categories render and persist to Mistakes; hint fade verified at 3, 1, and 0; one active question; no horizontal overflow; axe WCAG 2.2 AA zero violations.",
+        "Agent Check 52560390702 passed on the final evidence head; task state and prompt hash validated; P08 is the computed next task."
+      ],
+      "commit": "e04408c2bde6df879320501e6f29bdcace73c82b",
+      "pr": 25,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/25",
+      "version": "app-shell-p07-2026-12-29-1",
+      "screenshots": [],
+      "unverified_count": 0,
+      "checker": "GitHub Actions CI + Agent Check on final evidence head; Playwright Chromium + axe WCAG 2.2 AA"
+    },
+    "acceptance": "Error kinds distinct",
+    "prompt": "prompts/P07.md",
+    "acceptance_sha256": "b8072c8c69caafd5"
+  },
+  {
+    "id": "P08",
+    "title": "Storage IndexedDB export import",
+    "phase": "demo",
+    "depends": [
+      "P06"
+    ],
+    "status": "done",
+    "claim": {
+      "agent": "ChatGPT",
+      "branch": "agent/P08-storage-export-import",
+      "claimed_at": "2026-12-29T16:14:15.093Z",
+      "expires_at": "2026-12-31T16:14:15.093Z",
+      "pr": 26
+    },
+    "evidence": {
+      "commands": [
+        "npm ci",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npx playwright install --with-deps chromium",
+        "npm run check:p06",
+        "npm run check:p07",
+        "npm run check:p08",
+        "node scripts/agent-check.mjs",
+        "node scripts/agent-next.mjs"
+      ],
+      "results": [
+        "CI 52563862666 passed on the implementation head and CI 52564235874 passed on the final evidence head; 7 test files and 95 tests passed; coverage, tracks validation, and build passed.",
+        "Playwright passed at 1280x800 and 390x844: SHA-256 export verified; tampered import refused without mutation; backup-first import, restore, reset recovery, reload persistence; one app-folder save key; axe WCAG 2.2 AA zero violations and no horizontal overflow.",
+        "Agent Check 52563862544 passed on the implementation head and Agent Check 52564235907 passed on the final evidence head; task state and prompt hash validated; P09 is the computed next task."
+      ],
+      "commit": "ff61d84fcc20ffc4578579693ca21c054adce01f",
+      "pr": 26,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/26",
+      "version": "app-shell-p08-2026-12-29-1",
+      "screenshots": [],
+      "unverified_count": 0,
+      "checker": "GitHub Actions CI + Agent Check on final evidence head; Playwright Chromium + axe WCAG 2.2 AA"
+    },
+    "acceptance": "Reload/restore",
+    "prompt": "prompts/P08.md",
+    "acceptance_sha256": "19ba7c72ba95fae8"
+  },
+  {
+    "id": "P09",
+    "title": "Search print reference skeleton",
+    "phase": "demo",
+    "depends": [
+      "P05"
+    ],
+    "status": "done",
+    "claim": {
+      "agent": "ChatGPT",
+      "branch": "agent/P09-search-print-reference",
+      "claimed_at": "2026-12-29T16:37:57.436Z",
+      "expires_at": "2026-12-31T16:37:57.436Z",
+      "pr": 27
+    },
+    "evidence": {
+      "commands": [
+        "npm ci",
+        "npm run build:search-index",
+        "npm run validate:search-index",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npx playwright install --with-deps chromium",
+        "npm run check:p06",
+        "npm run check:p07",
+        "npm run check:p08",
+        "npm run check:p09",
+        "node scripts/agent-check.mjs",
+        "node scripts/agent-next.mjs"
+      ],
+      "results": [
+        "CI 52568846485 passed on exact evidence head; 8 test files and 102 tests passed; typecheck, coverage, tracks validation, and build passed.",
+        "Generated and validated public search index: 43 entries (17 tracks, 26 doors), 2 verified, 41 unverified, 0 gaps; no answer/solution fields.",
+        "Playwright passed at 1280x800 and 390x844: ranked prefix search, track/chapter/status filters, unverified placeholders, track and lesson navigation, verified-only seeded worksheet, separate answer-key print job, seed/version, US Letter portrait 0.5in, axe WCAG 2.2 AA zero violations, no horizontal overflow.",
+        "Agent Check 52568846450 passed on exact evidence head; P09 claim and prompt hash validated.",
+        "Final status/evidence commit also passed CI 52569240408 and Agent Check 52569240405 on its exact head; Agent Check computed P10 next."
+      ],
+      "commit": "88d26b3b4143c1520c4fed5570ab9c9b710c1a28",
+      "pr": 27,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/27",
+      "version": "app-shell-p09-2026-12-29-1",
+      "screenshots": [],
+      "unverified_count": 0,
+      "checker": "GitHub Actions CI + Agent Check on exact evidence head; Playwright Chromium + axe WCAG 2.2 AA"
+    },
+    "acceptance": "Find/print separate key",
+    "prompt": "prompts/P09.md",
+    "acceptance_sha256": "6ad86b92b692734f"
+  },
+  {
+    "id": "P10",
+    "title": "3D loader local Three fallback keyboard",
+    "phase": "demo",
+    "depends": [
+      "P06"
+    ],
+    "status": "done",
+    "claim": null,
+    "evidence": {
+      "commands": [
+        "GitHub Actions CI run 52622532587 on exact head acbc7048e48c85d47fe2070a281fca7c70b59b3e",
+        "GitHub Actions Agent Check run 52622532885 on exact head acbc7048e48c85d47fe2070a281fca7c70b59b3e",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npm run check:p06",
+        "npm run check:p07",
+        "npm run check:p08",
+        "npm run check:p09",
+        "npm run check:p10"
+      ],
+      "results": [
+        "GitHub Actions CI run 52622532587 completed success; all steps passed, including ranked search/print and local 3D/WebGL fallback.",
+        "GitHub Actions Agent Check run 52622532885 completed success on the implementation head; task graph, prompt hashes and claim validated.",
+        "P10 Playwright check exercised desktop 1280x800 and phone-sized 390x844 viewports, axe WCAG 2.2 AA, local bundled Three.js loading, WebGL-disabled SVG fallback, same-step identity, keyboard part selection, rotate/zoom/reset and context-loss fallback.",
+        "Three.js 0.180.0 is an exact local dependency with lockfile integrity and MIT notice; no CDN import.",
+        "Scene is labeled schematic/not to scale/no real dimensions; no private source assets or unverified lesson facts added.",
+        "Automated phone-sized viewport is not physical-device acceptance; Will's live-phone checkpoint remains outstanding."
+      ],
+      "commit": "acbc7048e48c85d47fe2070a281fca7c70b59b3e",
+      "pr": 28,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/28",
+      "version": "app-shell-p10-2026-12-29-1",
+      "screenshots": [],
+      "unverified_count": 447,
+      "checker": "GitHub Actions CI + Agent Check on exact implementation head; Playwright + axe"
+    },
+    "acceptance": "WebGL off same step",
+    "prompt": "prompts/P10.md",
+    "acceptance_sha256": "d76448c2370689c8"
+  },
+  {
+    "id": "P11",
+    "title": "J0039J test lesson J/K twin",
+    "phase": "demo",
+    "depends": [
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10"
+    ],
+    "status": "waiting_owner",
+    "claim": null,
+    "evidence": {
+      "commands": [
+        "CI run 52626177959 on P11 PR code head b6398bd47db28fa27a94401aa26d95572557e1c6",
+        "Agent Check run 52626178003 on P11 PR code head b6398bd47db28fa27a94401aa26d95572557e1c6"
+      ],
+      "results": [
+        "Both workflows passed on the P11 code head.",
+        "P11 acceptance requires a three-run extent sample, but LOCKS.md requires any unverified topic to remain title-only. The PR labels the extent clarification unverified pending book/instructor confirmation.",
+        "PR #29 is draft and unmerged. J0039 J/E vs K/F remains unresolved and stop-and-ask. Owner decision is required; acceptance and locks were not edited."
+      ],
+      "commit": "b6398bd47db28fa27a94401aa26d95572557e1c6",
+      "pr": 29,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/29",
+      "version": "P11 held; no release",
+      "screenshots": [],
+      "unverified_count": 447,
+      "checker": "GitHub Actions CI + Agent Check on P11 code head"
+    },
+    "acceptance": "3 runs highlight fourth dark; conflicts honest",
+    "prompt": "prompts/P11.md",
+    "acceptance_sha256": "23690029760eaecf"
+  },
+  {
+    "id": "P12",
+    "title": "Math demo fraction decimal feet inch",
+    "phase": "demo",
+    "depends": [
+      "P06",
+      "P07",
+      "P08",
+      "P09"
+    ],
+    "status": "done",
+    "claim": null,
+    "evidence": {
+      "commands": [
+        "npm ci",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npm run check:p06",
+        "npm run check:p07",
+        "npm run check:p08",
+        "npm run check:p09",
+        "npm run check:p10",
+        "node scripts/agent-check.mjs"
+      ],
+      "results": [
+        "CI run 52641033053 passed on code/evidence head f12e0a4f2ecee29673c1127ec91bf5d708ff12cc: npm ci, typecheck, all unit tests, coverage ledger, study-track pack validation, production build, and all browser checks P06–P10.",
+        "Browser checks passed at desktop 1280×800 and phone 390×844, including axe accessibility validation, one-question lesson runner, closed hints, distinct error kinds, progressive hint fade, storage export/import/restore, ranked search, separate worksheet and answer-key print jobs, and local 3D/WebGL fallback.",
+        "Agent Check pull_request run 52641033052 passed on the same code/evidence head; task-state and prompt-hash validation passed.",
+        "frac-to-dec verified from Chapter 1 pp.55–59; add-ft-in verified from pp.50–51; sub-ft-in verified from p.52; dec-to-frac remainder checks strengthened. All examples are random-only; generated denominators stay within the source table.",
+        "The P09 print regression allowlist now includes all five current verified math generators. Worksheet and answer key remain separate print jobs.",
+        "Acceptance hash 221b8738a867cb2a unchanged. No private scans, blueprint/book assets, exercise answers, or secrets added. Public demo not deployed."
+      ],
+      "commit": "f12e0a4f2ecee29673c1127ec91bf5d708ff12cc",
+      "pr": 31,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/31",
+      "version": null,
+      "screenshots": [],
+      "unverified_count": 447,
+      "checker": "GitHub Actions Agent Check pull_request run 52641033052; CI run 52641033053"
+    },
+    "acceptance": "Random blank seed match",
+    "prompt": "prompts/P12.md",
+    "acceptance_sha256": "221b8738a867cb2a"
+  },
+  {
+    "id": "P13",
+    "title": "Blueprint spots demo verify chain",
+    "phase": "demo",
+    "depends": [
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10"
+    ],
+    "status": "done",
+    "claim": null,
+    "evidence": {
+      "commands": [
+        "npm ci",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npm run check:p06",
+        "npm run check:p07",
+        "npm run check:p08",
+        "npm run check:p09",
+        "npm run check:p10",
+        "npm run check:p13",
+        "node scripts/agent-check.mjs"
+      ],
+      "results": [
+        "CI run 52658357256 passed on exact evidence head d6aaf3b1a9b238ef6eeac7660321d123472f5f9c; typecheck, unit tests, coverage, track/chapter pack validation, production build, and P06–P10 plus P13 browser checks passed.",
+        "P13 browser gate passed at desktop 1280×800 and phone viewport 390×844, including guided Frame/Axis/Buttock and fourth-reference entry, classroom workflow, scene fallback, error diagnosis, keyboard navigation, axe WCAG 2.2 AA, and overflow checks.",
+        "Agent Check run 52658357245 passed on the exact evidence head; task state and prompt hash validation passed.",
+        "FAB recognition is limited to source-verified coordinate references; exact Chapter 12 §12a spots/dots definitions, assignment values, and RFR 77 vs RFR 65 remain title-only or stop-and-ask, unscored.",
+        "PR diff reviewed: sanitized app code, tests, schemas, and documentation only; no private scans, blueprint/book assets, exercise answers, secrets, or real EB dimensions added.",
+        "Automated phone viewport is not physical-device acceptance. Public demo remains unchanged; P14A/P14 privacy and deployment gates and P15 exact-build phone approval remain outstanding."
+      ],
+      "commit": "d6aaf3b1a9b238ef6eeac7660321d123472f5f9c",
+      "pr": 32,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/32",
+      "version": null,
+      "screenshots": [],
+      "unverified_count": 447,
+      "checker": "GitHub Actions CI run 52658357256 + Agent Check run 52658357245 on exact evidence head; Playwright Chromium + axe WCAG 2.2 AA"
+    },
+    "acceptance": "Frame Axis Buttock",
+    "prompt": "prompts/P13.md",
+    "acceptance_sha256": "154d6fc1dd1f2be1"
+  },
+  {
+    "id": "P14",
+    "title": "Demo allowlist leak scan PWA deploy demo",
+    "phase": "demo",
+    "depends": [
+      "P14A"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Leak clean offline HTTPS",
+    "prompt": "prompts/P14.md",
+    "acceptance_sha256": "a09b716be72969a6"
+  },
+  {
+    "id": "P14A",
+    "title": "Pre-deploy privacy gate allowlist leak scan canary",
+    "phase": "demo",
+    "depends": [
+      "P12",
+      "P13"
+    ],
+    "status": "blocked",
+    "claim": null,
+    "evidence": {
+      "commands": [
+        "npm ci",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npm run check:p06",
+        "npm run check:p07",
+        "npm run check:p08",
+        "npm run check:p09",
+        "npm run check:p10",
+        "npm run check:p13",
+        "npm run check:p14a",
+        "node scripts/agent-check.mjs",
+        "node scripts/agent-next.mjs"
+      ],
+      "results": [
+        "CI run 52738893328 on implementation head ea2bcafb5baa44da3ff9f6dd2a926e1add0eaf32: npm ci, typecheck, unit tests, coverage validation, study-track pack validation, production build, and all existing P06–P10/P13 browser checks passed. The final P14A privacy check failed on pre-existing history findings.",
+        "P14A Privacy Gate run 52738893304 on the same head: 162 findings, all in reachable Git history or nested historical Git bundles; zero current working-tree findings. Breakdown: 84 private-package-reference, 51 private-drawing-reference, 24 historical JPEG EXIF, 3 historical canary-pattern findings. Both planted canary checks passed. No source-map findings.",
+        "Agent Check run 52738893318 passed on the same head. agent-next reported BLOCKED/WAITING: P11, P14A; NEXT none. P14A is independently dependency-eligible when todo, but is now blocked by its own strict history privacy findings.",
+        "Current Chapter 12 pack, current visual-reference JPEGs, current coverage ledger, and current P13 progress record are sanitized. No current-tree private-reference or EXIF findings remain.",
+        "P11 remains waiting_owner/title-only; its acceptance text/hash and three-run criterion were not changed or marked satisfied. P14A acceptance hash 609932cd52dd279c unchanged.",
+        "No private source repository writes, private scans, original identifiers, assigned answers, handwriting, OCR, or personal documents were copied. No history rewrite, merge, Pages publish, deployment, or release was performed."
+      ],
+      "commit": "ea2bcafb5baa44da3ff9f6dd2a926e1add0eaf32",
+      "pr": 36,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/36",
+      "version": "P14A blocked; no release",
+      "screenshots": [],
+      "unverified_count": 447,
+      "checker": "GitHub Actions CI run 52738893328; P14A Privacy Gate run 52738893304; Agent Check run 52738893318"
+    },
+    "acceptance": "Allowlist manifest + deny-scan repo/output/history + canary planted-file fails + no source maps/EXIF; repo2 treated public",
+    "acceptance_sha256": "609932cd52dd279c",
+    "prompt": "prompts/P14A.md"
+  },
+  {
+    "id": "P15",
+    "title": "WILL GATE demo approval",
+    "phase": "demo",
+    "depends": [
+      "P14"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Will approves exact version or fix loop",
+    "prompt": "prompts/P15.md",
+    "gate": "will",
+    "acceptance_sha256": "c51297be777fa143"
+  },
+  {
+    "id": "P16",
+    "title": "Generators checkers parser units",
+    "phase": "demo",
+    "depends": [
+      "P15"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Seed/range tests",
+    "prompt": "prompts/P16.md",
+    "acceptance_sha256": "2ac47e4e3a54a287"
+  },
+  {
+    "id": "P17",
+    "title": "Calculator scratchpad by-hand",
+    "phase": "demo",
+    "depends": [
+      "P15"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "No invented model keys",
+    "prompt": "prompts/P17.md",
+    "acceptance_sha256": "24912c2ba0146ad7"
+  },
+  {
+    "id": "P18",
+    "title": "Search synonyms filters print centre",
+    "phase": "demo",
+    "depends": [
+      "P15"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Find print no hunting",
+    "prompt": "prompts/P18.md",
+    "acceptance_sha256": "c9c8fa2533d8a210"
+  },
+  {
+    "id": "P19",
+    "title": "Glossary confusion reference framework",
+    "phase": "demo",
+    "depends": [
+      "P15"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Plain+source every term",
+    "prompt": "prompts/P19.md",
+    "acceptance_sha256": "7b4d6cb68afea61b"
+  },
+  {
+    "id": "P20",
+    "title": "Front Safety PPE pp1-39",
+    "phase": "demo",
+    "depends": [
+      "P15",
+      "P16",
+      "P18",
+      "P19"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Safety gate placeholders",
+    "prompt": "prompts/P20.md",
+    "acceptance_sha256": "81b5afe49ff973e1"
+  },
+  {
+    "id": "P21",
+    "title": "Ch1 Math 1a-1g",
+    "phase": "demo",
+    "depends": [
+      "P16",
+      "P17",
+      "P18",
+      "P19"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Random blank procedure",
+    "prompt": "prompts/P21.md",
+    "acceptance_sha256": "9826f57d40ec41a0"
+  },
+  {
+    "id": "P22",
+    "title": "Ch2 Lines Reference exercises",
+    "phase": "demo",
+    "depends": [
+      "P15",
+      "P16",
+      "P18",
+      "P19"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "RFR placeholder not drilled",
+    "prompt": "prompts/P22.md",
+    "acceptance_sha256": "9ea2ee4388c5852e"
+  },
+  {
+    "id": "P23",
+    "title": "Ch2 Alphabet Orthographic",
+    "phase": "demo",
+    "depends": [
+      "P15",
+      "P16",
+      "P18",
+      "P19"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "NOT TO SCALE taught",
+    "prompt": "prompts/P23.md",
+    "acceptance_sha256": "8d17de5b8a792db5"
+  },
+  {
+    "id": "P24",
+    "title": "Ch2 Weld symbols sizing decoder",
+    "phase": "demo",
+    "depends": [
+      "P15",
+      "P16",
+      "P18",
+      "P19"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Derived/UNVERIFIED labelled",
+    "prompt": "prompts/P24.md",
+    "acceptance_sha256": "620fc15f9b32c34f"
+  },
+  {
+    "id": "P25",
+    "title": "Ch2 Advanced joints 2k",
+    "phase": "demo",
+    "depends": [
+      "P16",
+      "P18",
+      "P19",
+      "P24"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Second check values",
+    "prompt": "prompts/P25.md",
+    "acceptance_sha256": "bc36e0e1f4fb9870"
+  },
+  {
+    "id": "P26",
+    "title": "Ch2 Weld exercises 2l",
+    "phase": "demo",
+    "depends": [
+      "P16",
+      "P18",
+      "P19",
+      "P24",
+      "P25"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Mismatch flagged",
+    "prompt": "prompts/P26.md",
+    "acceptance_sha256": "4d6542bc97e91c51"
+  },
+  {
+    "id": "P27",
+    "title": "Ch2 Blueprint format words",
+    "phase": "demo",
+    "depends": [
+      "P15",
+      "P16",
+      "P18",
+      "P19"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Verify chain",
+    "prompt": "prompts/P27.md",
+    "acceptance_sha256": "65f60ee7bc0d26ac"
+  },
+  {
+    "id": "P28",
+    "title": "Ch3 Materials and Shapes 3a-3g",
+    "phase": "demo",
+    "depends": [
+      "P15",
+      "P16",
+      "P18",
+      "P19"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Letters verified/placeholder",
+    "prompt": "prompts/P28.md",
+    "acceptance_sha256": "a3309fefd1db3fee"
+  },
+  {
+    "id": "P29",
+    "title": "Ch4 Cutting assessment types",
+    "phase": "demo",
+    "depends": [
+      "P16",
+      "P18",
+      "P19",
+      "P20"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "No work authorization",
+    "prompt": "prompts/P29.md",
+    "acceptance_sha256": "01e8ff5e26afd894"
+  },
+  {
+    "id": "P30",
+    "title": "Ch5 Preheat assessment types",
+    "phase": "demo",
+    "depends": [
+      "P15",
+      "P16",
+      "P18",
+      "P19"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Thickest bands",
+    "prompt": "prompts/P30.md",
+    "acceptance_sha256": "e4f68f18a4221edb"
+  },
+  {
+    "id": "P31",
+    "title": "Ch6 Grinding assessment types",
+    "phase": "demo",
+    "depends": [
+      "P16",
+      "P18",
+      "P19",
+      "P20"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Source trace",
+    "prompt": "prompts/P31.md",
+    "acceptance_sha256": "6b41c2918da83071"
+  },
+  {
+    "id": "P32",
+    "title": "Ch7 Pulse Arc Welding 7a-7h",
+    "phase": "demo",
+    "depends": [
+      "P15",
+      "P16",
+      "P18",
+      "P19"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Source trace",
+    "prompt": "prompts/P32.md",
+    "acceptance_sha256": "6b41c2918da83071"
+  },
+  {
+    "id": "P33",
+    "title": "Ch7 technique sheets and heat input 7i-7m",
+    "phase": "demo",
+    "depends": [
+      "P16",
+      "P18",
+      "P19",
+      "P32"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Thinner heat limit",
+    "prompt": "prompts/P33.md",
+    "acceptance_sha256": "b1ba88cd51e36b96"
+  },
+  {
+    "id": "P34",
+    "title": "Ch8 Job Ticket",
+    "phase": "demo",
+    "depends": [
+      "P15",
+      "P16",
+      "P18",
+      "P19"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Blank document fields",
+    "prompt": "prompts/P34.md",
+    "acceptance_sha256": "33c3bda589fa706b"
+  },
+  {
+    "id": "P35",
+    "title": "Ch9 Work Package",
+    "phase": "demo",
+    "depends": [
+      "P15",
+      "P16",
+      "P18",
+      "P19"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Sequence hold points",
+    "prompt": "prompts/P35.md",
+    "acceptance_sha256": "14cc0e4cae069bc3"
+  },
+  {
+    "id": "P36",
+    "title": "Ch10 Frame Lines",
+    "phase": "demo",
+    "depends": [
+      "P16",
+      "P18",
+      "P19",
+      "P22"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Per-interval charts",
+    "prompt": "prompts/P36.md",
+    "acceptance_sha256": "0d02a05204e5bde0"
+  },
+  {
+    "id": "P37",
+    "title": "Ch11 Layout squaring",
+    "phase": "demo",
+    "depends": [
+      "P15",
+      "P16",
+      "P18",
+      "P19"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "No invented formulas",
+    "prompt": "prompts/P37.md",
+    "acceptance_sha256": "3638f445292a8f53"
+  },
+  {
+    "id": "P38",
+    "title": "Ch12a Spots Dots cells",
+    "phase": "demo",
+    "depends": [
+      "P13",
+      "P15",
+      "P16",
+      "P18",
+      "P19"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Record form frame first",
+    "prompt": "prompts/P38.md",
+    "acceptance_sha256": "2eb2436c4c6e7171"
+  },
+  {
+    "id": "P39",
+    "title": "Ch12b TRNG packet EPL JSI tolerances",
+    "phase": "demo",
+    "depends": [
+      "P16",
+      "P18",
+      "P19",
+      "P27"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Second checker; repo1 evidence",
+    "prompt": "prompts/P39.md",
+    "acceptance_sha256": "c127565a07ff9af5"
+  },
+  {
+    "id": "P40",
+    "title": "Ch12c Exercises 1-9 types",
+    "phase": "demo",
+    "depends": [
+      "P16",
+      "P18",
+      "P19",
+      "P39"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "No assigned answers",
+    "prompt": "prompts/P40.md",
+    "acceptance_sha256": "c7baa1c21585e864"
+  },
+  {
+    "id": "P41",
+    "title": "Manufacturing A1-A9",
+    "phase": "demo",
+    "depends": [
+      "P16",
+      "P18",
+      "P19",
+      "P38",
+      "P39"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "No invented EB numbers",
+    "prompt": "prompts/P41.md",
+    "acceptance_sha256": "c39f297cf23d10a4"
+  },
+  {
+    "id": "P42",
+    "title": "Installation A1-A9",
+    "phase": "demo",
+    "depends": [
+      "P16",
+      "P18",
+      "P19",
+      "P38",
+      "P39"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Intersection INST",
+    "prompt": "prompts/P42.md",
+    "acceptance_sha256": "4382fd9a0ac2471f"
+  },
+  {
+    "id": "P43",
+    "title": "Jacking conversion ruler",
+    "phase": "demo",
+    "depends": [
+      "P16",
+      "P18",
+      "P19"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "F=PxA only",
+    "prompt": "prompts/P43.md",
+    "acceptance_sha256": "0f70b89576359880"
+  },
+  {
+    "id": "P44",
+    "title": "Mixed recognition spaced review mistakes review-due",
+    "phase": "demo",
+    "depends": [
+      "P20",
+      "P21",
+      "P22",
+      "P23",
+      "P24",
+      "P25",
+      "P26",
+      "P27",
+      "P28",
+      "P29",
+      "P30",
+      "P31",
+      "P32",
+      "P33",
+      "P34",
+      "P35",
+      "P36",
+      "P37",
+      "P38",
+      "P39",
+      "P40",
+      "P41",
+      "P42",
+      "P43"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Practice labelled",
+    "prompt": "prompts/P44.md",
+    "acceptance_sha256": "2a4e172e755b1385"
+  },
+  {
+    "id": "P45",
+    "title": "3D Lines Reference",
+    "phase": "demo",
+    "depends": [
+      "P10",
+      "P22"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Keyboard fallback",
+    "prompt": "prompts/P45.md",
+    "acceptance_sha256": "f7184225063d707b"
+  },
+  {
+    "id": "P46",
+    "title": "3D Orthographic",
+    "phase": "demo",
+    "depends": [
+      "P10",
+      "P23"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Keyboard fallback",
+    "prompt": "prompts/P46.md",
+    "acceptance_sha256": "f7184225063d707b"
+  },
+  {
+    "id": "P47",
+    "title": "3D Frame Lines",
+    "phase": "demo",
+    "depends": [
+      "P10",
+      "P36"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Keyboard fallback",
+    "prompt": "prompts/P47.md",
+    "acceptance_sha256": "f7184225063d707b"
+  },
+  {
+    "id": "P48",
+    "title": "3D Squaring",
+    "phase": "demo",
+    "depends": [
+      "P10",
+      "P37"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Keyboard fallback",
+    "prompt": "prompts/P48.md",
+    "acceptance_sha256": "f7184225063d707b"
+  },
+  {
+    "id": "P49",
+    "title": "Spots simulator 2D 3D",
+    "phase": "demo",
+    "depends": [
+      "P10",
+      "P38"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Tap/type frame first",
+    "prompt": "prompts/P49.md",
+    "acceptance_sha256": "d31931055471805d"
+  },
+  {
+    "id": "P50",
+    "title": "3D joint manufacturing scenes",
+    "phase": "demo",
+    "depends": [
+      "P10",
+      "P41"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Extent absent side",
+    "prompt": "prompts/P50.md",
+    "acceptance_sha256": "1df7faa9025ced64"
+  },
+  {
+    "id": "P51",
+    "title": "3D installation compartment",
+    "phase": "demo",
+    "depends": [
+      "P10",
+      "P42"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Place by references",
+    "prompt": "prompts/P51.md",
+    "acceptance_sha256": "ca6c95536d83003e"
+  },
+  {
+    "id": "P52",
+    "title": "3D audit accessibility fallback",
+    "phase": "demo",
+    "depends": [
+      "P45",
+      "P46",
+      "P47",
+      "P48",
+      "P49",
+      "P50",
+      "P51"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "No CDN",
+    "prompt": "prompts/P52.md",
+    "acceptance_sha256": "f3ee655e07c36b91"
+  },
+  {
+    "id": "P53",
+    "title": "Search print reference integration",
+    "phase": "demo",
+    "depends": [
+      "P18",
+      "P19",
+      "P44",
+      "P52"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Every pack findable printable",
+    "prompt": "prompts/P53.md",
+    "acceptance_sha256": "7fb9a29eae0df958"
+  },
+  {
+    "id": "P54",
+    "title": "Coverage content audit",
+    "phase": "demo",
+    "depends": [
+      "P53"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "UNVERIFIED count explicit",
+    "prompt": "prompts/P54.md",
+    "acceptance_sha256": "01c7659bdeba7ccf"
+  },
+  {
+    "id": "P55",
+    "title": "Accessibility WCAG AA",
+    "phase": "demo",
+    "depends": [
+      "P53"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Manual+axe",
+    "prompt": "prompts/P55.md",
+    "acceptance_sha256": "0cddce1923ecc594"
+  },
+  {
+    "id": "P56",
+    "title": "Offline PWA performance",
+    "phase": "demo",
+    "depends": [
+      "P53"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Offline update safe",
+    "prompt": "prompts/P56.md",
+    "acceptance_sha256": "e0e4f898a4dccf18"
+  },
+  {
+    "id": "P57",
+    "title": "Privacy leak permission final",
+    "phase": "demo",
+    "depends": [
+      "P54"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Redrawn only if no permission",
+    "prompt": "prompts/P57.md",
+    "acceptance_sha256": "5cdd7f2c87549085"
+  },
+  {
+    "id": "P58",
+    "title": "Deploy finished demo live play print",
+    "phase": "demo",
+    "depends": [
+      "P55",
+      "P56",
+      "P57"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Desktop phone live verified",
+    "prompt": "prompts/P58.md",
+    "acceptance_sha256": "97adec895d611162"
+  },
+  {
+    "id": "P59",
+    "title": "WILL GATE final demo approval",
+    "phase": "demo",
+    "depends": [
+      "P58"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Approve exact version/commit",
+    "prompt": "prompts/P59.md",
+    "gate": "will",
+    "acceptance_sha256": "32f55601e88bcc9b"
+  },
+  {
+    "id": "P60",
+    "title": "Freeze demo version changelog",
+    "phase": "demo",
+    "depends": [
+      "P59"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Version recorded",
+    "prompt": "prompts/P60.md",
+    "acceptance_sha256": "c399765d1a7ed545"
+  },
+  {
+    "id": "P61",
+    "title": "Download format packaging decision",
+    "phase": "app",
+    "depends": [
+      "P60"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Static ZIP first tested file",
+    "prompt": "prompts/P61.md",
+    "acceptance_sha256": "d806b2751e165f1a"
+  },
+  {
+    "id": "P62",
+    "title": "Build real download same approved commit hash",
+    "phase": "app",
+    "depends": [
+      "P61"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Offline migration hash",
+    "prompt": "prompts/P62.md",
+    "acceptance_sha256": "014bd9eea7e378cf"
+  },
+  {
+    "id": "P63",
+    "title": "WILL GATE laptop acceptance",
+    "phase": "app",
+    "depends": [
+      "P62"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Offline beside book blueprint",
+    "prompt": "prompts/P63.md",
+    "gate": "will",
+    "acceptance_sha256": "d890ec5082823658"
+  },
+  {
+    "id": "P64",
+    "title": "Handoff README update backup print troubleshoot",
+    "phase": "app",
+    "depends": [
+      "P63"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Will follows no dev knowledge",
+    "prompt": "prompts/P64.md",
+    "acceptance_sha256": "cc972296d8e4d499"
+  },
+  {
+    "id": "P65",
+    "title": "Maintenance instructor answer loop",
+    "phase": "app",
+    "depends": [
+      "P64"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Repo1 before repo2",
+    "prompt": "prompts/P65.md",
+    "acceptance_sha256": "a99c5941fc4a20c3"
+  }
+]

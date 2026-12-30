@@ -1,0 +1,6 @@
+{
+  "name": "Shipfitter Trainer",
+  "description": "Offline, phone-first shipfitter trainer: one registry-driven cockpit engine for by-hand math doors and job-door shells. Deterministic checking, no network calls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

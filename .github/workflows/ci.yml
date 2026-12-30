@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - 'agent/**'
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm test
+      - name: Validate coverage ledger
+        run: npm run validate:coverage
+      - name: Validate study tracks pack
+        run: npm run validate:packs
+      - name: Build
+        run: npm run build
+      - name: Install Chromium for lesson runner check
+        run: npx playwright install --with-deps chromium
+      - name: Check one-question lesson runner and closed hints
+        run: npm run check:p06
+      - name: Check distinct error kinds and progressive hint fade
+        run: npm run check:p07
+      - name: Check checksummed export, backup-first import, and restore
+        run: npm run check:p08
+      - name: Check ranked search and separate print jobs
+        run: npm run check:p09
+      - name: Check local 3D scene and WebGL fallback
+        run: npm run check:p10
+      - name: Check FAB location decoder, classroom workflow, and mobile access
+        run: npm run check:p13
+
+      - name: Check P14A public allowlist, history, canary, and metadata
+        run: npm run check:p14a
