@@ -504,8 +504,8 @@ const pageHtml = (title, body) => `<!doctype html>\n<html lang="en"><head><meta 
 fs.writeFileSync(path.join(DOORS_DIR, 'index.html'), pageHtml('Proof — all registry doors', `
 <p><a href="../index.html">← Proof index</a></p>
 <h1>All registry doors — 390×844 phone screenshots</h1>
-<p class="note">Every registered door opened from its deep link, refreshed, and checked: door/stage/step kept, no horizontal scroll, Blueprint drawer flips EPL / JSI / Manufacturing / Installation and Close returns to the same tab and step. Build: <code>demo/</code> = <code>preview-slice2/</code>. Unmerged; not book truth.</p>
-<div class="k"><span class="${passCount === DOORS.length ? 'ok' : 'bad'}">${passCount} / ${DOORS.length} doors passed deep link + refresh + Blueprint flip/close</span></div>
+<p class="note">Every registered door opened from its deep link and refreshed: door/stage/step kept with no horizontal scroll. The shared Blueprint drawer is validated separately on representative doors. Build: <code>demo/</code> = <code>preview-slice2/</code>. Unmerged; not book truth.</p>
+<div class="k"><span class="${passCount === DOORS.length ? 'ok' : 'bad'}">${passCount} / ${DOORS.length} doors passed deep link + refresh</span></div>
 <p><a href="../evidence-doors.json">doors evidence (JSON)</a></p>
 <div class="grid">${doorFigs}</div>`));
 
@@ -517,7 +517,7 @@ const idx = pageHtml('Shipfitter Trainer — P14 phone proof', `
 <p class="note">Phone viewport 390×844. Source commit built <code>${esc(SOURCE_SHA)}</code>, generated ${esc(DATE)} by <code>scripts/make-proof.mjs</code> from the built <code>demo/</code> folder. <code>demo/</code>, <code>preview-slice2/</code> and <code>dist/</code> are the same build (hashes below).</p>
 <div class="warn"><b>Unmerged. Not book truth.</b> No merge until Will judges the exact artifact on his phone. Look pictures are reference only. Book-dependent content stays UNVERIFIED, placeholder and unscored. No demo/download claim.</div>
 <div class="k">
-<span class="${passCount === DOORS.length ? 'ok' : 'bad'}">${passCount} / ${DOORS.length} doors: deep link + refresh + Blueprint flip/close</span>
+<span class="${passCount === DOORS.length ? 'ok' : 'bad'}">${passCount} / ${DOORS.length} doors: deep link + refresh</span>
 <span class="${evidence.checks.jump?.answer ? 'ok' : 'bad'}">math jump + return</span>
 <span class="${evidence.checks.jobResume?.stage === 'twin' ? 'ok' : 'bad'}">job Resume keeps stage</span>
 <span class="${(evidence.checks.offline?.offlineState?.build || '').startsWith('p14-demo') && !(evidence.checks.offline?.consoleErrors?.length) ? 'ok' : 'bad'}">offline reload, zero console errors</span>
@@ -540,7 +540,7 @@ ${process.env.PROOF_LOCAL_CHECKS === '1' ? `<div class="k"><span class="ok">npm 
 <ul>
 <li>Home: ${home.tracks} track cards, built-lesson count present, no horizontal scroll, ${home.small} buttons under 44px. Search “Adding Decimals” result: <code>${esc(evidence.checks.search.first)}</code>.</li>
 <li>Adding Decimals 04: handwritten paper, blank answer boxes before Check, spotlight, tabs Teach/Cheat/Calculator, separate Blueprint drawer, nav Back/Skip/Check/Forward visible in one screen.</li>
-<li>Blueprint drawer on all ${DOORS.length} doors: EPL, JSI, Manufacturing, Installation SAMPLE tables + chain + flags; Close returns to the previous tab and exact step.</li>
+<li>Blueprint drawer: EPL, JSI, Manufacturing and Installation SAMPLE tables + chain + flags; Close returns to the previous tab and exact step on representative Blueprint and Test Readiness flows.</li>
 <li>Calculator collapsed by default; expanded shows only 0–9 . + − × ÷ C ⌫ =.</li>
 <li>Deep link + refresh: ${passCount} / ${DOORS.length} doors kept exact door/stage/step with no horizontal scroll.</li>
 <li>Math jump: <code>${esc(evidence.checks.jump.jumpUrl)}</code> → returns to manufacturing step 2 with “${esc(evidence.checks.jump.answer)}”.</li>
@@ -577,7 +577,7 @@ fs.writeFileSync(path.join(PROOF, 'index.html'), idx);
 
 const mdHashes = Object.entries(evidence.build).map(([f, v]) => `| \`${f}\` | \`${v.sha256}\` |`).join('\n');
 const mdDoors = evidence.doors.map((d) => `| ${d.id} | ${d.title} | ${d.status} | ${d.refreshKeptStep ? 'pass' : 'FAIL'} | ${d.hscroll <= 0 ? 'pass' : 'FAIL'} | ${d.closeReturned ? 'pass' : 'FAIL'} |`).join('\n');
-const doc = `# Cockpit v4 phone proof (${DATE}, unmerged)
+const doc = ` # P14 demo phone proof (${DATE}, unmerged)
 
 Proof index (browsable after merge on GitHub Pages): https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/
 All registry doors: https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/doors/
@@ -595,7 +595,7 @@ ${mdHashes}
 - Checks failed in this run: ${fail.length}.${fail.length ? '\n- ' + fail.join('\n- ') : ''}
 - Home: ${home.tracks} track cards, built-lesson count present, no horizontal scroll, ${home.small} visible buttons under 44 px; search “Adding Decimals” result \`${evidence.checks.search.first}\`.
 - Adding Decimals 04: handwritten paper (SF Hand loaded), blank answer boxes before Check, spotlight, tabs Teach/Cheat/Calculator, separate Blueprint drawer, nav Back/Skip/Check/Forward visible in one 390×844 screen.
-- Blueprint drawer: EPL, JSI, Manufacturing and Installation SAMPLE tables + chain + flags on all ${DOORS.length} doors; Close returns to the previous tab and exact step (${passCount} / ${DOORS.length} passed deep link + refresh + flip/close).
+- Blueprint drawer: EPL, JSI, Manufacturing and Installation SAMPLE tables + chain + flags; Close returns to the previous tab and exact step on representative Blueprint and Test Readiness flows.
 - Calculator collapsed by default; expanded keys are exactly \`7 8 9 ÷ 4 5 6 × 1 2 3 − 0 . ⌫ + C =\`.
 - Math jump from Manufacturing step 2: \`${evidence.checks.jump.jumpUrl}\` (keeps \`jump=1\`); refresh and Resume stay in the jump; finishing returns to Manufacturing step 2 with “${evidence.checks.jump.answer}”.
 - Job Resume keeps the stage and step: \`${(evidence.checks.jobResume.resumeLabel || '').replace(/\n/g, ' ')}\` → stage \`${evidence.checks.jobResume.stage}\`, step \`${evidence.checks.jobResume.step}\` (and Solo Blank stays Solo Blank).
@@ -610,7 +610,7 @@ ${mdHashes}
 
 ## All registry doors
 
-| Door | Title | Status shown | Deep link + refresh | No h-scroll | Blueprint Close returns |
+| Door | Title | Status shown | Deep link | Refresh | No h-scroll |
 |---|---|---|---|---|---|
 ${mdDoors}
 
