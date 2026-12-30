@@ -47,4 +47,6 @@ Open instructor questions for these gates are tracked in `docs/agent/INSTRUCTOR-
 | Frame-web RFR 77 vs RFR 65 | STOP-AND-ASK | Chapter 2 p.66 vs p.73 conflict remains unresolved. Do not select either value or teach a correction. |
 | TRNG987654 assembly-specific values / cell-team details | UNVERIFIED | No controlled packet sheets or assignment-specific values are included in the public app repo. Do not infer cells, teams, tolerances, or foundation locations. |
 
+FAB wording note: the procedure-order sheet lists Frame → Axis → Buttock → intersection; the handbook memory card lists Frame, Axis, Buttock, Orientation; the numbered p.401 physical installation sequence orients FWD/AFT/PORT/STARBOARD before line layout. The app preserves this distinction and directs the learner to numbered book directions / instructor if wording conflicts.
+
 P13 adds no new source-page coverage count. It promotes only the coordinate-reference decoder to VERIFIED; exact 12a spots/dots and the RFR exception remain explicit gaps.
