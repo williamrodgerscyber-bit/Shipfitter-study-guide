@@ -63,7 +63,7 @@ try {
   page.on('requestfailed', (request) => failedRequests.push(`${request.url()} — ${request.failure()?.errorText || 'failed'}`));
 
   await page.goto(demoUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForSelector('[data-testid="home-console"]', { timeout: 45000 });
+  await page.waitForSelector('[data-testid="p05-home"]', { timeout: 45000 });
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), { timeout: 30000 }).catch(async () => {
     await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
@@ -79,7 +79,7 @@ try {
       scope: registration.scope,
       cacheKeys,
       horizontalOverflow: root.scrollWidth - window.innerWidth,
-      homeVisible: Boolean(document.querySelector('[data-testid="home-console"]')),
+      homeVisible: Boolean(document.querySelector('[data-testid="p05-home"]')),
     };
   });
   if (!pwa.controller || !pwa.controller.endsWith('/demo/sw.js')) failures.push('The page is not controlled by the demo service worker.');
@@ -100,10 +100,10 @@ try {
 
   await context.setOffline(true);
   await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForSelector('[data-testid="home-console"]', { timeout: 30000 });
+  await page.waitForSelector('[data-testid="p05-home"]', { timeout: 30000 });
   const offline = await page.evaluate(() => ({
     online: navigator.onLine,
-    homeVisible: Boolean(document.querySelector('[data-testid="home-console"]')),
+    homeVisible: Boolean(document.querySelector('[data-testid="p05-home"]')),
     horizontalOverflow: document.documentElement.scrollWidth - window.innerWidth,
   }));
   if (offline.online) failures.push('Browser did not enter offline mode.');
