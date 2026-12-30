@@ -124,7 +124,10 @@ async function checkViewport(viewport) {
 
     await checkStep(page, 'view-direction', async () => {
       const id = view === 'LOOKING FORWARD' ? 'viewForward' : 'viewAft';
-      await page.getByTestId('paper-live').locator(`[data-blank="${id}"]`).click();
+      const mark = page.getByTestId('paper-live').locator(`[data-blank="${id}"]`);
+      assert.equal(await mark.isEnabled(), true, `view-direction mark ${id} is active before entry`);
+      await mark.click();
+      assert.equal(await mark.getAttribute('aria-pressed'), 'true', `view-direction mark ${id} records the selection`);
     });
     await checkStep(page, 'frame', async () => {
       await page.getByTestId('paper-live').locator('input[data-blank="frame"]').fill(frame);
