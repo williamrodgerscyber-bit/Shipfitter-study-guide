@@ -232,6 +232,7 @@ export function MathCockpit(props: MathCockpitProps) {
   const calcIndex = inst.steps.findIndex((s) => s.tpl === 'calc');
 
   const setEntry = (id: string, value: string) => setDraft((d) => (d.frozen ? d : { ...d, entries: { ...d.entries, [id]: value } }));
+  const setGuidedEntry = (id: string, value: string) => setGuided((d) => (d.frozen ? d : { ...d, entries: { ...d.entries, [id]: value } }));
 
   const fabVisual = (spot: string) => door.id === 'fab-location' ? (
     <>
@@ -528,7 +529,7 @@ export function MathCockpit(props: MathCockpitProps) {
             blankView={g.done[i] ? viewAfter : viewLive}
             frozenBlank={g.frozen?.blank}
             spot={g.done[i] ? [] : gStep.spot}
-            onChange={setEntry}
+            onChange={setGuidedEntry}
             label={g.done[i] ? 'STEP DONE' : 'YOUR PAPER'}
             testId={g.done[i] ? 'paper-after' : 'paper-live'}
           />
