@@ -197,7 +197,7 @@ const g04 = await page.evaluate(() => ({
 evidence.checks.addingDecimals04 = { ...g04, hscroll: m04.hscroll, smallButtons: m04.small };
 if (g04.boxes.some((v) => v !== '')) fail.push('04: answer boxes are not blank before Check');
 if (g04.tabs.join('/') !== 'Teach/Cheat/Calculator') fail.push('04: wrong tab labels ' + g04.tabs.join('/'));
-if (g04.!(nav[0]?.startsWith('Back') && nav[1] === 'Skip' && nav[2]?.startsWith('Check') && nav[3]?.startsWith('Forward'))) fail.push('04: wrong nav labels ' + g04.nav.join('/'));
+if (!(g04.nav[0]?.startsWith('Back') && g04.nav[1] === 'Skip' && g04.nav[2]?.startsWith('Check') && g04.nav[3]?.startsWith('Forward'))) fail.push('04: wrong nav labels ' + g04.nav.join('/'));
 if (!g04.navVisible) fail.push('04: bottom nav not visible in the 390x844 viewport');
 
 // 06 Blueprint drawer + flip + close back to previous tab
@@ -309,7 +309,7 @@ await resetSave();
 await page.goto(ORIGIN + '/?door=blueprint&stage=solo&step=1', { waitUntil: 'domcontentloaded' });
 await loaded('.ad-cockpit');
 await click('.ad-close');
-await loaded('[data-testid="home-console"]', 350);
+await loaded('[data-testid="p05-home"]', 350);
 await click('[data-testid="resume"]');
 await loaded('.ad-cockpit', 350);
 const bpSoloResumed = await page.evaluate(() => ({ url: location.search, stage: document.querySelector('[data-stage]')?.getAttribute('data-stage') }));
