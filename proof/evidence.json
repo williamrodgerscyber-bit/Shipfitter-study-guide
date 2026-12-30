@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T03:57:10.522Z",
-  "sourceCommit": "2eb1ca7107dd4a6f285b9e24f1b2d6d446fc7a37",
+  "generatedAt": "2026-12-30T10:17:37.654Z",
+  "sourceCommit": "5e2ec8593f8e42b579cf0d541ee4d25ca46e4639",
   "viewport": "390x844",
   "build": {
     "THIRD-PARTY-NOTICES.txt": {
@@ -70,8 +70,10 @@
       "taps": 2
     },
     "addingDecimals04": {
-      "paper": "7.7 + 6.2 = ?\n.\n+\n.\nSPOTLIGHT:\nPOINT COLUMN",
+      "paper": "11.3 + 5.1 = ?\n.\n+\n.\nSPOTLIGHT:\nPOINT COLUMN",
       "boxes": [
+        "",
+        "",
         "",
         "",
         "",
@@ -238,7 +240,7 @@
       "status": "VERIFIED · scored",
       "deepLink": "?door=dec-add&stage=guided&step=2",
       "door": "dec-add",
-      "step": "add-0",
+      "step": "pad",
       "refreshKeptStep": true,
       "hscroll": 0
     },

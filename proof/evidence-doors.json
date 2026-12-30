@@ -35,7 +35,7 @@
     "status": "VERIFIED · scored",
     "deepLink": "?door=dec-add&stage=guided&step=2",
     "door": "dec-add",
-    "step": "add-0",
+    "step": "pad",
     "refreshKeptStep": true,
     "hscroll": 0
   },

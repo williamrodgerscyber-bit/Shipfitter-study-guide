@@ -3,7 +3,7 @@
 Proof index (browsable after merge on GitHub Pages): https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/
 All registry doors: https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/doors/
 
-Source commit built: `2eb1ca7107dd4a6f285b9e24f1b2d6d446fc7a37`. `demo/`, `preview-slice2/` and `dist/` are the same `npm run build` output (SHA-256 below).
+Source commit built: `5e2ec8593f8e42b579cf0d541ee4d25ca46e4639`. `demo/`, `preview-slice2/` and `dist/` are the same `npm run build` output (SHA-256 below).
 
 ## SHA-256 — demo/ = preview-slice2/ = dist/
 
