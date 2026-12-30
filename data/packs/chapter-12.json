@@ -28,7 +28,7 @@
           "status": "verified"
         }
       ],
-      "plainMeaning": "The classroom FAB memory aid is Frame → Axis → Buttock → Orientation. The numbered physical installation order is different: confirm the proper cell, orient FWD/AFT/PORT/STARBOARD, then lay out Frame → Axis → Buttock and check the intersection. The book’s exact location method also includes the distance from the named existing structure as a fourth reference.",
+      "plainMeaning": "The coordinate-location sequence is Frame → Axis → Buttock → intersection. The handbook’s FAB memory card also lists Orientation, while the procedure-order sheet lists the three coordinate references and the numbered p.401 physical installation sequence establishes orientation before line layout. Keep the mnemonic, coordinate references, and physical action order distinct. The book’s exact location method also includes distance from the named existing structure as a fourth reference.",
       "recognitionClue": "Look for the drawing view label, an FR number, AMA or BMA, PORT or STARBOARD, and a named existing structure. Read the view direction before translating port/starboard into left/right.",
       "expertOrder": [
         "Confirm the assigned cell and the matching installation view; if the cell or view is unclear, stop and ask the instructor.",
