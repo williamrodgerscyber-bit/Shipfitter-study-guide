@@ -86,7 +86,13 @@ async function checkViewport(viewport) {
     await page.getByTestId('search-result-door-fab-location').getByRole('button', { name: 'Open lesson' }).click();
     await page.waitForURL(/door=fab-location/);
     await page.getByTestId('fab-location-cockpit').waitFor({ state: 'visible' });
-    await page.locator('.sc-wrap svg[aria-label*="FAB reference key"]').waitFor({ state: 'visible' });
+    const fabScene = page.getByTestId('scene-viewer');
+    await fabScene.waitFor({ state: 'visible' });
+    assert.equal(await fabScene.getAttribute('data-scene'), 'ship-reference');
+    await page.getByTestId('scene-part-reference-frame').waitFor({ state: 'visible' });
+    await page.getByTestId('scene-part-reference-axis').waitFor({ state: 'visible' });
+    await page.getByTestId('scene-part-reference-buttock').waitFor({ state: 'visible' });
+    await page.getByTestId('fab-classroom-sequence').waitFor({ state: 'visible' });
     await page.locator('[data-stage-tab="guided"]').click();
     await page.getByTestId('guided').waitFor({ state: 'visible' });
     assert.equal(await page.getByTestId('guided').getAttribute('data-step-id'), 'view-direction');
