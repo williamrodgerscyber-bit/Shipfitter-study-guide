@@ -19,13 +19,14 @@ const provenance = MANIFEST.safeProvenance || [];
 const provenanceTokens = [...new Set(provenance.flatMap((item) => item.tokens || []))];
 
 function historyException(list, path, context) {
-  if (!context.startsWith('git-history:')) return false;
-  const blobSha = context.slice('git-history:'.length);
+  const prefix = context.startsWith('git-history:') ? 'git-history:' : context.startsWith('git-bundle-history:') ? 'git-bundle-history:' : null;
+  if (!prefix) return false;
+  const blobSha = context.slice(prefix.length);
   return (list || []).some((item) => item.path === path && item.blobSha === blobSha);
 }
 function safeProvenancePath(path, token, context) {
   if (path === MANIFEST_PATH) return true;
-  if (!context.startsWith('git-history:')) return false;
+  if (!context.startsWith('git-history:') && !context.startsWith('git-bundle-history:')) return false;
   return provenance.some((item) => item.historyOnly === true && item.path === path && item.tokens.includes(token));
 }
 function hasJpegExif(buf) {
@@ -68,7 +69,7 @@ function hasWebpExif(buf) {
   }
   return false;
 }
-function scanBytes(path, buf, context = 'working-tree') {
+function scanBytes(path, buf, context = 'working-tree', options = {}) {
   const findings = [];
   const normalized = path.split(sep).join('/');
   const ext = extname(normalized).toLowerCase();
@@ -94,7 +95,7 @@ function scanBytes(path, buf, context = 'working-tree') {
     findings.push({ path: normalized, rule: 'source-map-file', context });
   }
   const isText = !MANIFEST.allowedBinaryExtensions.includes(ext) && !buf.subarray(0, Math.min(buf.length, 4096)).includes(0);
-  const allowedHistoricalBundle = ext === '.bundle' && historyException(MANIFEST.historyBundleExceptions, normalized, context);
+  const allowedHistoricalBundle = options.allowBundles !== false && ext === '.bundle' && historyException(MANIFEST.historyBundleExceptions, normalized, context);
   if (!isText && MANIFEST.unknownBinaryPolicy === 'deny' && !MANIFEST.allowedBinaryExtensions.includes(ext) && !allowedHistoricalBundle) {
     findings.push({ path: normalized, rule: 'unallowlisted-binary', context });
   }
@@ -145,7 +146,7 @@ function scanGitBundle(data, path, blobSha) {
     writeFileSync(bundleFile, data);
     execFileSync('git', ['bundle', 'verify', bundleFile], { cwd: temp, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
     execFileSync('git', ['clone', '--mirror', bundleFile, repoDir], { cwd: temp, encoding: 'utf8', maxBuffer: 128 * 1024 * 1024 });
-    const nested = scanHistory(repoDir, { scanBundles: false });
+    const nested = scanHistory(repoDir, { scanBundles: false, bundleHistory: true });
     return nested.findings.map((finding) => ({ ...finding, context: 'git-bundle:' + blobSha + ':' + finding.context }));
   } catch (error) {
     return [{ path, rule: 'bundle-scan-failed', context: String(error.message) }];
@@ -212,8 +213,8 @@ function scanHistory(root, options = {}) {
     if (type !== 'blob') continue;
     blobs++;
     const path = paths.get(sha) || '(path unavailable)';
-    const context = 'git-history:' + sha;
-    findings.push(...scanBytes(path, data, context));
+    const context = (options.bundleHistory ? 'git-bundle-history:' : 'git-history:') + sha;
+    findings.push(...scanBytes(path, data, context, { allowBundles: options.scanBundles !== false }));
     if (options.scanBundles !== false && path.endsWith('.bundle') && historyException(MANIFEST.historyBundleExceptions, path, context)) {
       findings.push(...scanGitBundle(data, path, sha));
     }
