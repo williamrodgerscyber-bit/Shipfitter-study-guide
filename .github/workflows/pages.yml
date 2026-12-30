@@ -41,7 +41,13 @@ jobs:
           if (!deploy.claim || deploy.claim.branch !== process.env.REF_NAME) {
             throw new Error('Pages must be dispatched from the active P14 claim branch.');
           }
+          if (!deploy.claim.expires_at || Date.parse(deploy.claim.expires_at) <= Date.now()) {
+            throw new Error('P14 claim has expired; reclaim before deployment.');
+          }
           NODE
+
+      - name: Validate task ledger and prompt hashes
+        run: node scripts/agent-check.mjs
 
       - uses: actions/setup-node@v4
         with:
