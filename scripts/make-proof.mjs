@@ -346,7 +346,7 @@ screens.push({ file: 'offline-390.png', caption: 'Offline reload at a deep link 
 await ctx.setOffline(false);
 const offlineErrors = consoleErrors.slice(errBefore);
 evidence.checks.offline = { onlineStep, offlineState, consoleErrors: offlineErrors };
-if (!offlineState.build.startsWith('cockpit-v4') || offlineState.step !== onlineStep.step || offlineState.hscroll > 0) fail.push('offline reload did not keep the cockpit and step');
+if (!offlineState.build.startsWith('p14-demo') || offlineState.step !== onlineStep.step || offlineState.hscroll > 0) fail.push('offline reload did not keep the cockpit and step');
 if (!offlineState.font) fail.push('offline: handwritten font not loaded');
 if (offlineErrors.length) fail.push('offline console errors: ' + offlineErrors.join(' | '));
 
@@ -550,7 +550,7 @@ const idx = pageHtml('Shipfitter Trainer — cockpit v4 phone proof', `
 <span class="${passCount === DOORS.length ? 'ok' : 'bad'}">${passCount} / ${DOORS.length} doors: deep link + refresh + Blueprint flip/close</span>
 <span class="${evidence.checks.jump?.answer ? 'ok' : 'bad'}">math jump + return</span>
 <span class="${evidence.checks.jobResume?.stage === 'twin' ? 'ok' : 'bad'}">job Resume keeps stage</span>
-<span class="${(evidence.checks.offline?.offlineState?.build || '').startsWith('cockpit-v4') && !(evidence.checks.offline?.consoleErrors?.length) ? 'ok' : 'bad'}">offline reload, zero console errors</span>
+<span class="${(evidence.checks.offline?.offlineState?.build || '').startsWith('p14-demo') && !(evidence.checks.offline?.consoleErrors?.length) ? 'ok' : 'bad'}">offline reload, zero console errors</span>
 <span class="${evidence.checks.cacheUpgrade?.step ? 'ok' : 'bad'}">cache upgrade: no deadlock, own-scope cleanup</span>
 <span class="${evidence.checks.testBlueprintTab?.tab === 'cheat' ? 'ok' : 'bad'}">Test Blueprint tab returns to Cheat</span>
 <span class="${evidence.checks.soloTimeFreeze?.freeze ? 'ok' : 'bad'}">05 Solo + Time-Freeze</span>
