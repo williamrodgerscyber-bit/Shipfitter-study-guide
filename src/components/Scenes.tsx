@@ -214,7 +214,7 @@ export function Scene({ mode, spot }: { mode: SceneMode; spot: string }) {
             <text x="55" y="60" fill="#f2f7ff" fontSize="14" fontWeight="800">READ VIEW LABEL FIRST · FWD / AFT / PORT / STBD</text>
           </g>
           <g data-testid="fab-classroom-sequence" className={hi('reference-order')}>
-            <text x="55" y="82" fill="#f2f7ff" fontSize="14" fontWeight="800">FAB MEMORY AID = Frame · Axis · Buttock · Orientation</text>
+            <text x="55" y="82" fill="#f2f7ff" fontSize="14" fontWeight="800">FAB MEMORY AID = Frame · Axis · Buttock</text>
           </g>
           <g className={hi('reference-existing')}>
             <text x="480" y="320" fill="#6fb7ff" fontSize="12" textAnchor="end">Existing structure</text>
