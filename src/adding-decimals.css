@@ -621,6 +621,7 @@
 }
 
 .ad-spot-pill {
+  pointer-events: none;
   position: absolute;
   top: 66px;
   right: 5px;
