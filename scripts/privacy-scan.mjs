@@ -95,7 +95,7 @@ function scanBytes(path, buf, context = 'working-tree', options = {}) {
     findings.push({ path: normalized, rule: 'source-map-file', context });
   }
   const isText = !MANIFEST.allowedBinaryExtensions.includes(ext) && !buf.subarray(0, Math.min(buf.length, 4096)).includes(0);
-  const allowedHistoricalBundle = options.allowBundles !== false && ext === '.bundle' && historyException(MANIFEST.historyBundleExceptions, normalized, context);
+  const allowedHistoricalBundle = ext === '.bundle' && historyException(MANIFEST.historyBundleExceptions, normalized, context);
   if (!isText && MANIFEST.unknownBinaryPolicy === 'deny' && !MANIFEST.allowedBinaryExtensions.includes(ext) && !allowedHistoricalBundle) {
     findings.push({ path: normalized, rule: 'unallowlisted-binary', context });
   }
@@ -138,14 +138,15 @@ export function scanDirectory(root, manifest = MANIFEST) {
   }
   return { findings, files: files.length };
 }
-function scanGitBundle(data, path, blobSha) {
+function scanGitBundle(data, path, blobSha, sourceRepo) {
   const temp = mkdtempSync(join(tmpdir(), 'shipfitter-history-bundle-'));
   const bundleFile = join(temp, 'history.bundle');
   const repoDir = join(temp, 'bundle.git');
   try {
     writeFileSync(bundleFile, data);
-    execFileSync('git', ['bundle', 'verify', bundleFile], { cwd: temp, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-    execFileSync('git', ['clone', '--mirror', bundleFile, repoDir], { cwd: temp, encoding: 'utf8', maxBuffer: 128 * 1024 * 1024 });
+    execFileSync('git', ['clone', '--mirror', sourceRepo, repoDir], { cwd: temp, encoding: 'utf8', maxBuffer: 128 * 1024 * 1024 });
+    execFileSync('git', ['bundle', 'verify', bundleFile], { cwd: repoDir, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    execFileSync('git', ['fetch', bundleFile, '+refs/*:refs/bundle/*'], { cwd: repoDir, encoding: 'utf8', maxBuffer: 128 * 1024 * 1024 });
     const nested = scanHistory(repoDir, { scanBundles: false, bundleHistory: true });
     return nested.findings.map((finding) => ({ ...finding, context: 'git-bundle:' + blobSha + ':' + finding.context }));
   } catch (error) {
@@ -214,9 +215,9 @@ function scanHistory(root, options = {}) {
     blobs++;
     const path = paths.get(sha) || '(path unavailable)';
     const context = (options.bundleHistory ? 'git-bundle-history:' : 'git-history:') + sha;
-    findings.push(...scanBytes(path, data, context, { allowBundles: options.scanBundles !== false }));
+    findings.push(...scanBytes(path, data, context));
     if (options.scanBundles !== false && path.endsWith('.bundle') && historyException(MANIFEST.historyBundleExceptions, path, context)) {
-      findings.push(...scanGitBundle(data, path, sha));
+      findings.push(...scanGitBundle(data, path, sha, root));
     }
   }
   if (MANIFEST.history.scanCommitMessages) {
