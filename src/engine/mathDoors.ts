@@ -1164,7 +1164,7 @@ export function buildFabLocation(params: Params): ProblemInst {
       id: 'frame', tpl: 'frame', title: 'Find the frame reference',
       blanks: [{ id: 'frame', label: 'Frame number', kind: 'num', answer: () => String(p.frame) }],
       firstWrong: (e) => (eqInt(e.frame, p.frame) ? null : 'frame'),
-      show: () => 'FR ' + p.frame + ' is the fore-and-aft reference. FWD is toward the bow (lower frame numbers); AFT is toward the stern (higher frame numbers). Frame spacing varies by class; do not assume a fixed 4-foot frame spacing.',
+      show: () => 'FR ' + p.frame + ' is the fore-and-aft reference. FWD is toward the bow; AFT is toward the stern. Frame lines vary from 1 to 5 feet apart; do not assume a fixed 4-foot interval.',
       fix: () => 'Read the FR label and its number. The frame line is the fore-and-aft station; do not use water-line or buttock spacing as frame spacing.',
       spot: ['reference-frame'],
     },
