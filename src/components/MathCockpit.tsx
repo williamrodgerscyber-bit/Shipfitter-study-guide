@@ -925,13 +925,13 @@ export function MathCockpit(props: MathCockpitProps) {
     </div>
   );
 
-  const reading = (prompt: string, spotPrompt: boolean) => (
+  const reading = (prompt: string, spotPrompt: boolean, sceneSpot = '') => (
     <>
       <div className={`ck-reading${spotPrompt ? ' is-spot' : ''}`} aria-label="Problem, reading form">
         <span className="ck-sub">Problem</span>
         <span className="ck-prompt" data-testid="prompt">{prompt}</span>
       </div>
-      {door.id === 'fab-location' && <SceneViewer mode="spots-dots" spot="" />}
+      {door.id === 'fab-location' && <SceneViewer mode="spots-dots" spot={sceneSpot} />}
     </>
   );
 
@@ -947,7 +947,7 @@ export function MathCockpit(props: MathCockpitProps) {
     body = (
       <div data-testid="twin" data-twin-id={door.twin_id ?? ''}>
         <div className="ck-kicker">Watch Twin — a worked example with different numbers. Nothing is scored here.</div>
-        {reading(twinInst.prompt, s.spot.includes('prompt'))}
+        {reading(twinInst.prompt, s.spot.includes('prompt'), s.spot[0] ?? '')}
         <StepBar index={twinStep} total={twinInst.steps.length} title={s.title} done={twinInst.steps.map((_, i) => i < twinStep)} />
         <Paper inst={twinInst} entries={before} upToStep={twinStep} blankView={viewBefore} spot={s.spot} label="BEFORE" />
         <InstructionCard tpl={tpl} action={s.show(before)} />
@@ -981,7 +981,7 @@ export function MathCockpit(props: MathCockpitProps) {
     body = (
       <div data-testid="guided" data-step-id={gStep.id} data-active-question="true">
         {jumpBanner}
-        {reading(guidedInst.prompt, gStep.spot.includes('prompt'))}
+        {reading(guidedInst.prompt, gStep.spot.includes('prompt'), gStep.spot[0] ?? '')}
         <StepBar index={i} total={guidedInst.steps.length} title={gStep.title} done={g.done} />
         <Checklist titles={guidedInst.steps.map((s) => s.title)} index={i} done={g.done} />
         <Paper
@@ -1067,7 +1067,7 @@ export function MathCockpit(props: MathCockpitProps) {
           Solo blank — fresh numbers, no checklist. {isScored(door) ? (mode === 'test' ? 'Scored test rep.' : 'Scored rep.') : 'Practice rep (unscored).'}
           {props.mastery && mode === 'study' && <span className="ck-reps"> Clean reps: {props.mastery.cleanReps} of {props.mastery.reps}</span>}
         </div>
-        {reading(soloInst.prompt, false)}
+        {reading(soloInst.prompt, false, soloInst.steps[solo.step]?.spot[0] ?? '')}
         <Paper inst={soloInst} entries={s.entries} upToStep={Infinity} blankView={viewSolo} frozenBlank={s.frozen?.blank} onChange={setEntry} label="Your paper" testId="paper-solo" />
         {s.frozen && frozenStep && <FreezeView door={door} inst={soloInst} frozen={s.frozen} entries={s.entries} />}
         {s.revealed && !s.solved && calcStep?.calc && (
