@@ -114,12 +114,30 @@ const browser = await launchBrowser();
 const ctx = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
 const page = await ctx.newPage();
 const consoleErrors = [];
+const networkErrors = [];
+page.on('requestfailed', (request) => networkErrors.push(request.url() + ' — ' + (request.failure()?.errorText || 'failed')));
+page.on('response', (response) => { if (response.status() >= 400) networkErrors.push(response.status() + ' ' + response.url()); });
 page.on('pageerror', (e) => consoleErrors.push('pageerror: ' + String(e).slice(0, 160)));
 page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push('console: ' + m.text().slice(0, 160)); });
 
 const wait = (ms) => page.waitForTimeout(ms);
 const shot = async (name) => { await page.screenshot({ path: path.join(PROOF, name), fullPage: false }); };
-const loaded = async (sel, ms = 500) => { await page.waitForSelector(sel, { timeout: 15000 }); await page.evaluate(() => document.fonts.ready); await wait(ms); };
+const loaded = async (sel, ms = 500) => {
+  try {
+    await page.waitForSelector(sel, { timeout: 15000 });
+    await page.evaluate(() => document.fonts.ready);
+    await wait(ms);
+  } catch (error) {
+    const debug = await page.evaluate(() => ({
+      title: document.title,
+      url: location.href,
+      rootText: (document.querySelector('#root')?.innerText || '').slice(0, 500),
+      rootHtml: (document.querySelector('#root')?.innerHTML || '').slice(0, 800),
+    })).catch(() => null);
+    console.error('PROOF LOAD DEBUG', JSON.stringify({ selector: sel, debug, consoleErrors, networkErrors }, null, 2));
+    throw error;
+  }
+};
 const click = (sel) => page.evaluate((s) => { const el = document.querySelector(s); if (!el) throw new Error('missing ' + s); el.click(); }, sel);
 const resetSave = () => page.evaluate((k) => localStorage.removeItem(k), STORE_KEY);
 const seedGate = () => page.evaluate(([k, done]) => localStorage.setItem(k, JSON.stringify({ schemaVersion: 2, last: 'manufacturing', lastJump: false, doors: {}, jobs: { manufacturing: { params: {}, step: 0, entries: {}, done, frozen: null, freezes: 0, misses: {}, skipped: false, helped: false, solved: true, revealed: false } }, ledger: {}, mastery: {}, help: {}, jump: null })), [STORE_KEY, M36]);
