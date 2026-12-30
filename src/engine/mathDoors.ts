@@ -655,7 +655,8 @@ export interface FrameAxisButtockParts {
   axisSide: 'AMA' | 'BMA';
   buttockFeet: number;
   buttockSide: 'PORT' | 'STARBOARD';
-  existingFeet: number;
+  existingValue: number;
+  existingUnit: 'ft' | 'in';
   view: 'LOOKING FORWARD' | 'LOOKING AFT';
 }
 
@@ -665,19 +666,21 @@ export const FRAME_AXIS_BUTTOCK_TWIN: Params = {
   axisSide: 'AMA',
   buttockFeet: 8,
   buttockSide: 'PORT',
-  existingFeet: 2,
+  existingValue: 2,
+  existingUnit: 'ft',
   view: 'LOOKING FORWARD',
 };
 
 function frameAxisButtockKey(p: Params): string {
-  return [p.frame, p.axisFeet, p.axisSide, p.buttockFeet, p.buttockSide, p.existingFeet, p.view].join('|');
+  return [p.frame, p.axisFeet, p.axisSide, p.buttockFeet, p.buttockSide, p.existingValue, p.existingUnit, p.view].join('|');
 }
 
 export function analyzeFrameAxisButtock(params: Params): FrameAxisButtockParts | null {
   const frame = Number(params.frame);
   const axisFeet = Number(params.axisFeet);
   const buttockFeet = Number(params.buttockFeet);
-  const existingFeet = Number(params.existingFeet);
+  const existingValue = Number(params.existingValue);
+  const existingUnit = String(params.existingUnit);
   const axisSide = String(params.axisSide);
   const buttockSide = String(params.buttockSide);
   const view = String(params.view);
@@ -686,9 +689,10 @@ export function analyzeFrameAxisButtock(params: Params): FrameAxisButtockParts |
   if (axisSide !== 'AMA' && axisSide !== 'BMA') return null;
   if (![4, 8, 12].includes(buttockFeet) || (buttockFeet % 4) !== 0) return null;
   if (buttockSide !== 'PORT' && buttockSide !== 'STARBOARD') return null;
-  if (!Number.isInteger(existingFeet) || existingFeet < 1 || existingFeet > 8) return null;
+  if (existingUnit !== 'ft' && existingUnit !== 'in') return null;
+  if (!Number.isInteger(existingValue) || existingValue < 1 || existingValue > (existingUnit === 'ft' ? 8 : 96)) return null;
   if (view !== 'LOOKING FORWARD' && view !== 'LOOKING AFT') return null;
-  return { frame, axisFeet, axisSide, buttockFeet, buttockSide, existingFeet, view };
+  return { frame, axisFeet, axisSide, buttockFeet, buttockSide, existingValue, existingUnit: existingUnit as 'ft' | 'in', view };
 }
 
 export function genFrameAxisButtock(rnd: () => number, avoid: string[]): Params {
@@ -699,9 +703,11 @@ export function genFrameAxisButtock(rnd: () => number, avoid: string[]): Params 
       axisSide: pick(rnd, ['AMA', 'BMA'] as const),
       buttockFeet: pick(rnd, [4, 8, 12] as const),
       buttockSide: pick(rnd, ['PORT', 'STARBOARD'] as const),
-      existingFeet: intBetween(rnd, 1, 5),
+      existingUnit: pick(rnd, ['ft', 'in'] as const),
+      existingValue: 1,
       view: pick(rnd, ['LOOKING FORWARD', 'LOOKING AFT'] as const),
     };
+    params.existingValue = params.existingUnit === 'ft' ? intBetween(rnd, 1, 5) : intBetween(rnd, 6, 36);
     const key = frameAxisButtockKey(params);
     if (!avoid.includes(key)) return params;
   }
@@ -721,8 +727,8 @@ export function buildFrameAxisButtock(params: Params): ProblemInst {
     { id: 'r-frame', kind: 'line', fromStep: 0, cells: [t('FRAME'), t('FR'), b('frame')] },
     { id: 'r-axis', kind: 'line', fromStep: 0, cells: [t('MAIN AXIS'), b('axisFeet'), t('ft'), b('axisAma'), t('AMA'), b('axisBma'), t('BMA')] },
     { id: 'r-buttock', kind: 'line', fromStep: 0, cells: [t('BUTTOCK / CL'), b('buttockFeet'), t('ft'), b('buttockPort'), t('PORT'), b('buttockStarboard'), t('STARBOARD')] },
-    { id: 'r-existing', kind: 'line', fromStep: 0, cells: [t('EXISTING STRUCTURE'), b('existingFeet'), t('ft from structure')] },
-    { id: 'r-address', kind: 'line', fromStep: 0, cells: [t('ADDRESS'), b('frame'), t('·'), b('axisFeet'), t('ft'), b('axisAma'), t('·'), b('buttockFeet'), t('ft'), b('buttockPort'), t('CL'), t('·'), b('existingFeet'), t('ft existing')] },
+    { id: 'r-existing', kind: 'line', fromStep: 0, cells: [t('EXISTING STRUCTURE'), b('existingValue'), t(p.existingUnit + ' from structure')] },
+    { id: 'r-address', kind: 'line', fromStep: 0, cells: [t('ADDRESS'), b('frame'), t('·'), b('axisFeet'), t('ft'), b('axisAma'), t('·'), b('buttockFeet'), t('ft'), b('buttockPort'), t('CL'), t('·'), b('existingValue'), t(p.existingUnit + ' existing')] },
   ];
   const steps: StepInst[] = [
     {
@@ -769,9 +775,9 @@ export function buildFrameAxisButtock(params: Params): ProblemInst {
     },
     {
       id: 'existing-structure', tpl: 'existing-structure', title: 'Check the existing-structure reference',
-      blanks: [{ id: 'existingFeet', label: 'Distance from existing structure in feet', kind: 'num', answer: () => String(p.existingFeet) }],
-      firstWrong: (e) => (eqInt(e.existingFeet, p.existingFeet) ? null : 'existingFeet'),
-      show: () => p.existingFeet + ' ft from the named existing structure is the fourth book reference. A location is not exact until the frame, Main Axis, centerline, and existing structure references are all determined.',
+      blanks: [{ id: 'existingValue', label: 'Existing-structure distance', kind: 'num', answer: () => String(p.existingValue) }],
+      firstWrong: (e) => (eqInt(e.existingValue, p.existingValue) ? null : 'existingValue'),
+      show: () => p.existingValue + ' ' + p.existingUnit + ' from the named existing structure is the fourth book reference. A location is not exact until the frame, Main Axis, centerline, and existing structure references are all determined.',
       fix: () => 'Do not stop at three references. The book requires the distance from existing structure as the fourth part of an exact location.',
       spot: ['reference-existing'],
     },
@@ -808,7 +814,7 @@ export function buildFrameAxisButtock(params: Params): ProblemInst {
         mark('fourRefsChecked', 'All four references present', true),
       ],
       firstWrong: (e) => (!markOn(e.viewChecked) ? 'viewChecked' : !markOn(e.unitsChecked) ? 'unitsChecked' : !markOn(e.fourRefsChecked) ? 'fourRefsChecked' : null),
-      show: () => 'SAMPLE address: FR ' + p.frame + ' / ' + p.axisFeet + ' ft ' + p.axisSide + ' / ' + p.buttockFeet + ' ft ' + p.buttockSide + ' CL / ' + p.existingFeet + ' ft from existing structure. Confirm the view label and all four references.',
+      show: () => 'SAMPLE address: FR ' + p.frame + ' / ' + p.axisFeet + ' ft ' + p.axisSide + ' / ' + p.buttockFeet + ' ft ' + p.buttockSide + ' CL / ' + p.existingValue + ' ' + p.existingUnit + ' from existing structure. Confirm the view label and all four references.',
       fix: () => 'Do not guess left/right. Read the view direction, preserve AMA/BMA and PORT/STARBOARD labels, and confirm the fourth reference.',
       spot: ['reference-point'],
     },
@@ -816,10 +822,10 @@ export function buildFrameAxisButtock(params: Params): ProblemInst {
   return {
     doorId: 'frame-axis-buttock',
     params: { ...params },
-    prompt: 'SAMPLE ONLY · ' + p.view + ' · FR ' + p.frame + ' / ' + p.axisFeet + ' ft ' + p.axisSide + ' / ' + p.buttockFeet + ' ft ' + p.buttockSide + ' CL / ' + p.existingFeet + ' ft from existing structure. Decode the location references; do not scale the schematic.',
+    prompt: 'SAMPLE ONLY · ' + p.view + ' · FR ' + p.frame + ' / ' + p.axisFeet + ' ft ' + p.axisSide + ' / ' + p.buttockFeet + ' ft ' + p.buttockSide + ' CL / ' + p.existingValue + ' ' + p.existingUnit + ' from existing structure. Decode the location references; do not scale the schematic.',
     paper,
     steps,
-    answer: 'FR ' + p.frame + ' / ' + p.axisFeet + ' ft ' + p.axisSide + ' / ' + p.buttockFeet + ' ft ' + p.buttockSide + ' CL / ' + p.existingFeet + ' ft from existing structure',
+    answer: 'FR ' + p.frame + ' / ' + p.axisFeet + ' ft ' + p.axisSide + ' / ' + p.buttockFeet + ' ft ' + p.buttockSide + ' CL / ' + p.existingValue + ' ' + p.existingUnit + ' from existing structure',
   };
 }
 
