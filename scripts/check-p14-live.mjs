@@ -64,7 +64,8 @@ try {
 
   await page.goto(demoUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForSelector('[data-testid="p05-home"]', { timeout: 45000 });
-  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.waitForLoadState('load', { timeout: 30000 });
+  await page.evaluate(() => Promise.race([navigator.serviceWorker.ready.then(() => true), new Promise((_, reject) => setTimeout(() => reject(new Error('live service worker did not become ready within 20s')), 20000))]));
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), { timeout: 30000 }).catch(async () => {
     await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
     await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), { timeout: 30000 });
