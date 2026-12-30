@@ -51,6 +51,7 @@ async function checkViewport(viewport) {
   try {
     const context = await browser.newContext({ viewport });
     const page = await context.newPage();
+    await page.addInitScript(() => { window.__SF_DISABLE_WEBGL__ = true; });
     await page.goto(`${base}/?view=search`, { waitUntil: 'networkidle' });
     await page.getByTestId('search-screen').waitFor({ state: 'visible' });
     await page.getByTestId('search-query').fill('frame axis buttock');
@@ -62,9 +63,17 @@ async function checkViewport(viewport) {
     const scene = page.getByTestId('scene-viewer');
     await scene.waitFor({ state: 'visible' });
     assert.equal(await scene.getAttribute('data-scene'), 'ship-reference');
+    assert.equal(await scene.getAttribute('data-renderer'), 'svg', 'the local SVG fallback remains available');
+    await page.getByTestId('scene-svg-fallback').waitFor({ state: 'visible' });
     await page.getByTestId('scene-part-reference-frame').waitFor({ state: 'visible' });
     await page.getByTestId('scene-part-reference-axis').waitFor({ state: 'visible' });
     await page.getByTestId('scene-part-reference-buttock').waitFor({ state: 'visible' });
+    const viewButton = page.getByTestId('scene-part-reference-view');
+    await viewButton.focus();
+    await viewButton.press('ArrowDown');
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-testid')), 'scene-part-reference-frame', 'reference list supports keyboard navigation');
+    await page.getByTestId('scene-part-reference-axis').click();
+    assert.equal(await scene.getAttribute('data-selected-part'), 'reference-axis');
     const classroom = page.getByTestId('fab-classroom-sequence');
     await classroom.waitFor({ state: 'visible' });
     const classroomText = await classroom.innerText();
@@ -89,9 +98,9 @@ async function checkViewport(viewport) {
     assert.match(prompt, /SAMPLE ONLY/);
     const view = prompt.match(/LOOKING (FORWARD|AFT)/)?.[0];
     const frame = prompt.match(/FR (\d+)/)?.[1];
-    const axis = prompt.match(/MAIN AXIS (\d+) ft (AMA|BMA)/);
-    const buttock = prompt.match(/BUTTOCK (\d+) ft (PORT|STARBOARD) CL/);
-    const existing = prompt.match(/EXISTING STRUCTURE (\d+) (ft|in)/);
+    const axis = prompt.match(/\/\s*(\d+) ft (AMA|BMA)/);
+    const buttock = prompt.match(/\/\s*(\d+) ft (PORT|STARBOARD) CL/);
+    const existing = prompt.match(/\/\s*(\d+) (ft|in) from existing structure/);
     assert.ok(view && frame && axis && buttock && existing, 'sample address contains all random-only reference fields');
 
     await checkStep(page, 'view-direction', async () => {
@@ -113,7 +122,7 @@ async function checkViewport(viewport) {
       await page.getByTestId('paper-live').locator('input[data-blank="existingValue"]').fill(existing[1]);
     });
     await checkStep(page, 'existing-unit', async () => {
-      await page.getByTestId('paper-live').locator('select[data-blank="existingUnit"]').selectOption(existing[2]);
+      await page.getByTestId('paper-live').locator(`[data-blank="${existing[2] === 'ft' ? 'existingFt' : 'existingIn'}"]`).click();
     });
     await skipStep(page, 'classroom-order');
     await skipStep(page, 'book-four-references');
