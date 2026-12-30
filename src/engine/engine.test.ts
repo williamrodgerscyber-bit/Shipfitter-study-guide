@@ -491,6 +491,7 @@ describe('FAB reference recognition — source-verified coordinate subset', () =
     expect(drill.steps[2].firstWrong({ ...solved, axisAma: '', axisBma: '1' })).toBe('axisAma');
     expect(drill.steps[3].firstWrong({ ...solved, buttockPort: '', buttockStarboard: '1' })).toBe('buttockPort');
     expect(drill.steps[5].firstWrong({ ...solved, existingUnit: 'wrong' })).toBe('existingUnit');
+    expect(drill.steps[5].firstWrong({ ...solved, existingUnit: 'wrong' })).toBe('existingUnit');
     expect(getDoor('fab-location')?.scene_mode).toBe('ship-reference');
   });
 
