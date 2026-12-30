@@ -212,5 +212,31 @@
       "purpose": "Legacy visual/layout mockups only; not source evidence or training content.",
       "constraints": "Values, formulas, page labels, identifiers, material labels, and workflow text are not authoritative. Any score, accuracy, streak, completion, or scoring-breakdown UI is deprecated and prohibited by current LOCKS.md."
     }
+  ],
+  "reviewedPublicAssetSets": [
+    {
+      "root": "demo/",
+      "purpose": "Built trainer output; scanned for denied file types, secrets, source-map references, and image metadata."
+    },
+    {
+      "root": "preview-slice1/",
+      "purpose": "Historical public demo build; scanned under the same rules."
+    },
+    {
+      "root": "preview-slice2/",
+      "purpose": "Current preview build; scanned under the same rules."
+    },
+    {
+      "root": "proof/",
+      "purpose": "Playwright UI screenshots and proof index; not book or blueprint source scans."
+    },
+    {
+      "root": "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/",
+      "purpose": "Legacy user-provided visual mockups only; not training content or source evidence; README explicitly deprecates mock values and score/streak UI."
+    },
+    {
+      "root": "public/icons/",
+      "purpose": "Trainer application icons only."
+    }
   ]
 }
