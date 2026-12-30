@@ -47,6 +47,12 @@ const DATA: Record<string, Record<string, JobStepData>> = {
     'chain-check': { note: 'SAMPLE chain only: piece mark → EPL row → JSI row → sheet/zone → view → dimension from its named datum. Never scale the drawing. EB reading order awaits the book/blueprint/instructor.' },
     flags: { note: FLAGS_NOTE },
   },
+  'j0039-test': {
+    'j0039-run-1': { note: 'SAMPLE extent-only view. This is not the J0039 source drawing.' },
+    'j0039-run-2': { note: 'SAMPLE extent-only view. The J0039 J/E versus K/F reference conflict remains unresolved.' },
+    'j0039-run-3': { note: 'SAMPLE extent-only view. Weld size, bevel, root, angle, and procedure are not supplied.' },
+    'j0039-flat-edge': { note: 'SAMPLE extent-only view. The flat fourth edge remains unwelded.' },
+  },
   manufacturing: {
     'match-piece': {
       options: ['Line A · P-1 · 0.375 in', 'Line B · P-2 · 0.5 in', 'Line C · P-3 · 0.75 in'],
