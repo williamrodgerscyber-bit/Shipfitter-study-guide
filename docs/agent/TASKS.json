@@ -618,7 +618,7 @@
     "depends": [
       "P14A"
     ],
-    "status": "in_progress",
+    "status": "done",
     "claim": {
       "agent": "ChatGPT",
       "branch": "agent/P14-demo-deploy",
@@ -626,7 +626,33 @@
       "expires_at": "2027-01-01T03:09:39.855Z",
       "pr": 35
     },
-    "evidence": null,
+    "evidence": {
+      "commands": [
+        "GitHub Actions Agent Check",
+        "GitHub Actions CI",
+        "GitHub Actions P14A Privacy Gate",
+        "GitHub Actions Deploy public demo and proof to GitHub Pages",
+        "npm run proof",
+        "node scripts/check-p14-live.mjs \"$PAGE_URL\""
+      ],
+      "results": [
+        "Exact deployment candidate 5e2ec8593f8e42b579cf0d541ee4d25ca46e4639 was published successfully by GitHub Pages workflow run 52729120482.",
+        "CI run 52729095302 passed on exact deployment candidate: typecheck, unit tests, coverage ledger, study tracks pack, build, 20-screen/15-door browser proof, and all P06-P14A feature checks.",
+        "Dedicated P14A Privacy Gate run 52729095284 passed on exact deployment candidate; 1,409 reachable Git-history blobs scanned; no denied assets, secrets, source maps, EXIF, or unallowlisted provenance tokens; planted canary rejected.",
+        "Browser proof completed: 20 screens, 15 doors, failures=0.",
+        "Live Pages verification passed for https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/demo/: expected build app-shell-p14-2026-12-30-1, offline=true, mobile viewport 390x844, externalRequests=0.",
+        "Generated demo and proof outputs were committed to the active P14 branch as 7257a55f5243febaf3c805ebf47a6d9c9f86d3a9; deployment content is tied to the exact deployment SHA above."
+      ],
+      "commit": "5e2ec8593f8e42b579cf0d541ee4d25ca46e4639",
+      "pr": 35,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/35",
+      "version": "app-shell-p14-2026-12-30-1",
+      "screenshots": [
+        "https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/proof/"
+      ],
+      "unverified_count": 447,
+      "checker": "GitHub Actions CI + Agent Check + P14A Privacy Gate + Pages deployment/live verification (exact deployment SHA)"
+    },
     "acceptance": "Leak clean offline HTTPS",
     "prompt": "prompts/P14.md",
     "acceptance_sha256": "a09b716be72969a6"
