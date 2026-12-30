@@ -11,6 +11,7 @@ const REQUIRED = [
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/icon-maskable-512.png',
+  'icons/apple-touch-icon.png',
 ];
 
 if (!fs.existsSync(path.join(DIST, 'index.html'))) {
