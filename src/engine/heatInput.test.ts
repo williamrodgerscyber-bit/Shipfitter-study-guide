@@ -33,3 +33,7 @@ it('varies one quantity, uses the correct direction and keeps limits separate',(
     if(skill===7)expect(p.steps.join(' ')).toContain('Note 4.0');
   }
 });
+
+it('always gives a remainder when practicing remainders',()=>{
+  for(let i=0;i<400;i++)expect(inputCard(3,i*4001,i%10).answer).toMatch(/\d+\/\d+ J\/in/);
+});

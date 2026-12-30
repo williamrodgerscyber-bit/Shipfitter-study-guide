@@ -45,12 +45,12 @@ export function calculation(amps:number,volts:number,tenths:number){
 export function inputCard(skill:number,seed:number,rep:number){
   let state=seed|0;
   const pick=(max:number)=>{
-    state=(Math.imul(state,1664525,1013904223))>>>0;
+    state=(Math.imul(state,1664525)+1013904223)>>>0;
     return Math.floor(state/4294967296*max);
   };
   const a=115+5*pick(32),v=18+pick(15);
   const whole=[40,50,60,80,100,120], decimals=[25,32,45,48,64,75,96,125];
-  const difficult=[37,43,47,53,59,61,67,71,73,79,83,89,97];
+  const difficult=[37,43,47,53,59,61,67,71,73,79,83,89,97].filter(n=>a*v*600%n!==0);
   const options=skill===3?difficult:skill===2?decimals:skill===1||skill===0?whole:[...whole,...decimals,...difficult];
   const t=options[pick(options.length)];
   const c=calculation(a,v,t);
