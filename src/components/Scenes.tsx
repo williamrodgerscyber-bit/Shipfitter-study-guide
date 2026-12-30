@@ -152,7 +152,7 @@ export function Scene({ mode, spot }: { mode: SceneMode; spot: string }) {
           <g className={hi('mark-piece')}>
             <text x="180" y="150" fill="#ffb020" fontSize="16" fontWeight="700" textAnchor="middle">mark here (detail UNVERIFIED)</text>
           </g>
-          <text x="320" y="300" fill="#a9c2dd" fontSize="15" textAnchor="middle">Six sample markings · BAJ/datum, RFR 77/65, J0039 J/E vs K/F UNVERIFIED</text>
+          <text x="320" y="300" fill="#a9c2dd" fontSize="15" textAnchor="middle">Six sample markings · BAJ/datum, J0039 J/E vs K/F UNVERIFIED</text>
         </>
       );
       break;

@@ -79,7 +79,7 @@ describe('topic master list (data only)', () => {
   it('the truth-lock topics are locked', () => {
     const mustLock = [
       'heat-input-formula', 'technique-sheet-range', 'backing-strap', 'frame-spacing-virginia',
-      'frame-spacing-columbia', 'tolerance-no-round', 'landing-bevel-root', 'uv-rfr-77-65', 'uv-j0039',
+      'frame-spacing-columbia', 'tolerance-no-round', 'landing-bevel-root', 'uv-frame-web-exception', 'uv-j0039',
       'uv-frame-spacing-vals', 'uv-conversion-chart-vals',
       ...groups.find((g) => g.id === 'preheat-steel-heat')!.topics.map((t) => t.id),
     ];

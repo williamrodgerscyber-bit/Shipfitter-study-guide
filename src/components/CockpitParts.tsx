@@ -173,7 +173,7 @@ interface BpContent {
 }
 
 const BP_FLAGS = [
-  'RFR 77 vs RFR 65: book pages disagree on the frame line side — do not pick one.',
+  'Frame-web exception: waiting on instructor — not taught, not scored.',
   'J0039 J/E (Sheet 19) vs K/F (JSI): paired conflict — stop and ask; no chosen pair is drilled.',
   'Bevel 6-3 inference; C1V.2 root / angle UNVERIFIED.',
   'EB procedure, tolerances, and page ranges await the book, blueprint, or instructor.',
