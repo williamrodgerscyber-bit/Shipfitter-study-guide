@@ -59,7 +59,8 @@
       "tokens": [
         "shipfitting-study-system"
       ],
-      "reason": "Repository name only; no private repository link, content, or asset."
+      "reason": "Repository name only; no private repository link, content, or asset.",
+      "historyOnly": true
     },
     {
       "path": "docs/agent/COVERAGE.md",
@@ -70,7 +71,8 @@
         "SRC-009",
         "sources/blueprints"
       ],
-      "reason": "Provenance-only exclusion statements; no scan, drawing, dimensions, or answer content."
+      "reason": "Provenance-only exclusion statements; no scan, drawing, dimensions, or answer content.",
+      "historyOnly": true
     },
     {
       "path": "docs/agent/progress/P13.md",
@@ -81,7 +83,8 @@
         "SRC-009",
         "sources/blueprints"
       ],
-      "reason": "Provenance-only exclusion statements; no scan, drawing, dimensions, or answer content."
+      "reason": "Provenance-only exclusion statements; no scan, drawing, dimensions, or answer content.",
+      "historyOnly": true
     },
     {
       "path": "data/packs/chapter-12.json",
@@ -92,7 +95,93 @@
         "SRC-009",
         "sources/blueprints"
       ],
-      "reason": "Sanitized trace metadata only; explicitly states the package is separate and its contents are not copied."
+      "reason": "Sanitized trace metadata only; explicitly states the package is separate and its contents are not copied.",
+      "historyOnly": true
+    },
+    {
+      "path": "docs/agent/DECISIONS.md",
+      "tokens": [
+        "shipfitting-study-system",
+        "quality-control/SOURCE-TRACE-CHAPTER-1-2026-12-25.md"
+      ],
+      "reason": "Historical source-repository and private trace-path references only; current public documentation is redacted.",
+      "historyOnly": true
+    },
+    {
+      "path": "docs/agent/BASELINE-AUDIT-P03.md",
+      "tokens": [
+        "shipfitting-study-system"
+      ],
+      "reason": "Historical repository-name reference only; current public documentation is redacted.",
+      "historyOnly": true
+    },
+    {
+      "path": "docs/agent/progress/P13.md",
+      "tokens": [
+        "f69dcc26fa6d94bd3f9c176db8df21e9341a698f",
+        "study/2a-lines-of-the-ship.md",
+        "study/2b-reference-system.md",
+        "book/sections/02a-2f-chapter-2-part-1.md",
+        "study/shipfitting-project/shipfitting-blueprint-handbook.md",
+        "study/chapter-11-12/chapter-12-rest-book-decoder.md",
+        "study/procedure-order-sheet.md",
+        "study/complete-finish/cell-decoder.md",
+        "TRNG987654",
+        "ABCD234",
+        "sources/blueprints",
+        "SRC-008",
+        "SRC-009"
+      ],
+      "reason": "Historical provenance metadata only; current progress is sanitized and contains no private source path, commit, package identifier, or scan.",
+      "historyOnly": true
+    },
+    {
+      "path": "data/packs/chapter-12.json",
+      "tokens": [
+        "book/sections/02a-2f-chapter-2-part-1.md",
+        "TRNG987654",
+        "ABCD234",
+        "sources/blueprints",
+        "SRC-008",
+        "SRC-009"
+      ],
+      "reason": "Historical trace metadata only; current public pack contains no private source path or package identifier.",
+      "historyOnly": true
+    },
+    {
+      "path": "docs/agent/COVERAGE.md",
+      "tokens": [
+        "quality-control/SOURCE-TRACE-CHAPTER-1-2026-12-25.md",
+        "TRNG987654",
+        "ABCD234",
+        "sources/blueprints",
+        "SRC-008",
+        "SRC-009"
+      ],
+      "reason": "Historical provenance metadata only; current coverage ledger contains sanitized source boundaries.",
+      "historyOnly": true
+    },
+    {
+      "path": "docs/privacy/public-allowlist.json",
+      "tokens": [
+        "shipfitting-study-system",
+        "TRNG987654",
+        "ABCD234",
+        "SRC-008",
+        "SRC-009",
+        "sources/blueprints",
+        "quality-control/SOURCE-TRACE-CHAPTER-1-2026-12-25.md",
+        "f69dcc26fa6d94bd3f9c176db8df21e9341a698f",
+        "study/2a-lines-of-the-ship.md",
+        "study/2b-reference-system.md",
+        "book/sections/02a-2f-chapter-2-part-1.md",
+        "study/shipfitting-project/shipfitting-blueprint-handbook.md",
+        "study/chapter-11-12/chapter-12-rest-book-decoder.md",
+        "study/procedure-order-sheet.md",
+        "study/complete-finish/cell-decoder.md"
+      ],
+      "reason": "This manifest records narrow historical-only metadata exceptions; no private source assets or contents are allowed.",
+      "historyOnly": true
     }
   ],
   "imageMetadata": {
