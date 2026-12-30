@@ -68,7 +68,7 @@ function scanBytes(path, buf, context = 'working-tree') {
     regex.lastIndex = 0;
     if (regex.test(normalized)) findings.push({ path: normalized, rule: 'denied-path', context });
   }
-  if (MANIFEST.imageMetadata.denyJpegExif && ext === '.jpg' || ext === '.jpeg') {
+  if (MANIFEST.imageMetadata.denyJpegExif && (ext === '.jpg' || ext === '.jpeg')) {
     if (hasJpegExif(buf)) findings.push({ path: normalized, rule: 'jpeg-exif', context });
   }
   if (MANIFEST.imageMetadata.denyPngExifChunk && ext === '.png' && hasPngExif(buf)) {
