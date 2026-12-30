@@ -117,12 +117,13 @@ async function checkViewport(viewport) {
     });
     await skipStep(page, 'classroom-order');
     await skipStep(page, 'book-four-references');
-    await checkStep(page, 'verify', async () => {
-      await page.getByTestId('paper-live').locator('[data-blank="viewChecked"]').click();
-      await page.getByTestId('paper-live').locator('[data-blank="unitsChecked"]').click();
-      await page.getByTestId('paper-live').locator('[data-blank="fourRefsChecked"]').click();
-    });
-    await page.getByText('Another Checklist (new numbers)').waitFor({ state: 'visible' });
+    guided = page.getByTestId('guided');
+    assert.equal(await guided.getAttribute('data-step-id'), 'verify');
+    await page.getByTestId('paper-live').locator('[data-blank="viewChecked"]').click();
+    await page.getByTestId('paper-live').locator('[data-blank="unitsChecked"]').click();
+    await page.getByTestId('paper-live').locator('[data-blank="fourRefsChecked"]').click();
+    await page.locator('.ad-check').click();
+    await page.getByRole('button', { name: 'Another Checklist (new numbers)' }).waitFor({ state: 'visible' });
     const oldPrompt = prompt;
     await page.getByRole('button', { name: 'Another Checklist (new numbers)' }).click();
     guided = page.getByTestId('guided');
