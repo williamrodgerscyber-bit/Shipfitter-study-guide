@@ -89,7 +89,7 @@ async function checkViewport(viewport) {
     await page.locator('.sc-wrap svg[aria-label*="FAB reference key"]').waitFor({ state: 'visible' });
     await page.locator('[data-stage-tab="guided"]').click();
     await page.getByTestId('guided').waitFor({ state: 'visible' });
-    assert.equal(await page.getByTestId('guided').getAttribute('data-step-id'), 'frame-reference');
+    assert.equal(await page.getByTestId('guided').getAttribute('data-step-id'), 'view-direction');
     await axeClean(page, `FAB reference lesson ${viewport.width}x${viewport.height}`);
 
     await page.goto(`${base}/?view=print`, { waitUntil: 'networkidle' });
