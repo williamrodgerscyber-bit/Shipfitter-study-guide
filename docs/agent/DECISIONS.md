@@ -83,3 +83,14 @@ Will explicitly authorized removing P11 from P14A's dependency list while retain
 2. The latest Pages deployment remains successful run 52741391374, which deployed SHA `4b616ca6a9e9470e1711d784397727b7b128106d`. The `demo/index.html` and `demo/sw.js` blob SHAs at that deployed commit are byte-identical to the same paths at latest main; the build label and service-worker version are both `app-shell-p10-2026-12-30-1`. The intervening 9f965 commit only changes the Pages path filter and task/decision evidence, not app source or demo assets.
 3. GitHub's Pages deployment job and artifact are successful and verified. Direct GET of the public github.io URL and physical phone/offline use could not be verified in this execution environment. P14 therefore remains `verify`, not `done`, until the actual live phone/offline check is completed.
 4. P11 remains `waiting_owner`/title-only; its acceptance wording/hash and unresolved three-run criterion remain unchanged.
+
+
+## 2026-12-30 — Final P14 deployment and generated-demo verification
+
+1. The final one-time clean-history workflow is absent. The only remaining workflows are `agent-check.yml`, `ci.yml`, `p14a-privacy.yml`, and `pages.yml`. The public repository has only `main` and `clean-main` branch refs, aligned to the generated-demo commit; no tag refs remain.
+2. Pages workflow run 52742308166 completed successfully. It built the current source, regenerated `demo/` and `preview-slice2/`, ran P14A on the exact generated deployment tree, uploaded artifact 18238200478, and deployed it. The artifact SHA-256 is `5376e4f0628cccd45655b4f2524216f4150de5c16861e58c7d12cb6057eb0329`.
+3. The artifact was downloaded and inspected. `demo/index.html` has title `Shipfitter Trainer` and build metadata `app-shell-p10-2026-12-30-2`; `demo/sw.js` has the same cache version. The app's generated JS/CSS assets are present.
+4. The Pages workflow created generated-demo commit `3af3e8d0596578cc2d889cad2095e489101a08a3`; `main` and `clean-main` are aligned to it. P14A run 52742562462, full CI run 52742562449 (all 17 checks), and Agent Check run 52742562504 passed on this exact commit.
+5. The phone demo URL is `https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/demo/`. Pages action success and artifact contents are confirmed. A direct live HTTPS GET could not be performed: web viewer marked the URL inaccessible and the execution container's HTTPS request failed DNS resolution with `Temporary failure in name resolution`. This is not evidence of a site failure; it means public-network/phone/offline verification remains open. P14 stays `verify`, not `done`.
+6. P14A remains `done` with exact run evidence. P11 remains `waiting_owner`, claim null, and title-only; its acceptance wording/hash and unsatisfied three-run criterion are unchanged.
+7. The private `shipfitting-study-system` repository remains untouched/read-only.
