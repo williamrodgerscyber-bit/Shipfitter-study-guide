@@ -179,8 +179,8 @@ export function MathCockpitShell({
           <Eye size={15} aria-hidden="true" />
           <span>BLUEPRINT</span>
         </button>
-        {mode === 'test' ? (
-          <span className="ad-test-pill">{pillLabel ?? 'TEST REP · OPEN BOOK'}</span>
+        {mode !== 'study' ? (
+          <span className="ad-test-pill">{pillLabel ?? (mode === 'jump' ? 'PRACTICE · DIFFERENT NUMBERS' : 'TEST REP · OPEN BOOK')}</span>
         ) : (
           <div className="ad-stages" role="group" aria-label="Mode">
             {STAGES.map((s) => (
