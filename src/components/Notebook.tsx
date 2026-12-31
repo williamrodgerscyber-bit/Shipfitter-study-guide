@@ -34,8 +34,8 @@ function Ruler({ruler}:{ruler:NonNullable<ExtraProblem['ruler']>}){
     <div className="nb-ruler-labels"><span>{whole} in</span><span>{whole+1} in</span></div>
   </div>
 }
-export function Notebook(){
-  const [initial]=useState(restore);
+export function Notebook({initialSkill}:{initialSkill?:number}={}){
+  const [initial]=useState(()=>{const saved=restore();return initialSkill===undefined||(initialSkill===saved.focus&&saved.stage!==3)?saved:{...defaultProgress(),focus:initialSkill}});
   const [hour,setHour]=useState(initial.hour),[now,setNow]=useState(hourNow);
   const [round,setRound]=useState(initial.round),[focus,setFocus]=useState(initial.focus);
   const [stage,setStage]=useState(initial.stage),[index,setIndex]=useState(initial.index);

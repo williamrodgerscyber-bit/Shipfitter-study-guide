@@ -87,6 +87,12 @@ async function checkViewport(viewport) {
     assert.equal(await field.inputValue(),'');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth), 'math notebook must not scroll horizontally');
 
+    await page.goto(`${base}/?view=topics&topic=sub-decimals`, {waitUntil:'networkidle'});
+    await page.getByTestId('math-topic-practice').waitFor();
+    assert.equal(await page.getByRole('region',{name:'Hourly math notebook'}).getByLabel('Skill').inputValue(),'10');
+    assert.match(await page.getByTestId('math-topic-practice').innerText(), /book-specific procedure is still unverified/);
+
+
 
   } finally {
     await browser.close();

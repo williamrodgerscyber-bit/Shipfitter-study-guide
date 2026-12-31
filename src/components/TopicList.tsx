@@ -1,3 +1,4 @@
+import {notebookTopics} from '../engine/topicDrills';
 import {frameTopics} from '../engine/frameDistance';
 import {heatTopics} from '../engine/preheat';
 import { useMemo, useState } from 'react';
@@ -24,7 +25,7 @@ export function TopicList({ onHome, onOpen, onOpenTopic }: TopicListProps) {
   const q = normTopic(query);
   const total = ALL_TOPICS.length;
   const built = ALL_TOPICS.filter(isTopicBuilt).length;
-  const practice=Object.keys(heatTopics).length+1+Object.keys(frameTopics).length;
+  const practice=ALL_TOPICS.filter(t=>!isTopicBuilt(t)&&(t.id==="heat-input-formula"||frameTopics[t.id]!==undefined||heatTopics[t.id]!==undefined||notebookTopics[t.id]!==undefined)).length;
   const waiting = total - built - practice;
 
   const filtered = useMemo(() => {
@@ -103,8 +104,9 @@ export function TopicList({ onHome, onOpen, onOpenTopic }: TopicListProps) {
                 {g.topics.map((t) => {
                   const input=t.id==='heat-input-formula';
                   const frame=frameTopics[t.id]!==undefined;
-                  const available=frame||input||heatTopics[t.id]!==undefined;
-                  const tag = available ? {text:'PRACTICE',tone:'practice'} : topicTag(t);
+                  const notebook=notebookTopics[t.id]!==undefined;
+                  const available=frame||input||heatTopics[t.id]!==undefined||notebook;
+                  const tag = available && !isTopicBuilt(t) ? {text:'PRACTICE',tone:'practice'} : topicTag(t);
                   const door = getDoorForTopic(t);
                   return (
                     <div className={`tl-row${tag.tone === 'ver' ? ' is-ver' : ''}`} key={t.id} data-topic-id={t.id}>
@@ -116,7 +118,7 @@ export function TopicList({ onHome, onOpen, onOpenTopic }: TopicListProps) {
                             {tag.text}
                           </span>
                         </span>
-                        <span className="tl-row-note">{frame?'Frames and axes · Worked examples and paper drills':input?'Chapter 7 · Joules per inch, long division and calculator checks':available?'Chapter 5 · Worked steps and notebook drills':topicNote(t)}</span>
+                        <span className="tl-row-note">{frame?'Frames and axes · Worked examples and paper drills':input?'Chapter 7 · Joules per inch, long division and calculator checks':notebook?'Synthetic arithmetic practice · book-specific method not yet verified':available?'Chapter 5 · Worked steps and notebook drills':topicNote(t)}</span>
                       </span>
                       {door ? (
                         <button

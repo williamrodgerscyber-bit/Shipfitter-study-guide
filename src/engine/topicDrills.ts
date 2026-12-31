@@ -178,3 +178,24 @@ export function checkPracticeNumber(value:string,expected:string):'format'|'matc
   const a=parsePracticeNumber(value),b=parsePracticeNumber(expected);
   return !a||!b?'format':ratEqual(a,b)?'match':'retry';
 }
+
+// The map links only ordinary arithmetic topics to practice, never an unverified
+// company-specific convention. Source status in the topic registry is untouched.
+export const notebookTopics: Readonly<Record<string,number>> = {
+  'sub-decimals':10,
+  'add-frac-inches':12,
+  'sub-frac-inches':13,
+  'tenths-tape':15,
+  'mixed-convert-first':14,
+  'halving':28,
+  'whole-minus-known':18,
+  'remaining-length-composite':18,
+  'dim-chain-add-sub':18,
+  'blueprint-missing-dim':18,
+  'tolerance-no-round':21,
+  '345-squaring':26,
+  'dividers-radius-dia':29,
+  'rec-convert-first':14,
+  'rec-below-within-above':21,
+  'rec-dia-radius':29,
+};

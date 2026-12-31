@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {extraSkills,extraProblem,EXTRA_START,checkPracticeNumber,parsePracticeNumber} from './topicDrills';
+import {extraSkills,extraProblem,EXTRA_START,notebookTopics,checkPracticeNumber,parsePracticeNumber} from './topicDrills';
 import {problem,skills,batch} from './notebook';
 describe('synthetic math notebook coverage',()=>{
   it('retains all existing skills and adds every planned synthetic topic',()=>{
@@ -7,6 +7,7 @@ describe('synthetic math notebook coverage',()=>{
     expect(skills.slice(EXTRA_START)).toEqual(extraSkills);
     expect(new Set(skills).size).toBe(skills.length);
     expect(batch(1,0,0,true).length).toBe(skills.length);
+    expect(Object.values(notebookTopics).every(id=>id>=EXTRA_START&&id<skills.length)).toBe(true);
   });
   it('uses exact arithmetic questions and deterministic fresh sets',()=>{
     for(let skill=EXTRA_START;skill<skills.length;skill++)for(let i=0;i<100;i++){
