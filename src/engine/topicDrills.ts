@@ -1,4 +1,4 @@
-import {rat, ratAdd, ratEqual, ratFromDecimal, type Rational} from './rational';
+import {rat, ratAdd, ratEqual, ratFromDecimal, ratMul, type Rational} from './rational';
 
 // All numbers below are generated practice dimensions. No real drawings or company
 // procedures are used. These exercises are general arithmetic, not book verification.
@@ -199,3 +199,21 @@ export const notebookTopics: Readonly<Record<string,number>> = {
   'rec-below-within-above':21,
   'rec-dia-radius':29,
 };
+
+
+export function checkNotebookAnswer(value:string,expected:string):'format'|'match'|'retry'{
+  const parseLength=(text:string):Rational|null=>{
+    const m=text.trim().match(/^(\d+)\s*ft\s+(.*?)\s*in$/i);
+    if(!m)return null;
+    const inches=parsePracticeNumber(m[2]);
+    return inches?ratAdd(ratMul(rat(BigInt(m[1])),rat(12)),inches):null;
+  };
+  if(/\bft\b.*\bin$/.test(expected)){
+    const a=parseLength(value),b=parseLength(expected);
+    return !a||!b?'format':ratEqual(a,b)?'match':'retry';
+  }
+  const unit=expected.endsWith(' ft')?'ft':expected.endsWith(' in')?'in':'';
+  const raw=value.trim();
+  const v=unit&&raw.endsWith(' '+unit)?raw.slice(0,-unit.length-1):raw;
+  return checkPracticeNumber(v,unit?expected.slice(0,-unit.length-1):expected);
+}

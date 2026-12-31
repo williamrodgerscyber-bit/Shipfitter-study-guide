@@ -1,7 +1,7 @@
 import {borrowSkill} from '../engine/mixedLength';
 import {useEffect,useState} from 'react';
 import {batch,skills} from '../engine/notebook';
-import {checkPracticeNumber, EXTRA_START, type ExtraProblem} from '../engine/topicDrills';
+import {checkNotebookAnswer, EXTRA_START, type ExtraProblem} from '../engine/topicDrills';
 import './Notebook.css';
 
 const hourNow=()=>Math.floor(Date.now()/3600000);
@@ -46,6 +46,8 @@ export function Notebook({initialSkill}:{initialSkill?:number}={}){
   const set=batch(hour,round*4+stage,focus,stage===3);
   const p=set[index];
   const extra=p.skill>=EXTRA_START?p as ExtraProblem:null;
+  const footInch=/\bft\b.*\bin$/.test(p.answer);
+  const unit=footInch?"ft and in":extra?.unit??(p.answer.endsWith(" ft")?"ft":"in");
   const teachActions=[
     {title:'Recognize the problem',text:p.recognize},
     {title:'Choose the method',text:p.why},
@@ -106,12 +108,12 @@ export function Notebook({initialSkill}:{initialSkill?:number}={}){
         {stage===1&&!p.work&&<p>Write the setup with units. Work each column, record the result, then check it in reverse.</p>}
         {stage===1&&focus===4&&<p>Key inches · 0.5 = 1/2 · 0.25 = 1/4 · 0.125 = 1/8 · 0.0625 = 1/16 · 0.03125 = 1/32</p>}
         {stage>=2&&<p>Write your operation, reason, work and units. Verify before revealing.</p>}
-        {extra&&<form className="nb-answer" onSubmit={e=>{e.preventDefault();setFeedback(checkPracticeNumber(entered,extra.numeric))}}>
-          <label htmlFor="nb-answer">Your answer ({extra.unit||'number'})</label>
-          <input id="nb-answer" value={entered} onChange={e=>{setEntered(e.target.value.slice(0,30));setFeedback(null)}} placeholder="Whole, decimal or fraction" autoComplete="off" />
+        {<form className="nb-answer" onSubmit={e=>{e.preventDefault();setFeedback(checkNotebookAnswer(entered,p.answer))}}>
+          <label htmlFor="nb-answer">Your answer ({unit})</label>
+          <input id="nb-answer" value={entered} onChange={e=>{setEntered(e.target.value.slice(0,30));setFeedback(null)}} placeholder={footInch?"Example: 5 ft 6 1/4 in":"Whole, decimal or fraction"} autoComplete="off" />
           <button className="p05-btn p05-btn-primary" type="submit" disabled={!entered.trim()}>Check answer</button>
           {feedback&&<div role="status" className="nb-feedback">
-            {feedback==='match'?'The value matches. Check your units and reverse the operation before continuing.':feedback==='format'?'Enter a whole number, decimal, fraction or mixed number such as 2 1/4.':'The value does not match. Recheck the setup and operation: '+p.why}
+            {feedback==='match'?'The value matches. Check your units and reverse the operation before continuing.':feedback==='format'?(footInch?'Enter feet and inches, such as 5 ft 6 1/4 in.':'Enter a whole number, decimal, fraction or mixed number such as 2 1/4.'):'The value does not match. Recheck the setup and operation: '+p.why}
           </div>}
         </form>}
         <button className="p05-btn" aria-expanded={shown} onClick={()=>show(!shown)}>{shown?'Hide work':'Check my paper'}</button>

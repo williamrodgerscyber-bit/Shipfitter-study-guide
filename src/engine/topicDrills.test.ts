@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {extraSkills,extraProblem,EXTRA_START,notebookTopics,checkPracticeNumber,parsePracticeNumber} from './topicDrills';
+import {extraSkills,extraProblem,EXTRA_START,notebookTopics,checkPracticeNumber,checkNotebookAnswer,parsePracticeNumber} from './topicDrills';
 import {problem,skills,batch} from './notebook';
 describe('synthetic math notebook coverage',()=>{
   it('retains all existing skills and adds every planned synthetic topic',()=>{
@@ -28,6 +28,10 @@ describe('synthetic math notebook coverage',()=>{
     expect(checkPracticeNumber('1.49','1 1/2')).toBe('retry');
     expect(checkPracticeNumber('1/0','1.5')).toBe('format');
     expect(checkPracticeNumber('1.5 in','1.5')).toBe('format');
+    expect(checkNotebookAnswer('5 ft 6 1/2 in','5 ft 6.5 in')).toBe('match');
+    expect(checkNotebookAnswer('6 ft 1 in','5 ft 13 in')).toBe('match');
+    expect(checkNotebookAnswer('6 ft 0 in','5 ft 13 in')).toBe('retry');
+    expect(checkNotebookAnswer('7.5','7 1/2 in')).toBe('match');
   });
   it('computes fixed known cases independently, including equality at tolerance boundary',()=>{
     const p=(k:number,r=0)=>extraProblem(EXTRA_START+k,()=>0,r);
