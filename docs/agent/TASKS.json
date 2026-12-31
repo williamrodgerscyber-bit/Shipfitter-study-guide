@@ -1733,5 +1733,26 @@
     "acceptance": "Preserve existing math; add synthetic core, distance and fabrication/foundation arithmetic with exact checks, one action per teaching screen, no unverified company rules",
     "prompt": "prompts/F-MATH-01.md",
     "acceptance_sha256": "0f318ffec8ffc63f"
+  },
+  {
+    "id": "F-MATH-02",
+    "title": "Full-screen math teaching and intermediate checks",
+    "phase": "demo",
+    "depends": [
+      "P17",
+      "P14A"
+    ],
+    "status": "in_progress",
+    "claim": {
+      "agent": "ChatGPT",
+      "branch": "agent/F-MATH-02-fullscreen-checkpoints",
+      "claimed_at": "2026-12-31T10:13:18Z",
+      "expires_at": "2027-01-02T23:59:00Z",
+      "pr": null
+    },
+    "evidence": null,
+    "acceptance": "Add true full-screen math teaching with saved step and reference access; explicit guided intermediate checkpoints for supported arithmetic; decimal feet-inch carry and borrow; preserve all existing modules and unverified labels",
+    "prompt": "prompts/F-MATH-02.md",
+    "acceptance_sha256": "892183870848eb8b"
   }
 ]
