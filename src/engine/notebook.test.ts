@@ -1,11 +1,11 @@
 import {solveLength} from './mixedLength';
 import {expect,it} from 'vitest';
-import {batch,problem} from './notebook';
+import {batch,problem,skills} from './notebook';
 it('holds a set through reloads and changes each hour',()=>{
   const run=(hour:number)=>batch(hour,0,0,true);
   expect(run(300)).toEqual(run(300));
   expect(run(301)).not.toEqual(run(300));
-  expect(new Set(run(300).map(p=>p.skill)).size).toBe(10);
+  expect(new Set(run(300).map(p=>p.skill)).size).toBe(skills.length);
 });
 it('uses actual offsets and normalizes every carry and borrow',()=>{
   for(let i=0;i<200;i++){

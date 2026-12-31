@@ -1,5 +1,6 @@
+import {EXTRA_START, extraProblem, extraSkills} from './topicDrills';
 import {borrowSkill,mixedLength,mixedSkills} from './mixedLength';
-export const skills = ['Distance from a reference','Feet & inches · add','Feet & inches · borrow','Add decimals','Decimal to fraction','Fraction to decimal','Add fractions',...mixedSkills];
+export const skills = ['Distance from a reference','Feet & inches · add','Feet & inches · borrow','Add decimals','Decimal to fraction','Fraction to decimal','Add fractions',...mixedSkills,...extraSkills];
 export const lengthText = (n:number) => Math.floor(n/12)+' ft '+n%12+' in';
 const dec = (n:number) => String(n/32);
 function fraction(n:number,d=32){
@@ -14,6 +15,7 @@ export function problem(skill:number,seed:number,rep=0){
   };
   const card=(ask:string,recognize:string,why:string,hand:string,keys:string,answer:string,check:string)=>
     ({skill,ask,recognize,why,hand,keys,answer,check,work:undefined});
+  if(skill>=EXTRA_START)return extraProblem(skill,pick,rep);
   if(skill>=borrowSkill)return mixedLength(skill,pick,rep);
   if(skill===0){
     const a=8+pick(15), b=2+pick(6), mode=pick(4);

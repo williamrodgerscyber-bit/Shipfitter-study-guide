@@ -1,3 +1,5 @@
+import {Notebook} from './Notebook';
+import {notebookTopics} from '../engine/topicDrills';
 import { ArrowLeft, BookOpen, FileText, Home } from 'lucide-react';
 import { getTopic, getTopicGroup, isTopicBuilt, isTopicLocked, topicTag } from '../data/topics';
 import { getDoor } from '../engine/registry';
@@ -51,6 +53,15 @@ export function TopicPlaceholder({ topicId, onTopics, onHome, onOpenDoor }: Topi
   }
 
   const group = getTopicGroup(topic);
+  const skill=notebookTopics[topic.id];
+  if(skill!==undefined&&!isTopicLocked(topic))return <div className="p05-screen" data-testid="math-topic-practice">
+    <div className="p05-btn-row"><button type="button" className="p05-btn" onClick={onTopics}>Back to all topics</button>
+      <button type="button" className="p05-btn" onClick={onHome}>Home</button></div>
+    <section className="p05-card"><h1>{topic.title}</h1>
+      <p>Generic arithmetic practice. The exact book-specific procedure is still unverified; consult the authorized textbook for that method.</p></section>
+    <Notebook key={topic.id} initialSkill={skill}/>
+  </div>;
+
   const tag = topicTag(topic);
   const locked = isTopicLocked(topic);
 
