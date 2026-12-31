@@ -81,3 +81,58 @@ describe('P16 generated practice range invariants', () => {
     }
   });
 });
+
+import { jobPracticeMatches, jobPracticeParams, pendingCalculatorStep, buildProblem } from './mathDoors';
+import { MANUFACTURING_DECIMAL, INSTALL_OFFSETS } from './jobDoors';
+import { calcInit, calcPress, runMatches } from './basicCalc';
+
+describe('P17 job practice isolation', () => {
+  for (const [door, original] of [
+    ['dec-to-frac', { decimal: MANUFACTURING_DECIMAL }],
+    ['frac-add', INSTALL_OFFSETS],
+  ] as const) {
+    it(door + ': excludes job and equivalent answer across repeated and resumed seeds', () => {
+      const recent: string[] = [];
+      for (let seed = 0; seed < 300; seed++) {
+        const candidate = jobPracticeParams(door, original, seed, recent);
+        expect(jobPracticeMatches(door, original, candidate)).toBe(false);
+        expect(MATH_IMPLS[door].key(candidate)).not.toBe(MATH_IMPLS[door].key(original));
+        expect(recent).not.toContain(MATH_IMPLS[door].key(candidate));
+        const resumed = JSON.parse(JSON.stringify(candidate));
+        expect(jobPracticeMatches(door, original, resumed)).toBe(false);
+        recent.push(MATH_IMPLS[door].key(candidate));
+        if (recent.length > 6) recent.shift();
+      }
+    });
+  }
+  it('recognizes equivalent original values', () => {
+    expect(jobPracticeMatches('dec-to-frac', { decimal: '0.375' }, { decimal: '0.3750' })).toBe(true);
+    expect(jobPracticeMatches('frac-add', INSTALL_OFFSETS, { a: 1, b: 8, c: 3, d: 8 })).toBe(true);
+  });
+});
+describe('P17 independent calculator sequence', () => {
+  it('recognizes reference-only drills with no calculator', () => {
+    const p = buildProblem('fab-location', freshParams('fab-location', 9, []));
+    expect(pendingCalculatorStep(p, p.steps.map(() => false))).toBe(-1);
+  });
+  for (const door of ['add-ft-in', 'sub-ft-in', 'dec-add', 'dec-to-frac', 'frac-to-dec', 'frac-add']) {
+    it(door + ': verifies all calculator steps in order, with actual blank identifiers', () => {
+      const p = buildProblem(door, freshParams(door, 91, []));
+      const entries = solvedEntries(p);
+      const done = p.steps.map(s => !s.calc);
+      const expected = p.steps.flatMap((s, i) => s.calc ? [i] : []);
+      if (door.endsWith('ft-in')) expect(expected).toHaveLength(3);
+      for (const index of expected) {
+        expect(pendingCalculatorStep(p, done)).toBe(index);
+        const step = p.steps[index], calc = step.calc!;
+        const keys = calc.keys(entries);
+        const state = keys.reduce((s, k) => calcPress(s, k), calcInit());
+        expect(runMatches(state.last, keys, calc.target(entries))).toBe(true);
+        expect(step.blanks.some(b => b.kind === 'calc')).toBe(true);
+        done[index] = true;
+      }
+      expect(done.every(Boolean)).toBe(true);
+      expect(pendingCalculatorStep(p, done)).toBe(-1);
+    });
+  }
+});

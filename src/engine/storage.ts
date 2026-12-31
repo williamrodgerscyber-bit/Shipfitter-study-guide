@@ -24,6 +24,8 @@ export interface Draft {
   params: Params;
   step: number;
   entries: Entries;
+  /** Optional learner notes, independent of checked answer fields. */
+  scratchpad?: string;
   done: boolean[];
   /** reveal = second miss on this box: value shown, a fresh rep is required. */
   frozen: { step: number; blank: string; reveal?: boolean; kind?: ErrorKind } | null;
@@ -146,6 +148,7 @@ export function cleanDraft(v: unknown): Draft | null {
     params,
     step: Math.min(step, Math.max(done.length - 1, 0)),
     entries: cleanEntries(v.entries),
+    ...(typeof v.scratchpad === "string" ? { scratchpad: v.scratchpad.slice(0, 1200) } : {}),
     done: [...done],
     frozen,
     freezes: nat(v.freezes) ?? 0,

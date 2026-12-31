@@ -3,7 +3,7 @@ import { calcInit, calcPress, runMatches, type CalcState } from '../engine/basic
 import { firstMissFreeze, revealValue } from '../engine/freeze';
 import { classifyErrorKind, ERROR_KIND_DESCRIPTIONS, ERROR_KIND_LABELS } from '../engine/errorKinds';
 import { HintLadder } from './HintLadder';
-import { buildProblem, freshParams, MATH_IMPLS, solvedEntries } from '../engine/mathDoors';
+import { buildProblem, freshParams, MATH_IMPLS, solvedEntries, jobPracticeParams, jobPracticeMatches, pendingCalculatorStep } from '../engine/mathDoors';
 import { isScored } from '../engine/registry';
 import { newDraft, type DoorSave, type Draft, type Mastery, type Stage } from '../engine/storage';
 import type { DoorEntry, Entries, Params, ProblemInst, StepTemplate } from '../engine/types';
@@ -22,6 +22,7 @@ export interface MathCockpitProps {
   /** Report the exact stage and step so the URL stays shareable. */
   onRoute?: (r: { stage: Stage; step: number }) => void;
   fixedParams?: Params;
+  originalJobParams?: Params;
   jumpDraft?: Draft | null;
   jumpLabel?: string;
   help: number;
@@ -170,18 +171,22 @@ export function MathCockpit(props: MathCockpitProps) {
     const len = buildProblem(door.id, impl.twin).steps.length;
     return Math.max(0, Math.min(len - 1, wanted));
   });
+  const generatePractice = (s: number, avoid: string[], focus?: string) => mode === 'jump' && props.originalJobParams ? jobPracticeParams(door.id, props.originalJobParams, s, avoid) : freshParams(door.id, s, avoid, focus);
   const [guided, setGuided] = useState<Draft>(() => {
     let d: Draft;
     if (mode === 'jump') {
-      const inst = buildProblem(door.id, props.fixedParams);
-      d = props.jumpDraft && JSON.stringify(props.jumpDraft.params) === JSON.stringify(inst.params) ? props.jumpDraft : newDraft(inst.params, inst.steps.length);
+      const original = props.originalJobParams;
+      const candidate = buildProblem(door.id, props.fixedParams);
+      const unsafe = original && jobPracticeMatches(door.id, original, candidate.params);
+      const inst = unsafe ? buildProblem(door.id, generatePractice(initSeed, [])) : candidate;
+      d = !unsafe && props.jumpDraft && JSON.stringify(props.jumpDraft.params) === JSON.stringify(inst.params) ? props.jumpDraft : newDraft(inst.params, inst.steps.length);
     } else if (props.save?.guided) {
       d = props.save.guided;
     } else {
       const p = freshParams(door.id, nextSeed(initSeed), recent);
       d = newDraft(p, buildProblem(door.id, p).steps.length);
     }
-    return withRouteStep(d, routeStage === 'guided' ? routeStep : undefined);
+    return withRouteStep(d, mode !== 'jump' && routeStage === 'guided' ? routeStep : undefined);
   });
   const [solo, setSolo] = useState<Draft>(() => {
     if (mode === 'test') {
@@ -229,7 +234,21 @@ export function MathCockpit(props: MathCockpitProps) {
   const setDraft = stage === 'solo' ? setSolo : setGuided;
   const bmap = useMemo(() => blankStepMap(inst), [inst]);
   const ballSteps = useMemo(() => blankStepsAll(inst), [inst]);
-  const calcIndex = inst.steps.findIndex((s) => s.tpl === 'calc');
+  const calcIndex = pendingCalculatorStep(inst, draft.done);
+  const scratchpad = stage !== 'twin' && (
+    <details className="mf-scratchpad">
+      <summary>Scratch paper</summary>
+      <label htmlFor="math-scratchpad">Write intermediate math or a reverse check.</label>
+      <textarea id="math-scratchpad" rows={4} maxLength={1200}
+        value={draft.scratchpad ?? ''}
+        onChange={event => {
+          const scratchpad = event.currentTarget.value;
+          setDraft(d => ({ ...d, scratchpad }));
+        }}
+        placeholder="Write your own steps here." />
+      <button type="button" className="sf-btn sf-btn-ghost" onClick={() => setDraft(d => ({ ...d, scratchpad: '' }))}>Clear scratch paper</button>
+    </details>
+  );
 
   const setEntry = (id: string, value: string) => setDraft((d) => (d.frozen ? d : { ...d, entries: { ...d.entries, [id]: value } }));
   const setGuidedEntry = (id: string, value: string) => setGuided((d) => (d.frozen ? d : { ...d, entries: { ...d.entries, [id]: value } }));
@@ -272,7 +291,7 @@ export function MathCockpit(props: MathCockpitProps) {
 
   /* ---------- calculator ---------- */
   const calcStepActive =
-    stage === 'guided' ? inst.steps[draft.step]?.calc && !draft.done[draft.step] : stage === 'solo' && draft.revealed && !draft.done[calcIndex];
+    stage === 'guided' ? inst.steps[draft.step]?.calc && !draft.done[draft.step] : stage === 'solo' && draft.revealed && calcIndex >= 0 && !draft.frozen;
   const activeCalc = calcStepActive ? inst.steps[stage === 'guided' ? draft.step : calcIndex].calc! : null;
   const expectedKeys = activeCalc ? activeCalc.keys(draft.entries) : null;
 
@@ -283,7 +302,7 @@ export function MathCockpit(props: MathCockpitProps) {
       if (runMatches(next.last, expectedKeys, activeCalc.target(draft.entries))) {
         const idx = stage === 'guided' ? draft.step : calcIndex;
         const d = draft;
-        let nd: Draft = { ...d, entries: { ...d.entries, calc: 'ok' }, done: d.done.map((v, i) => (i === idx ? true : v)), frozen: null };
+        let nd: Draft = { ...d, entries: { ...d.entries, ...Object.fromEntries(inst.steps[idx].blanks.filter(b => b.kind === 'calc').map(b => [b.id, 'ok'])) }, done: d.done.map((v, i) => (i === idx ? true : v)), frozen: null };
         if (nd.done.every(Boolean)) nd = stage === 'solo' ? finishSolo(nd) : { ...nd, solved: true };
         setDraft(nd);
       }
@@ -341,7 +360,7 @@ export function MathCockpit(props: MathCockpitProps) {
       if (d.frozen.blank !== 'calc') entries[d.frozen.blank] = '';
       return { ...d, entries, frozen: null };
     });
-    if (draft.frozen?.blank === 'calc') setCalc(calcInit());
+    if (draft.frozen && inst.steps[draft.frozen.step]?.calc) setCalc(calcInit());
   };
 
   /* ---------- Solo actions ---------- */
@@ -350,7 +369,7 @@ export function MathCockpit(props: MathCockpitProps) {
     let d: Draft = { ...solo, done: [...solo.done] };
     for (let i = 0; i < soloInst.steps.length; i += 1) {
       const s = soloInst.steps[i];
-      if (s.tpl === 'calc' || d.done[i]) continue;
+      if (s.calc || d.done[i]) continue;
       const w = s.firstWrong(d.entries);
       if (w) {
         setSolo(freeze(d, i, w));
@@ -358,13 +377,17 @@ export function MathCockpit(props: MathCockpitProps) {
       }
       d.done[i] = true;
     }
+    if (d.done.every(Boolean)) {
+      setSolo(finishSolo(d));
+      return;
+    }
     if (!d.revealed) {
       d = { ...d, revealed: true };
       setSolo(d);
       return;
     }
     // Revealed and Check pressed again without a matching calculator run.
-    if (!d.done[calcIndex]) setSolo(freeze(d, calcIndex, 'calc'));
+    if (calcIndex >= 0 && !d.done[calcIndex]) setSolo(freeze(d, calcIndex, soloInst.steps[calcIndex].blanks.find(b => b.kind === 'calc')?.id ?? 'calc'));
   };
   const weakest = (): string | undefined => {
     const prefix = `${door.id}.`;
@@ -383,7 +406,7 @@ export function MathCockpit(props: MathCockpitProps) {
   };
   const newGuided = () => {
     const ns = nextSeed(seed ^ 0x9e3779b9);
-    const p = freshParams(door.id, ns, [...recent, impl.key(guided.params)]);
+    const p = generatePractice(ns, [...recent, impl.key(guided.params)]);
     setSeed(ns);
     setGuided(newDraft(p, buildProblem(door.id, p).steps.length));
   };
@@ -394,7 +417,7 @@ export function MathCockpit(props: MathCockpitProps) {
     const focus = fr ? tplOf(inst.steps[fr.step].tpl).mistake_ledger_key : undefined;
     const ns = nextSeed(seed ^ 0x2545f491);
     const nr = [...recent, impl.key(draft.params)].slice(-6);
-    const p = freshParams(door.id, ns, nr, focus);
+    const p = generatePractice(ns, nr, focus);
     setSeed(ns);
     setRecent(nr);
     setCalc(calcInit());
@@ -404,11 +427,6 @@ export function MathCockpit(props: MathCockpitProps) {
     } else {
       setGuided(newDraft(p, buildProblem(door.id, p).steps.length));
     }
-  };
-  const onJobNumbers = mode === 'jump' && JSON.stringify(guided.params) === JSON.stringify(buildProblem(door.id, props.fixedParams).params);
-  const backToJobNumbers = () => {
-    const ji = buildProblem(door.id, props.fixedParams);
-    setGuided(newDraft(ji.params, ji.steps.length));
   };
   const frozenButton = (onCheck: () => void, label: string) =>
     draft.frozen?.reveal ? (
@@ -561,13 +579,9 @@ export function MathCockpit(props: MathCockpitProps) {
             <Coach kind="good" title="Checklist complete">
               {`All ${total} steps done. Answer: ${guidedInst.answer}.`}
             </Coach>
-            {mode === 'jump' && onJobNumbers && props.onReturn ? (
+            {mode === 'jump' && props.onReturn ? (
               <button type="button" className="sf-btn sf-btn-go ck-wide" onClick={props.onReturn}>
-                ↩ Return with {guidedInst.answer}
-              </button>
-            ) : mode === 'jump' ? (
-              <button type="button" className="sf-btn sf-btn-go ck-wide" onClick={backToJobNumbers} data-testid="job-numbers">
-                Fresh rep done. Now the job numbers →
+                ↩ Return to original job — calculate it yourself
               </button>
             ) : mode === 'study' ? (
               <button type="button" className="sf-btn sf-btn-ghost ck-wide" onClick={newGuided}>
@@ -603,10 +617,8 @@ export function MathCockpit(props: MathCockpitProps) {
           if (mode === 'study') {
             setStage('solo');
             setSheet(null);
-          } else if (mode === 'jump' && onJobNumbers && props.onReturn) {
+          } else if (mode === 'jump' && props.onReturn) {
             props.onReturn();
-          } else if (mode === 'jump') {
-            backToJobNumbers();
           }
           return;
         }
@@ -789,6 +801,7 @@ export function MathCockpit(props: MathCockpitProps) {
             expanded={calcOpen}
             onExpandedChange={setCalcOpen}
           />
+          {scratchpad}
         </>
       );
     } else if (activeDecTab === 'cheat') {
@@ -864,7 +877,7 @@ export function MathCockpit(props: MathCockpitProps) {
           setCalcOpen(false);
           setSheet(null);
         }}
-        onClose={props.onHome}
+        onClose={mode === 'jump' && props.onReturn ? props.onReturn : props.onHome}
         onBlueprint={() => openSheet('blueprint')}
         progress={progress}
         status={door.source_status}
@@ -885,7 +898,7 @@ export function MathCockpit(props: MathCockpitProps) {
                   : 'Common bottom, rename, tops, reduce, check. UNVERIFIED generic practice.'
         }
         leadText={leadText}
-        panel={panel}
+        panel={mode === 'jump' ? <><div className="ck-jump" data-testid="jump-banner"><span>{props.jumpLabel} Practice numbers only.</span><button type="button" className="sf-btn sf-btn-accent" onClick={props.onReturn}>Return to saved job</button></div>{panel}</> : panel}
         spotlight={spotlight}
         note={note}
         feedback={feedback}
@@ -930,6 +943,7 @@ export function MathCockpit(props: MathCockpitProps) {
           <>
             {expectedKeys && <KeySequence expected={expectedKeys} pressed={calc.keys} />}
             <Calculator state={calc} onPress={press} nextKey={nextKey} />
+            {scratchpad}
           </>
         ),
       }}
@@ -1078,13 +1092,9 @@ export function MathCockpit(props: MathCockpitProps) {
             <Coach kind="good" title="Guided complete">
               {`All ${guidedInst.steps.length} steps done. Answer: ${guidedInst.answer}.`}
             </Coach>
-            {mode === 'jump' && onJobNumbers ? (
+            {mode === 'jump' && props.onReturn ? (
               <button type="button" className="sf-btn sf-btn-go ck-wide" onClick={props.onReturn}>
-                ↩ Return with {guidedInst.answer}
-              </button>
-            ) : mode === 'jump' ? (
-              <button type="button" className="sf-btn sf-btn-go ck-wide" onClick={backToJobNumbers} data-testid="job-numbers">
-                Fresh rep done. Now the job numbers →
+                ↩ Return to original job — calculate it yourself
               </button>
             ) : (
               <>

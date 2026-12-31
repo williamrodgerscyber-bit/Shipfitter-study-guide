@@ -118,7 +118,7 @@ function buildStep(door: DoorEntry, tpl: StepTemplate): StepInst {
       ],
       firstWrong: (e: Entries) => (intOf(e.top) !== top ? 'top' : intOf(e.bot) !== bot ? 'bot' : null),
       show: () => `${top}/${bot}`,
-      fix: () => `${tpl.coach_broken_step} Use “Do the math” and copy your reduced top and bottom.`,
+      fix: () => `${tpl.coach_broken_step} Practice with different numbers, return here, then calculate the original values independently.`,
       spot: [tpl.highlight_target],
       needsMath: d.needsMath,
       note: d.note,

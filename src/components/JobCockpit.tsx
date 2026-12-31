@@ -24,8 +24,6 @@ export interface JobCockpitProps {
   /** Report the exact stage and step so the URL stays shareable. */
   onRoute?: (r: { stage: Stage; step: number }) => void;
   gate: GateInfo | null;
-  /** Answer from a finished math jump for this exact step, if any. */
-  mathResult: { step: number; answer: string } | null;
   onSave: (d: Draft) => void;
   onDoMath: (step: number) => void;
   onOpenDoor: (id: string) => void;
@@ -293,7 +291,7 @@ function jobFreezeOf(door: DoorEntry, tplId: string): JobFreeze {
   };
 }
 
-export function JobCockpit({ door, draft: saved, initialRoute, onRoute, gate, mathResult, onSave, onDoMath, onOpenDoor, onIssue, onHome }: JobCockpitProps) {
+export function JobCockpit({ door, draft: saved, initialRoute, onRoute, gate, onSave, onDoMath, onOpenDoor, onIssue, onHome }: JobCockpitProps) {
   const inst = useMemo(() => buildJobProblem(door.id), [door.id]);
   const [d, setD] = useState<Draft>(() => {
     let base = saved && saved.done.length === inst.steps.length ? saved : newDraft({}, inst.steps.length);
@@ -379,7 +377,6 @@ export function JobCockpit({ door, draft: saved, initialRoute, onRoute, gate, ma
     setD({ ...d, entries, done, skipped: true, solved: done.every(Boolean) });
   };
   const locked = d.done[i] || !!d.frozen;
-  const result = mathResult && mathResult.step === i ? mathResult.answer : null;
   const mathDoor = step.needsMath ? getDoor(step.needsMath.door) : null;
 
   /* ---------------- Shared cockpit shell for every job / placeholder door ---------------- */
@@ -514,13 +511,8 @@ export function JobCockpit({ door, draft: saved, initialRoute, onRoute, gate, ma
         {!isTwin && curInst.needsMath && mathDoor && !d.done[i] && (
           <div className="ad-job-math">
             <button type="button" className="ad-opt-math" data-testid="do-math" onClick={() => onDoMath(i)}>
-              Do the math → {mathDoor.title}
+              Practice with different numbers → {mathDoor.title}
             </button>
-            {result && (
-              <p className="ck-small" data-testid="math-result">
-                Your math answer: {result}. Now write it here.
-              </p>
-            )}
           </div>
         )}
         {curInst.note && !isTwin && <p className="ad-job-note">{curInst.note}</p>}
@@ -830,9 +822,8 @@ export function JobCockpit({ door, draft: saved, initialRoute, onRoute, gate, ma
       {step.needsMath && mathDoor && (
         <div className="ck-mathjump">
           <button type="button" className="sf-btn sf-btn-accent ck-wide" data-testid="do-math" disabled={d.done[i]} onClick={() => onDoMath(i)}>
-            Do the math → {mathDoor.title}
+            Practice with different numbers → {mathDoor.title}
           </button>
-          {result && <p className="ck-small" data-testid="math-result">Your math answer: {result}. Now write it here.</p>}
         </div>
       )}
       <section className="ck-card ck-answer" aria-label="Your answer">

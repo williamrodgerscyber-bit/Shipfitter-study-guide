@@ -55,6 +55,14 @@ async function checkViewport(viewport) {
     assert.equal(await page.locator('[data-active-question="true"]').count(), 1, 'job runner shows one active sample question');
     assert.equal(await page.getByTestId('hint-ladder').count(), 0, 'unverified sample lesson receives no method hints');
     assert.ok((await page.locator('body').innerText()).includes('UNVERIFIED'));
+
+    await page.goto(`${base}/?door=manufacturing&stage=guided&step=2`, { waitUntil: 'networkidle' });
+    await page.getByTestId('do-math').click();
+    await page.getByTestId('jump-banner').waitFor();
+    assert.equal(await page.locator('[data-stage-tab]').count(), 0, 'job help cannot switch into a possibly matching worked twin');
+    await page.getByRole('button', { name: 'Return to saved job' }).click();
+    assert.equal(await page.getByTestId('do-math').count(), 1, 'return restores the exact job step');
+
   } finally {
     await browser.close();
   }
