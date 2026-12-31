@@ -40,3 +40,39 @@
 .nb-tick.is-target{background:#ffc25a;width:3px;height:100%!important}
 .nb-ruler-marker{position:absolute;top:-18px;transform:translateX(-50%);color:#ffc25a;font-size:20px}
 .nb-ruler-labels{display:flex;justify-content:space-between;margin-top:4px;color:#eef7ff}
+
+/* Native top-layer dialogs isolate the walkthrough from the home screen.
+   The central column scrolls only when text needs it; footer geometry is stable. */
+.notebook .nb-fullscreen,.notebook .nb-reference-dialog{box-sizing:border-box;position:fixed;margin:0;border:0;padding:0;color:#edf5ff;background:#071729;max-width:none;max-height:none;overflow:hidden}
+.notebook .nb-fullscreen{inset:0;width:100%;height:100%;height:100dvh}
+.notebook .nb-fullscreen::backdrop,.notebook .nb-reference-dialog::backdrop{background:#020712cc}
+.nb-full-layout{height:100%;max-width:800px;margin:auto;display:grid;grid-template-rows:auto 5px minmax(0,1fr) auto;padding-top:env(safe-area-inset-top);box-sizing:border-box}
+.nb-full-header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:10px;align-items:center;background:#102546;border-bottom:1px solid #507298}
+.nb-full-header div{display:grid;gap:4px;text-align:center;overflow-wrap:anywhere}
+.nb-full-header small{letter-spacing:normal;color:#c5d7ed;font-size:12px}
+.nb-full-header strong{color:#ffd083;font-size:16px}
+.nb-full-layout progress{width:100%;height:5px;accent-color:#ffc25a;border:0}
+.nb-full-body{display:grid;align-content:start;gap:24px;overflow:auto;overscroll-behavior:contain;padding:clamp(16px,4vw,32px);min-height:0}
+.nb-full-body h3{font-size:clamp(18px,4vw,22px);line-height:1.5;margin:0}
+.nb-full-action{display:grid;gap:16px;min-height:200px;border:1px solid #507298;border-radius:12px;padding:20px;background:#102546;align-content:center;overflow-wrap:anywhere}
+.nb-full-action h2{margin:0;color:#85e4dc;font-size:clamp(20px,5vw,28px)}
+.nb-full-action p{font-size:clamp(17px,4vw,20px);line-height:1.6}
+.nb-full-footer{display:grid;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#102546;border-top:1px solid #507298}
+.nb-voice{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nb-voice label{display:flex;align-items:center;gap:8px;min-height:44px}
+.nb-fullscreen .p05-btn,.nb-reference-dialog .p05-btn{min-height:44px}
+.nb-source{font-size:14px;color:#c5d7ed}
+.notebook .nb-reference-dialog{inset:auto 0 0;width:100%;height:min(75dvh,660px);border:1px solid #507298;border-radius:14px 14px 0 0}
+.nb-ref-layout{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);max-width:800px;margin:auto}
+.nb-ref-layout header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;background:#102546;border-bottom:1px solid #507298}
+.nb-ref-layout h2{font-size:18px;margin:0}
+.nb-ref-body{overflow:auto;overscroll-behavior:contain;display:grid;align-content:start;gap:12px;padding:16px 16px calc(16px + env(safe-area-inset-bottom));line-height:1.6}
+.nb-ref-body h3{margin:0}
+.nb-checkpoints{border:1px solid #507298;border-radius:9px;padding:12px;background:#102546}
+.nb-checkpoints summary{cursor:pointer;min-height:44px;display:list-item;padding:10px 0;box-sizing:border-box}
+.nb-checkpoints form{margin-top:8px}
+@media(max-width:380px){.nb-full-header{gap:4px;padding:8px}.nb-full-header .p05-btn{font-size:13px;padding-inline:8px}.nb-full-action{min-height:180px;padding:16px}}
+.nb-paper{border-collapse:collapse;max-width:100%;margin:auto;font-variant-numeric:tabular-nums;color:#eef7ff;font-size:clamp(20px,5vw,32px)}
+.nb-paper caption{font-size:14px;color:#c5d7ed;margin-bottom:8px}
+.nb-paper td,.nb-paper th{width:1.25em;height:1.6em;text-align:center;padding:2px;border-bottom:1px solid #507298}
+.nb-paper .nb-dot{color:#ffd083;background:#1d4267;font-weight:bold}

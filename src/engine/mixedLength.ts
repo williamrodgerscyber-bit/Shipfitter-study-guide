@@ -1,3 +1,4 @@
+import {checkpoint} from './mathCheckpoints';
 // Work in integer parts of an inch throughout. D is the common denominator.
 export const borrowSkill = 7;
 export const mixedSkills = ['Feet + fractions · double borrow','Feet + fractions · subtract','Feet + fractions · add'];
@@ -63,7 +64,13 @@ export function solveLength(skill:number,a:number,i:number,x:number,b:number,j:n
     recognize:add?'End to end means add. Stack the three matching columns.':'Take away means subtract. Keep the starting length on top.',
     why:add?'A full fraction makes 1 inch. Every 12 whole inches make 1 foot. Carry from right to left.':
     'Compare the inches including the fraction. If the top has less, trade 1 ft for 12 in. If the top fraction is smaller, trade 1 in for a whole fraction. Each trade keeps the length unchanged.',
-    hand:hand.join(' '),keys:'',answer,check:answer+(add?' − ':' + ')+B+' = '+A+'. Check that inches are below 12 and the fraction is reduced.',
+    hand:hand.join(' '),keys:'',answer,checkpoints:[
+      checkpoint('Enter the top fraction numerator using the common denominator '+d+'.',x,'Multiply top and bottom by the same factor to rename the fraction.','Parallel: 1/4 becomes 4/16.'),
+      checkpoint('Enter the bottom fraction numerator using the common denominator '+d+'.',y,'Both fractions need the same-sized parts.','Parallel: 3/8 becomes 6/16.'),
+      checkpoint('Enter the final fraction numerator, before reducing, with denominator '+d+'.',rem,'Regroup if the fraction is too small for subtraction or reaches one whole inch in addition.','Parallel: 3/8 − 5/8 needs one whole inch: 11/8 − 5/8 = 6/8.'),
+      checkpoint('Enter the final whole-inch column.',inches,'Include the inch traded to or from the fraction; carry or borrow 12 inches between feet and inches.','Parallel: 1 ft 0 in can be rewritten as 0 ft 12 in.'),
+      checkpoint('Enter the final whole-foot column.',feet,'Account for every foot carried or borrowed.','Parallel: 8 ft minus 2 ft after one foot was borrowed leaves 5 ft.')
+    ],check:answer+(add?' − ':' + ')+B+' = '+A+'. Check that inches are below 12 and the fraction is reduced.',
     work:{rows,hand,keys:[
       'Count parts of size 1/'+d+' in. Use the common numerators above. Press = at each stop and write down each total.',
       'Top: '+keys(a,i,x),

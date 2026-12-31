@@ -1,3 +1,4 @@
+import {checkpoint,decimalColumns,type MathCheckpoint} from './mathCheckpoints';
 import {EXTRA_START, extraProblem, extraSkills} from './topicDrills';
 import {borrowSkill,mixedLength,mixedSkills} from './mixedLength';
 export const skills = ['Distance from a reference','Feet & inches · add','Feet & inches · borrow','Add decimals','Decimal to fraction','Fraction to decimal','Add fractions',...mixedSkills,...extraSkills];
@@ -13,8 +14,8 @@ export function problem(skill:number,seed:number,rep=0){
     state=(Math.imul(1664525,state)+1013904223)>>>0;
     return Math.floor(state/4294967296*max);
   };
-  const card=(ask:string,recognize:string,why:string,hand:string,keys:string,answer:string,check:string)=>
-    ({skill,ask,recognize,why,hand,keys,answer,check,work:undefined});
+  const card=(ask:string,recognize:string,why:string,hand:string,keys:string,answer:string,check:string,checkpoints?:MathCheckpoint[],paper?:{top:string;bottom:string;operator:string})=>
+    ({skill,ask,recognize,why,hand,keys,answer,check,work:undefined,checkpoints,paper});
   if(skill>=EXTRA_START)return extraProblem(skill,pick,rep);
   if(skill>=borrowSkill)return mixedLength(skill,pick,rep);
   if(skill===0){
@@ -30,7 +31,7 @@ export function problem(skill:number,seed:number,rep=0){
     across?'The path crosses zero. Add the two legs to get the full separation.':'The shorter span is inside the longer one. Subtract the nearer offset from the farther for distance.',
     `Sketch the ${axis} line. Mark 0, +${a} and ${across?'−':'+'}${b}. Write ${a} ${across?'+':'−'} ${b} = ${q} ft.`,
     `${a} ${across?'+':'−'} ${b} = ${q}`,q+' ft',
-    `${q} ${across?'−':'+'} ${b} = ${a} ft. The separation is ${across?'longer':'shorter'} than the larger offset.`);
+    `${q} ${across?'−':'+'} ${b} = ${a} ft. The separation is ${across?'longer':'shorter'} than the larger offset.`,[checkpoint('Enter the signed position of the second mark in feet.',across?-b:b,'Identify its side of the shared reference. Assign a minus sign only to the opposite side.','Parallel: 5 ft below zero is −5; 5 ft above zero is +5.')]);
   }
   if(skill===1||skill===2){
     const add=skill===1, f=7+pick(12),g=1+pick(6),i=add?6+pick(6):pick(6),j=add?12-i+pick(i):6+pick(6);
@@ -41,13 +42,13 @@ export function problem(skill:number,seed:number,rep=0){
       add?`${i} + ${j} = ${i+j} in. Carry 1 ft and write ${i+j-12} in. Feet: ${f} + ${g} + 1 = ${f+g+1}.`:
       `Rewrite the top as ${f-1} ft ${i+12} in. Inches: ${i+12} − ${j} = ${i+12-j}. Feet: ${f-1} − ${g} = ${f-1-g}.`,
       `${f} × 12 = + ${i} = ${a} in. Clear. ${g} × 12 = + ${j} = ${b} in. Clear. ${a} ${op} ${b} = ${q} in. Divide by 12 for whole feet. ${q} − ${q-q%12} = ${q%12} in left.`,
-      lengthText(q),`${lengthText(q)} ${add?'−':'+'} ${lengthText(b)} = ${lengthText(a)}. Inches must be under 12.`);
+      lengthText(q),`${lengthText(q)} ${add?'−':'+'} ${lengthText(b)} = ${lengthText(a)}. Inches must be under 12.`,[checkpoint(add?'Enter the initial sum of the inches.':'Enter the adjusted top inches after borrowing a foot.',add?i+j:i+12,'Trade exactly 12 inches for one foot.','Parallel: 4 ft 3 in becomes 3 ft 15 in; 14 in becomes 1 ft 2 in.'),checkpoint('Enter the final inches.',q%12,'Finish the inch column before the feet column.','Parallel: 16 inches becomes 1 foot 4 inches.')]);
   }
   if(skill===3){
     const a=101+pick(800),b=11+pick(79),x=(a/100).toFixed(2),y=(b/10).toFixed(1),z=((a+b*10)/100).toFixed(2);
     return card(`Combine ${x} in and ${y} in. Find the total in inches.`,'Combine means add. Check both units.','Align decimal points so each column has the same place value.',
       `Write ${x} over ${y}0. Add right to left, carrying each ten. In hundredths: ${a} + ${b*10} = ${a+b*10}. Place the point two digits from the right.`,
-      `${x} + ${y} = ${z}`,z+' in',`${z} − ${y} = ${x} in.`);
+      `${x} + ${y} = ${z}`,z+' in',`${z} − ${y} = ${x} in.`,decimalColumns(x,y,true),{top:x,bottom:y,operator:'+'});
   }
   const n=3+2*pick(15),x=dec(n),f=fraction(n);
   if(skill===4){
@@ -66,7 +67,7 @@ export function problem(skill:number,seed:number,rep=0){
   return card(`Add ${a}/8 in and ${b}/16 in.`,'Combine two lengths given in different fractional units.','An eighth equals two sixteenths. Change both parts of the first fraction by the same factor.',
     `${a}/8 = ${2*a}/16. Add tops: ${2*a} + ${b} = ${sum}. Keep 16 below. Take out one whole if the top reaches 16.`,
     `${a} ÷ 8 = ${a/8}. Clear. ${b} ÷ 16 = ${b/16}. Clear. ${a/8} + ${b/16} = ${sum/16}.`,
-    (sum>16?'1 ':'')+fraction(sum%16,16)+' in',`${sum}/16 − ${b}/16 = ${2*a}/16 = ${a}/8.`);
+    (sum>16?'1 ':'')+fraction(sum%16,16)+' in',`${sum}/16 − ${b}/16 = ${2*a}/16 = ${a}/8.`,[checkpoint('What is the numerator of the first fraction after converting it to sixteenths?',2*a,'Multiply both numerator and denominator by the same factor.','Parallel: 3/8 = 6/16.'),checkpoint('What is the combined numerator before simplifying?',sum,'Add the numerators; keep denominator 16.','Parallel: 5/16 + 7/16 = 12/16.')]);
 }
 export function batch(hour:number,round:number,focus:number,mixed:boolean){
   const seed=(hour*7919+round*100003)|0;

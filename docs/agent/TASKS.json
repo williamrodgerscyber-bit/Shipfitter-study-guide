@@ -1733,5 +1733,55 @@
     "acceptance": "Preserve existing math; add synthetic core, distance and fabrication/foundation arithmetic with exact checks, one action per teaching screen, no unverified company rules",
     "prompt": "prompts/F-MATH-01.md",
     "acceptance_sha256": "0f318ffec8ffc63f"
+  },
+  {
+    "id": "F-MATH-02",
+    "title": "Full-screen math teaching and intermediate checks",
+    "phase": "demo",
+    "depends": [
+      "P17",
+      "P14A"
+    ],
+    "status": "verify",
+    "claim": {
+      "agent": "ChatGPT",
+      "branch": "agent/F-MATH-02-fullscreen-checkpoints",
+      "claimed_at": "2026-12-31T10:13:18Z",
+      "expires_at": "2027-01-02T23:59:00Z",
+      "pr": 49
+    },
+    "evidence": {
+      "commands": [
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npm run check:p06",
+        "npm run check:p07",
+        "npm run check:p08",
+        "npm run check:p09",
+        "npm run check:p10",
+        "npm run check:p13",
+        "npm run check:p14a"
+      ],
+      "results": [
+        "39 skills, full-height native dialog, reference drawer with saved step, optional voice/replay, intermediate checks in 18 skills, separate synthetic decimal feet-inch carry and borrow.",
+        "158 unit tests across 15 files; 400 independent synthetic feet-inch cases, exact rational check, decimal column carry/borrow cases.",
+        "Full desktop and phone browser test (1280x800, 390x844) verified dialog fills viewport, reference returns to same step, reload restores full-screen step, intermediate correction and blank next action, axe WCAG 2.2 AA.",
+        "Directly checked textbook p.50 section 1d plus existing trace pp.50–52; source status registry unchanged, no private source images or real drawing data.",
+        "CI 52946746502, Agent Check 52946746237, P14A 52946746242 passed exact code candidate. Will phone gate pending."
+      ],
+      "commit": "fac6913d3feb2641ee77bc80b8fe6ddf14303434",
+      "pr": 49,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/49",
+      "version": "app-shell-p17-2026-12-31-15",
+      "screenshots": [],
+      "unverified_count": 0,
+      "checker": "GitHub Actions CI + Agent Check + P14A on exact code candidate; personal phone acceptance pending"
+    },
+    "acceptance": "Add true full-screen math teaching with saved step and reference access; explicit guided intermediate checkpoints for supported arithmetic; decimal feet-inch carry and borrow; preserve all existing modules and unverified labels",
+    "prompt": "prompts/F-MATH-02.md",
+    "acceptance_sha256": "892183870848eb8b"
   }
 ]
