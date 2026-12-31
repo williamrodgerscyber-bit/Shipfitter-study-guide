@@ -752,15 +752,28 @@
     "depends": [
       "P14A"
     ],
-    "status": "in_progress",
-    "claim": {
-      "agent": "ChatGPT",
-      "branch": "agent/P17-drill-engine",
-      "claimed_at": "2026-12-31T00:17:00Z",
-      "expires_at": "2027-01-02T00:17:00Z",
-      "pr": 39
+    "status": "done",
+    "claim": null,
+    "evidence": {
+      "commands": [
+        "TypeScript check",
+        "151 unit tests",
+        "production build",
+        "coverage and pack validators",
+        "agent-check",
+        "CI browser checks"
+      ],
+      "results": [
+        "PR #39 exact candidate passed CI, Agent Check and P14A privacy, including the job-help regression. Merged as 49d0963164a8c06f674289c004811ee4ad700c9d. Calculator keys remain basic; scratchpad persists per draft; no original job answer is returned."
+      ],
+      "commit": "d952fa7e704bf0808c1ef8b24db7f1e2e03fe7f8",
+      "pr": 39,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/39",
+      "version": "app-shell-p17-2026-12-30-13",
+      "screenshots": [],
+      "unverified_count": 447,
+      "checker": "GitHub Actions CI 52869787180; agent 52869787123; privacy 52869787146"
     },
-    "evidence": null,
     "acceptance": "No invented model keys",
     "prompt": "prompts/P17.md",
     "acceptance_sha256": "24912c2ba0146ad7"
@@ -1671,5 +1684,26 @@
     "acceptance": "No RFR 77/65 numbers or conflict in learner UI or bundle; neutral frame-web placeholder only, title-only, unscored, not drilled",
     "prompt": "prompts/F-RFR-01.md",
     "acceptance_sha256": "c8afcaa8ed4e05f6"
+  },
+  {
+    "id": "F-MATH-01",
+    "title": "Owner-priority math practice expansion",
+    "phase": "demo",
+    "depends": [
+      "P17",
+      "P14A"
+    ],
+    "status": "in_progress",
+    "claim": {
+      "agent": "ChatGPT",
+      "branch": "agent/F-MATH-01-topic-drills",
+      "claimed_at": "2026-12-31T02:06:00Z",
+      "expires_at": "2027-01-02T02:06:00Z",
+      "pr": null
+    },
+    "evidence": null,
+    "acceptance": "Preserve existing math; add synthetic core, distance and fabrication/foundation arithmetic with exact checks, one action per teaching screen, no unverified company rules",
+    "prompt": "prompts/F-MATH-01.md",
+    "acceptance_sha256": "0f318ffec8ffc63f"
   }
 ]
