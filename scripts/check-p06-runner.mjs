@@ -63,6 +63,31 @@ async function checkViewport(viewport) {
     await page.getByRole('button', { name: 'Return to saved job' }).click();
     assert.equal(await page.getByTestId('do-math').count(), 1, 'return restores the exact job step');
 
+    await page.goto(base, { waitUntil: 'networkidle' });
+    const notebook=page.getByRole('region',{name:'Hourly math notebook'});
+    await notebook.getByLabel('Skill').selectOption('10');
+    assert.match(await notebook.locator('.nb-teach-top').innerText(), /Step 1 of/);
+    await notebook.getByRole('button',{name:'Next step',exact:true}).click();
+    assert.match(await notebook.locator('.nb-teach-top').innerText(), /Step 2 of/);
+    await page.reload();
+    assert.match(await notebook.locator('.nb-teach-top').innerText(), /Step 2 of/, 'teaching step survives a reload');
+    await notebook.getByRole('button',{name:'Guided',exact:true}).click();
+    const question=await notebook.locator('article h3').innerText();
+    const [removed,start]=question.match(/\d+\.\d+/g).map(Number);
+    const field=notebook.getByLabel('Your answer (in)');
+    await field.fill('9999');
+    await notebook.getByRole('button',{name:'Check answer',exact:true}).click();
+    assert.match(await notebook.getByRole('status').innerText(), /does not match/);
+    await field.fill((start-removed).toFixed(3));
+    await notebook.getByRole('button',{name:'Check answer',exact:true}).click();
+    assert.match(await notebook.getByRole('status').innerText(), /value matches/);
+    await page.reload();
+    assert.equal(await field.inputValue(),(start-removed).toFixed(3));
+    await notebook.getByRole('button',{name:'Next problem',exact:true}).click();
+    assert.equal(await field.inputValue(),'');
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth), 'math notebook must not scroll horizontally');
+
+
   } finally {
     await browser.close();
   }

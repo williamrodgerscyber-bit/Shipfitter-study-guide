@@ -1699,7 +1699,7 @@
       "branch": "agent/F-MATH-01-topic-drills",
       "claimed_at": "2026-12-31T02:06:00Z",
       "expires_at": "2027-01-02T02:06:00Z",
-      "pr": null
+      "pr": 48
     },
     "evidence": null,
     "acceptance": "Preserve existing math; add synthetic core, distance and fabrication/foundation arithmetic with exact checks, one action per teaching screen, no unverified company rules",
