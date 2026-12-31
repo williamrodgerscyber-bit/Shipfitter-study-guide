@@ -235,6 +235,20 @@ export function MathCockpit(props: MathCockpitProps) {
   const bmap = useMemo(() => blankStepMap(inst), [inst]);
   const ballSteps = useMemo(() => blankStepsAll(inst), [inst]);
   const calcIndex = pendingCalculatorStep(inst, draft.done);
+  const scratchpad = stage !== 'twin' && (
+    <details className="mf-scratchpad">
+      <summary>Scratch paper</summary>
+      <label htmlFor="math-scratchpad">Write intermediate math or a reverse check.</label>
+      <textarea id="math-scratchpad" rows={4} maxLength={1200}
+        value={draft.scratchpad ?? ''}
+        onChange={event => {
+          const scratchpad = event.currentTarget.value;
+          setDraft(d => ({ ...d, scratchpad }));
+        }}
+        placeholder="Write your own steps here." />
+      <button type="button" className="sf-btn sf-btn-ghost" onClick={() => setDraft(d => ({ ...d, scratchpad: '' }))}>Clear scratch paper</button>
+    </details>
+  );
 
   const setEntry = (id: string, value: string) => setDraft((d) => (d.frozen ? d : { ...d, entries: { ...d.entries, [id]: value } }));
   const setGuidedEntry = (id: string, value: string) => setGuided((d) => (d.frozen ? d : { ...d, entries: { ...d.entries, [id]: value } }));
@@ -787,6 +801,7 @@ export function MathCockpit(props: MathCockpitProps) {
             expanded={calcOpen}
             onExpandedChange={setCalcOpen}
           />
+          {scratchpad}
         </>
       );
     } else if (activeDecTab === 'cheat') {
@@ -928,6 +943,7 @@ export function MathCockpit(props: MathCockpitProps) {
           <>
             {expectedKeys && <KeySequence expected={expectedKeys} pressed={calc.keys} />}
             <Calculator state={calc} onPress={press} nextKey={nextKey} />
+            {scratchpad}
           </>
         ),
       }}

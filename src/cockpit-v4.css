@@ -866,3 +866,11 @@ html.sf-force-phone .ck-choices {
 
 /* Explicit error contrast independent of the paper background. */
 .ad-hand .pp-box.is-frozen { background: #641e2b !important; color: #fff4f5; }
+
+
+/* Optional per-problem scratch paper is inside the calculator/reference sheet. */
+.mf-scratchpad { margin: 8px 0; padding: 8px; border: 1px solid currentColor; border-radius: 8px; }
+.mf-scratchpad summary { cursor: pointer; min-height: 44px; display: list-item; padding: 12px 0; font-weight: 600; }
+.mf-scratchpad label { display: block; margin: 4px 0; }
+.mf-scratchpad textarea { display: block; width: 100%; box-sizing: border-box; min-height: 108px; padding: 8px; border: 1px solid #8495a6; border-radius: 6px; background: #f7fafc; color: #102a43; font: inherit; resize: vertical; }
+.mf-scratchpad button { min-height: 44px; margin-top: 6px; }

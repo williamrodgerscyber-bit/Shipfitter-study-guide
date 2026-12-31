@@ -23,7 +23,7 @@ import { firstMissFreeze, firstMissText, leakValues, numberTokens, revealValue }
 import { buildJobProblem, INSTALL_OFFSETS, MANUFACTURING_DECIMAL } from './jobDoors';
 import { DOORS, GENERIC_NOTE, getDoor, searchDoors } from './registry';
 import { validateRegistry } from './validate';
-import { cleanSave, emptySave, exportSave, hasBackup, importSave, loadSave, migrateV1, newDraft, resetSave, restoreBackup, STORE_KEY, writeSave } from './storage';
+import { cleanDraft, cleanSave, emptySave, exportSave, hasBackup, importSave, loadSave, migrateV1, newDraft, resetSave, restoreBackup, STORE_KEY, writeSave } from './storage';
 import type { Entries, ProblemInst } from './types';
 
 function press(keys: string[]) {
@@ -660,5 +660,17 @@ describe('saved data schema v2', () => {
     const restored = restoreBackup();
     expect(restored.ok).toBe(true);
     expect(loadSave().last).toBe('dec-add');
+  });
+});
+
+
+describe('P17 scratch paper', () => {
+  it('keeps notes distinct from checked entries and across saved draft restoration', () => {
+    const d = { ...newDraft({ a: 2, b: 3 }, 4), scratchpad: '2 + 3 = 5\nCheck 5 - 3', entries: { x: '5' } };
+    const restored = cleanDraft(JSON.parse(JSON.stringify(d)))!;
+    expect(restored.scratchpad).toBe(d.scratchpad);
+    expect(restored.entries).toEqual(d.entries);
+    expect(newDraft(d.params, 4).scratchpad).toBeUndefined();
+    expect(cleanDraft({ ...d, scratchpad: 'x'.repeat(1500) })?.scratchpad?.length).toBe(1200);
   });
 });
