@@ -1,0 +1,1080 @@
+/* F-P15-03 visual upgrade (look only). Imported last in src/main.tsx.
+   Builds on the existing screens: no wording, math, checking, data or calculator-logic change.
+   1. Type scale: every cockpit font-size from the earlier sheets, raised to a phone-readable floor
+      (badges >= 12px, labels/tabs >= 14px, instructions >= 16px), in the same cascade order.
+   2. One app system: tokens, sticky header, fixed bottom bar, paper as hero, sheet in flow,
+      honest colours, and a shorter Home. */
+
+/* ======================================================================
+   1. Type scale (generated from cockpit.css, adding-decimals.css,
+      cockpit-v4.css and fab-location.css; same selectors, same order)
+   ====================================================================== */
+.ck-small { font-size: 16px; } /* was 0.9rem */
+.ck-sub { font-size: 16px; } /* was 0.78rem */
+.ck-door { font-size: 16px; } /* was 0.85rem */
+.ck-status { font-size: 16px; } /* was 0.82rem */
+.ck-checklist li { font-size: 16px; } /* was 0.82rem */
+.ck-prompt { font-size: 23.2px; } 
+.pp-label { font-size: 16px; } /* was 0.75rem */
+.pp-rowlabel { font-size: 16px; } /* was 0.85rem */
+.pp-g { font-size: 22.4px; } 
+.pp-op { font-size: 24px; } 
+.pp-t { font-size: 21.6px; } 
+.pp-box { font-size: 20.8px; } 
+.pp-box.pp-g { font-size: 20px; } 
+.pp-box.pp-choice { font-size: 16px; } /* was 0.98rem */
+.ck-do { font-size: 17.28px; } 
+.ck-nav .sf-btn { font-size: 16px; } /* was 0.95rem */
+.kq-label { font-size: 16px; } /* was 0.9rem */
+.calc-keys-line { font-size: 16px; } /* was 0.85rem */
+.calc-value { font-size: 30.4px; } 
+.calc-key { font-size: 21.6px; } 
+.calc-note { font-size: 16px; } /* was 0.8rem */
+.ck-tabbar button { font-size: 16px; } /* was 0.85rem */
+.ck-teach dt { font-size: 16px; } /* was 0.8rem */
+.ck-source { font-size: 16px; } /* was 0.8rem */
+.ck-doornote { font-size: 16px; } /* was 0.8rem */
+.pp-drop { font-size: 25.6px; } 
+.ad-blueprint-btn { font-size: 14px; } /* was 10px */
+.ad-stages button { font-size: 14px; } /* was 10px */
+.ad-test-pill { font-size: 14px; } /* was 10px */
+.ad-title-text h1 { font-size: 23px; } 
+.ad-subtitle { font-size: 16px; } /* was 11.5px */
+.ad-verified { font-size: 14px; } /* was 10.5px */
+.ad-time-freeze { font-size: 12px; } /* was 8.5px */
+.ad-avatar > span { font-size: 12px; } /* was 7.5px */
+.ad-bubble-tag { font-size: 12px; } /* was 7.5px */
+.ad-bubble p { font-size: 16px; } /* was 12px */
+.ad-chip small { font-size: 12px; } /* was 7px */
+.ad-chip b { font-size: 14px; } /* was 9px */
+.ad-panel-head { font-size: 14px; } /* was 9.5px */
+.ad-problem-side { font-size: 12px; } /* was 6.5px */
+.ad-problem-strip strong { font-size: 25px; } 
+.ad-hand .pp-g { font-size: 30px; } 
+.ad-hand .pp-t { font-size: 30px; } 
+.ad-hand .pp-op { font-size: 29px; } 
+.ad-hand .pp-box { font-size: 30px; } 
+.ad-spot-pill { font-size: 12px; } /* was 7.5px */
+.ad-note { font-size: 14px; } /* was 9px */
+.ad-feedback .ck-coach { font-size: 14px; } /* was 10.5px */
+.ad-feedback .ck-wide { font-size: 16px; } /* was 11px */
+.ad-feedback .kq-label { font-size: 14px; } /* was 10px */
+.ad-feedback .kq-key { font-size: 16px; } /* was 11px */
+.ad-feedback .ck-do { font-size: 16px; } /* was 11px */
+.ad-freeze-card { font-size: 14px; } /* was 9.3px */
+.ad-freeze-title { font-size: 14px; } /* was 9px */
+.ad-fz-ex { font-size: 12px; } /* was 8.2px */
+.ad-fz-reveal { font-size: 14px; } /* was 9.5px */
+.ad-retry { font-size: 16px; } /* was 11px */
+.ad-fz-ledger { font-size: 12px; } /* was 8.5px */
+.ad-calc-bar { font-size: 12px; } /* was 8px */
+.ad-calc-ops i { font-size: 14px; } /* was 9px */
+.ad-calc-caret { font-size: 16px; } /* was 12px */
+.calc-mini { font-size: 16px; } /* was 12px */
+.calc-collapse { font-size: 14px; } /* was 9px */
+.ad-tabbar button { font-size: 14px; } /* was 9.5px */
+.ad-sheet-body .ck-teach, .ad-sheet-body .ck-cheat { font-size: 14px; } /* was 10.5px */
+.ad-sheet-body .ck-teach h3, .ad-sheet-body .ck-cheat h3 { font-size: 16px; } /* was 12px */
+.ad-sheet-body .ck-teach dt { font-size: 12px; } /* was 8.5px */
+.ad-sheet-body .ck-source { font-size: 14px; } /* was 9px */
+.ad-teach-kicker { font-size: 14px; } /* was 9.5px */
+.ad-checklist-head { font-size: 14px; } /* was 10.5px */
+.ad-checklist li { font-size: 14px; } /* was 9.8px */
+.ad-checklist li .ad-n { font-size: 12px; } /* was 8.5px */
+.ad-solo-note { font-size: 14px; } /* was 10.5px */
+.ad-solo-note strong { font-size: 14px; } /* was 9.5px */
+.ad-cockpit .calc-keys-line { font-size: 14px; } /* was 9px */
+.ad-cockpit .calc-value { font-size: 21px; } 
+.ad-cockpit .calc-key { font-size: 17px; } 
+.ad-cockpit .calc-note { font-size: 12px; } /* was 8.5px */
+.ad-cockpit .kq-label { font-size: 14px; } /* was 9.5px */
+.ad-cockpit .kq-key { font-size: 16px; } /* was 11px */
+.ad-bp-sample p { font-size: 14px; } /* was 9px */
+.ad-nav-btn { font-size: 16px; } /* was 11px */
+.ad-cockpit[data-frozen="true"] .ad-title-text h1 { font-size: 20px; } 
+.ad-cockpit[data-frozen="true"] .ad-subtitle { font-size: 14px; } /* was 10.5px */
+.ad-cockpit[data-frozen="true"] .ad-bubble p { font-size: 16px; } /* was 11px */
+.ad-cockpit[data-frozen="true"] .ad-problem-strip strong { font-size: 21px; } 
+@media (max-width: 365px) { .ad-title-text h1 { font-size: 21px; }  }
+@media (max-width: 365px) { .ad-blueprint-btn { font-size: 14px; } /* was 9px */ }
+@media (max-width: 365px) { .ad-stages button { font-size: 14px; } /* was 9px */ }
+@media (max-width: 365px) { .ad-nav-btn { font-size: 14px; } /* was 10px */ }
+.ad-eyebrow { font-size: 12px; } /* was 8.5px */
+.ad-bubble-tag.is-alert { font-size: 12px; } /* was 7px */
+.ad-job-kicker { font-size: 14px; } /* was 8.6px */
+.ad-job-do { font-size: 16px; } /* was 11.5px */
+.ad-opt { font-size: 14px; } /* was 10.5px */
+.ad-opt-letter { font-size: 14px; } /* was 10px */
+.ad-markbtn { font-size: 14px; } /* was 10.5px */
+.ad-checkbox { font-size: 16px; } /* was 12px */
+.ad-num-field small { font-size: 12px; } /* was 8px */
+.ad-num-in { font-size: 22px; } 
+.ad-opt-math { font-size: 14px; } /* was 10.5px */
+.ad-job-note { font-size: 12px; } /* was 8.4px */
+.ad-ref-head { font-size: 14px; } /* was 8.6px */
+.ad-ref-list li { font-size: 14px; } /* was 9px */
+.ad-ref-warn { font-size: 12px; } /* was 8.4px */
+.ad-bp-title strong { font-size: 16px; } /* was 11.5px */
+.ad-bp-title b { font-size: 14px; } /* was 8.6px */
+.ad-bp-close b { font-size: 14px; } /* was 10.5px */
+.ad-bp-close small { font-size: 12px; } /* was 7.5px */
+.ad-bp-cats button { font-size: 14px; } /* was 9.3px */
+.ad-bp-badge { font-size: 12px; } /* was 7.4px */
+.ad-bp-note { font-size: 12px; } /* was 8.4px */
+.tr-search-label { font-size: 12px; } /* was 8px */
+.tr-search-row input { font-size: 16px; } /* was 12px */
+.tr-search-row button { font-size: 14px; } /* was 10.5px */
+.tr-hit { font-size: 16px; } /* was 11px */
+.tr-empty { font-size: 14px; } /* was 9.5px */
+.ad-start-btn { font-size: 16px; } /* was 12px */
+.tr-hint { font-size: 14px; } /* was 9px */
+.tr-link { font-size: 14px; } /* was 10px */
+.tr-tag { font-size: 12px; } /* was 7.4px */
+.tr-wait { font-size: 12px; } /* was 8.4px */
+.ad-cockpit:not([data-door="dec-add"]) .ad-title-text h1 { font-size: 21px; } 
+.ad-cockpit[data-door="manufacturing"] .ad-title-text h1 { font-size: 18px; } 
+.ad-cockpit:not([data-door="dec-add"]) .ad-subtitle { font-size: 14px; } /* was 10.5px */
+.ad-cockpit:not([data-door="dec-add"]) .ad-bubble p { font-size: 16px; } /* was 11.5px */
+.ad-cockpit:not([data-door="dec-add"]) .ad-checklist li { font-size: 14px; } /* was 9.5px */
+.ad-cockpit:not([data-door="dec-add"]) .ad-job-do { font-size: 16px; } /* was 11px */
+.ad-cockpit:not([data-door="dec-add"]) .ad-job-note { font-size: 12px; } /* was 8px */
+.ad-cockpit:not([data-door="dec-add"])[data-frozen="true"] .ad-freeze-card { font-size: 14px; } /* was 9px */
+.sf-home-shell .sf-brand-mark { font-size: 16px; } /* was 12px */
+.sf-home-shell .sf-brand-text { font-size: 16px; } /* was 12px */
+.sf-home-shell .sf-nav-btn { font-size: 14px; } /* was 10px */
+.hc-console-kicker { font-size: 14px; } /* was 9px */
+.hc-console-status { font-size: 12px; } /* was 8.5px */
+.hc-tile-label { font-size: 12px; } /* was 8px */
+.hc-tile strong { font-size: 16px; } /* was 14px */
+.hc-tile-meta { font-size: 14px; } /* was 9.5px */
+.hc-mini-btn { font-size: 14px; } /* was 10.5px */
+.hc-resume-text b { font-size: 16px; } /* was 12.5px */
+.hc-resume-text small { font-size: 14px; } /* was 9.5px */
+.hc-resume-go { font-size: 16px; } /* was 15px */
+.hc-search label { font-size: 14px; } /* was 9.5px */
+.hc-search-row input { font-size: 16px; } /* was 14px */
+.hc-search-row button { font-size: 16px; } /* was 12px */
+.hc-empty { font-size: 16px; } /* was 12px */
+.hc-sec-head h2 { font-size: 14px; } /* was 10.5px */
+.hc-sec-note { font-size: 12px; } /* was 8px */
+.hc-door-name { font-size: 16px; } /* was 13.5px */
+.hc-door-desc { font-size: 14px; } /* was 10.5px */
+.hc-door-note { font-size: 14px; } /* was 9px */
+.hc-tag { font-size: 12px; } /* was 8px */
+.hc-lab { font-size: 14px; } /* was 10px */
+.hc-wait { font-size: 14px; } /* was 9.5px */
+.hc-data-note { font-size: 14px; } /* was 10px */
+.hc-data-btn { font-size: 16px; } /* was 11px */
+.ad-cockpit[data-door="frac-add"] .ad-problem-strip strong, .ad-cockpit[data-door="dec-to-frac"] .ad-problem-strip strong { font-size: 25px; } 
+.ad-fab-classroom-sequence h3 { font-size: 16px; } /* was 13px */
+.ad-fab-classroom-sequence li { font-size: 16px; } /* was 12px */
+.ad-fab-classroom-sequence p { font-size: 16px; } /* was 11px */
+.ad-problem-strip strong { font-size: 35px; } 
+.ad-hand .pp-t { font-size: 40px; } 
+.ad-hand .pp-g { font-size: 40px; } 
+.ad-hand .pp-box { font-size: 38px; } 
+.ad-hand .pp-op { font-size: 38px; } 
+.ad-hand .pp-ref { font-size: 34px; } 
+.ad-hand .pp-frac .pp-t, .ad-hand .pp-frac .pp-box { font-size: 27px; } 
+.pp-prompt-frac > span { font-size: 30px; } 
+.ad-cockpit[data-frozen="true"] .pp-prompt-frac > span { font-size: 25px; } 
+.ad-cockpit[data-frozen="true"] .ad-problem-strip strong { font-size: 29px; } 
+.ad-hand [data-row="r-carry"] .pp-t, .ad-hand [data-row="r-carry"] .pp-box, .ad-hand [data-row="r-carry"] .pp-rowlabel { font-size: 25px; } 
+.ad-hand .pp-mark { font-size: 17px; } 
+.hc-console-kicker { font-size: 12px; } /* was 8px */
+.hc-console-status, .hc-console-chip { font-size: 12px; } /* was 7.5px */
+.hc-toprow .hc-tile-label { font-size: 12px; } /* was 7.5px */
+.hc-toprow .hc-tile strong { font-size: 16px; } /* was 12.5px */
+.hc-toprow .hc-tile-meta { font-size: 12px; } /* was 8.5px */
+.hc-toprow .hc-mini-btn { font-size: 14px; } /* was 9px */
+.hc-toprow .hc-tag { font-size: 12px; } /* was 7px */
+.hc-toprow .hc-resume-text b { font-size: 16px; } /* was 11.5px */
+.hc-toprow .hc-resume-text small { font-size: 14px; } /* was 9px */
+.hc-search label { font-size: 12px; } /* was 8.5px */
+.hc-search-row input { font-size: 16px; } /* was 13px */
+.hc-search-row button { font-size: 16px; } /* was 11px */
+.hc-sec-head h2 { font-size: 14px; } /* was 9.5px */
+.hc-sec-note { font-size: 12px; } /* was 7.5px */
+.hc-door-name { font-size: 16px; } /* was 12px */
+.hc-door-name .hc-tag { font-size: 12px; } /* was 6.8px */
+.hc-door-desc { font-size: 14px; } /* was 9.2px */
+.hc-door-note { font-size: 12px; } /* was 7.8px */
+.hc-open { font-size: 14px; } /* was 9px */
+.hc-open i { font-size: 14px; } /* was 10px */
+.hc-lab { font-size: 14px; } /* was 9px */
+.hc-quicklabs-label { font-size: 12px; } /* was 8px */
+.hc-quicklabs .hc-lab { font-size: 14px; } /* was 9px */
+.hc-wait { font-size: 14px; } /* was 8.6px */
+.hc-data-note { font-size: 14px; } /* was 9px */
+.hc-data-btn { font-size: 14px; } /* was 10px */
+.hc-foot { font-size: 12px; } /* was 8px */
+.tr-gap { font-size: 14px; } /* was 9px */
+.tr-gap b { font-size: 12px; } /* was 8.5px */
+.ad-bp-sheet-head strong { font-size: 14px; } /* was 10.5px */
+.ad-bp-table { font-size: 14px; } /* was 8.6px */
+.ad-bp-table th { font-size: 12px; } /* was 7.8px */
+.ad-bp-chain, .ad-bp-flags { font-size: 14px; } /* was 8.6px */
+.ad-bp-chain b, .ad-bp-flags b { font-size: 12px; } /* was 7.8px */
+.ad-bp-note { font-size: 14px; } /* was 8.6px */
+@media (max-width: 600px) { .ad-hand .pp-line .pp-t, .ad-hand .pp-line .pp-ref, .ad-hand .pp-line .pp-op { font-size: 23px; }  }
+@media (max-width: 600px) { .ad-hand .pp-line .pp-box { font-size: 21px; }  }
+@media (max-width: 600px) { .ad-hand .ad-spot-pill { font-size: 14px; } /* was 10px */ }
+.ad-hand .pp-paper:has(> [data-row="r-address"]) .pp-t { font-size: 20px; } 
+.hc-topics-link-text b { font-size: 14px; } /* was 10.5px */
+.hc-topics-link-text small { font-size: 14px; } /* was 9px */
+.tl-back { font-size: 14px; } /* was 10px */
+.tl-count-pill { font-size: 12px; } /* was 8.5px */
+.tl-kicker { font-size: 12px; } /* was 8px */
+.tl-hero h1 { font-size: 18px; } 
+.tl-hero p { font-size: 14px; } /* was 10px */
+.tl-shown { font-size: 14px; } /* was 9px */
+.tl-row-name { font-size: 16px; } /* was 12px */
+.tl-row-name .hc-tag { font-size: 12px; } /* was 6.8px */
+.tl-row-note { font-size: 12px; } /* was 8.5px */
+.tph-card h2 { font-size: 16px; } /* was 14px */
+.tph-card p { font-size: 16px; } /* was 11px */
+.tph-card p.tph-small { font-size: 14px; } /* was 9px */
+
+/* ======================================================================
+   2. One app system: tokens shared by Home, lessons, Test and job doors.
+   Calm navy surfaces, one blue accent, amber only for the main action.
+   ====================================================================== */
+:root {
+  --vu-bg: #07111f;
+  --vu-surface: #0d1b30;
+  --vu-surface-2: #13253f;
+  --vu-line: #2c4769;
+  --vu-line-strong: #4a6c96;
+  --vu-ink: #f1f6fd;
+  --vu-muted: #bccbe0;
+  --vu-accent: #5ab0ff;
+  --vu-accent-bg: #1f5fa8;
+  --vu-amber: #ffc24d;
+  --vu-ok: #49d6a0;
+  --vu-err-bg: #5a1622;
+  --vu-err-line: #ff8a94;
+  --vu-radius: 14px;
+  --vu-nav-h: 68px;
+  --vu-max: 560px;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Focus scrolling keeps fields clear of the fixed bottom bar and the sticky header. */
+  scroll-padding-top: 16px;
+  scroll-padding-bottom: calc(var(--vu-nav-h) + 24px);
+}
+
+body {
+  background: var(--vu-bg);
+}
+
+/* ---------- 2a. Lesson, job door and Test cockpit ---------- */
+#root .sf-shell.sf-dec-cockpit-shell {
+  background: var(--vu-bg);
+  min-height: 100vh;
+}
+
+#root .sf-dec-cockpit-shell .sf-wrap {
+  max-width: var(--vu-max);
+  margin: 0 auto;
+  padding: 0 12px calc(var(--vu-nav-h) + 20px + env(safe-area-inset-bottom, 0px));
+}
+
+#root .ad-cockpit,
+#root .ad-cockpit.is-drawer {
+  min-height: 0;
+  --ad-panel: var(--vu-surface);
+  --ad-line: var(--vu-line);
+  --ad-ink: var(--vu-ink);
+  --ad-muted: var(--vu-muted);
+  gap: 0;
+}
+
+/* App header: sticky, one row of tools, then the stage tabs in a fixed full-width row. */
+#root .ad-topbar {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "bp . close"
+    "stages stages stages";
+  align-items: center;
+  gap: 8px;
+  margin: 0 -12px;
+  padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px;
+  background: rgba(7, 17, 31, 0.97);
+  border-bottom: 1px solid var(--vu-line);
+}
+
+#root .ad-blueprint-btn {
+  grid-area: bp;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--vu-line-strong);
+  background: var(--vu-surface);
+  color: #a9dcff;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+#root .ad-close {
+  grid-area: close;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--vu-line-strong);
+  background: var(--vu-surface);
+  color: var(--vu-ink);
+}
+
+#root .ad-stages,
+#root .ad-test-pill {
+  grid-area: stages;
+}
+
+#root .ad-stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  border: 1px solid var(--vu-line);
+  background: var(--vu-surface);
+  overflow: visible;
+}
+
+#root .ad-stages button,
+#root .ad-stages button + button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--vu-muted);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  padding: 0 4px;
+}
+
+#root .ad-stages button[aria-pressed="true"] {
+  color: #ffffff;
+  background: var(--vu-accent-bg);
+  box-shadow: inset 0 0 0 1px #7fc0ff;
+}
+
+#root .ad-test-pill {
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--vu-line);
+  background: var(--vu-surface);
+  color: var(--vu-muted);
+  font-size: 14px;
+}
+
+#root .ad-progress {
+  margin: 10px 0 4px;
+  height: 4px;
+  background: var(--vu-surface-2);
+}
+
+#root .ad-progress > span {
+  background: var(--vu-accent);
+  box-shadow: none;
+}
+
+/* Title: no decorative crest; title and status badge on one line, subtitle full width. */
+#root .ad-title-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "eyebrow eyebrow"
+    "title badge"
+    "sub sub";
+  align-items: start;
+  gap: 0 10px;
+  margin: 8px 0 6px;
+  padding: 0;
+}
+
+#root .ad-title-text {
+  display: contents;
+}
+
+#root .ad-eyebrow { grid-area: eyebrow; margin: 0 0 4px; }
+#root .ad-title-text h1 { grid-area: title; }
+#root .ad-subtitle { grid-area: sub; }
+#root .ad-verified { grid-area: badge; justify-self: end; }
+
+#root .ad-crest {
+  display: none;
+}
+
+#root .ad-title-text h1,
+#root .ad-cockpit:not([data-door="dec-add"]) .ad-title-text h1 {
+  font-size: 22px;
+  line-height: 1.2;
+  margin: 0;
+  letter-spacing: 0;
+}
+
+#root .ad-subtitle,
+#root .ad-cockpit:not([data-door="dec-add"]) .ad-subtitle,
+#root .ad-cockpit[data-frozen="true"] .ad-subtitle {
+  margin: 4px 0 0;
+  color: var(--vu-muted);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+#root .ad-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+#root .ad-verified {
+  margin-top: 2px;
+  min-height: 28px;
+  padding: 4px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* Lead fitter: drop the avatar column, keep the instruction full width and readable. */
+#root .ad-lead,
+#root .ad-cockpit[data-frozen="true"] .ad-lead {
+  display: block;
+  margin: 6px 0 10px;
+}
+
+#root .ad-avatar,
+#root .ad-cockpit[data-frozen="true"] .ad-avatar {
+  display: none;
+}
+
+#root .ad-bubble,
+#root .ad-cockpit[data-frozen="true"] .ad-bubble {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--vu-radius);
+  border: 1px solid var(--vu-line-strong);
+  background: var(--vu-surface);
+  box-shadow: none;
+}
+
+#root .ad-bubble::before,
+#root .ad-bubble::after {
+  display: none;
+}
+
+#root .ad-bubble-tag,
+#root .ad-bubble-tag.is-alert {
+  position: static;
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  max-width: 100%;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: normal;
+  transform: none;
+}
+
+#root .ad-bubble p,
+#root .ad-cockpit:not([data-door="dec-add"]) .ad-bubble p,
+#root .ad-cockpit[data-frozen="true"] .ad-bubble p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--vu-ink);
+}
+
+/* Step detail chips (Test, job doors): one compact row that scrolls sideways. */
+#root .ad-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 0;
+  overflow: visible;
+}
+
+#root .ad-chips::-webkit-scrollbar {
+  display: none;
+}
+
+#root .ad-chip,
+#root .ad-cockpit:not([data-door="dec-add"]) .ad-chip,
+#root .ad-cockpit[data-frozen="true"] .ad-chip {
+  flex: 1 1 150px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--vu-line);
+  background: var(--vu-surface);
+}
+
+#root .ad-chip small {
+  font-size: 12px;
+}
+
+#root .ad-chip b {
+  font-size: 14px;
+}
+
+/* The paper is the hero. */
+#root .ad-blueprint-panel {
+  margin: 0 0 12px;
+  border-radius: var(--vu-radius);
+  border: 1px solid var(--vu-line-strong);
+}
+
+#root .ad-panel-head {
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+#root .ad-panel-head span {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+#root .ad-note {
+  margin: 8px 12px 12px;
+  color: var(--vu-muted);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+#root .ad-spot-pill,
+#root .ad-hand .ad-spot-pill {
+  font-size: 12px;
+}
+
+/* Fraction boxes on the paper: full-height tap targets (was 54x27). */
+#root .ad-hand .pp-frac {
+  gap: 4px;
+}
+
+#root .ad-hand .pp-frac .pp-box,
+#root .ad-hand .pp-line .pp-frac .pp-box,
+#root .ad-hand .pp-frac input.pp-box {
+  min-width: 56px;
+  width: 64px;
+  min-height: 44px;
+  height: 44px;
+}
+
+#root .ad-hand input.pp-box,
+#root .ad-hand .pp-line input.pp-box {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Feedback and hints */
+#root .ad-feedback {
+  margin: 0 0 12px;
+}
+
+#root .ck-hint-ladder {
+  margin: 0 0 12px;
+  border-radius: var(--vu-radius);
+  border-color: var(--vu-line);
+  background: var(--vu-surface);
+}
+
+#root .ck-hint-ladder summary {
+  min-height: 52px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Help sheet: a bottom-sheet card in the page flow. Nothing inside it scrolls separately. */
+#root .ad-sheet,
+#root .ad-cockpit.is-drawer .ad-sheet {
+  margin: 0 0 12px;
+  padding: 0 12px 12px;
+  border: 1px solid var(--vu-line);
+  border-radius: 20px;
+  background: var(--vu-surface);
+  box-shadow: none;
+}
+
+#root .ad-sheet-handle {
+  width: 40px;
+  margin: 8px auto 4px;
+}
+
+#root .ad-tabbar {
+  gap: 2px;
+  border-bottom: 1px solid var(--vu-line);
+}
+
+#root .ad-tabbar button {
+  min-height: 58px;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 2px;
+  color: var(--vu-muted);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0;
+  border-bottom-width: 3px;
+}
+
+#root .ad-tabbar button[aria-selected="true"] {
+  color: #ffffff;
+  border-bottom-color: var(--vu-accent);
+  text-shadow: none;
+}
+
+#root .ad-sheet-body,
+#root .ad-sheet[data-tab="calc"] .ad-sheet-body,
+#root .ad-sheet.is-drawer .ad-sheet-body,
+#root .ad-cockpit.is-drawer .ad-sheet-body {
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  padding: 12px 2px 4px;
+}
+
+#root .ad-sheet-body .ck-teach,
+#root .ad-sheet-body .ck-cheat {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+#root .ad-sheet-body .ck-teach h3,
+#root .ad-sheet-body .ck-cheat h3 {
+  font-size: 17px;
+}
+
+#root .ad-teach-kicker,
+#root .ad-checklist-head {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+#root .ad-checklist li,
+#root .ad-cockpit:not([data-door="dec-add"]) .ad-checklist li {
+  min-height: 44px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+#root .ad-checklist li .ad-n {
+  font-size: 14px;
+}
+
+/* Fixed bottom action bar. Page padding above keeps it off every field and button. */
+#root .ad-bottom-nav,
+#root .ad-cockpit.is-drawer .ad-bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  width: 100%;
+  max-width: var(--vu-max);
+  margin: 0 auto;
+  gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: rgba(7, 17, 31, 0.98);
+  border-top: 1px solid var(--vu-line);
+  backdrop-filter: none;
+}
+
+#root .ad-nav-btn {
+  min-height: 48px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Calculator keys: shown in full inside the sheet (layout only). */
+#root .ad-cockpit .calc-pad {
+  gap: 8px;
+}
+
+#root .ad-cockpit .calc-key {
+  min-height: 48px;
+}
+
+#root .ad-cockpit .calc-note,
+#root .ad-cockpit .calc-keys-line {
+  font-size: 14px;
+}
+
+/* ---------- 2b. Honest colour: no red on unpicked or correct picks ---------- */
+#root .ad-hand .pp-mark {
+  color: #12233a;
+  border-color: #6d7f95;
+}
+
+#root .ad-hand .pp-mark.is-spot {
+  border-color: #e7a325;
+}
+
+#root .ad-hand .pp-mark.is-on,
+#root .pp-mark.is-on {
+  border-style: solid;
+  border-color: #1f8a5b;
+  color: #0b3d27;
+  background: #e3f7ec;
+}
+
+/* A real Time-Freeze box: dark red with white text, readable on any paper. */
+#root .ad-hand .pp-box.is-frozen,
+#root .ad-hand input.pp-box.is-frozen,
+#root .pp-box.is-frozen,
+#root .pp-mark.is-frozen,
+#root .ck-choice.is-frozen {
+  border: 3px solid var(--vu-err-line) !important;
+  background: var(--vu-err-bg) !important;
+  color: #ffffff !important;
+  box-shadow: none;
+}
+
+/* ---------- 2c. Home and the other app screens ---------- */
+#root .sf-shell.sf-p05-shell,
+#root .sf-shell.sf-home-shell {
+  background: var(--vu-bg);
+}
+
+#root :is(.sf-p05-shell, .sf-home-shell) .sf-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 14px 28px;
+}
+
+#root :is(.sf-p05-shell, .sf-home-shell) .sf-header {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  margin: 0 -14px 14px;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--vu-line);
+  border-radius: 0;
+  background: rgba(7, 17, 31, 0.97);
+}
+
+#root :is(.sf-p05-shell, .sf-home-shell) .sf-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+#root :is(.sf-p05-shell, .sf-home-shell) .sf-brand-text {
+  font-size: 18px;
+}
+
+#root :is(.sf-p05-shell, .sf-home-shell) .sf-nav-btn {
+  font-size: 14px;
+  border-color: var(--vu-line);
+  background: var(--vu-surface);
+}
+
+#root :is(.sf-p05-shell, .sf-home-shell) .sf-nav-btn[aria-current="page"] {
+  background: var(--vu-accent-bg);
+  border-color: #7fc0ff;
+}
+
+#root .p05-screen {
+  gap: 12px;
+}
+
+#root .p05-hero {
+  order: -3;
+  padding: 16px;
+  border-radius: var(--vu-radius);
+  border-color: var(--vu-line);
+  background: var(--vu-surface);
+}
+
+#root .p05-hero::before {
+  display: none;
+}
+
+#root .sf-p05-shell .p05-hero h1 {
+  font-size: 24px;
+  margin: 4px 0 6px;
+}
+
+#root .p05-lede {
+  margin: 0 0 10px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+#root .p05-hero-row {
+  gap: 6px;
+}
+
+#root .p05-continue {
+  order: -2;
+}
+
+#root [data-testid="math-first"] {
+  order: -1;
+}
+
+#root .p05-card,
+#root .p05-quick-card,
+#root .p05-track {
+  border-radius: var(--vu-radius);
+  border-color: var(--vu-line);
+  background: var(--vu-surface);
+}
+
+#root .p05-card {
+  padding: 14px;
+}
+
+#root .sf-p05-shell h2 {
+  font-size: 19px;
+}
+
+#root .p05-btn {
+  min-height: 48px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+#root .p05-btn-primary {
+  background: var(--vu-accent-bg);
+  border-color: #7fc0ff;
+}
+
+/* Built math lessons: a compact two-column grid. */
+#root [data-testid="math-first"] .p05-btn-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#root [data-testid="math-first"] .p05-btn-row .p05-btn {
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 10px;
+  line-height: 1.25;
+  text-align: left;
+  justify-content: flex-start;
+}
+
+#root [data-testid="math-first"] .p05-btn-row .p05-btn:not(.p05-btn-primary) {
+  grid-column: 1 / -1;
+  text-align: center;
+  justify-content: center;
+}
+
+#root .p05-quick {
+  gap: 8px;
+}
+
+#root .p05-quick-card {
+  min-height: 0;
+  padding: 12px;
+}
+
+#root .p05-quick-title {
+  font-size: 16px;
+}
+
+#root .p05-quick-note {
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+/* Tracks that wait on the book: grouped into one compact two-column block. */
+#root .p05-track-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--vu-radius);
+  border: 1px dashed var(--vu-line-strong);
+  background: rgba(13, 27, 48, 0.55);
+}
+
+#root .p05-track {
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 10px;
+  text-align: left;
+}
+
+/* Home: the title-only tracks sit on one sideways shelf, two rows high. The Tracks tab lists them all. */
+#root [data-testid="p05-home"] .p05-track-grid {
+  grid-template-columns: none;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(168px, 46%);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+}
+
+#root [data-testid="p05-home"] .p05-track {
+  scroll-snap-align: start;
+}
+
+#root .p05-track-title {
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+#root .p05-track-meta {
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+#root .p05-track .p05-pill {
+  font-size: 12px;
+  padding: 2px 8px;
+}
+
+#root .p05-pill {
+  font-size: 12px;
+}
+
+#root .p05-foot {
+  font-size: 14px;
+}
+
+/* Phone: the main menu becomes a fixed bottom tab bar that scrolls sideways. */
+@media (max-width: 760px) {
+  #root .sf-shell.sf-p05-shell,
+  #root .sf-shell.sf-home-shell {
+    padding-bottom: calc(var(--vu-nav-h) + 16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  #root :is(.sf-p05-shell, .sf-home-shell) .sf-nav-links {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin: 0;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    overflow-x: auto;
+    -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, #000 88%, transparent);
+    scrollbar-width: none;
+    background: rgba(7, 17, 31, 0.98);
+    border-top: 1px solid var(--vu-line);
+  }
+
+  #root :is(.sf-p05-shell, .sf-home-shell) .sf-nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  #root :is(.sf-p05-shell, .sf-home-shell) .sf-nav-btn {
+    flex: 0 0 auto;
+    min-width: 76px;
+    min-height: 50px;
+    padding: 0 12px;
+    border-radius: 12px;
+  }
+
+  /* When the keyboard is up, the tab bar steps aside. */
+  #root :is(.sf-p05-shell, .sf-home-shell):has(input:focus, textarea:focus, select:focus) .sf-nav-links {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  #root .ad-sheet,
+  #root .ad-cockpit.is-drawer .ad-sheet {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  #root .ad-nav-btn {
+    font-size: 15px;
+  }
+
+  #root .ad-bottom-nav,
+  #root .ad-cockpit.is-drawer .ad-bottom-nav {
+    gap: 6px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
+
+@media print {
+  #root .ad-bottom-nav,
+  #root :is(.sf-p05-shell, .sf-home-shell) .sf-nav-links {
+    position: static;
+  }
+}
+
+/* Topic map and lesson console share the Home header and tab bar. */
+#root .sf-home-shell .sf-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 14px 28px;
+}
+
+#root .sf-home-shell .sf-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+#root .sf-home-shell .sf-brand-text {
+  font-size: 18px;
+}
+
+/* Blueprint drawer: category buttons in a 2x2 grid, header wraps instead of squeezing. */
+#root .ad-bp-head {
+  flex-wrap: wrap;
+}
+
+#root .ad-bp-cats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+#root .ad-bp-cats button {
+  min-height: 44px;
+  min-width: 0;
+  font-size: 14px;
+}
+
+#root .hc-console-top,
+#root .hc-console-chips {
+  flex-wrap: wrap;
+}
+
+/* Labels raised to the 14px floor; uppercase badges stay at 12px. */
+#root .ad-panel-head,
+#root .ad-panel-head span,
+#root .ad-checklist-head,
+#root .ad-teach-kicker,
+#root .tr-wait,
+#root .p05-track-meta,
+#root .p05-sec-note {
+  font-size: 14px;
+}
+
+#root .notebook .nb-work table,
+#root .notebook .nb-work caption {
+  font-size: 14px;
+}

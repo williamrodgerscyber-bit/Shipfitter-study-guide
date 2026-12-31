@@ -9,6 +9,7 @@ import './cockpit-v4.css';
 import './fab-location.css';
 import './topic-list.css';
 import './app-shell.css';
+import './visual-upgrade.css';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Root element #root was not found.');

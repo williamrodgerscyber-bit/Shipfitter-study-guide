@@ -756,8 +756,8 @@
     "claim": {
       "agent": "ChatGPT",
       "branch": "agent/P17-drill-engine",
-      "claimed_at": "2026-12-30T13:25:00Z",
-      "expires_at": "2027-01-01T13:25:00Z",
+      "claimed_at": "2026-12-31T00:17:00Z",
+      "expires_at": "2027-01-02T00:17:00Z",
       "pr": 39
     },
     "evidence": null,
@@ -1564,5 +1564,112 @@
     "acceptance": "Repo1 before repo2",
     "prompt": "prompts/P65.md",
     "acceptance_sha256": "a99c5941fc4a20c3"
+  },
+  {
+    "id": "F-P15-03",
+    "title": "Visual upgrade, look only (readable sizes, tap targets, one app system, shorter Home)",
+    "phase": "demo",
+    "depends": [
+      "P14A"
+    ],
+    "status": "verify",
+    "claim": {
+      "agent": "Hark",
+      "branch": "agent/F-P15-03-visual-upgrade",
+      "claimed_at": "Wed 2026-12-30 11:55 AM EST (UTC-05:00)",
+      "expires_at": "Fri 2027-01-01 11:55 AM EST (UTC-05:00)",
+      "pr": 42
+    },
+    "evidence": {
+      "commands": [
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npm run check:p06",
+        "npm run check:p07",
+        "npm run check:p08",
+        "npm run check:p09",
+        "npm run check:p10",
+        "npm run check:p13",
+        "npm run check:p14a",
+        "node scripts/agent-check.mjs",
+        "node scripts/agent-next.mjs",
+        "Playwright Chromium as Android (Pixel 7 UA, is_mobile, has_touch, DPR 2.6) at 412x915 and 360x800"
+      ],
+      "results": [
+        "Local: typecheck, unit tests, validators, build and check:p06/p07/p08/p09/p10/p13/p14a all passed (axe WCAG 2.2 AA included).",
+        "GitHub Actions on head 08c3985be46a05536d4362f61217e85ec85b0f26: CI check, Agent Check, privacy and CodeQL all success.",
+        "Played build, smallest text: lessons/Test/job doors 7-7.5px before, 12px after (uppercase badges only); labels 14px, instructions 16px. Home 12.2px before and 12px after (badges).",
+        "Played build, smallest control: Fraction boxes 54x27 and Close 40x40 (360) before; 44x44 or larger everywhere after at 412 and 360.",
+        "No horizontal scroll on any screen; fixed bottom bars never cover content at max scroll (19-53px clear); a focused field at 360x430 stays above the action bar; Home tab bar hides while typing.",
+        "Home document height 6008px -> 4475px at 412x915 (6424 -> 4958 at 360x800). All 17 tracks and every door stay reachable.",
+        "Offline: service worker controls the page, cache sf-trainer:<folder>:app-shell-p15-2026-12-30-7, offline reload renders the styled cockpit.",
+        "Look only: no wording, math, checking, scoring, data, topic or VERIFIED/UNVERIFIED change; calculator logic untouched (P17)."
+      ],
+      "commit": "08c3985be46a05536d4362f61217e85ec85b0f26",
+      "pr": 42,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/42",
+      "version": "app-shell-p15-2026-12-30-7",
+      "screenshots": [],
+      "unverified_count": 0,
+      "checker": "GitHub Actions CI + Agent Check (exact PR head); Will's phone play pending (P15 gate)"
+    },
+    "acceptance": "Look only: text >=12px (labels >=14, instructions >=16), taps >=44px, one app system, no content change",
+    "prompt": "prompts/F-P15-03.md",
+    "acceptance_sha256": "9603de7d9309f493"
+  },
+  {
+    "id": "F-RFR-01",
+    "title": "RFR conflict out of learner UI (neutral frame-web placeholder)",
+    "phase": "demo",
+    "depends": [
+      "P14A"
+    ],
+    "status": "verify",
+    "claim": {
+      "agent": "Hark",
+      "branch": "agent/F-RFR-01-rfr-placeholder",
+      "claimed_at": "Wed 2026-12-30 4:45 PM EST (UTC-05:00)",
+      "expires_at": "Fri 2027-01-01 4:45 PM EST (UTC-05:00)",
+      "pr": 46
+    },
+    "evidence": {
+      "commands": [
+        "npm ci",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "node scripts/agent-check.mjs",
+        "npm run build",
+        "npm run check:p06",
+        "npm run check:p07",
+        "npm run check:p08",
+        "npm run check:p09",
+        "npm run check:p10",
+        "npm run check:p13",
+        "npm run check:p14a",
+        "grep -rE 'RFR 77|RFR 65|77/65|RFR77|rfr-77' dist",
+        "Playwright Chromium (mobile, touch, DPR 2.6) on vite preview at 412x915 and 360x800"
+      ],
+      "results": [
+        "Local: typecheck clean; 12 test files / 137 tests passed; coverage, packs and agent-check OK; build OK; check:p06/p07/p08/p09/p10/p13/p14a all passed (axe WCAG 2.2 AA included).",
+        "dist grep: zero matches in every built file (index.html, JS, sw.js).",
+        "Played at 412 and 360: Home, Tracks topic map, the placeholder topic page, Test, Manufacturing and Blueprint job doors (teach + Blueprint drawer) and Installation render with no RFR text and no horizontal scroll; placeholder reads 'Frame-web exception — waiting on instructor' (topic) and 'Frame-web exception: waiting on instructor — not taught, not scored.' (drawer/flags).",
+        "No other wording, math, scoring, data or VERIFIED/UNVERIFIED change."
+      ],
+      "commit": "5b74ce3a74d1d65f261d22a99f2b7829a406a27e",
+      "pr": 46,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/46",
+      "version": "app-shell-p15-2026-12-30-11",
+      "screenshots": [],
+      "unverified_count": 0,
+      "checker": "GitHub Actions CI + Agent Check on the exact PR head"
+    },
+    "acceptance": "No RFR 77/65 numbers or conflict in learner UI or bundle; neutral frame-web placeholder only, title-only, unscored, not drilled",
+    "prompt": "prompts/F-RFR-01.md",
+    "acceptance_sha256": "c8afcaa8ed4e05f6"
   }
 ]

@@ -20,7 +20,7 @@ export const INSTALL_OFFSETS: Params = { a: 3, b: 8, c: 1, d: 8 };
 
 const LOW = 'Toward the low frame numbers';
 const FLAGS_NOTE =
-  'FLAGGED UNSCORED — no answer is drilled: RFR 77 (book says frame line at aft side) vs RFR 65 (other book page says aft side at FR 65) — the pages disagree, do not pick one; J0039 J/E (Sheet 19) vs K/F (JSI) — stop and ask, do not drill a chosen pair; bevel 6-3 inference; C1V.2 root/angle UNVERIFIED. Confirm with the book, blueprint, or instructor.';
+  'FLAGGED UNSCORED — no answer is drilled: frame-web exception — waiting on instructor, not taught; J0039 J/E (Sheet 19) vs K/F (JSI) — stop and ask, do not drill a chosen pair; bevel 6-3 inference; C1V.2 root/angle UNVERIFIED. Confirm with the book, blueprint, or instructor.';
 
 const DATA: Record<string, Record<string, JobStepData>> = {
   blueprint: {
