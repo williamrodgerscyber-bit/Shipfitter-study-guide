@@ -155,7 +155,56 @@ function withRouteStep(d: Draft, step?: number): Draft {
   return idx === d.step ? d : { ...d, step: idx };
 }
 
+
+type ProcedureDetail = 'Simple' | 'Detailed' | 'Explain why';
+const feetProcedure = [
+  { title: 'Recognize the problem', simple: 'Subtract one length in feet and inches from another.', detailed: 'Copy both lengths onto paper. Put the larger length on top for this nonnegative-distance method. Keep feet above feet and inches above inches. Normalize inches to less than 12 first.', why: 'Feet and inches are different units. Keeping the columns separate prevents mixing units.' },
+  { title: 'Decide whether to borrow', simple: 'If top inches are less than bottom inches, borrow 1 ft. Otherwise do not borrow.', detailed: 'Subtract 1 from the top feet and add 12 to the top inches. Leave the bottom measurement unchanged. If decimal inches are present, compare the full inch values; use ordinary base-ten borrowing within the inch column.', why: '1 ft = 12 in. Exchanging one foot for twelve inches preserves the original length.' },
+  { title: 'Subtract inches', simple: 'Top inches minus bottom inches.', detailed: 'Subtract the inch column after any required borrowing. Align decimal points if present; borrow within decimal places in base ten.', why: 'The inch column now contains enough inches to subtract without a negative remainder.' },
+  { title: 'Subtract feet', simple: 'Top feet minus bottom feet.', detailed: 'Use the adjusted top feet if you borrowed. Write the feet result beside the inches result.', why: 'Using the original feet after borrowing would count the borrowed foot twice.' },
+  { title: 'Check by adding back', simple: 'Answer + bottom length must equal the original top length.', detailed: 'Add the feet and inches separately. If inches reach 12, exchange 12 inches for 1 foot. Compare with the original top measurement, not the adjusted one.', why: 'Addition reverses subtraction and catches errors in borrowing or units.' },
+] as const;
+
+function FeetProcedureManual({ onHome, onPractice }: { onHome: () => void; onPractice: () => void }) {
+  const [mode, setMode] = useState<'Teach Me' | 'Help Me'>('Help Me');
+  const [detail, setDetail] = useState<ProcedureDetail>('Simple');
+  const [step, setStep] = useState(0);
+  const [borrow, setBorrow] = useState(true);
+  const textFor = (item: typeof feetProcedure[number]) => detail === 'Detailed' ? item.detailed : detail === 'Explain why' ? item.why : item.simple;
+  return <main className="ck-page" data-testid="feet-procedure-manual" data-door="sub-ft-in">
+    <header className="ck-card">
+      <button type="button" className="sf-btn" onClick={onHome}>← Home</button>
+      <h1>Subtracting Feet &amp; Inches</h1>
+      <p>Pen, paper and calculator. Whole-inch borrowing procedure; decimal-inch arithmetic uses base ten within the inch column.</p>
+      <p className="ck-small">Source: Shipfitting Fundamentals, 9th edition, Chapter 1, p. 52 (existing verified registry reference).</p>
+      <div role="group" aria-label="Learning mode">{(['Teach Me', 'Help Me'] as const).map(m => <button key={m} type="button" className="sf-btn" aria-pressed={mode === m} onClick={() => setMode(m)}>{m}</button>)}</div>
+      <div role="group" aria-label="Instruction detail">{(['Simple', 'Detailed', 'Explain why'] as const).map(d => <button key={d} type="button" className="sf-btn" aria-pressed={detail === d} onClick={() => setDetail(d)}>{d}</button>)}</div>
+    </header>
+    <section className="ck-card">
+      <h2>{mode === 'Teach Me' ? 'Step ' + (step + 1) + ' of ' + feetProcedure.length : 'Order of operations'}</h2>
+      <ol start={mode === 'Teach Me' ? step + 1 : 1}>{(mode === 'Teach Me' ? [feetProcedure[step]] : feetProcedure).map(item => <li key={item.title}><strong>{item.title}</strong><p>{item.simple}</p>{detail !== 'Simple' && <p>{textFor(item)}</p>}</li>)}</ol>
+      {mode === 'Teach Me' && <div role="group" aria-label="Teaching steps"><button type="button" className="sf-btn" disabled={step === 0} onClick={() => setStep(s => s - 1)}>Back</button><button type="button" className="sf-btn sf-btn-accent" disabled={step === feetProcedure.length - 1} onClick={() => setStep(s => s + 1)}>Next step</button></div>}
+    </section>
+    {mode === 'Teach Me' && <section className="ck-card">
+      <h2>Visual: exchange one foot for twelve inches</h2>
+      <div role="group" aria-label="Borrow example"><button type="button" className="sf-btn" aria-pressed={borrow} onClick={() => setBorrow(true)}>Borrow needed</button><button type="button" className="sf-btn" aria-pressed={!borrow} onClick={() => setBorrow(false)}>No borrow</button></div>
+      <table><caption>Different-number demonstration</caption><thead><tr><th>Measurement</th><th>Feet</th><th>Inches</th></tr></thead><tbody><tr><th>Original top</th><td>5</td><td>{borrow ? 3 : 9}</td></tr><tr><th>Adjusted top</th><td>{borrow ? 4 : 5}</td><td>{borrow ? 15 : 9}</td></tr><tr><th>Subtract</th><td>2</td><td>8</td></tr><tr><th>Result</th><td>{borrow ? 2 : 3}</td><td>{borrow ? 7 : 1}</td></tr></tbody></table>
+      <p>{borrow ? '3 in is less than 8 in: 5 ft 3 in becomes 4 ft 15 in.' : '9 in is at least 8 in: keep both columns unchanged.'}</p>
+    </section>}
+    <section className="ck-card"><h2>Calculator key order</h2><ol><li>Top feet × 12 = ; + top inches = . Write total A.</li><li>Bottom feet × 12 = ; + bottom inches = . Write total B.</li><li>A − B = . Write total inches C.</li><li>C ÷ 12 = . Take the whole-number quotient as feet (do not round up).</li><li>Whole feet × 12 = . Subtract this product from C to get remaining inches.</li><li>C + B = . Confirm the result equals A.</li></ol><p>Keep exact values on paper; do not round intermediate decimal-inch measurements.</p></section>
+    <section className="ck-card"><h2>Optional practice</h2><p>Use the existing guided and independent practice tools only if you want them. Mixed practice remains available from the existing application. No answers are required in this manual.</p><button type="button" className="sf-btn" onClick={onPractice}>Open existing practice</button></section>
+  </main>;
+}
+
 export function MathCockpit(props: MathCockpitProps) {
+  const [practice, setPractice] = useState(false);
+  if (props.door.id === 'sub-ft-in' && props.mode === 'study' && !practice) {
+    return <FeetProcedureManual onHome={props.onHome} onPractice={() => setPractice(true)} />;
+  }
+  return <LegacyMathCockpit {...props} />;
+}
+
+function LegacyMathCockpit(props: MathCockpitProps) {
   const { door, mode, help, ledger } = props;
   const impl = MATH_IMPLS[door.id];
   const tplOf = (id: string): StepTemplate => door.steps.find((s) => s.id === id) ?? door.steps[0];
