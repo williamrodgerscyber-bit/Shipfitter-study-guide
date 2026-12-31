@@ -172,9 +172,9 @@ type ProcedureExample = { label: string; inst: ProblemInst; original?: string };
 function ProcedureButtons<T extends string>({ label, options, value, onChange }: {
   label: string; options: readonly T[]; value: T; onChange: (v: T) => void;
 }) {
-  return <div role="group" aria-label={label} className="flex flex-wrap gap-2 my-2">
+  return <div role="group" aria-label={label} className="sf-tabs" style={{ margin: "8px 0" }}>
     {options.map(option => <button key={option} type="button"
-      className={`sf-btn sf-btn-small flex-1 ${value === option ? 'sf-btn-accent' : 'sf-btn-ghost'}`}
+      style={{ flex: "1 1 auto" }} className={`sf-btn sf-btn-small ${value === option ? 'sf-btn-accent' : 'sf-btn-ghost'}`}
       aria-pressed={value === option} onClick={() => onChange(option)}>{option}</button>)}
   </div>;
 }
@@ -182,7 +182,7 @@ function ProcedureButtons<T extends string>({ label, options, value, onChange }:
 function ProcedureInstruction({ item, detail }: { item: ProcedureStep; detail: ProcedureDetail }) {
   return <>
     <p className="ck-do">{item.simple}</p>
-    {detail !== 'Simple' && <ul className="ck-order list-disc">{item.detailed.map(line => <li key={line}>{line}</li>)}</ul>}
+    {detail !== 'Simple' && <ul className="ck-order" style={{ listStyle: "disc" }}>{item.detailed.map(line => <li key={line}>{line}</li>)}</ul>}
     {detail === 'Explain Why' && <p className="ck-note"><strong>Why:</strong> {item.why}</p>}
   </>;
 }
@@ -213,8 +213,8 @@ function ProcedureManual({ door, source, steps, examples, renderExample, onHome,
     </header>
     {mode === 'Teach Me' ? <>
       <section className="ck-card">
-        <label className="ck-sub block" htmlFor="procedure-example">Demonstration</label>
-        <select id="procedure-example" className="sf-btn sf-btn-ghost w-full" value={exampleIndex}
+        <label className="ck-sub" style={{ display: "block" }} htmlFor="procedure-example">Demonstration</label>
+        <select id="procedure-example" className="sf-btn sf-btn-ghost" style={{ width: "100%" }} value={exampleIndex}
           onChange={event => { setExampleIndex(Number(event.target.value)); setStep(0); setCalc(calcInit()); }}>
           {examples.map((example, index) => <option key={example.label} value={index}>{example.label}</option>)}
         </select>
@@ -223,7 +223,7 @@ function ProcedureManual({ door, source, steps, examples, renderExample, onHome,
           {renderExample(examples[exampleIndex], current)}
           <ProcedureInstruction item={current} detail={detail} />
         </div>
-        <div className="grid grid-cols-2 gap-2 my-2" role="group" aria-label="Teaching steps">
+        <div className="ck-nav" style={{ gridTemplateColumns: "1fr 1fr", paddingBottom: "env(safe-area-inset-bottom, 0px)" }} role="group" aria-label="Teaching steps">
           <button type="button" className="sf-btn sf-btn-ghost" disabled={step === 0}
             onClick={() => { setStep(s => s - 1); setCalc(calcInit()); }}>← Back</button>
           <button type="button" className="sf-btn sf-btn-accent"
@@ -238,8 +238,8 @@ function ProcedureManual({ door, source, steps, examples, renderExample, onHome,
     </> : <>
       <section className="ck-card" aria-label="Order of operations">
         <h2>Order of operations</h2>
-        <ol className="list-decimal pl-5">
-          {steps.map((item, index) => <li key={item.id} className="border-b border-slate-700 py-3 last:border-0">
+        <ol style={{ listStyle: "decimal", paddingInlineStart: "1.4rem", margin: 0 }}>
+          {steps.map((item, index) => <li key={item.id} style={{ borderBottom: index === steps.length - 1 ? "none" : "1px solid var(--sf-line)", paddingBlock: 10 }}>
             <strong>{item.title}</strong><ProcedureInstruction item={item} detail={detail} />
             <button type="button" className="sf-btn sf-btn-small sf-btn-ghost"
               onClick={() => { setStep(index); setMode('Teach Me'); setCalc(calcInit()); window.scrollTo(0, 0); }}>Show this step</button>
