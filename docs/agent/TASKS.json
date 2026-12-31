@@ -1748,7 +1748,7 @@
       "branch": "agent/F-MATH-02-fullscreen-checkpoints",
       "claimed_at": "2026-12-31T10:13:18Z",
       "expires_at": "2027-01-02T23:59:00Z",
-      "pr": null
+      "pr": 49
     },
     "evidence": null,
     "acceptance": "Add true full-screen math teaching with saved step and reference access; explicit guided intermediate checkpoints for supported arithmetic; decimal feet-inch carry and borrow; preserve all existing modules and unverified labels",
