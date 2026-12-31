@@ -1693,7 +1693,7 @@
       "P17",
       "P14A"
     ],
-    "status": "in_progress",
+    "status": "verify",
     "claim": {
       "agent": "ChatGPT",
       "branch": "agent/F-MATH-01-topic-drills",
@@ -1701,7 +1701,35 @@
       "expires_at": "2027-01-02T02:06:00Z",
       "pr": 48
     },
-    "evidence": null,
+    "evidence": {
+      "commands": [
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npm run check:p06",
+        "npm run check:p07",
+        "npm run check:p08",
+        "npm run check:p09",
+        "npm run check:p10",
+        "npm run check:p13",
+        "npm run check:p14a"
+      ],
+      "results": [
+        "37 synthetic math skills (27 new), exact rational answer checking, one teaching action displayed per step, retained existing helpers and modules.",
+        "155 unit tests across 14 files; 2,700 generated extra practice cases checked for structure and valid answers, plus fixed arithmetic assertions.",
+        "CI 52885125951, Agent Check 52885125946, P14A Privacy Gate 52885125961 all green on code candidate. Phone browser regression included saved teaching step, answer validation, fresh blank answer and no horizontal overflow.",
+        "No newly verified company rules or private source assets. Company-specific frame, weld and chart math remain subject to verification. Will's phone judgment pending."
+      ],
+      "commit": "4471acd31e33fb9e4dcee91b781361de9d5635f8",
+      "pr": 48,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/48",
+      "version": "app-shell-p17-2026-12-30-14",
+      "screenshots": [],
+      "unverified_count": 0,
+      "checker": "GitHub Actions CI + Agent Check + P14A on code candidate; phone acceptance pending"
+    },
     "acceptance": "Preserve existing math; add synthetic core, distance and fabrication/foundation arithmetic with exact checks, one action per teaching screen, no unverified company rules",
     "prompt": "prompts/F-MATH-01.md",
     "acceptance_sha256": "0f318ffec8ffc63f"
