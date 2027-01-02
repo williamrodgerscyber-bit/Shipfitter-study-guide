@@ -20,7 +20,7 @@
  *   --task <ID>         task id recorded in the evidence
  *   --report-only       always exit 0 (for audits of known-failing builds)
  *   --shots <folder>    write a screenshot per screen and viewport
- *   --only <regex>      only screens whose id matches (partial runs never count as approval evidence)
+ *   --only <id,id>      only these screen ids, e.g. home,dec-add-guided (partial runs never count as evidence)
  * Exit code 1 when any viewport fails (unless --report-only).
  *
  * This is the automated part of a learner play-check. It does not replace
@@ -46,7 +46,7 @@ const OUT = opt('--out');
 const TASK = opt('--task');
 const SHOTS = opt('--shots');
 const REPORT_ONLY = flag('--report-only');
-const ONLY = opt('--only') ? new RegExp(opt('--only')) : null;
+const ONLY = opt('--only') ? opt('--only').split(',').map((x) => x.trim()).filter(Boolean) : null; // exact screen ids
 const PORT = Number(process.env.PLAY_PORT || 4191);
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 
@@ -188,7 +188,7 @@ async function main() {
       page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text().slice(0, 200)); });
       page.on('response', (r) => { if (r.url().startsWith(ORIGIN) && r.status() >= 400) errors.push(`http ${r.status()} ${r.url().slice(ORIGIN.length)}`); });
       const screens = [];
-      for (const s of SCREENS.filter((x) => !ONLY || ONLY.test(x.id))) {
+      for (const s of SCREENS.filter((x) => !ONLY || ONLY.includes(x.id))) {
         errors = [];
         if (process.env.PLAY_VERBOSE) console.error(`[play-check] ${vp.id} ${s.id}`);
         await page.goto(ORIGIN + s.url, { waitUntil: 'load' });
