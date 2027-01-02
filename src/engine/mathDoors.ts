@@ -507,6 +507,15 @@ export function buildFeetInches(params: Params): ProblemInst {
     { id: 'r-top', kind: 'line', fromStep: 0, cells: [t(feetInchesLabel(p.topFeet, p.topInches, p.topTenths), 'topMeasure')] },
     { id: 'r-bottom', kind: 'line', fromStep: 0, cells: [op(operator), t(feetInchesLabel(p.bottomFeet, p.bottomInches, p.bottomTenths), 'bottomMeasure')] },
     { id: 'r-rule', kind: 'rule', fromStep: 0, cells: [] },
+    ...(p.operation === '+' ? [
+      { id: 'ft-sum10', kind: 'line', fromStep: 0, cells: [t('Tenths'), b('tenthsSum')] },
+      { id: 'ft-carry10', kind: 'line', fromStep: 1, cells: [t('Carry →'), b('tenthsCarry'), t(' in')] },
+      { id: 'ft-sum12', kind: 'line', fromStep: 2, cells: [t('Whole inches'), b('inchesSum')] },
+      { id: 'ft-carry12', kind: 'line', fromStep: 3, cells: [t('Carry →'), b('inchesCarry'), t(' ft')] },
+    ] : [
+      { id: 'ft-borrow10', kind: 'line', fromStep: 0, cells: [b('borrowTenths')] },
+      { id: 'ft-borrow12', kind: 'line', fromStep: 2, cells: [b('borrowFoot')] },
+    ]) satisfies PaperRow[],
     { id: 'r-result', kind: 'line', fromStep: 0, cells: [b('feetResult'), t(' ft '), b('inchesResult'), t('.'), b('tenthsResult'), t(' in')] },
   ];
   const steps: StepInst[] = [];
@@ -560,7 +569,7 @@ export function buildFeetInches(params: Params): ProblemInst {
   } else {
     steps.push({
       id: 'borrow-tenths', tpl: 'borrow-tenths', title: 'Borrow 1 whole inch only if tenths require it',
-      blanks: [{ id: 'borrowTenths', label: 'Borrow one inch for tenths', kind: 'mark', answer: () => (p.tenthsBorrow ? '1' : '') }],
+      blanks: [{ id: 'borrowTenths', label: 'Trade inch → tenths', kind: 'mark', answer: () => (p.tenthsBorrow ? '1' : '') }],
       firstWrong: (e) => (markOn(e.borrowTenths) === (p.tenthsBorrow === 1) ? null : 'borrowTenths'),
       show: () => p.tenthsBorrow ? 'Top tenths ' + p.topTenths + ' is smaller than ' + p.bottomTenths + '. Borrow 1 whole inch = 10 tenths.' : 'Top tenths ' + p.topTenths + ' is large enough. No 10-tenths borrow is needed.',
       fix: () => p.tenthsBorrow ? 'Because ' + p.topTenths + ' is smaller than ' + p.bottomTenths + ', borrow 1 whole inch and add 10 to the top tenths.' : 'Compare the tenths digits. Since the top is not smaller, subtract them directly; do not borrow.',
@@ -576,10 +585,11 @@ export function buildFeetInches(params: Params): ProblemInst {
     });
     steps.push({
       id: 'borrow-foot', tpl: 'borrow-foot', title: 'Borrow 1 foot only if whole inches require it',
-      blanks: [{ id: 'borrowFoot', label: 'Borrow one foot for whole inches', kind: 'mark', answer: () => (p.inchesBorrow ? '1' : '') }],
+      blanks: [{ id: 'borrowFoot', label: 'Trade foot → inches', kind: 'mark', answer: () => (p.inchesBorrow ? '1' : '') }],
       firstWrong: (e) => (markOn(e.borrowFoot) === (p.inchesBorrow === 1) ? null : 'borrowFoot'),
       show: () => {
         const adjusted = p.topInches - p.tenthsBorrow;
+        if (adjusted < 0) return 'Start with 0 whole inches. Trade 1 foot for 12 inches. Use 1 inch for tenths. That leaves 11 whole inches.';
         return p.inchesBorrow ? 'After the tenths borrow, ' + adjusted + ' whole inches is smaller than ' + p.bottomInches + '. Borrow 1 foot = 12 inches.' : 'After the tenths borrow, ' + adjusted + ' whole inches is enough. No foot borrow is needed.';
       },
       fix: () => p.inchesBorrow ? 'After the tenths borrow, compare whole inches. Since the top is smaller, borrow 1 foot as 12 inches.' : 'Compare whole inches after any tenths borrow. Since the top is large enough, do not borrow a foot.',
