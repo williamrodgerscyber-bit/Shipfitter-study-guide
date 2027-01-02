@@ -13,3 +13,6 @@ One Trainer only, no rebuild/new prototype. ChatGPT builds, Scout checks vs this
 
 ## Approval order — Will 2027-01-02
 Nothing needs Will's exact approval words until the phone demo is completely done. Everything must be done on the demo before he approves anything. He will not approve anything until it is completely done. If he likes the finished demo, then it goes on his desktop/laptop. P15/P59/P63 are end gates after demo judgment, not blockers to building the demo.
+
+## Math-only build first — locks
+See math-only-build-first-locks-2027-01-02.md in this folder. Complete math-only phone demo first; weld/install/manufacturing/cutting later. No approval stops between slices.

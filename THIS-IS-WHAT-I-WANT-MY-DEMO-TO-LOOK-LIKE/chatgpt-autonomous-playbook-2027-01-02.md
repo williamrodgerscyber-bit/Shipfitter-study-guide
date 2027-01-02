@@ -16,3 +16,6 @@ Verified live state / Slice built / Preview link / Tap path / Checklist / UNVERI
 
 ## Approval order — Will 2027-01-02
 P15/P59/P63 do not block building. Nothing needs Will's exact words until phone demo completely done and judged. No approval before complete demo. Desktop/laptop only if he likes finished demo.
+
+## Math-only build first — locks
+See math-only-build-first-locks-2027-01-02.md. It overrides slice-stop sequence: build complete math demo, internal slices continue, stop only complete demo judgment.
