@@ -53,7 +53,7 @@ export function PaperCourse() {
   const p = lesson(id, page.seed);
   let offset = 1;
   let example = lesson(id, page.seed + offset);
-  while (example.ask === p.ask) example = lesson(id, page.seed + ++offset);
+  while (example.ask === p.ask) example = lesson(id, page.seed + 104729 * ++offset);
   const teach = mode === 'Teach Me',
     help = mode === 'Help Me';
   const card = teach ? example : p;
@@ -85,7 +85,7 @@ export function PaperCourse() {
       lesson(next, q.seed).ask === p.ask ||
       lesson(next, q.seed).ask === example.ask
     )
-      q.seed++;
+      q.seed += 104729;
     set({ mode: 'Practice', id: next, pages: { ...pages, [next]: q } });
   }
   useEffect(() => {
