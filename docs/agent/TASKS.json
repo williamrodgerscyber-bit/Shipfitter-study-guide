@@ -2165,7 +2165,7 @@
       "branch": "agent/F-AUTO-01-autonomous-gates",
       "claimed_at": "Sat 2027-01-02 10:40 AM EST (UTC-05:00)",
       "expires_at": "Mon 2027-01-04 10:40 AM EST (UTC-05:00)",
-      "pr": null
+      "pr": 54
     },
     "evidence": {
       "commands": [
@@ -2187,8 +2187,8 @@
         "Exact-head CI recorded in the PR before merge."
       ],
       "commit": "See PR final head",
-      "pr": null,
-      "url": null,
+      "pr": 54,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/54",
       "version": "docs/scripts only; app version unchanged",
       "screenshots": [],
       "unverified_count": null,
