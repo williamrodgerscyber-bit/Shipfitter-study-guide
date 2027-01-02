@@ -1,3 +1,4 @@
+import {PaperCourse} from './PaperCourse';
 import {isFrame} from '../engine/frameDistance';
 import {isInput} from '../engine/heatInput';
 import {isHeat} from '../engine/preheat';
@@ -149,6 +150,7 @@ export function ShellHome({ save, resumeText, onContinue, onGo, onOpenDoor, onOp
       <section className="p05-hero" aria-labelledby="p05-home-title">
         <span className="p05-kicker">Shipfitter Trainer · Open book</span>
         <h1 id="p05-home-title">Learn the math. Drill the procedure.</h1>
+        <PaperCourse />
         <p className="p05-lede">
           Start with math: recognize the problem, learn the procedure, follow along, then repeat with new numbers. Blueprint practice applies these skills.
         </p>

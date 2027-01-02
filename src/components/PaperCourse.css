@@ -1,0 +1,112 @@
+body:has(.pcourse[open]) {
+  overflow: hidden;
+}
+dialog.pcourse {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #eff5f6;
+  color: #103345;
+  font: 17px/1.45 system-ui;
+  overflow: auto;
+  overscroll-behavior: contain;
+  text-align: left;
+}
+.pcwrap {
+  max-width: 720px;
+  margin: auto;
+  padding: 16px 14px 90px;
+  overflow-wrap: anywhere;
+}
+.pcourse :is(header, nav) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin: 8px 0;
+  flex-wrap: wrap;
+}
+.pcourse button,
+.pcourse summary {
+  font: 600 15px/1.25 system-ui;
+  cursor: pointer;
+  padding: 12px 10px;
+  min-height: 46px;
+  border: 1px solid #92abb6;
+  border-radius: 10px;
+  color: #103345;
+  background: white;
+}
+.pcourse button:disabled {
+  opacity: 0.5;
+}
+.pcourse button:is(.primary, [aria-pressed='true']) {
+  background: #00655f;
+  color: white;
+}
+.pcourse section,
+.pcask {
+  padding: 16px;
+  border-radius: 14px;
+  margin: 14px 0;
+  background: white;
+  border: 1px solid #ccdbe0;
+}
+.pcourse .pcask {
+  position: sticky;
+  top: 0;
+  background: #143850;
+  color: white;
+  z-index: 1;
+  max-height: 46dvh;
+  overflow: auto;
+}
+.pcourse h2,
+.pcourse h3 {
+  font: 700 21px/1.32 system-ui;
+  color: inherit;
+  margin: 9px 0 15px;
+}
+.pcourse small {
+  font: 700 14px/1.2 system-ui;
+  color: inherit;
+}
+.pcourse pre {
+  font: 600 clamp(15px, 4.4vw, 21px)/1.5 monospace;
+  color: #9bf4dc;
+  margin: 8px 0;
+  overflow: auto;
+}
+.pcourse :is(input, textarea) {
+  display: block;
+  width: 100%;
+  font: 18px system-ui;
+  border-radius: 8px;
+  border: 1px solid #608392;
+  background: white;
+  color: #143850;
+  padding: 10px;
+  margin: 5px 0 12px;
+}
+.pcourse :is(details, p, li) {
+  margin: 12px 0;
+  color: #173e51;
+}
+.pcourse ol {
+  list-style: decimal;
+  padding-left: 22px;
+}
+.pcgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+}
+.pcgrid button {
+  text-align: left;
+}
