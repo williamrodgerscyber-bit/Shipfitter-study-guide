@@ -2066,8 +2066,14 @@
       "P16",
       "P17"
     ],
-    "status": "todo",
-    "claim": null,
+    "status": "in_progress",
+    "claim": {
+      "agent": "Codex-Paper-3",
+      "branch": "agent/F-P16-01-guided-length",
+      "claimed_at": "2027-01-02T17:07:52Z",
+      "expires_at": "2027-01-04T17:07:52+00:00",
+      "pr": 57
+    },
     "evidence": null,
     "acceptance": "In add-ft-in and sub-ft-in Guided every step's blank is a real input or tap target and carries/borrows are drawn; a scripted correct play of 20 random problems per door reaches complete; Skip and Check never strand step 1.",
     "prompt": "prompts/F-P16-01.md",
