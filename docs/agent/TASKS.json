@@ -1983,8 +1983,14 @@
       "P16",
       "P17"
     ],
-    "status": "todo",
-    "claim": null,
+    "status": "in_progress",
+    "claim": {
+      "agent": "Codex-Paper-3",
+      "branch": "agent/F-P15-01-paper-first",
+      "claimed_at": "2027-01-02T16:49:28Z",
+      "expires_at": "2027-01-04T16:49:28+00:00",
+      "pr": 56
+    },
     "evidence": null,
     "acceptance": "No score, scored, clean-reps or 'N of M checked' wording in learner-facing text (internal scored flag kept); badges read VERIFIED or practice only; progress reads 'step N of M'; Test reps open on the paper with the method tab closed; play-check clean at 412x915 and 360x800 on touched screens.",
     "prompt": "prompts/F-P15-01.md",
