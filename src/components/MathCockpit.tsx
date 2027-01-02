@@ -7,6 +7,8 @@ import { buildProblem, freshParams, MATH_IMPLS, solvedEntries, jobPracticeParams
 import { isScored } from '../engine/registry';
 import { newDraft, type DoorSave, type Draft, type Mastery, type Stage } from '../engine/storage';
 import type { DoorEntry, Entries, Params, ProblemInst, StepTemplate } from '../engine/types';
+import type { Cell, PaperRow } from '../engine/types';
+import { analyzeFeetInches } from '../engine/mathDoors';
 import { MathCockpitShell } from './MathCockpitShell';
 import { Calculator, KeySequence } from './Calculator';
 import { BlueprintDrawer, BottomSheet, CheatPanel, Checklist, Coach, DoorHeader, InstructionCard, StepBar, TeachPanel, type SheetTab } from './CockpitParts';
@@ -155,7 +157,249 @@ function withRouteStep(d: Draft, step?: number): Draft {
   return idx === d.step ? d : { ...d, step: idx };
 }
 
+
+type ProcedureDetail = 'Simple' | 'Detailed' | 'Explain Why';
+type ProcedureMode = 'Teach Me' | 'Help Me';
+type ProcedureStep = {
+  id: string;
+  title: string;
+  simple: string;
+  detailed: string[];
+  why: string;
+};
+type ProcedureExample = { label: string; inst: ProblemInst; original?: string };
+
+function ProcedureButtons<T extends string>({ label, options, value, onChange }: {
+  label: string; options: readonly T[]; value: T; onChange: (v: T) => void;
+}) {
+  return <div role="group" aria-label={label} className="sf-tabs" style={{ margin: "8px 0" }}>
+    {options.map(option => <button key={option} type="button"
+      style={{ flex: "1 1 auto" }} className={`sf-btn sf-btn-small ${value === option ? 'sf-btn-accent' : 'sf-btn-ghost'}`}
+      aria-pressed={value === option} onClick={() => onChange(option)}>{option}</button>)}
+  </div>;
+}
+
+function ProcedureInstruction({ item, detail }: { item: ProcedureStep; detail: ProcedureDetail }) {
+  return <>
+    <p className="ck-do">{item.simple}</p>
+    {detail !== 'Simple' && <ul className="ck-order" style={{ listStyle: "disc" }}>{item.detailed.map(line => <li key={line}>{line}</li>)}</ul>}
+    {detail === 'Explain Why' && <p className="ck-note"><strong>Why:</strong> {item.why}</p>}
+  </>;
+}
+
+/** A learner-facing manual is read-only: no draft, grading, ledger, XP, or mastery writes. */
+function ProcedureManual({ door, source, steps, examples, renderExample, onHome, onPractice }: {
+  door: DoorEntry;
+  source: string;
+  steps: ProcedureStep[];
+  examples: ProcedureExample[];
+  renderExample: (example: ProcedureExample, step: ProcedureStep) => ReactNode;
+  onHome: () => void;
+  onPractice: () => void;
+}) {
+  const [mode, setMode] = useState<ProcedureMode>('Help Me');
+  const [detail, setDetail] = useState<ProcedureDetail>('Simple');
+  const [step, setStep] = useState(0);
+  const [exampleIndex, setExampleIndex] = useState(0);
+  const [calc, setCalc] = useState<CalcState>(calcInit);
+  const current = steps[step];
+  return <section className="ck-page" data-testid="feet-procedure-manual" data-door={door.id}>
+    <header className="ck-card">
+      <button type="button" className="ck-homelink" onClick={onHome}>← Home</button>
+      <h1 className="ck-skill">{door.title}</h1>
+      <p className="ck-small">Procedure Manual · Pen, paper and calculator</p>
+      <ProcedureButtons label="Learning mode" options={['Teach Me', 'Help Me'] as const} value={mode} onChange={next => { setMode(next); window.scrollTo(0, 0); }} />
+      <ProcedureButtons label="Instruction detail" options={['Simple', 'Detailed', 'Explain Why'] as const} value={detail} onChange={setDetail} />
+    </header>
+    {mode === 'Teach Me' ? <>
+      <section className="ck-card">
+        <label className="ck-sub" style={{ display: "block" }} htmlFor="procedure-example">Demonstration</label>
+        <select id="procedure-example" className="sf-btn sf-btn-ghost" style={{ width: "100%" }} value={exampleIndex}
+          onChange={event => { setExampleIndex(Number(event.target.value)); setStep(0); setCalc(calcInit()); }}>
+          {examples.map((example, index) => <option key={example.label} value={index}>{example.label}</option>)}
+        </select>
+        <StepBar index={step} total={steps.length} title={current.title} done={[]} />
+        <div data-testid="procedure-step" data-step-id={current.id}>
+          {renderExample(examples[exampleIndex], current)}
+          <ProcedureInstruction item={current} detail={detail} />
+        </div>
+        <div className="ck-nav" style={{ gridTemplateColumns: "1fr 1fr", paddingBottom: "env(safe-area-inset-bottom, 0px)" }} role="group" aria-label="Teaching steps">
+          <button type="button" className="sf-btn sf-btn-ghost" disabled={step === 0}
+            onClick={() => { setStep(s => s - 1); setCalc(calcInit()); }}>← Back</button>
+          <button type="button" className="sf-btn sf-btn-accent"
+            onClick={() => { if (step === steps.length - 1) setMode('Help Me'); else setStep(s => s + 1); setCalc(calcInit()); }}>
+            {step === steps.length - 1 ? 'Open Help Me' : 'Next step →'}
+          </button>
+        </div>
+      </section>
+      {current.id.startsWith('calculator-') && <section className="ck-card">
+        <Calculator state={calc} onPress={key => setCalc(previous => calcPress(previous, key))} collapsible />
+      </section>}
+    </> : <>
+      <section className="ck-card" aria-label="Order of operations">
+        <h2>Order of operations</h2>
+        <ol style={{ listStyle: "decimal", paddingInlineStart: "1.4rem", margin: 0 }}>
+          {steps.map((item, index) => <li key={item.id} style={{ borderBottom: index === steps.length - 1 ? "none" : "1px solid var(--sf-line)", paddingBlock: 10 }}>
+            <strong>{item.title}</strong><ProcedureInstruction item={item} detail={detail} />
+            <button type="button" className="sf-btn sf-btn-small sf-btn-ghost"
+              onClick={() => { setStep(index); setMode('Teach Me'); setCalc(calcInit()); window.scrollTo(0, 0); }}>Show this step</button>
+          </li>)}
+        </ol>
+      </section>
+      <section className="ck-card"><Calculator state={calc} onPress={key => setCalc(previous => calcPress(previous, key))} collapsible /></section>
+    </>}
+    <section className="ck-card">
+      <p className="ck-small">{source}</p>
+      <button type="button" className="sf-btn sf-btn-ghost ck-wide" onClick={onPractice}>Open existing practice (optional)</button>
+    </section>
+  </section>;
+}
+
+/** Book order: exchange feet for inches when the entire inch amount is short,
+ * then apply decimal place-value borrowing. The exact engine computes the
+ * same two exchanges by accounting for the tenths borrow first. */
+function feetProcedureSteps(door: DoorEntry): ProcedureStep[] {
+  const verified = (id: string) => door.steps.find(step => step.id === id)!;
+  const fromRegistry = (id: string, title: string, simple: string, detailed?: string[]): ProcedureStep => {
+    const tpl = verified(id);
+    return { id, title, simple, detailed: detailed ?? tpl.procedure_order, why: tpl.why };
+  };
+  return [
+    { id: 'recognize', title: 'Set up the subtraction',
+      simple: 'Copy the first length above the second; do not swap them. Line up feet, inches and decimal points. Regroup each 12 inches as 1 foot first; use 0 ft for inches-only inputs. If the first total is smaller, stop: this method is for nonnegative lengths.',
+      detailed: ['Keep the given subtraction order; do not swap the lengths.', 'Write 0 ft if a measurement is only inches. Fill missing tenths with 0.', 'Regroup each full 12 inches into 1 foot before starting. If the first total length is smaller, this nonnegative method does not apply.'],
+      why: 'The minus sign tells you which length to take away. Regrouping changes the writing, not the length.' },
+    fromRegistry('borrow-foot', 'Check whether to borrow 1 foot',
+      'Compare the full inch amounts. If top inches are smaller, subtract 1 from top feet and add 12 to top inches. Otherwise leave them alone.',
+      ['Compare inches including their decimal parts.', 'Cross out the old top feet and write one less; cross out the old whole inches and write twelve more.', 'Keep the bottom measurement unchanged.']),
+    fromRegistry('borrow-tenths', 'Check whether to borrow 1 inch',
+      'If top tenths are smaller, subtract 1 from the adjusted top whole inches and add 10 to top tenths. Otherwise do not borrow.',
+      ['Compare the digits after the decimal point.', 'If you already borrowed a foot, use the new whole-inch number.', 'This is a different exchange: 1 inch = 10 tenths, not 12.']),
+    fromRegistry('subtract-tenths', 'Subtract tenths', 'Subtract bottom tenths from the adjusted top tenths. Write the digit.'),
+    fromRegistry('subtract-inches', 'Subtract whole inches', 'Subtract bottom whole inches from the adjusted top whole inches.',
+      ['Use the top whole-inch number after both possible exchanges.', 'Subtract the bottom whole inches.', 'Write the answer to the left of the decimal point.']),
+    fromRegistry('subtract-feet', 'Subtract feet', 'Subtract bottom feet from the adjusted top feet. Write the complete answer.',
+      ['Use the top feet remaining after any foot borrow.', 'Subtract the bottom feet.', 'Keep feet and inches labeled. Final inches must be less than 12.']),
+    { id: 'add-back', title: 'Verify by adding back',
+      simple: 'Add your answer to the original bottom length. It must equal the original top length.',
+      detailed: ['Add tenths; regroup 10 tenths as 1 inch if needed.', 'Add whole inches and any inch carried. Regroup 12 inches as 1 foot if needed.', 'Add feet and compare with the original first length (equivalent units are fine).'],
+      why: 'Addition undoes subtraction. It catches a missed borrow or incorrect unit conversion.' },
+    fromRegistry('calculator-top', 'Calculator: first length',
+      'Press Clear, first feet × 12 + first inches =. Write total inches A.'),
+    fromRegistry('calculator-bottom', 'Calculator: second length',
+      'Press Clear, second feet × 12 + second inches =. Write total inches B.'),
+    fromRegistry('calculator-result', 'Calculator: subtract totals',
+      'Press Clear, A − B =. Write result R in total inches. Compare with your by-hand answer converted to inches.'),
+    { id: 'calculator-convert', title: 'Calculator: convert back and check',
+      simple: 'Divide result R by 12. Keep only whole feet F; remaining inches = R − (F × 12). Add R + B and check against A.',
+      detailed: ['Clear, enter total inches R ÷ 12 =. Write the whole-number part F; do not round up.', 'Clear, enter F × 12 =. Record the product P. Clear, enter R − P = for the remaining inches.', 'Keep the original total R on paper. Clear, enter R + B = and confirm A.'],
+      why: 'The quotient counts full feet; the remainder is still inches. Adding the second length back checks the original subtraction.' },
+  ];
+}
+
+const feetExample = (label: string, topFeet: number, topInches: number, topTenths: number,
+  bottomFeet: number, bottomInches: number, bottomTenths: number, original?: string): ProcedureExample => ({
+  label, original, inst: buildProblem('sub-ft-in', { operation: '-', topFeet, topInches, topTenths, bottomFeet, bottomInches, bottomTenths }),
+});
+const feetProcedureExamples = [
+  feetExample('Double borrowing', 8, 0, 2, 3, 7, 6),
+  feetExample('No borrowing', 5, 9, 0, 2, 8, 0),
+  feetExample('Borrow a foot only', 5, 3, 0, 2, 8, 0),
+  feetExample('Borrow 10 tenths only', 6, 9, 2, 2, 4, 7),
+  feetExample('Regroup inches first', 2, 5, 4, 1, 1, 2, '29.4 in − 13.2 in'),
+];
+
+function FeetProcedureVisual({ example, step }: { example: ProcedureExample; step: ProcedureStep }) {
+  const { inst } = example;
+  const p = analyzeFeetInches(inst.params)!;
+  const stages = ['recognize', 'borrow-foot', 'borrow-tenths', 'subtract-tenths', 'subtract-inches', 'subtract-feet', 'add-back'];
+  const index = stages.indexOf(step.id);
+  const phase = index < 0 ? stages.length : index;
+  const cell = (value: string | number, id?: string, crossBy?: string): Cell => ({ k: 't', t: String(value), id, crossBy });
+  const row = (id: string, fromStep: number, cells: Cell[]): PaperRow => ({ id, kind: 'grid', fromStep, cells });
+  const adjustedFeet = p.topFeet - p.inchesBorrow;
+  const footInches = p.topInches + p.inchesBorrow * 12;
+  const adjustedInches = footInches - p.tenthsBorrow;
+  const adjustedTenths = p.topTenths + p.tenthsBorrow * 10;
+  const footDone = phase >= 1 && p.inchesBorrow === 1;
+  const tenthDone = phase >= 2 && p.tenthsBorrow === 1;
+  const entries = solvedEntries(inst);
+  const amount = (tenths: number) => (tenths / 10).toFixed(1);
+  const paper: PaperRow[] = [
+    row('manual-head', 0, [cell(''), cell('ft'), cell('in'), cell(''), cell('0.1')]),
+    row('manual-inch', 0, [cell(''), cell(''), cell(tenthDone ? adjustedInches : ''), cell(''), cell(tenthDone ? adjustedTenths : '')]),
+    row('manual-foot', 0, [cell(''), cell(footDone ? adjustedFeet : ''), cell(footDone ? footInches : '', undefined, 'borrowTenths'), cell(''), cell('')]),
+    row('manual-top', 0, [cell(''), cell(p.topFeet, 'top-feet', 'borrowFoot'),
+      cell(p.topInches, 'top-inches', 'borrowInches'), cell('.'), cell(p.topTenths, 'top-tenths', 'borrowTenths')]),
+    row('manual-bottom', 0, [cell('−'), cell(p.bottomFeet, 'bottom-feet'), cell(p.bottomInches, 'bottom-inches'), cell('.'), cell(p.bottomTenths, 'bottom-tenths')]),
+    { id: 'manual-rule', kind: 'rule', fromStep: 0, cells: [] },
+    row('manual-result', 0, [cell('='), cell(phase >= 5 ? entries.feetResult : '—', 'result-feet'),
+      cell(phase >= 4 ? entries.inchesResult : '—', 'result-inches'), cell('.'), cell(phase >= 3 ? entries.tenthsResult : '—', 'result-tenths')]),
+  ];
+  const spots: Record<string, string[]> = {
+    'borrow-foot': ['top-inches', 'bottom-inches'],
+    'borrow-tenths': ['top-tenths', 'bottom-tenths'],
+    'subtract-tenths': ['result-tenths'], 'subtract-inches': ['result-inches'], 'subtract-feet': ['result-feet'],
+  };
+  const calcStep = inst.steps.find(s => s.id === step.id);
+  let explanation: ReactNode = null;
+  if (step.id === 'recognize') explanation = example.original
+    ? <p>{example.original} — regroup full feet first: {inst.prompt}.</p>
+    : <p>Copy this new example onto paper: {inst.prompt}.</p>;
+  if (step.id === 'borrow-foot') explanation = <p>{p.topInches}.{p.topTenths} in is {p.inchesBorrow ? 'less than' : 'at least'} {p.bottomInches}.{p.bottomTenths} in.
+    {p.inchesBorrow ? ` Exchange 1 ft: ${p.topFeet} − 1 = ${adjustedFeet} ft; ${p.topInches} + 12 = ${footInches} whole inches.` : ' No foot borrow.'}</p>;
+  if (step.id === 'borrow-tenths') explanation = <p>{p.topTenths} tenths is {p.tenthsBorrow ? 'less than' : 'at least'} {p.bottomTenths} tenths.
+    {p.tenthsBorrow ? ` Exchange 1 in: ${footInches} − 1 = ${adjustedInches} whole inches; ${p.topTenths} + 10 = ${adjustedTenths} tenths.` : ' No decimal borrow.'}</p>;
+  if (step.id === 'subtract-tenths' || step.id === 'subtract-inches' || step.id === 'subtract-feet') explanation = <p>{calcStep?.show(entries)}</p>;
+  if (step.id === 'add-back') {
+    const addition = buildProblem('add-ft-in', { operation: '+', topFeet: p.feetResult, topInches: p.inchesResult, topTenths: p.tenthsResult,
+      bottomFeet: p.bottomFeet, bottomInches: p.bottomInches, bottomTenths: p.bottomTenths });
+    explanation = <p>{addition.prompt} = {addition.answer}. This equals the original top length.</p>;
+  }
+  if (calcStep?.calc) explanation = <><div className="kq" aria-label="Calculator example key order">
+    <strong className="kq-label">Clear, then press:</strong>
+    <div className="kq-keys">{calcStep.calc.keys(entries).map((key, i) => <span className="kq-key" key={i}>{key}</span>)}</div>
+    </div><p>{calcStep.show(entries)}</p></>;
+  if (step.id === 'calculator-convert') explanation = <p>{amount(p.resultTotalTenths)} ÷ 12 → {p.feetResult} whole ft.
+    {' '}{amount(p.resultTotalTenths)} − ({p.feetResult} × 12) = {p.inchesResult}.{p.tenthsResult} in.
+    {' '}Add back: {amount(p.resultTotalTenths)} + {amount(p.bottomTotalTenths)} = {amount(p.topTotalTenths)} in.</p>;
+  return <div className="ck-reading" data-testid="procedure-diagram">
+    <Paper inst={{ ...inst, paper }} entries={{ borrowFoot: footDone ? '1' : '', borrowInches: footDone || tenthDone ? '1' : '', borrowTenths: tenthDone ? '1' : '' }}
+      upToStep={phase} blankView={() => 'hidden'} spot={spots[step.id]} label="Paper layout · different-number demonstration" />
+    {explanation}
+  </div>;
+}
+
+function FeetProcedureManual({ door, onHome, onPractice }: { door: DoorEntry; onHome: () => void; onPractice: () => void }) {
+  return <ProcedureManual door={door} source="Source: Shipfitting Fundamentals, 9th Edition, Chapter 1, pp. 49–52 (method p. 50, conversion p. 51, exercises p. 52)."
+    steps={feetProcedureSteps(door)} examples={feetProcedureExamples}
+    renderExample={(example, step) => <FeetProcedureVisual example={example} step={step} />}
+    onHome={onHome} onPractice={onPractice} />;
+}
+
 export function MathCockpit(props: MathCockpitProps) {
+  const [practice, setPractice] = useState(() => Boolean(props.initialRoute?.stage));
+  const [practiceRoute, setPracticeRoute] = useState(props.initialRoute);
+  if (props.door.id !== 'sub-ft-in' || props.door.source_status !== 'VERIFIED' || props.mode !== 'study') return <LegacyMathCockpit {...props} />;
+  const returnToManual = () => {
+    const url = new URL(window.location.href);
+    url.searchParams.delete('stage');
+    url.searchParams.delete('step');
+    window.history.replaceState({}, '', url);
+    setPracticeRoute(null);
+    setPractice(false);
+    window.scrollTo(0, 0);
+  };
+  return <>
+    <div hidden={practice}><FeetProcedureManual door={props.door} onHome={props.onHome} onPractice={() => { setPractice(true); window.scrollTo(0, 0); }} /></div>
+    {practice && <>
+      <button type="button" className="sf-btn sf-btn-ghost ck-wide" onClick={returnToManual}>← Procedure Manual</button>
+      <LegacyMathCockpit {...props} initialRoute={practiceRoute} />
+    </>}
+  </>;
+}
+
+function LegacyMathCockpit(props: MathCockpitProps) {
   const { door, mode, help, ledger } = props;
   const impl = MATH_IMPLS[door.id];
   const tplOf = (id: string): StepTemplate => door.steps.find((s) => s.id === id) ?? door.steps[0];
