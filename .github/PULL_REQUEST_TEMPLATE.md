@@ -20,6 +20,7 @@ List the files, screens, routes and user-visible behavior affected.
 |---|---|
 | `node scripts/agent-check.mjs` | |
 | `node scripts/agent-next.mjs` | |
+| `node scripts/check-autonomy.mjs` | |
 | `npm run typecheck` | |
 | `npm test` | |
 | `npm run build` | |
@@ -38,8 +39,8 @@ List the files, screens, routes and user-visible behavior affected.
 
 ## Blockers and approvals
 - Open book/instructor/owner questions:
-- Hark audit status:
-- Will phone/laptop judgment status:
-- Merge word status:
+- Checker (separate session / timeout-24h) and done record (docs/agent/APPROVAL.md):
+- Play-check file (412x915 + 360x800):
+- End gates P15/P59/P63: pending Will's judgment of finished phone demo (never approved by an agent)
 
-Do not mark a gate approved based on builder claims or CI alone.
+Builders merge their own green, verified PRs with a merge commit (never squash). Never mark an end gate approved.

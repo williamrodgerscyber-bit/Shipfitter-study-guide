@@ -1,12 +1,15 @@
 # CONTINUE SHIPFITTER APP
 
+> **Update 2027-01-02 (F-AUTO-01, Will's authority in AGENTS.md "Owner authority"):** builders merge their own green, verified PRs with a merge commit (never squash) and verify Pages; build tasks finish on the automated done record in `docs/agent/APPROVAL.md` (checker = separate session, or automated evidence after 24 h); P15/P59/P63 are **end gates** — pending Will's judgment of the finished phone demo, no exact words needed, never blocking building (approval order: `THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/chatgpt-autonomous-playbook-2027-01-02.md`). Lines below that say "never merge by automation", "Will's merge word", "verbatim approval" or that Will gates block work are superseded. Privacy, truth-lock and no-money/no-secrets rules are unchanged.
+
+
 When Will says "continue shipfitter app", any AI must:
 
 1. Read this file, `docs/shipfitter-complete-locks.md`, `AGENTS.md`, `docs/agent/STATE.json`, `docs/agent/TASKS.json`, `docs/agent/LOCKS.md`, `docs/agent/COVERAGE.md`, `docs/agent/DEFAULTS.md`, and the computed task prompt. Inspect `THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/` as look/layout reference only, plus the current PR, local proof, preview and demo state.
 2. State exact `main` head, active PR head, CI results, local build identity, recorded preview identity, independently checked live-preview identity (or say not checked), demo identity, and all open PRs. A pushed branch is not a merge; a merge is not proof that GitHub Pages has deployed it.
 3. Follow `node scripts/agent-next.mjs`. Work only the computed next task or an unexpired claim. Do not choose a convenient phase/task. Read only the selected task prompt after the required control files.
 4. Keep book/blueprint/instructor truth authoritative. UNVERIFIED content is visibly labelled and unscored. Generic practice may remain playable and answer-checked, but it cannot be represented as a confirmed book fact or count toward mastery/readiness. Never invent EB wording, tolerance, spacing, dimensions or answers.
-5. Freebuff may prepare the look/content; Hark is the independent final auditor; Will performs phone judgment and supplies the explicit merge word. Builder claim is not verification. Never merge by automation.
+5. Freebuff may prepare the look/content; Hark is the independent final auditor; Will judges the finished phone demo at the end (end gates P15/P59/P63). Builder claim is not verification. ~~Never merge by automation.~~ Superseded 2026-12-30/2027-01-02: builders merge their own green, verified PRs (merge commit) — see banner.
 6. Work one task/screen at a time. Record exact-head tests, screenshot evidence, typed task evidence and blockers. Keep preview/demo artifact identity explicit.
 7. Report pass/fail/blocker for each affected lock and name the next exact task/approval. Book, instructor and Will blockers must be recorded as questions, not coded around.
 

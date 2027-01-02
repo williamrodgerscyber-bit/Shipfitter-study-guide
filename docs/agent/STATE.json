@@ -2,13 +2,42 @@
   "schemaVersion": 1,
   "phase": "demo",
   "paper_math_follow_up": "F-MATH-04",
-  "demo_approved_version": null,
-  "demo_approved_commit": null,
-  "approval_record": null,
-  "will_gates": [
+  "approval_authority": {
+    "who": "Will Rodgers (owner)",
+    "recorded_in": "AGENTS.md#owner-authority",
+    "words": [
+      {
+        "when": "2026-12-30 12:22 EST",
+        "words": "No need to ask for my word to merge, deploy, or anything. You have authority to do whatever is needed"
+      },
+      {
+        "when": "2027-01-02 10:33 EST",
+        "words": "Not need my exact words to approve. Make it so it can work autonomously, flawlessly."
+      },
+      {
+        "when": "2027-01-02 ~10:39 EST",
+        "via": "ChatGPT, main 39fc97b, 'Approval order — Will 2027-01-02'",
+        "words": "P15/P59/P63 do not block building. Nothing needs Will's exact words until phone demo completely done and judged. No approval before complete demo. Desktop/laptop only if he likes finished demo."
+      }
+    ],
+    "approval_order_source": [
+      "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/shipfitter-chatgpt-base-2027-01-02.md",
+      "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/chatgpt-autonomous-playbook-2027-01-02.md"
+    ]
+  },
+  "end_gates": [
     "P15",
     "P59",
     "P63"
   ],
-  "next_step_rule": "node scripts/agent-next.mjs: resume unexpired in_progress, else lowest-ID todo in current phase with all depends done; blocked blocks dependents only"
+  "end_gate_status": "pending Will's judgment of finished phone demo",
+  "demo_approved_version": null,
+  "demo_approved_commit": null,
+  "approval_record": null,
+  "approval_record_schema": "Set only after Will judges the finished phone demo and approves (P59): {mode:'will', status:'approved', who, when, version, commit (40-char), how (gist; exact words not required)}",
+  "done_record_mode": "automated",
+  "done_record_schema": "docs/agent/APPROVAL.md: task evidence.done_record {mode:'automated', task, version, commit (40-char main sha), pr, recorded_at (ISO), recorded_by, evidence_path -> auto-done/v1 JSON}",
+  "checker_timeout_hours": 24,
+  "claim_expiry_hours": 48,
+  "next_step_rule": "node scripts/agent-next.mjs: RESUME own unexpired claim (AGENT_NAME), else lowest-ID ready F-* fix (or TAKEOVER expired claim), else CHECK a verify task this session may check (separate session now, anyone after 24h), else lowest-ID ready todo; end gates P15/P59/P63 are never work (WAIT_WILL only when the finished demo is ready for Will)"
 }
