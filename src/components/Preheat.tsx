@@ -87,7 +87,7 @@ export function AppliedMath({frames=false,input=false,initial=0,back}:{frames?:b
           <b>Verify</b>{p.checks.map(s=><p key={s}>{s}</p>)}
           {stage!==0&&<button className="p05-btn" onClick={()=>{reset()}}>Hide work</button>}
         </div>}
-        <p className="ph-source">Method · Shipfitting Fundamentals, 9th ed., {p.page.length===3?'p.':'pp.'} {p.page}. Unscored training exercise.</p>
+        <p className="ph-source">Method · Shipfitting Fundamentals, 9th ed., {p.page.length===3?'p.':'pp.'} {p.page}. Practice only.</p>
       </article>
       <div className="p05-btn-row ph-actions">
         <button className="p05-btn p05-btn-primary" onClick={advance}>{rep===9?'Next set':'Next problem'}</button>

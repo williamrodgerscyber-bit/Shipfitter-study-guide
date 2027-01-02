@@ -337,7 +337,7 @@ export function TodayScreen({ save, resumeText, onContinue, onGo, onOpenDoor, on
           </button>
         </div>
         <p className="p05-note">
-          {counts.builtLessons} registered lessons are ready. Chapters 5, 7 and 10 also include unscored math practice. Look for the practice label.
+          {counts.builtLessons} registered lessons are ready. Chapters 5, 7 and 10 also include extra math practice. Look for the practice label.
         </p>
       </section>
 

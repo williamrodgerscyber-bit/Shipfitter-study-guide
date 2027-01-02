@@ -1,0 +1,1351 @@
+{
+  "schema": "play-check/v1",
+  "task": "F-P15-01",
+  "tool": "scripts/play-check.mjs",
+  "commit": "de84356d0d3ecbabc7405d2f4dd24af210976775",
+  "served": "dist",
+  "version": "app-shell-p17-teacher-v2",
+  "generated_at": "2027-01-02T16:54:38.443Z",
+  "thresholds": {
+    "instruction_px": 16,
+    "label_px": 14,
+    "badge_px": 12,
+    "tap_px": 44
+  },
+  "device": {
+    "ua": "Pixel 7 Chrome",
+    "isMobile": true,
+    "hasTouch": true,
+    "deviceScaleFactor": 2.625
+  },
+  "viewports": [
+    {
+      "id": "412x915",
+      "width": 412,
+      "height": 915,
+      "screens": 36,
+      "totals": {
+        "text": 0,
+        "taps": 0,
+        "hscroll": 0,
+        "errors": 0
+      },
+      "pass": true,
+      "results": [
+        {
+          "id": "home",
+          "url": "/",
+          "tapped": null,
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "teacher-add",
+          "url": "/",
+          "tapped": null,
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "teacher-subtract",
+          "url": "/",
+          "tapped": null,
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "today",
+          "url": "/?view=today",
+          "tapped": null,
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "tracks",
+          "url": "/?view=tracks",
+          "tapped": null,
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "track-ch1-math",
+          "url": "/?view=track&track=ch1-math",
+          "tapped": null,
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "lessons",
+          "url": "/?view=lessons",
+          "tapped": null,
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "topics",
+          "url": "/?view=topics",
+          "tapped": null,
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "search",
+          "url": "/?view=search",
+          "tapped": null,
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "mistakes",
+          "url": "/?view=mistakes",
+          "tapped": null,
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "progress",
+          "url": "/?view=progress",
+          "tapped": null,
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "settings",
+          "url": "/?view=settings",
+          "tapped": null,
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-to-frac",
+          "url": "/?door=dec-to-frac",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-to-frac-twin",
+          "url": "/?door=dec-to-frac&stage=twin",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-to-frac-guided",
+          "url": "/?door=dec-to-frac&stage=guided",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-to-frac-solo",
+          "url": "/?door=dec-to-frac&stage=solo",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-to-dec",
+          "url": "/?door=frac-to-dec",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-to-dec-twin",
+          "url": "/?door=frac-to-dec&stage=twin",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-to-dec-guided",
+          "url": "/?door=frac-to-dec&stage=guided",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-to-dec-solo",
+          "url": "/?door=frac-to-dec&stage=solo",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-add",
+          "url": "/?door=frac-add",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-add-twin",
+          "url": "/?door=frac-add&stage=twin",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-add-guided",
+          "url": "/?door=frac-add&stage=guided",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-add-solo",
+          "url": "/?door=frac-add&stage=solo",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-add",
+          "url": "/?door=dec-add",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-add-twin",
+          "url": "/?door=dec-add&stage=twin",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-add-guided",
+          "url": "/?door=dec-add&stage=guided",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-add-solo",
+          "url": "/?door=dec-add&stage=solo",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "add-ft-in",
+          "url": "/?door=add-ft-in",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "add-ft-in-twin",
+          "url": "/?door=add-ft-in&stage=twin",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "add-ft-in-guided",
+          "url": "/?door=add-ft-in&stage=guided",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "add-ft-in-solo",
+          "url": "/?door=add-ft-in&stage=solo",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "sub-ft-in",
+          "url": "/?door=sub-ft-in",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "sub-ft-in-twin",
+          "url": "/?door=sub-ft-in&stage=twin",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "sub-ft-in-guided",
+          "url": "/?door=sub-ft-in&stage=guided",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "sub-ft-in-solo",
+          "url": "/?door=sub-ft-in&stage=solo",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "360x800",
+      "width": 360,
+      "height": 800,
+      "screens": 36,
+      "totals": {
+        "text": 0,
+        "taps": 0,
+        "hscroll": 0,
+        "errors": 0
+      },
+      "pass": true,
+      "results": [
+        {
+          "id": "home",
+          "url": "/",
+          "tapped": null,
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "teacher-add",
+          "url": "/",
+          "tapped": null,
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "teacher-subtract",
+          "url": "/",
+          "tapped": null,
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "today",
+          "url": "/?view=today",
+          "tapped": null,
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "tracks",
+          "url": "/?view=tracks",
+          "tapped": null,
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "track-ch1-math",
+          "url": "/?view=track&track=ch1-math",
+          "tapped": null,
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "lessons",
+          "url": "/?view=lessons",
+          "tapped": null,
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "topics",
+          "url": "/?view=topics",
+          "tapped": null,
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "search",
+          "url": "/?view=search",
+          "tapped": null,
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "mistakes",
+          "url": "/?view=mistakes",
+          "tapped": null,
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "progress",
+          "url": "/?view=progress",
+          "tapped": null,
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "settings",
+          "url": "/?view=settings",
+          "tapped": null,
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-to-frac",
+          "url": "/?door=dec-to-frac",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-to-frac-twin",
+          "url": "/?door=dec-to-frac&stage=twin",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-to-frac-guided",
+          "url": "/?door=dec-to-frac&stage=guided",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-to-frac-solo",
+          "url": "/?door=dec-to-frac&stage=solo",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-to-dec",
+          "url": "/?door=frac-to-dec",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-to-dec-twin",
+          "url": "/?door=frac-to-dec&stage=twin",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-to-dec-guided",
+          "url": "/?door=frac-to-dec&stage=guided",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-to-dec-solo",
+          "url": "/?door=frac-to-dec&stage=solo",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-add",
+          "url": "/?door=frac-add",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-add-twin",
+          "url": "/?door=frac-add&stage=twin",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-add-guided",
+          "url": "/?door=frac-add&stage=guided",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-add-solo",
+          "url": "/?door=frac-add&stage=solo",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-add",
+          "url": "/?door=dec-add",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-add-twin",
+          "url": "/?door=dec-add&stage=twin",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-add-guided",
+          "url": "/?door=dec-add&stage=guided",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-add-solo",
+          "url": "/?door=dec-add&stage=solo",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "add-ft-in",
+          "url": "/?door=add-ft-in",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "add-ft-in-twin",
+          "url": "/?door=add-ft-in&stage=twin",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "add-ft-in-guided",
+          "url": "/?door=add-ft-in&stage=guided",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "add-ft-in-solo",
+          "url": "/?door=add-ft-in&stage=solo",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "sub-ft-in",
+          "url": "/?door=sub-ft-in",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "sub-ft-in-twin",
+          "url": "/?door=sub-ft-in&stage=twin",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "sub-ft-in-guided",
+          "url": "/?door=sub-ft-in&stage=guided",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "sub-ft-in-solo",
+          "url": "/?door=sub-ft-in&stage=solo",
+          "tapped": "Home (tap blocked)",
+          "pass": true,
+          "counts": {
+            "text": 0,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        }
+      ]
+    }
+  ],
+  "pass": true,
+  "partial": false
+}

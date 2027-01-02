@@ -23,7 +23,7 @@ function placeholderStep(door: string, what: string): StepTemplate {
     procedure_order: [
       'First: find the rule in the book or ask the instructor.',
       'Second: bring the page to Hark so this door can be built.',
-      'Third: until then, nothing here is taught or scored.',
+      'Third: until then, this stays a reference title.',
     ],
     why: 'Practising a guessed rule would teach it wrong.',
     blank_fields: [{ id: 'ack', label: 'I understand this door waits on the book', kind: 'mark' }],
@@ -664,7 +664,7 @@ export const DOORS: readonly DoorEntry[] = [
     engine: 'math',
     source_status: 'VERIFIED',
     scored: true,
-    status_note: 'VERIFIED method · scored · Chapter 1, pp. 60–61',
+    status_note: 'VERIFIED method · Chapter 1, pp. 60–61',
     steps: DEC_TO_FRAC_STEPS,
     twin_id: 'dec-to-frac-twin',
     calculator_key_sequence: 'reduced top ÷ reduced bottom =',
@@ -684,7 +684,7 @@ export const DOORS: readonly DoorEntry[] = [
     engine: 'math',
     source_status: 'VERIFIED',
     scored: true,
-    status_note: 'VERIFIED method · scored · Chapter 1, pp. 55–59',
+    status_note: 'VERIFIED method · Chapter 1, pp. 55–59',
     steps: FRAC_TO_DEC_STEPS,
     twin_id: 'frac-to-dec-twin',
     calculator_key_sequence: 'numerator ÷ denominator = (separate check only)',
@@ -727,7 +727,7 @@ export const DOORS: readonly DoorEntry[] = [
     engine: 'math',
     source_status: 'VERIFIED',
     scored: true,
-    status_note: 'VERIFIED method · scored',
+    status_note: 'VERIFIED method',
     steps: DEC_ADD_STEPS,
     twin_id: 'dec-add-twin',
     calculator_key_sequence: 'answer − second number = (reverse-check)',
@@ -747,7 +747,7 @@ export const DOORS: readonly DoorEntry[] = [
     desc: 'Add tenths, regroup 10 tenths as 1 inch, add whole inches, regroup 12 inches as 1 foot, then add feet.',
     aliases: ['adding feet and inches', 'add feet and inches', 'feet inches addition', 'carry 12 inches', '10 tenths 1 inch'],
     door_type: 'math', section: 'math', engine: 'math', source_status: 'VERIFIED', scored: true,
-    status_note: 'VERIFIED method · scored · Chapter 1, pp. 50–51',
+    status_note: 'VERIFIED method · Chapter 1, pp. 50–51',
     steps: FEET_INCHES_ADD_STEPS, twin_id: 'add-ft-in-twin',
     calculator_key_sequence: 'feet × 12 + inches; repeat for second measure; add total inches',
     scene_mode: 'paper', install_gate: false, prerequisite: null, mistake_ledger_key: 'add-ft-in',
@@ -759,7 +759,7 @@ export const DOORS: readonly DoorEntry[] = [
     desc: 'Borrow 10 tenths as 1 inch only when needed; borrow 12 inches as 1 foot only when whole inches require it.',
     aliases: ['subtracting feet and inches', 'subtract feet and inches', 'feet inches subtraction', 'borrow 12 inches', 'borrow 10 tenths'],
     door_type: 'math', section: 'math', engine: 'math', source_status: 'VERIFIED', scored: true,
-    status_note: 'VERIFIED method · scored · Chapter 1, p. 52',
+    status_note: 'VERIFIED method · Chapter 1, p. 52',
     steps: FEET_INCHES_SUB_STEPS, twin_id: 'sub-ft-in-twin',
     calculator_key_sequence: 'feet × 12 + inches; repeat for second measure; subtract total inches',
     scene_mode: 'paper', install_gate: false, prerequisite: null, mistake_ledger_key: 'sub-ft-in',
@@ -962,14 +962,14 @@ export const DOORS: readonly DoorEntry[] = [
   {
     id: 'test',
     title: 'Test Readiness',
-    desc: 'Open-book mixed reps. VERIFIED scored topics only; real GAP format, syllabus and date UNKNOWN.',
+    desc: 'Open-book mixed reps. VERIFIED topics only; real GAP format, syllabus and date UNKNOWN.',
     aliases: ['test', 'test readiness', 'mixed', 'practice test', 'quiz', 'exam'],
     door_type: 'test',
     section: 'test',
     engine: 'test',
     source_status: 'UNVERIFIED',
     scored: false,
-    status_note: 'real GAP test format, syllabus and date UNKNOWN; no pass score is set here; only VERIFIED doors count clean reps',
+    status_note: 'real GAP test format, syllabus and date UNKNOWN',
     steps: [
       {
         ...placeholderStep('test', 'the real test format'),
@@ -986,7 +986,7 @@ export const DOORS: readonly DoorEntry[] = [
     install_gate: false,
     prerequisite: null,
     mistake_ledger_key: 'test',
-    source: 'Open book + notes + regular calculator allowed (Will 2026-12-23). GAP test format, syllabus, coverage, date, grading and pass score are UNVERIFIED / unknown — confirm with the instructor.'
+    source: 'Open book + notes + regular calculator allowed (Will 2026-12-23). GAP test format, syllabus, coverage, and date are UNVERIFIED / unknown — confirm with the instructor.'
   },
 ];
 

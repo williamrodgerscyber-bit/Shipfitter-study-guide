@@ -9,7 +9,7 @@ import { BlueprintDrawer, CheatPanel, Coach, type SheetTab } from './CockpitPart
 import { MathCockpit } from './MathCockpit';
 import { MathCockpitShell } from './MathCockpitShell';
 
-const MIXED = Object.keys(MATH_IMPLS);
+const MIXED = Object.keys(MATH_IMPLS).filter(id => isScored(getDoor(id)!));
 
 export function TestScreen({ onHome, onMixed, onOpen }: { onHome: () => void; onMixed: () => void; onOpen: (id: string) => void }) {
   const test = getDoor('test')!;
@@ -75,7 +75,7 @@ export function TestScreen({ onHome, onMixed, onOpen }: { onHome: () => void; on
       <p className="tr-hint">Mixed random problems. Numbers change every time. Open book, notes and a regular calculator are allowed.</p>
       <div className="tr-gap" data-testid="gap-unknown">
         <b>REAL GAP TEST — UNKNOWN</b>
-        <span>Format, syllabus / coverage and date are not confirmed. Ask the instructor. No pass score is set or invented here.</span>
+        <span>Format, syllabus / coverage and date are not confirmed. Ask the instructor.</span>
       </div>
     </div>
   );
@@ -100,7 +100,7 @@ export function TestScreen({ onHome, onMixed, onOpen }: { onHome: () => void; on
         <div className="ad-teach-kicker">CLEAN-REP BREAKDOWN</div>
         <div className="ad-checklist-card">
           <div className="ad-checklist-head">
-            <span aria-hidden="true">✓</span> VERIFIED TOPICS · SCORED
+            <span aria-hidden="true">✓</span> VERIFIED TOPICS
           </div>
           <ul className="tr-list">
             {scored.map((d) => (
@@ -108,14 +108,14 @@ export function TestScreen({ onHome, onMixed, onOpen }: { onHome: () => void; on
                 <button type="button" className="tr-link" onClick={() => onOpen(d.id)}>
                   {d.title}
                 </button>
-                <span className="tr-tag is-ver">VERIFIED · scored</span>
+                <span className="tr-tag is-ver">VERIFIED</span>
               </li>
             ))}
           </ul>
         </div>
         <div className="ad-checklist-card tr-unv">
           <div className="ad-checklist-head">
-            <span aria-hidden="true">○</span> UNVERIFIED TOPICS · UNSCORED
+            <span aria-hidden="true">○</span> PRACTICE ONLY
           </div>
           <ul className="tr-list">
             {practice.map((d) => (
@@ -123,11 +123,11 @@ export function TestScreen({ onHome, onMixed, onOpen }: { onHome: () => void; on
                 <button type="button" className="tr-link" onClick={() => onOpen(d.id)}>
                   {d.title}
                 </button>
-                <span className="tr-tag is-unv">UNVERIFIED · unscored</span>
+                <span className="tr-tag is-unv">Practice only</span>
               </li>
             ))}
           </ul>
-          <p className="tr-wait">Playable generic practice only: Adding Fractions — book method UNVERIFIED, unscored.</p>
+          <p className="tr-wait">Playable generic practice only: Adding Fractions — book method UNVERIFIED.</p>
           <p className="tr-wait">Waits on the book (not in Test): {waiting.map((d) => d.title).join(' · ')}</p>
         </div>
       </div>
@@ -151,15 +151,15 @@ export function TestScreen({ onHome, onMixed, onOpen }: { onHome: () => void; on
       title="Test Readiness"
       subtitle="Open-book test mode. Real GAP format, syllabus and date UNKNOWN."
       chips={[
-        { label: 'VERIFIED', value: 'Clean reps only' },
-        { label: 'UNSCORED', value: 'Practice doors' },
-        { label: 'GAP FORMAT', value: 'UNKNOWN · no pass score' },
+        { label: 'VERIFIED', value: 'Book methods' },
+        { label: 'PRACTICE', value: 'Practice doors' },
+        { label: 'GAP FORMAT', value: 'UNKNOWN' },
       ]}
-      leadText="Open-book test mode. Numbers change every time. Real GAP test format, syllabus and date are unknown; no pass score is set here. Find the right door first, then the procedure, then the check."
+      leadText="Open-book test mode. Numbers change every time. Real GAP test format, syllabus and date are unknown. Find the right door first, then the procedure, then the check."
       panel={panel}
       panelHead="MIXED DRILL — OPEN BOOK"
       spotlight="MIXED DRILL"
-      note="Practice tool only. No score is recorded against your name."
+      note="Work on paper. Open the method only when you need it."
       tabs={tabs}
       activeTab={activeTab}
       onTab={openTab}
@@ -194,7 +194,7 @@ function newRep(seed: number, last?: string): Rep {
 export function MixedRunner({ onHome, onIssue }: { onHome: () => void; onIssue: (k: string) => void }) {
   const [seed, setSeed] = useState(() => (Date.now() & 0xffff) + 1);
   const [rep, setRep] = useState<Rep>(() => newRep(seed));
-  const [tally, setTally] = useState({ scored: 0, scoredClean: 0, practice: 0 });
+
   const door = getDoor(rep.door)!;
   const prompt = buildProblem(rep.door, rep.params).prompt;
 
@@ -209,9 +209,6 @@ export function MixedRunner({ onHome, onIssue }: { onHome: () => void; onIssue: 
         ledger={{}}
         onIssue={onIssue}
         onTestDone={(clean) => {
-          setTally((t) =>
-            isScored(door) ? { ...t, scored: t.scored + 1, scoredClean: t.scoredClean + (clean && rep.clean ? 1 : 0) } : { ...t, practice: t.practice + 1 },
-          );
           setRep((r) => ({ ...r, phase: 'done', clean: r.clean && clean }));
         }}
         onHome={onHome}
@@ -226,7 +223,7 @@ export function MixedRunner({ onHome, onIssue }: { onHome: () => void; onIssue: 
       </button>
       <h1>Mixed reps</h1>
       <p className="sf-sub">
-        Scored (VERIFIED): {tally.scoredClean} clean of {tally.scored} · Practice (unscored): {tally.practice}
+        Choose the operation, write your work, then check it.
       </p>
       <div className="ck-reading">
         <span className="ck-sub">Problem</span>
@@ -255,15 +252,15 @@ export function MixedRunner({ onHome, onIssue }: { onHome: () => void; onIssue: 
           </div>
           {rep.wrongPick && (
             <Coach kind="bad" title="Time-Freeze">
-              {`Recognition: this is not ${getDoor(rep.wrongPick)!.title}. Look at the problem: is it a decimal becoming a fraction, two fractions added, or two decimals added? Pick again.`}
+              {`Look at the units and the question. Are you combining, taking away, converting, or locating a point? Try another method.`}
             </Coach>
           )}
         </>
       )}
       {rep.phase === 'done' && (
         <>
-          <Coach kind="good" title={rep.clean ? 'Clean' : 'Done'}>
-            {`${door.title}: ${isScored(door) ? 'scored rep' : 'practice rep, unscored'}.`}
+          <Coach kind="good" title="Done">
+            {`${door.title} · Work checked.`}
           </Coach>
           <button
             type="button"

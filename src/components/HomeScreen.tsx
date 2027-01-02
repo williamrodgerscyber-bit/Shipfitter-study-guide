@@ -44,14 +44,14 @@ function doorTag(door: DoorEntry): { text: string; tone: 'ver' | 'unv' } {
   if (door.id==='frames') return {text:'Distance · practice',tone:'unv'};
   if (door.id==='heat-input') return {text:'Heat input · practice',tone:'unv'};
   if (door.id==='preheat') return {text:'Preheating · practice',tone:'unv'};
-  if (isScored(door)) return { text: 'VERIFIED · scored', tone: 'ver' };
+  if (isScored(door)) return { text: 'VERIFIED', tone: 'ver' };
   if (door.engine === 'math') return { text: 'Playable · UNVERIFIED', tone: 'unv' };
   if (isPlaceholderDoor(door)) return { text: 'WAITS ON THE BOOK · not built', tone: 'unv' };
   if (door.engine === 'job') {
     if (door.status_note.startsWith('book-traced')) return { text: 'Book-traced · UNVERIFIED', tone: 'unv' };
     return { text: 'Shell · UNVERIFIED', tone: 'unv' };
   }
-  return { text: 'UNVERIFIED · unscored', tone: 'unv' };
+  return { text: 'Practice only', tone: 'unv' };
 }
 
 function doorNote(door: DoorEntry): string | null {
@@ -59,14 +59,14 @@ function doorNote(door: DoorEntry): string | null {
   if (door.id==='heat-input') return 'Chapter 7 · Calculate joules per inch and check your work.';
   if (door.id==='preheat') return 'Chapter 5 practice available. Heat input is separate.';
   if (isScored(door)) return null;
-  if (isPlaceholderDoor(door)) return 'Not built. Not scored.';
+  if (isPlaceholderDoor(door)) return 'Title only.';
   if (door.engine === 'math') return door.status_note;
   if (door.engine === 'job') {
     if (door.id === 'classroom') return 'Picture 08 missing — no dimensions or spacing invented.';
     if (door.status_note.startsWith('book-traced')) return 'EB procedure, tolerances and page ranges UNVERIFIED where flagged.';
     return 'Sample shell only. Not EB procedure.';
   }
-  if (door.engine === 'test') return 'Real GAP format, syllabus and date UNKNOWN. No pass score invented.';
+  if (door.engine === 'test') return 'Real GAP format, syllabus and date UNKNOWN.';
   return null;
 }
 
@@ -154,7 +154,7 @@ export function HomeScreen({ save, resumeText, onResume, onOpen, onTopics, onExp
   const targetMeta =
     target.engine === 'math'
       ? targetMastery
-        ? `Clean reps ${targetMastery.cleanReps} of ${targetMastery.reps}`
+        ? `Resume ${target.title}`
         : targetSave
           ? targetSave.stage === 'twin'
             ? 'Watch Twin in progress'
@@ -347,7 +347,7 @@ export function HomeScreen({ save, resumeText, onResume, onOpen, onTopics, onExp
           </div>
 
           <p className="hc-wait" data-testid="waits-list">
-            <b>Waits on the book (exact list — placeholders, not built, not scored):</b> {placeholderList.join(' · ')}.{' '}
+            <b>Waits on the book (exact list — placeholders, not built):</b> {placeholderList.join(' · ')}.{' '}
             <b>Adding Fractions</b> is playable generic practice; its book method is UNVERIFIED. Job-door EB procedure,
             tolerances and page ranges stay UNVERIFIED until the book, blueprint or instructor confirms them. Classroom Cell picture 08
             is missing.
