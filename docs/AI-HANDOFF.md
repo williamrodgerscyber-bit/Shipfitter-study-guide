@@ -1,6 +1,6 @@
 # AI handoff — Shipfitter Trainer (for ChatGPT/Codex working alone)
 
-By Hark, Sat 2027-01-02 (EST). Self-contained. **Current repo files beat this note**: if `AGENTS.md`, `TASKS.json`, `LOCKS.md` or `DEFAULTS.md` differ, they win; fix this file in your next PR.
+By Hark, Sat 2027-01-02 (EST); updated the same day by F-AUTO-01 (autonomous build path, Will end gates). Self-contained. **Current repo files beat this note**: if `AGENTS.md`, `TASKS.json`, `LOCKS.md` or `DEFAULTS.md` differ, they win; fix this file in your next PR.
 
 Repos: this one (`williamrodgerscyber-bit/Shipfitter-study-guide`) is **public**. The book/blueprint source is the **private** `williamrodgerscyber-bit/shipfitting-study-system`. Never copy private pages, images or long text from it into this repo.
 
@@ -21,7 +21,7 @@ Done means all of these are true on the live `/demo/`:
 | D5 | **Spaced review and mixed problems** exist (P44), as a study aid, never as a score or gate. |
 | D6 | No XP, level, streak, score, pass/fail, or "scored" text shown to the learner (LOCKS). |
 | D7 | Plays cleanly as a learner on a phone at **412×915 and 360×800** (section 3.5). |
-| D8 | Will approves exact versions at his gates (P15, P59, P63). You never do this for him. |
+| D8 | Then, and only then, Will judges the finished phone demo (end gates P15, P59; P63 laptop only if he likes it). You never approve for him, and you never wait for him while building. |
 
 ---
 
@@ -33,35 +33,42 @@ Done means all of these are true on the live `/demo/`:
 | **Hark** | Independent learner play-tester (412/360 px, real taps, screenshots) and builder **only** of tasks it claims with its own CLAIM PR. A Hark audit is a valid checker ≠ builder. |
 | **Will** (owner) | Book and instructor answers, phone judgment, approval at P15/P59/P63. |
 
-**Will's decision on merging** (2026-12-30 12:22: "No need to ask for my word to merge, deploy, or anything. You have authority to do whatever is needed"; repeated 2027-01-02 when he asked for this handoff so ChatGPT can work autonomously; recorded in `docs/agent/LOCKS.md` "Owner authorization — 2026-12-30"):
+**Owner authority** (Will, recorded in `AGENTS.md` "Owner authority" and `docs/agent/APPROVAL.md`):
+- 2026-12-30 12:22 EST: "No need to ask for my word to merge, deploy, or anything. You have authority to do whatever is needed"
+- 2027-01-02 10:33 EST: "Not need my exact words to approve. Make it so it can work autonomously, flawlessly."
+- 2027-01-02 approval order — **source files (do not edit)**: `THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/shipfitter-chatgpt-base-2027-01-02.md` and `THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/chatgpt-autonomous-playbook-2027-01-02.md`, section "Approval order — Will 2027-01-02": "P15/P59/P63 do not block building. Nothing needs Will's exact words until phone demo completely done and judged. No approval before complete demo. Desktop/laptop only if he likes finished demo."
 
-- Builders **may merge and deploy their own work** when CI is fully green on the exact head **and** it was play-verified (section 3.5). Use a **merge commit, never squash** (PR #51 was squash-merged; don't repeat that).
-- **Still never:** spend money; commit secrets/tokens; publish private textbook or blueprint images, or page text beyond short cited facts; publish handwriting or Will's written answers; override or merge another agent's claimed work; edit a task's `acceptance` (hash-checked).
-- `docs/CONTINUE-SHIPFITTER-APP.md` "Never merge by automation" (2026-12-28) is superseded by the 2026-12-30 authorization.
+Where older lines in the playbook say "STOP Will judgment" after a slice or "merge after Will word", the approval-order section and the 2026-12-30 authority win: keep building and merging; Will judges once, at the end.
 
-**Will gates — what the repo says today (2027-01-02), unchanged:**
+**What that means:**
+- Builders **mark ready and merge their own green, verified PRs** (every check run on the exact head green, play-checked per 3.5) with a **merge commit, never squash** (PR #51 was squash-merged; don't repeat), then verify the live Pages deploy (3.4).
+- `done` uses the **automated done record** in `docs/agent/APPROVAL.md`. Checker ≠ builder means a separate session (fresh ChatGPT/Codex session or Hark); if nobody checks within 24 h, the automated evidence is enough. It never deadlocks the queue.
+- **Still never:** spend money; commit secrets/tokens; publish private textbook or blueprint images, or page text beyond short cited facts; publish handwriting or Will's written answers; teach anything not book-verified; skip the P14A privacy gate; override or merge another agent's **live** claim (claims older than 48 h may be taken over after a comment on its PR); edit a task's `acceptance` (hash-checked).
+- `docs/CONTINUE-SHIPFITTER-APP.md` "Never merge by automation" (2026-12-28) is superseded (banner added there).
+
+**End gates — what the repo says now (F-AUTO-01, 2027-01-02):**
 
 | Gate | TASKS.json | Depends | Rule |
 |---|---|---|---|
-| P15 | `todo`, `gate: will` | P14 (`verify`) | Exact-version personal acceptance. Per LOCKS 2026-12-30 it **no longer blocks parallel demo development**, but it is still Will's. |
-| P59 | `todo`, `gate: will` | P58, P15 | Final demo approval of exact version/commit. Required before P60 freeze and any app/download. |
-| P63 | `todo`, `gate: will` | P62 | Laptop acceptance (app phase). |
+| P15 | `todo`, `gate: will_end` | P58 (finished demo live) | Will plays the **finished** phone demo and judges it. `approval_status`: pending Will's judgment of finished phone demo. |
+| P59 | `todo`, `gate: will_end` | P58, P15 | Final demo approval of the exact version/commit, when Will likes it. Then P60 freeze → P61–P62 download. |
+| P63 | `todo`, `gate: will_end` | P62 | Desktop/laptop acceptance, only if Will liked the finished demo. |
 
-AGENTS.md: "Will gates P15/P59/P63 verbatim approval record, rejection fix tasks F-Pxx-NN, never self-approve." `agent-check` fails a Will gate marked `done` without `evidence.approval`. `STATE.json`: `demo_approved_version` / `demo_approved_commit` / `approval_record` are all `null`. The merge permission above does **not** relax these gates.
+Nothing on the build path depends on an end gate; only P60–P62 and P64–P65 (`ships_after_judgment: true`) do. `agent-check` and `node scripts/check-autonomy.mjs` fail otherwise. `agent-next` never returns an end gate as work; it prints `WAIT_WILL P15` only once everything before it is done. No agent claims, self-approves or marks them done. `STATE.json`: `end_gate_status` = "pending Will's judgment of finished phone demo", `approval_record` = `null` until Will approves.
 
 ---
 
 ## 3. How to work
 
 ### 3.1 Queue
-1. `node scripts/agent-next.mjs`: resumes an unexpired `in_progress` claim, else the **lowest-ID `todo`** in the phase with all `depends` `done` (numeric `localeCompare`, so `F-…` sorts before `P…`). `blocked`/`waiting_owner` block only dependents.
+1. `AGENT_NAME=<you> node scripts/agent-next.mjs`: RESUME your unexpired claim; else the lowest-ID ready `F-*` fix (or TAKEOVER of an expired claim); else CHECK a `verify` task you may check (separate session now, anyone after 24 h); else the **lowest-ID ready `todo`**. End gates are never returned as work. `blocked`/`waiting_owner` carry a `safe_default` and nothing depends on a `waiting_owner` task.
 2. Read `AGENTS.md`, `docs/agent/{STATE.json,TASKS.json,LOCKS.md,COVERAGE.md,DEFAULTS.md}` and `docs/agent/prompts/<ID>.md`. Do only that prompt.
 3. Claim: branch `agent/<ID>-slug`, draft PR `CLAIM <ID> — …`, TASKS.json `status: in_progress` + `claim {agent, branch, claimed_at, expires_at (+48h), pr}`.
 4. New task = TASKS.json entry (`id,title,phase,depends,status,claim,evidence,acceptance,prompt,acceptance_sha256`) + prompt file + progress file. Hash: `node -e "console.log(require('crypto').createHash('sha256').update(process.argv[1]).digest('hex').slice(0,16))" "<acceptance>"`
-5. Same PR: typed `evidence` (commands, results, commit, pr, url, version, checker), `docs/agent/progress/<ID>.md`, status `verify` (`done` needs checker ≠ builder or green required CI).
+5. Same PR: typed `evidence` (commands, results, commit, pr, url, version, checker, `verify_started_at`), `docs/agent/progress/<ID>.md`, status `verify`, `"evidence_rule": "docs/agent/APPROVAL.md"` on every new task. Merge it yourself when green. `done` follows `docs/agent/APPROVAL.md` (a `CHECK <id>` task from agent-next).
 
 ### 3.2 Commands (`package.json`, CI order)
-`npm ci` · `npm run typecheck` · `npm test` · `npm run validate:coverage` · `npm run validate:packs` · `npm run build` · `npx playwright install --with-deps chromium` · `npm run check:p06` … `check:p10`, `check:p13` · `npm run check:p14a` (privacy; after build) · `node scripts/agent-check.mjs` · `node scripts/agent-next.mjs`. Workflows: `ci.yml`, `agent-check.yml`, `p14a-privacy.yml` (PRs, `agent/**`), `pages.yml` (deploy).
+`npm ci` · `npm run typecheck` · `npm test` · `npm run validate:coverage` · `npm run validate:packs` · `npm run build` · `npx playwright install --with-deps chromium` · `npm run check:p06` … `check:p10`, `check:p13` · `npm run check:p14a` (privacy; after build) · `node scripts/agent-check.mjs` · `node scripts/check-autonomy.mjs` · `node scripts/agent-next.mjs` · learner play-check `node scripts/play-check.mjs --task <ID> --out docs/agent/evidence/<ID>/play-check.json --shots /tmp/shots` (after build). Workflows: `ci.yml`, `agent-check.yml`, `p14a-privacy.yml` (PRs, `agent/**`), `pages.yml` (deploy).
 
 ### 3.3 Version bump (app changes only)
 Same string in `src/version.ts` (`APP_VERSION`), `index.html` (`shipfitter-build` meta), `public/sw.js` (`VERSION`). On conflict take the higher bump.
@@ -71,7 +78,7 @@ Same string in `src/version.ts` (`APP_VERSION`), `index.html` (`shipfitter-build
 - Live check at `https://williamrodgerscyber-bit.github.io/Shipfitter-study-guide/demo/`: `shipfitter-build` meta and `sw.js` `VERSION` equal yours; `assets/index-*.js` matches main's `demo/assets/`; grep that bundle for a string you added or removed.
 
 ### 3.5 Learner play-check (required before claiming it works)
-Play as a learner in Playwright Chromium, mobile + touch (DPR ~2.6), at **412×915 and 360×800**: tap, type, make deliberate mistakes, try a valid alternative method, and look at every screenshot. Minimums: **instructions ≥16px, labels ≥14px, badges ≥12px, every tap target ≥44×44px**, no clipped inputs, no overlap, no horizontal scroll, no misleading red. Passing scripts alone is not a play-check (lesson of 2026-12-28).
+Play as a learner in Playwright Chromium, mobile + touch (DPR ~2.6), at **412×915 and 360×800**: tap, type, make deliberate mistakes, try a valid alternative method, and look at every screenshot. Minimums: **instructions ≥16px, labels ≥14px, badges ≥12px, every tap target ≥44×44px**, no clipped inputs, no overlap, no horizontal scroll, no misleading red. `scripts/play-check.mjs` measures these on 34 screens per size and records `play-check/v1` JSON; still look at the screenshots. Passing scripts alone is not a play-check (lesson of 2026-12-28).
 
 ---
 
@@ -128,12 +135,15 @@ Source: private repo `williamrodgerscyber-bit/shipfitting-study-system`, draft P
 
 **Recently merged:** #39 P17 calculator, #42 look upgrade, #46 RFR placeholder, #47 frame/axis drills, #48–#49 F-MATH-01/02 (2026-12-30/31), #51 Paper Math, #52 F-MATH-04 (2027-01-02).
 
-**Next, in order:**
-1. **Add Hark's audit fix tasks to TASKS.json** (none are there yet): F-P16-01 … F-P16-08, F-P17-01, F-P15-01, F-P15-02, F-P19-01, and **F-P15-04** for the rest of the audit's old "F-P15-03" (shorter Home + Install button) because F-P15-03 is already used by the look upgrade. Depends `P14A` (+`P16`/`P17`, both done), so they run **ahead of P18**. Full text: section 5.1.
-2. P18 → P19 (P21 depends on P16, P17, **P18, P19**).
-3. **P21 Ch1 Math 1a–1g.**
-4. P22–P43, then **P44 spaced review/mixed** (P44 depends on every task P21–P43).
-5. Promote Ch10 topics to VERIFIED per 4.2 (a new F-task; touches truth-lock test).
+**Update (F-AUTO-01, 2027-01-02):** #35 closed (P14 deploys from main; its work is superseded). #50 left open as a draft; ChatGPT's playbook step 0–1 is to rebase it onto main and build the Subtracting Feet/Inches slice — if you take it, claim it with a TASKS entry first.
+
+**Next, in order** (what `agent-next` returns):
+1. **Fix tasks** now in TASKS.json: F-P15-01, F-P15-02, F-P15-04, F-P16-01 … F-P16-08, F-P17-01, F-P19-01 (depend P14A, P16, P17: all done), ahead of P18. F-P15-04 carries the rest of the audit's old "F-P15-03" (shorter Home + Install) because F-P15-03 is the look upgrade.
+2. **CHECK** the `verify` backlog (P14, F-P15-03, F-RFR-01, F-MATH-01/02/04, F-HANDOFF-01, F-AUTO-01) per `docs/agent/APPROVAL.md`. Failing play-checks become new `F-` tasks.
+3. P18 → P19 (P21 depends on P16, P17, **P18, P19**).
+4. **P21 Ch1 Math 1a–1g**, then P22–P43, **P44 spaced review/mixed**, P45–P58 (finished demo live).
+5. `WAIT_WILL P15`: Will judges the finished phone demo (end gates, section 2).
+6. Promote Ch10 topics to VERIFIED per 4.2 (a new F-task; touches truth-lock test).
 
 ### 5.1 Learner findings (Hark audit #2 of 0c88591, 2026-12-30), re-checked by reading main c8af3ce code
 
@@ -158,7 +168,7 @@ Source: private repo `williamrodgerscyber-bit/shipfitting-study-system`, draft P
 
 ---
 
-## 6. Waiting on Will / instructor (safe default meanwhile: **don't score it**)
+## 6. Waiting on Will / instructor — never blocks (safe default meanwhile: **don't score it**)
 
 | Decision | Default until answered |
 |---|---|
@@ -180,7 +190,7 @@ Questions live in `docs/agent/INSTRUCTOR-QUESTION-PACK.md` (Q01–Q21). Add new 
 1. **Never guess** a book value, rule, wording or answer; never pick a side of a CONFLICT.
 2. Record the exact blocker in that task's TASKS.json entry (`status: blocked` or `waiting_owner`, evidence `results` line with page/question), add or update the instructor question, and comment on the CLAIM PR with the same text.
 3. Move to the next task `agent-next` gives. A blocked task blocks only its dependents.
-4. Stop (and say so in the PR) before: money, secrets, private images/page text, Will's gates, another agent's claim, editing `acceptance`, or anything outside the owner scope in LOCKS.md.
+4. Stop (and say so in the PR) before: money, secrets, private images/page text, approving an end gate, another agent's live claim, editing `acceptance`, or anything outside the owner scope in LOCKS.md.
 5. If you loop more than twice on the same failure, stop, record what you tried, and move on.
 
 Hark keeps play-testing main and files `F-…` tasks with evidence.

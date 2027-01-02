@@ -1,5 +1,8 @@
 # Shipfitter Trainer — What “Complete and Finished” Must Mean
 
+> **Update 2027-01-02 (F-AUTO-01, Will's authority in AGENTS.md "Owner authority"):** builders merge their own green, verified PRs with a merge commit (never squash) and verify Pages; build tasks finish on the automated done record in `docs/agent/APPROVAL.md` (checker = separate session, or automated evidence after 24 h); P15/P59/P63 are **end gates** — pending Will's judgment of the finished phone demo, no exact words needed, never blocking building (approval order: `THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/chatgpt-autonomous-playbook-2027-01-02.md`). Lines below that say "never merge by automation", "Will's merge word", "verbatim approval" or that Will gates block work are superseded. Privacy, truth-lock and no-money/no-secrets rules are unchanged.
+
+
 Read date for all sources: 2026-12-28. Flags: `verified live` = read in research browser; `index` = search-index extract, not live-verified.
 
 ## Current gate (2026-12-28)

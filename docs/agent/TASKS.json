@@ -492,7 +492,9 @@
     },
     "acceptance": "3 runs highlight fourth dark; conflicts honest",
     "prompt": "prompts/P11.md",
-    "acceptance_sha256": "23690029760eaecf"
+    "acceptance_sha256": "23690029760eaecf",
+    "safe_default": "J0039 J/E vs K/F stays a title-only placeholder in the learner UI: unscored, never drilled, no answer shown (LOCKS 2026-12-29). Nothing depends on P11. Instructor question stays open in INSTRUCTOR-QUESTION-PACK.md; answering it reopens P11 as todo.",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P12",
@@ -640,7 +642,8 @@
     },
     "acceptance": "Leak clean offline HTTPS",
     "prompt": "prompts/P14.md",
-    "acceptance_sha256": "a09b716be72969a6"
+    "acceptance_sha256": "a09b716be72969a6",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P14A",
@@ -701,18 +704,19 @@
   },
   {
     "id": "P15",
-    "title": "WILL GATE demo approval",
+    "title": "END GATE Will judges finished phone demo",
     "phase": "demo",
     "depends": [
-      "P14"
+      "P58"
     ],
     "status": "todo",
     "claim": null,
     "evidence": null,
     "acceptance": "Will approves exact version or fix loop",
     "prompt": "prompts/P15.md",
-    "gate": "will",
-    "acceptance_sha256": "c51297be777fa143"
+    "gate": "will_end",
+    "acceptance_sha256": "c51297be777fa143",
+    "approval_status": "pending Will's judgment of finished phone demo"
   },
   {
     "id": "P16",
@@ -790,7 +794,8 @@
     "evidence": null,
     "acceptance": "Find print no hunting",
     "prompt": "prompts/P18.md",
-    "acceptance_sha256": "c9c8fa2533d8a210"
+    "acceptance_sha256": "c9c8fa2533d8a210",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P19",
@@ -804,7 +809,8 @@
     "evidence": null,
     "acceptance": "Plain+source every term",
     "prompt": "prompts/P19.md",
-    "acceptance_sha256": "7b4d6cb68afea61b"
+    "acceptance_sha256": "7b4d6cb68afea61b",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P20",
@@ -833,7 +839,9 @@
     },
     "acceptance": "Safety gate placeholders",
     "prompt": "prompts/P20.md",
-    "acceptance_sha256": "81b5afe49ff973e1"
+    "acceptance_sha256": "81b5afe49ff973e1",
+    "safe_default": "Standalone safety/PPE parked by owner scope 2026-12-30: existing content preserved unchanged, not a prerequisite of any task. Reopen only on new owner direction.",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P21",
@@ -850,7 +858,8 @@
     "evidence": null,
     "acceptance": "Random blank procedure",
     "prompt": "prompts/P21.md",
-    "acceptance_sha256": "9826f57d40ec41a0"
+    "acceptance_sha256": "9826f57d40ec41a0",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P22",
@@ -867,7 +876,8 @@
     "evidence": null,
     "acceptance": "RFR placeholder not drilled",
     "prompt": "prompts/P22.md",
-    "acceptance_sha256": "9ea2ee4388c5852e"
+    "acceptance_sha256": "9ea2ee4388c5852e",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P23",
@@ -884,7 +894,8 @@
     "evidence": null,
     "acceptance": "NOT TO SCALE taught",
     "prompt": "prompts/P23.md",
-    "acceptance_sha256": "8d17de5b8a792db5"
+    "acceptance_sha256": "8d17de5b8a792db5",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P24",
@@ -901,7 +912,8 @@
     "evidence": null,
     "acceptance": "Derived/UNVERIFIED labelled",
     "prompt": "prompts/P24.md",
-    "acceptance_sha256": "620fc15f9b32c34f"
+    "acceptance_sha256": "620fc15f9b32c34f",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P25",
@@ -918,7 +930,8 @@
     "evidence": null,
     "acceptance": "Second check values",
     "prompt": "prompts/P25.md",
-    "acceptance_sha256": "bc36e0e1f4fb9870"
+    "acceptance_sha256": "bc36e0e1f4fb9870",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P26",
@@ -936,7 +949,8 @@
     "evidence": null,
     "acceptance": "Mismatch flagged",
     "prompt": "prompts/P26.md",
-    "acceptance_sha256": "4d6542bc97e91c51"
+    "acceptance_sha256": "4d6542bc97e91c51",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P27",
@@ -953,7 +967,8 @@
     "evidence": null,
     "acceptance": "Verify chain",
     "prompt": "prompts/P27.md",
-    "acceptance_sha256": "65f60ee7bc0d26ac"
+    "acceptance_sha256": "65f60ee7bc0d26ac",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P28",
@@ -970,7 +985,8 @@
     "evidence": null,
     "acceptance": "Letters verified/placeholder",
     "prompt": "prompts/P28.md",
-    "acceptance_sha256": "a3309fefd1db3fee"
+    "acceptance_sha256": "a3309fefd1db3fee",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P29",
@@ -986,7 +1002,8 @@
     "evidence": null,
     "acceptance": "No work authorization",
     "prompt": "prompts/P29.md",
-    "acceptance_sha256": "01e8ff5e26afd894"
+    "acceptance_sha256": "01e8ff5e26afd894",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P30",
@@ -1003,7 +1020,8 @@
     "evidence": null,
     "acceptance": "Thickest bands",
     "prompt": "prompts/P30.md",
-    "acceptance_sha256": "e4f68f18a4221edb"
+    "acceptance_sha256": "e4f68f18a4221edb",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P31",
@@ -1019,7 +1037,8 @@
     "evidence": null,
     "acceptance": "Source trace",
     "prompt": "prompts/P31.md",
-    "acceptance_sha256": "6b41c2918da83071"
+    "acceptance_sha256": "6b41c2918da83071",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P32",
@@ -1036,7 +1055,8 @@
     "evidence": null,
     "acceptance": "Source trace",
     "prompt": "prompts/P32.md",
-    "acceptance_sha256": "6b41c2918da83071"
+    "acceptance_sha256": "6b41c2918da83071",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P33",
@@ -1053,7 +1073,8 @@
     "evidence": null,
     "acceptance": "Thinner heat limit",
     "prompt": "prompts/P33.md",
-    "acceptance_sha256": "b1ba88cd51e36b96"
+    "acceptance_sha256": "b1ba88cd51e36b96",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P34",
@@ -1070,7 +1091,8 @@
     "evidence": null,
     "acceptance": "Blank document fields",
     "prompt": "prompts/P34.md",
-    "acceptance_sha256": "33c3bda589fa706b"
+    "acceptance_sha256": "33c3bda589fa706b",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P35",
@@ -1087,7 +1109,8 @@
     "evidence": null,
     "acceptance": "Sequence hold points",
     "prompt": "prompts/P35.md",
-    "acceptance_sha256": "14cc0e4cae069bc3"
+    "acceptance_sha256": "14cc0e4cae069bc3",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P36",
@@ -1104,7 +1127,8 @@
     "evidence": null,
     "acceptance": "Per-interval charts",
     "prompt": "prompts/P36.md",
-    "acceptance_sha256": "0d02a05204e5bde0"
+    "acceptance_sha256": "0d02a05204e5bde0",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P37",
@@ -1121,7 +1145,8 @@
     "evidence": null,
     "acceptance": "No invented formulas",
     "prompt": "prompts/P37.md",
-    "acceptance_sha256": "3638f445292a8f53"
+    "acceptance_sha256": "3638f445292a8f53",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P38",
@@ -1139,7 +1164,8 @@
     "evidence": null,
     "acceptance": "Record form frame first",
     "prompt": "prompts/P38.md",
-    "acceptance_sha256": "2eb2436c4c6e7171"
+    "acceptance_sha256": "2eb2436c4c6e7171",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P39",
@@ -1156,7 +1182,8 @@
     "evidence": null,
     "acceptance": "Second checker; repo1 evidence",
     "prompt": "prompts/P39.md",
-    "acceptance_sha256": "c127565a07ff9af5"
+    "acceptance_sha256": "c127565a07ff9af5",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P40",
@@ -1173,7 +1200,8 @@
     "evidence": null,
     "acceptance": "No assigned answers",
     "prompt": "prompts/P40.md",
-    "acceptance_sha256": "c7baa1c21585e864"
+    "acceptance_sha256": "c7baa1c21585e864",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P41",
@@ -1191,7 +1219,8 @@
     "evidence": null,
     "acceptance": "No invented EB numbers",
     "prompt": "prompts/P41.md",
-    "acceptance_sha256": "c39f297cf23d10a4"
+    "acceptance_sha256": "c39f297cf23d10a4",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P42",
@@ -1209,7 +1238,8 @@
     "evidence": null,
     "acceptance": "Intersection INST",
     "prompt": "prompts/P42.md",
-    "acceptance_sha256": "4382fd9a0ac2471f"
+    "acceptance_sha256": "4382fd9a0ac2471f",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P43",
@@ -1225,7 +1255,8 @@
     "evidence": null,
     "acceptance": "F=PxA only",
     "prompt": "prompts/P43.md",
-    "acceptance_sha256": "0f70b89576359880"
+    "acceptance_sha256": "0f70b89576359880",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P44",
@@ -1261,7 +1292,8 @@
     "evidence": null,
     "acceptance": "Practice labelled",
     "prompt": "prompts/P44.md",
-    "acceptance_sha256": "2a4e172e755b1385"
+    "acceptance_sha256": "2a4e172e755b1385",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P45",
@@ -1276,7 +1308,8 @@
     "evidence": null,
     "acceptance": "Keyboard fallback",
     "prompt": "prompts/P45.md",
-    "acceptance_sha256": "f7184225063d707b"
+    "acceptance_sha256": "f7184225063d707b",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P46",
@@ -1291,7 +1324,8 @@
     "evidence": null,
     "acceptance": "Keyboard fallback",
     "prompt": "prompts/P46.md",
-    "acceptance_sha256": "f7184225063d707b"
+    "acceptance_sha256": "f7184225063d707b",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P47",
@@ -1306,7 +1340,8 @@
     "evidence": null,
     "acceptance": "Keyboard fallback",
     "prompt": "prompts/P47.md",
-    "acceptance_sha256": "f7184225063d707b"
+    "acceptance_sha256": "f7184225063d707b",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P48",
@@ -1321,7 +1356,8 @@
     "evidence": null,
     "acceptance": "Keyboard fallback",
     "prompt": "prompts/P48.md",
-    "acceptance_sha256": "f7184225063d707b"
+    "acceptance_sha256": "f7184225063d707b",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P49",
@@ -1336,7 +1372,8 @@
     "evidence": null,
     "acceptance": "Tap/type frame first",
     "prompt": "prompts/P49.md",
-    "acceptance_sha256": "d31931055471805d"
+    "acceptance_sha256": "d31931055471805d",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P50",
@@ -1351,7 +1388,8 @@
     "evidence": null,
     "acceptance": "Extent absent side",
     "prompt": "prompts/P50.md",
-    "acceptance_sha256": "1df7faa9025ced64"
+    "acceptance_sha256": "1df7faa9025ced64",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P51",
@@ -1366,7 +1404,8 @@
     "evidence": null,
     "acceptance": "Place by references",
     "prompt": "prompts/P51.md",
-    "acceptance_sha256": "ca6c95536d83003e"
+    "acceptance_sha256": "ca6c95536d83003e",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P52",
@@ -1386,7 +1425,8 @@
     "evidence": null,
     "acceptance": "No CDN",
     "prompt": "prompts/P52.md",
-    "acceptance_sha256": "f3ee655e07c36b91"
+    "acceptance_sha256": "f3ee655e07c36b91",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P53",
@@ -1403,7 +1443,8 @@
     "evidence": null,
     "acceptance": "Every pack findable printable",
     "prompt": "prompts/P53.md",
-    "acceptance_sha256": "7fb9a29eae0df958"
+    "acceptance_sha256": "7fb9a29eae0df958",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P54",
@@ -1417,7 +1458,8 @@
     "evidence": null,
     "acceptance": "UNVERIFIED count explicit",
     "prompt": "prompts/P54.md",
-    "acceptance_sha256": "01c7659bdeba7ccf"
+    "acceptance_sha256": "01c7659bdeba7ccf",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P55",
@@ -1431,7 +1473,8 @@
     "evidence": null,
     "acceptance": "Manual+axe",
     "prompt": "prompts/P55.md",
-    "acceptance_sha256": "0cddce1923ecc594"
+    "acceptance_sha256": "0cddce1923ecc594",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P56",
@@ -1445,7 +1488,8 @@
     "evidence": null,
     "acceptance": "Offline update safe",
     "prompt": "prompts/P56.md",
-    "acceptance_sha256": "e0e4f898a4dccf18"
+    "acceptance_sha256": "e0e4f898a4dccf18",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P57",
@@ -1459,7 +1503,8 @@
     "evidence": null,
     "acceptance": "Redrawn only if no permission",
     "prompt": "prompts/P57.md",
-    "acceptance_sha256": "5cdd7f2c87549085"
+    "acceptance_sha256": "5cdd7f2c87549085",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P58",
@@ -1475,11 +1520,12 @@
     "evidence": null,
     "acceptance": "Desktop phone live verified",
     "prompt": "prompts/P58.md",
-    "acceptance_sha256": "97adec895d611162"
+    "acceptance_sha256": "97adec895d611162",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P59",
-    "title": "WILL GATE final demo approval",
+    "title": "END GATE final demo approval (after Will likes finished demo)",
     "phase": "demo",
     "depends": [
       "P58",
@@ -1490,8 +1536,9 @@
     "evidence": null,
     "acceptance": "Approve exact version/commit",
     "prompt": "prompts/P59.md",
-    "gate": "will",
-    "acceptance_sha256": "32f55601e88bcc9b"
+    "gate": "will_end",
+    "acceptance_sha256": "32f55601e88bcc9b",
+    "approval_status": "pending Will's judgment of finished phone demo"
   },
   {
     "id": "P60",
@@ -1505,7 +1552,9 @@
     "evidence": null,
     "acceptance": "Version recorded",
     "prompt": "prompts/P60.md",
-    "acceptance_sha256": "c399765d1a7ed545"
+    "acceptance_sha256": "c399765d1a7ed545",
+    "ships_after_judgment": true,
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P61",
@@ -1519,7 +1568,9 @@
     "evidence": null,
     "acceptance": "Static ZIP first tested file",
     "prompt": "prompts/P61.md",
-    "acceptance_sha256": "d806b2751e165f1a"
+    "acceptance_sha256": "d806b2751e165f1a",
+    "ships_after_judgment": true,
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P62",
@@ -1533,11 +1584,13 @@
     "evidence": null,
     "acceptance": "Offline migration hash",
     "prompt": "prompts/P62.md",
-    "acceptance_sha256": "014bd9eea7e378cf"
+    "acceptance_sha256": "014bd9eea7e378cf",
+    "ships_after_judgment": true,
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P63",
-    "title": "WILL GATE laptop acceptance",
+    "title": "END GATE laptop acceptance (only if Will likes finished demo)",
     "phase": "app",
     "depends": [
       "P62"
@@ -1547,8 +1600,9 @@
     "evidence": null,
     "acceptance": "Offline beside book blueprint",
     "prompt": "prompts/P63.md",
-    "gate": "will",
-    "acceptance_sha256": "d890ec5082823658"
+    "gate": "will_end",
+    "acceptance_sha256": "d890ec5082823658",
+    "approval_status": "pending Will's judgment of finished phone demo"
   },
   {
     "id": "P64",
@@ -1562,7 +1616,9 @@
     "evidence": null,
     "acceptance": "Will follows no dev knowledge",
     "prompt": "prompts/P64.md",
-    "acceptance_sha256": "cc972296d8e4d499"
+    "acceptance_sha256": "cc972296d8e4d499",
+    "ships_after_judgment": true,
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "P65",
@@ -1576,7 +1632,9 @@
     "evidence": null,
     "acceptance": "Repo1 before repo2",
     "prompt": "prompts/P65.md",
-    "acceptance_sha256": "a99c5941fc4a20c3"
+    "acceptance_sha256": "a99c5941fc4a20c3",
+    "ships_after_judgment": true,
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "F-P15-03",
@@ -1631,7 +1689,8 @@
     },
     "acceptance": "Look only: text >=12px (labels >=14, instructions >=16), taps >=44px, one app system, no content change",
     "prompt": "prompts/F-P15-03.md",
-    "acceptance_sha256": "9603de7d9309f493"
+    "acceptance_sha256": "9603de7d9309f493",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "F-RFR-01",
@@ -1683,7 +1742,8 @@
     },
     "acceptance": "No RFR 77/65 numbers or conflict in learner UI or bundle; neutral frame-web placeholder only, title-only, unscored, not drilled",
     "prompt": "prompts/F-RFR-01.md",
-    "acceptance_sha256": "c8afcaa8ed4e05f6"
+    "acceptance_sha256": "c8afcaa8ed4e05f6",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "F-MATH-01",
@@ -1732,7 +1792,8 @@
     },
     "acceptance": "Preserve existing math; add synthetic core, distance and fabrication/foundation arithmetic with exact checks, one action per teaching screen, no unverified company rules",
     "prompt": "prompts/F-MATH-01.md",
-    "acceptance_sha256": "0f318ffec8ffc63f"
+    "acceptance_sha256": "0f318ffec8ffc63f",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "F-MATH-02",
@@ -1782,7 +1843,8 @@
     },
     "acceptance": "Add true full-screen math teaching with saved step and reference access; explicit guided intermediate checkpoints for supported arithmetic; decimal feet-inch carry and borrow; preserve all existing modules and unverified labels",
     "prompt": "prompts/F-MATH-02.md",
-    "acceptance_sha256": "892183870848eb8b"
+    "acceptance_sha256": "892183870848eb8b",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "F-MATH-04",
@@ -1823,7 +1885,8 @@
     },
     "acceptance": "Resume Paper Math from Home, preserve separate classic access, validate versioned backups with recovery and absent-record protection, distinguish self-reported readiness, and mix trade and no-trade tenths without changing saved questions.",
     "prompt": "prompts/F-MATH-04.md",
-    "acceptance_sha256": "b5379d09598341ba"
+    "acceptance_sha256": "b5379d09598341ba",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   },
   {
     "id": "F-HANDOFF-01",
@@ -1864,6 +1927,278 @@
     },
     "acceptance": "docs/AI-HANDOFF.md exists, is linked from the top of AGENTS.md, states Will gates exactly as TASKS.json does, and contains no secrets, private page images or Will's answers; docs only",
     "prompt": "prompts/F-HANDOFF-01.md",
-    "acceptance_sha256": "57e7d43c20e0206e"
+    "acceptance_sha256": "57e7d43c20e0206e",
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "ui": false
+  },
+  {
+    "id": "F-P15-01",
+    "title": "No scores in learner text; Test opens on the paper",
+    "phase": "demo",
+    "depends": [
+      "P14A",
+      "P16",
+      "P17"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "No score, scored, clean-reps or 'N of M checked' wording in learner-facing text (internal scored flag kept); badges read VERIFIED or practice only; progress reads 'step N of M'; Test reps open on the paper with the method tab closed; play-check clean at 412x915 and 360x800 on touched screens.",
+    "prompt": "prompts/F-P15-01.md",
+    "acceptance_sha256": "bd82b1c20441658e",
+    "evidence_rule": "docs/agent/APPROVAL.md"
+  },
+  {
+    "id": "F-P15-02",
+    "title": "Job-door options shuffled, no pre-choice spotlight",
+    "phase": "demo",
+    "depends": [
+      "P14A",
+      "P16",
+      "P17"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Job-door options shuffled per rep with a stored seed that survives resume; no spotlight or highlight marks the correct option before the learner chooses; a unit test shows the correct option is not always first across 50 seeded reps.",
+    "prompt": "prompts/F-P15-02.md",
+    "acceptance_sha256": "b9ca77daace0a138",
+    "evidence_rule": "docs/agent/APPROVAL.md"
+  },
+  {
+    "id": "F-P15-04",
+    "title": "Home about one screen plus in-app Install",
+    "phase": "demo",
+    "depends": [
+      "P14A",
+      "P16",
+      "P17"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Home fits about one screen at 412x915 (hero, Continue, the math lessons, More; track list only under Tracks) and an in-app Install button uses beforeinstallprompt and hides when unavailable or installed; play-check clean at 412x915 and 360x800.",
+    "prompt": "prompts/F-P15-04.md",
+    "acceptance_sha256": "d1f0b30b4b734833",
+    "evidence_rule": "docs/agent/APPROVAL.md"
+  },
+  {
+    "id": "F-P16-01",
+    "title": "Feet-and-inches Guided is playable end to end",
+    "phase": "demo",
+    "depends": [
+      "P14A",
+      "P16",
+      "P17"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "In add-ft-in and sub-ft-in Guided every step's blank is a real input or tap target and carries/borrows are drawn; a scripted correct play of 20 random problems per door reaches complete; Skip and Check never strand step 1.",
+    "prompt": "prompts/F-P16-01.md",
+    "acceptance_sha256": "0b426e24a91c5b72",
+    "evidence_rule": "docs/agent/APPROVAL.md"
+  },
+  {
+    "id": "F-P16-02",
+    "title": "Fractions to Decimals key-decimal form consistent",
+    "phase": "demo",
+    "depends": [
+      "P14A",
+      "P16",
+      "P17"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Fractions to Decimals states the expected key-decimal form before step 1 and accepts both short (0.5) and padded (0.500) forms, carrying the accepted form into later steps; tested for every denominator 2 to 32; instructor form question stays open and the choice is unscored until answered.",
+    "prompt": "prompts/F-P16-02.md",
+    "acceptance_sha256": "075a903e2b9bf2de",
+    "evidence_rule": "docs/agent/APPROVAL.md"
+  },
+  {
+    "id": "F-P16-03",
+    "title": "Any valid divisor accepted; finding a divisor taught",
+    "phase": "demo",
+    "depends": [
+      "P14A",
+      "P16",
+      "P17"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Dissect reduce steps accept any common divisor greater than 1 and offer reduce again until lowest terms; the false must-fit message is replaced; a by-hand way to find a divisor is taught as Teaching explanation (not book text) with a twin that really reduces (for example 12/16); only the final lowest-terms answer is checked as final.",
+    "prompt": "prompts/F-P16-03.md",
+    "acceptance_sha256": "f4b9ad61dbb1e6a6",
+    "evidence_rule": "docs/agent/APPROVAL.md"
+  },
+  {
+    "id": "F-P16-04",
+    "title": "Decimal point drawn inside the answer row",
+    "phase": "demo",
+    "depends": [
+      "P14A",
+      "P16",
+      "P17"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "In dec-add Watch, Guided and Solo the dropped decimal point sits inside the answer row so the paper reads the true sum; a snapshot test asserts the answer row text equals the sum; the reverse-check spotlight points at the calculator.",
+    "prompt": "prompts/F-P16-04.md",
+    "acceptance_sha256": "11646f7abe304a8f",
+    "evidence_rule": "docs/agent/APPROVAL.md"
+  },
+  {
+    "id": "F-P16-05",
+    "title": "Solo Blank is really blank",
+    "phase": "demo",
+    "depends": [
+      "P14A",
+      "P16",
+      "P17"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Solo Blank for dec-add pre-prints no decimal points or aligned digit columns; the learner writes both numbers and places each point, and alignment is checked; Guided stays scaffolded.",
+    "prompt": "prompts/F-P16-05.md",
+    "acceptance_sha256": "822ebfdcf70999d2",
+    "evidence_rule": "docs/agent/APPROVAL.md"
+  },
+  {
+    "id": "F-P16-06",
+    "title": "Empty Check counts nothing; second miss reteaches, never reveals",
+    "phase": "demo",
+    "depends": [
+      "P14A",
+      "P16",
+      "P17"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Empty Check says Fill the box first and records nothing; a second miss reteaches with different numbers and resumes without ever showing the assigned box's value; error kinds come from the step type and the default Unit label is gone; tests cover all three.",
+    "prompt": "prompts/F-P16-06.md",
+    "acceptance_sha256": "d75cbd141ca42962",
+    "evidence_rule": "docs/agent/APPROVAL.md"
+  },
+  {
+    "id": "F-P16-07",
+    "title": "Correct door subtitles; red only for a real miss",
+    "phase": "demo",
+    "depends": [
+      "P14A",
+      "P16",
+      "P17"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "add-ft-in, sub-ft-in and frac-to-dec show their own VERIFIED subtitles; red appears only for a real miss, never on unselected or correctly selected chips; play-check clean on those doors.",
+    "prompt": "prompts/F-P16-07.md",
+    "acceptance_sha256": "919a3e9ce138db65",
+    "evidence_rule": "docs/agent/APPROVAL.md"
+  },
+  {
+    "id": "F-P16-08",
+    "title": "FAB asks for thinking, not copying",
+    "phase": "demo",
+    "depends": [
+      "P14A",
+      "P16",
+      "P17"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "The FAB door shows no answer or sample address beside its inputs, puts the question above the model (or collapses the model), and has at least one signed-distance step with fresh numbers, unscored generic practice until the Ch2 2a-2b wording is verified.",
+    "prompt": "prompts/F-P16-08.md",
+    "acceptance_sha256": "232d66a8460c52f3",
+    "evidence_rule": "docs/agent/APPROVAL.md"
+  },
+  {
+    "id": "F-P17-01",
+    "title": "One calculator control, fully visible",
+    "phase": "demo",
+    "depends": [
+      "P14A",
+      "P16",
+      "P17"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "One calculator control per screen; when open, all key rows and the display are visible above the nav at 360x800 and 412x915; the key sequence is shown once; play-check clean.",
+    "prompt": "prompts/F-P17-01.md",
+    "acceptance_sha256": "a2de8edff6dcc3eb",
+    "evidence_rule": "docs/agent/APPROVAL.md"
+  },
+  {
+    "id": "F-P19-01",
+    "title": "Plain words and honest claims",
+    "phase": "demo",
+    "depends": [
+      "P14A",
+      "P16",
+      "P17"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Plain learner words (no Time-Freeze, Mistake Ledger, active shipyard freeze, Scout, Integer math only, Cheat; Checklist renamed), the Chapter 1 title-only contradiction removed, the Mixed-drill wrong-door hint lists every door, and Search and Settings claims match what Adding Fractions does (unscored generic practice, out of Mixed drill by default).",
+    "prompt": "prompts/F-P19-01.md",
+    "acceptance_sha256": "5cc51434d15a2e21",
+    "evidence_rule": "docs/agent/APPROVAL.md"
+  },
+  {
+    "id": "F-AUTO-01",
+    "title": "Autonomous build path; Will end gates",
+    "phase": "demo",
+    "depends": [
+      "P14A"
+    ],
+    "status": "verify",
+    "claim": {
+      "agent": "Hark",
+      "branch": "agent/F-AUTO-01-autonomous-gates",
+      "claimed_at": "Sat 2027-01-02 10:40 AM EST (UTC-05:00)",
+      "expires_at": "Mon 2027-01-04 10:40 AM EST (UTC-05:00)",
+      "pr": 54
+    },
+    "evidence": {
+      "commands": [
+        "node scripts/agent-check.mjs",
+        "node scripts/check-autonomy.mjs",
+        "node scripts/agent-next.mjs",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npm run check:p14a",
+        "node scripts/play-check.mjs --report-only --out docs/agent/evidence/F-AUTO-01/play-check-baseline.json"
+      ],
+      "results": [
+        "Local: agent-check OK (86 tasks, end gates P15/P59/P63, 0 build-path human waits); check-autonomy OK; agent-next NEXT F-P15-01; typecheck clean; 17 files / 166 tests passed; validators OK; build OK; check:p14a PASS.",
+        "Simulations: all fix tasks done -> CHECK P14; failed checks parked on a fix task -> NEXT P18; whole demo done -> WAIT_WILL P15. Negative test: adding gate 'will' or a P21 -> P15 dependency fails agent-check.",
+        "Baseline play-check on app-shell-p17-paper-math-v2: 0 small taps, 0 h-scroll, 0 errors; 415 small-text runs per size (recorded, not fixed here).",
+        "Exact-head CI recorded in the PR before merge."
+      ],
+      "commit": "See PR final head",
+      "pr": 54,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/54",
+      "version": "docs/scripts only; app version unchanged",
+      "screenshots": [],
+      "unverified_count": null,
+      "checker": "GitHub Actions CI + Agent Check + P14A on the exact PR head; done per docs/agent/APPROVAL.md",
+      "verify_started_at": "2027-01-02T16:10:00Z"
+    },
+    "acceptance": "No build task waits on a human: P15, P59 and P63 are Will end gates after the finished phone demo that agent-next never returns as work; build tasks finish on an automated done record (green CI, agent-check, typecheck, tests, validators, build, privacy, acceptance checks, 412x915 and 360x800 play-check) with a non-blocking checker; agent-next returns a real next task; hard safety rules unchanged.",
+    "prompt": "prompts/F-AUTO-01.md",
+    "acceptance_sha256": "0d3b8ba658084478",
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "ui": false
   }
 ]

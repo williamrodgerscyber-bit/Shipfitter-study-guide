@@ -1,0 +1,3746 @@
+{
+  "schema": "play-check/v1",
+  "task": "F-AUTO-01-baseline",
+  "tool": "scripts/play-check.mjs",
+  "commit": "787fd38cd8be22b53f03780b71ab8d62b38541e0",
+  "served": "dist",
+  "version": "app-shell-p17-paper-math-v2",
+  "generated_at": "2027-01-02T15:51:27.311Z",
+  "thresholds": {
+    "instruction_px": 16,
+    "label_px": 14,
+    "badge_px": 12,
+    "tap_px": 44
+  },
+  "device": {
+    "ua": "Pixel 7 Chrome",
+    "isMobile": true,
+    "hasTouch": true,
+    "deviceScaleFactor": 2.625
+  },
+  "viewports": [
+    {
+      "id": "412x915",
+      "width": 412,
+      "height": 915,
+      "screens": 34,
+      "totals": {
+        "text": 415,
+        "taps": 0,
+        "hscroll": 0,
+        "errors": 0
+      },
+      "pass": false,
+      "results": [
+        {
+          "id": "home",
+          "url": "/",
+          "tapped": null,
+          "pass": false,
+          "counts": {
+            "text": 3,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "label",
+                "px": 12.2,
+                "min": 14,
+                "text": "Shipfitter Trainer · Open book"
+              },
+              {
+                "kind": "label",
+                "px": 13.3,
+                "min": 14,
+                "text": "TEACH ME"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "All tracks open from the first launch. A track with no check"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "today",
+          "url": "/?view=today",
+          "tapped": null,
+          "pass": false,
+          "counts": {
+            "text": 2,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "label",
+                "px": 12.2,
+                "min": 14,
+                "text": "Today"
+              },
+              {
+                "kind": "instruction",
+                "px": 14.1,
+                "min": 16,
+                "text": "registered lessons are ready. Chapters 5, 7 and 10 also incl"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "tracks",
+          "url": "/?view=tracks",
+          "tapped": null,
+          "pass": false,
+          "counts": {
+            "text": 6,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "label",
+                "px": 12.2,
+                "min": 14,
+                "text": "Tracks"
+              },
+              {
+                "kind": "instruction",
+                "px": 14.1,
+                "min": 16,
+                "text": "Book pages from the coverage ledger."
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "tracks"
+              },
+              {
+                "kind": "instruction",
+                "px": 14.1,
+                "min": 16,
+                "text": "Sheet faces from the blueprint coverage ledger."
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "track"
+              },
+              {
+                "kind": "instruction",
+                "px": 14.1,
+                "min": 16,
+                "text": "Hands-on build with a teacher."
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "track-ch1-math",
+          "url": "/?view=track&track=ch1-math",
+          "tapped": null,
+          "pass": false,
+          "counts": {
+            "text": 48,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "label",
+                "px": 12.2,
+                "min": 14,
+                "text": "Book chapters"
+              },
+              {
+                "kind": "instruction",
+                "px": 13.4,
+                "min": 16,
+                "text": "Source trace: book · book pp.44-61 (COVERAGE.md Ch1; coverag"
+              },
+              {
+                "kind": "instruction",
+                "px": 14.1,
+                "min": 16,
+                "text": "The book, the blueprint or the instructor is the source of t"
+              },
+              {
+                "kind": "instruction",
+                "px": 15.4,
+                "min": 16,
+                "text": "Decimals to Fractions (Dissect the Decimal)"
+              },
+              {
+                "kind": "label",
+                "px": 13.4,
+                "min": 14,
+                "text": "Built lesson · open"
+              },
+              {
+                "kind": "instruction",
+                "px": 15.4,
+                "min": 16,
+                "text": "Fractions to Decimals (Key-decimal multiplication)"
+              },
+              {
+                "kind": "label",
+                "px": 13.4,
+                "min": 14,
+                "text": "Built lesson · open"
+              },
+              {
+                "kind": "instruction",
+                "px": 15.4,
+                "min": 16,
+                "text": "Adding Fractions"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "lessons",
+          "url": "/?view=lessons",
+          "tapped": null,
+          "pass": false,
+          "counts": {
+            "text": 41,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "SHIPYARD TRAINING CONSOLE"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "CURRENT TARGET"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "Start: Watch Twin → Checklist → Solo blank"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "LAST FREEZE"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "A missed box in Guided shows here."
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "Search doors in your own words"
+              },
+              {
+                "kind": "instruction",
+                "px": 12,
+                "min": 16,
+                "text": "6 built · 9 wait on book"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "generic practice — Adding Fractions book method UNVERIFIED ("
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "topics",
+          "url": "/?view=topics",
+          "tapped": null,
+          "pass": false,
+          "counts": {
+            "text": 106,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "MATH & BLUEPRINT TOPIC MAP"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "Search all topics"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "1. Core Math & Conversions"
+              },
+              {
+                "kind": "instruction",
+                "px": 12,
+                "min": 16,
+                "text": "Built and verified. Opens the Adding Decimals lesson."
+              },
+              {
+                "kind": "instruction",
+                "px": 12,
+                "min": 16,
+                "text": "Synthetic arithmetic practice · book-specific method not yet"
+              },
+              {
+                "kind": "instruction",
+                "px": 12,
+                "min": 16,
+                "text": "Synthetic arithmetic practice · book-specific method not yet"
+              },
+              {
+                "kind": "instruction",
+                "px": 12,
+                "min": 16,
+                "text": "Synthetic arithmetic practice · book-specific method not yet"
+              },
+              {
+                "kind": "instruction",
+                "px": 12,
+                "min": 16,
+                "text": "Built and verified. Opens the Adding Feet and Inches lesson."
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "search",
+          "url": "/?view=search",
+          "tapped": null,
+          "pass": false,
+          "counts": {
+            "text": 1,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "label",
+                "px": 12.8,
+                "min": 14,
+                "text": "REFERENCE FINDER"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "mistakes",
+          "url": "/?view=mistakes",
+          "tapped": null,
+          "pass": false,
+          "counts": {
+            "text": 1,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "label",
+                "px": 12.2,
+                "min": 14,
+                "text": "Mistakes"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "progress",
+          "url": "/?view=progress",
+          "tapped": null,
+          "pass": false,
+          "counts": {
+            "text": 1,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "label",
+                "px": 12.2,
+                "min": 14,
+                "text": "Progress"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "settings",
+          "url": "/?view=settings",
+          "tapped": null,
+          "pass": false,
+          "counts": {
+            "text": 2,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "label",
+                "px": 12.2,
+                "min": 14,
+                "text": "Settings"
+              },
+              {
+                "kind": "instruction",
+                "px": 13.4,
+                "min": 16,
+                "text": "Version"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-to-frac",
+          "url": "/?door=dec-to-frac",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 11,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Dissect the decimal with the matching key fractions, combine"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Worked step"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "3 decimal places means 8ths. Write 8 as the common bottom."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Choose the fraction denominator"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Dissect the decimal"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Convert pieces and add"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Find a common divisor if needed"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-to-frac-twin",
+          "url": "/?door=dec-to-frac&stage=twin",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 11,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Dissect the decimal with the matching key fractions, combine"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Worked step"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "3 decimal places means 8ths. Write 8 as the common bottom."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Choose the fraction denominator"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Dissect the decimal"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Convert pieces and add"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Find a common divisor if needed"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-to-frac-guided",
+          "url": "/?door=dec-to-frac&stage=guided",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 9,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Dissect the decimal with the matching key fractions, combine"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Choose the fraction denominator"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Dissect the decimal"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Convert pieces and add"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Find a common divisor if needed"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Reduce the top"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Reduce the bottom"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-to-frac-solo",
+          "url": "/?door=dec-to-frac&stage=solo",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 3,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Solo Blank Mode — Practice under active shipyard freeze."
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Fresh numbers. Work at your pace. Your book, notes and calcu"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-to-dec",
+          "url": "/?door=frac-to-dec",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 9,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Common bottom, rename, tops, reduce, check. UNVERIFIED gener"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Worked step"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Use the key table: 1/32 = 0.03125."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Find the matching key decimal"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Remove the decimal point"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Multiply by the numerator"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Restore the decimal point"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-to-dec-twin",
+          "url": "/?door=frac-to-dec&stage=twin",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 9,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Common bottom, rename, tops, reduce, check. UNVERIFIED gener"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Worked step"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Use the key table: 1/32 = 0.03125."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Find the matching key decimal"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Remove the decimal point"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Multiply by the numerator"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Restore the decimal point"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-to-dec-guided",
+          "url": "/?door=frac-to-dec&stage=guided",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 7,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Common bottom, rename, tops, reduce, check. UNVERIFIED gener"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Find the matching key decimal"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Remove the decimal point"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Multiply by the numerator"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Restore the decimal point"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Check by division on the calculator"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-to-dec-solo",
+          "url": "/?door=frac-to-dec&stage=solo",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 3,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Solo Blank Mode — Practice under active shipyard freeze."
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Fresh numbers. Work at your pace. Your book, notes and calcu"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-add",
+          "url": "/?door=frac-add",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 13,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Common bottom, rename, tops, reduce, check. UNVERIFIED gener"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "UNVERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Worked step"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "6 and 3 both go into 6. Write 6."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Pick a common bottom"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Rename the first top"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Rename the second top"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add the tops"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-add-twin",
+          "url": "/?door=frac-add&stage=twin",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 13,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Common bottom, rename, tops, reduce, check. UNVERIFIED gener"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "UNVERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Worked step"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "6 and 3 both go into 6. Write 6."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Pick a common bottom"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Rename the first top"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Rename the second top"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add the tops"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-add-guided",
+          "url": "/?door=frac-add&stage=guided",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 11,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Common bottom, rename, tops, reduce, check. UNVERIFIED gener"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "UNVERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Pick a common bottom"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Rename the first top"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Rename the second top"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add the tops"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Write the common divisor"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Cross out the old numbers"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-add-solo",
+          "url": "/?door=frac-add&stage=solo",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 3,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Solo Blank Mode — Practice under active shipyard freeze."
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "UNVERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Fresh numbers. Work at your pace. Your book, notes and calcu"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-add",
+          "url": "/?door=dec-add",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 9,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Align decimal points & fill trailing zero before adding."
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Worked step"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Write 4.75 on top and 2.6 under it, each digit in its place,"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Line up points."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Fill zero."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add columns."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Drop point straight down."
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-add-twin",
+          "url": "/?door=dec-add&stage=twin",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 9,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Align decimal points & fill trailing zero before adding."
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Worked step"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Write 4.75 on top and 2.6 under it, each digit in its place,"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Line up points."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Fill zero."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add columns."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Drop point straight down."
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-add-guided",
+          "url": "/?door=dec-add&stage=guided",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 7,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Align decimal points & fill trailing zero before adding."
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Line up points."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Fill zero."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add columns."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Drop point straight down."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Reverse-check."
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-add-solo",
+          "url": "/?door=dec-add&stage=solo",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 3,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Solo Blank Mode — Practice under active shipyard freeze."
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Fresh numbers. Work at your pace. Your book, notes and calcu"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "add-ft-in",
+          "url": "/?door=add-ft-in",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 12,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Common bottom, rename, tops, reduce, check. UNVERIFIED gener"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Worked step"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "4 + 8 = 12 tenths."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add tenths"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Regroup 10 tenths as 1 inch"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add whole inches and carry"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Regroup 12 inches as 1 foot"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "add-ft-in-twin",
+          "url": "/?door=add-ft-in&stage=twin",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 12,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Common bottom, rename, tops, reduce, check. UNVERIFIED gener"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Worked step"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "4 + 8 = 12 tenths."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add tenths"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Regroup 10 tenths as 1 inch"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add whole inches and carry"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Regroup 12 inches as 1 foot"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "add-ft-in-guided",
+          "url": "/?door=add-ft-in&stage=guided",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 10,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Common bottom, rename, tops, reduce, check. UNVERIFIED gener"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add tenths"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Regroup 10 tenths as 1 inch"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add whole inches and carry"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Regroup 12 inches as 1 foot"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add feet and carry"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Calculator: convert top measure"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "add-ft-in-solo",
+          "url": "/?door=add-ft-in&stage=solo",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 3,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Solo Blank Mode — Practice under active shipyard freeze."
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Fresh numbers. Work at your pace. Your book, notes and calcu"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "sub-ft-in",
+          "url": "/?door=sub-ft-in",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 12,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Common bottom, rename, tops, reduce, check. UNVERIFIED gener"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Worked step"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Top tenths 3 is smaller than 8. Borrow 1 whole inch = 10 ten"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Borrow 10 tenths only if needed"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Subtract tenths"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Borrow 12 inches only if needed"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Subtract whole inches"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "sub-ft-in-twin",
+          "url": "/?door=sub-ft-in&stage=twin",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 12,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Common bottom, rename, tops, reduce, check. UNVERIFIED gener"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Worked step"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Top tenths 3 is smaller than 8. Borrow 1 whole inch = 10 ten"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Borrow 10 tenths only if needed"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Subtract tenths"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Borrow 12 inches only if needed"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Subtract whole inches"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "sub-ft-in-guided",
+          "url": "/?door=sub-ft-in&stage=guided",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 10,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Common bottom, rename, tops, reduce, check. UNVERIFIED gener"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Borrow 10 tenths only if needed"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Subtract tenths"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Borrow 12 inches only if needed"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Subtract whole inches"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Subtract feet"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Calculator: convert top measure"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "sub-ft-in-solo",
+          "url": "/?door=sub-ft-in&stage=solo",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 3,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Solo Blank Mode — Practice under active shipyard freeze."
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Fresh numbers. Work at your pace. Your book, notes and calcu"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "360x800",
+      "width": 360,
+      "height": 800,
+      "screens": 34,
+      "totals": {
+        "text": 415,
+        "taps": 0,
+        "hscroll": 0,
+        "errors": 0
+      },
+      "pass": false,
+      "results": [
+        {
+          "id": "home",
+          "url": "/",
+          "tapped": null,
+          "pass": false,
+          "counts": {
+            "text": 3,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "label",
+                "px": 12.2,
+                "min": 14,
+                "text": "Shipfitter Trainer · Open book"
+              },
+              {
+                "kind": "label",
+                "px": 13.3,
+                "min": 14,
+                "text": "TEACH ME"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "All tracks open from the first launch. A track with no check"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "today",
+          "url": "/?view=today",
+          "tapped": null,
+          "pass": false,
+          "counts": {
+            "text": 2,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "label",
+                "px": 12.2,
+                "min": 14,
+                "text": "Today"
+              },
+              {
+                "kind": "instruction",
+                "px": 14.1,
+                "min": 16,
+                "text": "registered lessons are ready. Chapters 5, 7 and 10 also incl"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "tracks",
+          "url": "/?view=tracks",
+          "tapped": null,
+          "pass": false,
+          "counts": {
+            "text": 6,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "label",
+                "px": 12.2,
+                "min": 14,
+                "text": "Tracks"
+              },
+              {
+                "kind": "instruction",
+                "px": 14.1,
+                "min": 16,
+                "text": "Book pages from the coverage ledger."
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "tracks"
+              },
+              {
+                "kind": "instruction",
+                "px": 14.1,
+                "min": 16,
+                "text": "Sheet faces from the blueprint coverage ledger."
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "track"
+              },
+              {
+                "kind": "instruction",
+                "px": 14.1,
+                "min": 16,
+                "text": "Hands-on build with a teacher."
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "track-ch1-math",
+          "url": "/?view=track&track=ch1-math",
+          "tapped": null,
+          "pass": false,
+          "counts": {
+            "text": 48,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "label",
+                "px": 12.2,
+                "min": 14,
+                "text": "Book chapters"
+              },
+              {
+                "kind": "instruction",
+                "px": 13.4,
+                "min": 16,
+                "text": "Source trace: book · book pp.44-61 (COVERAGE.md Ch1; coverag"
+              },
+              {
+                "kind": "instruction",
+                "px": 14.1,
+                "min": 16,
+                "text": "The book, the blueprint or the instructor is the source of t"
+              },
+              {
+                "kind": "instruction",
+                "px": 15.4,
+                "min": 16,
+                "text": "Decimals to Fractions (Dissect the Decimal)"
+              },
+              {
+                "kind": "label",
+                "px": 13.4,
+                "min": 14,
+                "text": "Built lesson · open"
+              },
+              {
+                "kind": "instruction",
+                "px": 15.4,
+                "min": 16,
+                "text": "Fractions to Decimals (Key-decimal multiplication)"
+              },
+              {
+                "kind": "label",
+                "px": 13.4,
+                "min": 14,
+                "text": "Built lesson · open"
+              },
+              {
+                "kind": "instruction",
+                "px": 15.4,
+                "min": 16,
+                "text": "Adding Fractions"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "lessons",
+          "url": "/?view=lessons",
+          "tapped": null,
+          "pass": false,
+          "counts": {
+            "text": 41,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "SHIPYARD TRAINING CONSOLE"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "CURRENT TARGET"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "Start: Watch Twin → Checklist → Solo blank"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "LAST FREEZE"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "A missed box in Guided shows here."
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "Search doors in your own words"
+              },
+              {
+                "kind": "instruction",
+                "px": 12,
+                "min": 16,
+                "text": "6 built · 9 wait on book"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "generic practice — Adding Fractions book method UNVERIFIED ("
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "topics",
+          "url": "/?view=topics",
+          "tapped": null,
+          "pass": false,
+          "counts": {
+            "text": 106,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "MATH & BLUEPRINT TOPIC MAP"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "Search all topics"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "1. Core Math & Conversions"
+              },
+              {
+                "kind": "instruction",
+                "px": 12,
+                "min": 16,
+                "text": "Built and verified. Opens the Adding Decimals lesson."
+              },
+              {
+                "kind": "instruction",
+                "px": 12,
+                "min": 16,
+                "text": "Synthetic arithmetic practice · book-specific method not yet"
+              },
+              {
+                "kind": "instruction",
+                "px": 12,
+                "min": 16,
+                "text": "Synthetic arithmetic practice · book-specific method not yet"
+              },
+              {
+                "kind": "instruction",
+                "px": 12,
+                "min": 16,
+                "text": "Synthetic arithmetic practice · book-specific method not yet"
+              },
+              {
+                "kind": "instruction",
+                "px": 12,
+                "min": 16,
+                "text": "Built and verified. Opens the Adding Feet and Inches lesson."
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "search",
+          "url": "/?view=search",
+          "tapped": null,
+          "pass": false,
+          "counts": {
+            "text": 1,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "label",
+                "px": 12.8,
+                "min": 14,
+                "text": "REFERENCE FINDER"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "mistakes",
+          "url": "/?view=mistakes",
+          "tapped": null,
+          "pass": false,
+          "counts": {
+            "text": 1,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "label",
+                "px": 12.2,
+                "min": 14,
+                "text": "Mistakes"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "progress",
+          "url": "/?view=progress",
+          "tapped": null,
+          "pass": false,
+          "counts": {
+            "text": 1,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "label",
+                "px": 12.2,
+                "min": 14,
+                "text": "Progress"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "settings",
+          "url": "/?view=settings",
+          "tapped": null,
+          "pass": false,
+          "counts": {
+            "text": 2,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "label",
+                "px": 12.2,
+                "min": 14,
+                "text": "Settings"
+              },
+              {
+                "kind": "instruction",
+                "px": 13.4,
+                "min": 16,
+                "text": "Version"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-to-frac",
+          "url": "/?door=dec-to-frac",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 11,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Dissect the decimal with the matching key fractions, combine"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Worked step"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "3 decimal places means 8ths. Write 8 as the common bottom."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Choose the fraction denominator"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Dissect the decimal"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Convert pieces and add"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Find a common divisor if needed"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-to-frac-twin",
+          "url": "/?door=dec-to-frac&stage=twin",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 11,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Dissect the decimal with the matching key fractions, combine"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Worked step"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "3 decimal places means 8ths. Write 8 as the common bottom."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Choose the fraction denominator"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Dissect the decimal"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Convert pieces and add"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Find a common divisor if needed"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-to-frac-guided",
+          "url": "/?door=dec-to-frac&stage=guided",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 9,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Dissect the decimal with the matching key fractions, combine"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Choose the fraction denominator"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Dissect the decimal"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Convert pieces and add"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Find a common divisor if needed"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Reduce the top"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Reduce the bottom"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-to-frac-solo",
+          "url": "/?door=dec-to-frac&stage=solo",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 3,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Solo Blank Mode — Practice under active shipyard freeze."
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Fresh numbers. Work at your pace. Your book, notes and calcu"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-to-dec",
+          "url": "/?door=frac-to-dec",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 9,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Common bottom, rename, tops, reduce, check. UNVERIFIED gener"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Worked step"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Use the key table: 1/32 = 0.03125."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Find the matching key decimal"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Remove the decimal point"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Multiply by the numerator"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Restore the decimal point"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-to-dec-twin",
+          "url": "/?door=frac-to-dec&stage=twin",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 9,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Common bottom, rename, tops, reduce, check. UNVERIFIED gener"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Worked step"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Use the key table: 1/32 = 0.03125."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Find the matching key decimal"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Remove the decimal point"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Multiply by the numerator"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Restore the decimal point"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-to-dec-guided",
+          "url": "/?door=frac-to-dec&stage=guided",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 7,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Common bottom, rename, tops, reduce, check. UNVERIFIED gener"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Find the matching key decimal"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Remove the decimal point"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Multiply by the numerator"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Restore the decimal point"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Check by division on the calculator"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-to-dec-solo",
+          "url": "/?door=frac-to-dec&stage=solo",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 3,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Solo Blank Mode — Practice under active shipyard freeze."
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Fresh numbers. Work at your pace. Your book, notes and calcu"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-add",
+          "url": "/?door=frac-add",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 13,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Common bottom, rename, tops, reduce, check. UNVERIFIED gener"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "UNVERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Worked step"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "6 and 3 both go into 6. Write 6."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Pick a common bottom"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Rename the first top"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Rename the second top"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add the tops"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-add-twin",
+          "url": "/?door=frac-add&stage=twin",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 13,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Common bottom, rename, tops, reduce, check. UNVERIFIED gener"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "UNVERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Worked step"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "6 and 3 both go into 6. Write 6."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Pick a common bottom"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Rename the first top"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Rename the second top"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add the tops"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-add-guided",
+          "url": "/?door=frac-add&stage=guided",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 11,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Common bottom, rename, tops, reduce, check. UNVERIFIED gener"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "UNVERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Pick a common bottom"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Rename the first top"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Rename the second top"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add the tops"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Write the common divisor"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Cross out the old numbers"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "frac-add-solo",
+          "url": "/?door=frac-add&stage=solo",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 3,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Solo Blank Mode — Practice under active shipyard freeze."
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "UNVERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Fresh numbers. Work at your pace. Your book, notes and calcu"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-add",
+          "url": "/?door=dec-add",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 9,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Align decimal points & fill trailing zero before adding."
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Worked step"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Write 4.75 on top and 2.6 under it, each digit in its place,"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Line up points."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Fill zero."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add columns."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Drop point straight down."
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-add-twin",
+          "url": "/?door=dec-add&stage=twin",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 9,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Align decimal points & fill trailing zero before adding."
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Worked step"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Write 4.75 on top and 2.6 under it, each digit in its place,"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Line up points."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Fill zero."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add columns."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Drop point straight down."
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-add-guided",
+          "url": "/?door=dec-add&stage=guided",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 7,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Align decimal points & fill trailing zero before adding."
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Line up points."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Fill zero."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add columns."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Drop point straight down."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Reverse-check."
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "dec-add-solo",
+          "url": "/?door=dec-add&stage=solo",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 3,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Solo Blank Mode — Practice under active shipyard freeze."
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Fresh numbers. Work at your pace. Your book, notes and calcu"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "add-ft-in",
+          "url": "/?door=add-ft-in",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 12,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Common bottom, rename, tops, reduce, check. UNVERIFIED gener"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Worked step"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "4 + 8 = 12 tenths."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add tenths"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Regroup 10 tenths as 1 inch"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add whole inches and carry"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Regroup 12 inches as 1 foot"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "add-ft-in-twin",
+          "url": "/?door=add-ft-in&stage=twin",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 12,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Common bottom, rename, tops, reduce, check. UNVERIFIED gener"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Worked step"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "4 + 8 = 12 tenths."
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add tenths"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Regroup 10 tenths as 1 inch"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add whole inches and carry"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Regroup 12 inches as 1 foot"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "add-ft-in-guided",
+          "url": "/?door=add-ft-in&stage=guided",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 10,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Common bottom, rename, tops, reduce, check. UNVERIFIED gener"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add tenths"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Regroup 10 tenths as 1 inch"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add whole inches and carry"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Regroup 12 inches as 1 foot"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Add feet and carry"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Calculator: convert top measure"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "add-ft-in-solo",
+          "url": "/?door=add-ft-in&stage=solo",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 3,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Solo Blank Mode — Practice under active shipyard freeze."
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Fresh numbers. Work at your pace. Your book, notes and calcu"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "sub-ft-in",
+          "url": "/?door=sub-ft-in",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 12,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Common bottom, rename, tops, reduce, check. UNVERIFIED gener"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Worked step"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Top tenths 3 is smaller than 8. Borrow 1 whole inch = 10 ten"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Borrow 10 tenths only if needed"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Subtract tenths"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Borrow 12 inches only if needed"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Subtract whole inches"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "sub-ft-in-twin",
+          "url": "/?door=sub-ft-in&stage=twin",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 12,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Common bottom, rename, tops, reduce, check. UNVERIFIED gener"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Worked step"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Top tenths 3 is smaller than 8. Borrow 1 whole inch = 10 ten"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Borrow 10 tenths only if needed"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Subtract tenths"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Borrow 12 inches only if needed"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Subtract whole inches"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "sub-ft-in-guided",
+          "url": "/?door=sub-ft-in&stage=guided",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 10,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Common bottom, rename, tops, reduce, check. UNVERIFIED gener"
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Borrow 10 tenths only if needed"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Subtract tenths"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Borrow 12 inches only if needed"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Subtract whole inches"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Subtract feet"
+              },
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Calculator: convert top measure"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        },
+        {
+          "id": "sub-ft-in-solo",
+          "url": "/?door=sub-ft-in&stage=solo",
+          "tapped": "Home (tap blocked)",
+          "pass": false,
+          "counts": {
+            "text": 3,
+            "taps": 0,
+            "hscroll": 0,
+            "errors": 0
+          },
+          "samples": {
+            "text": [
+              {
+                "kind": "instruction",
+                "px": 15,
+                "min": 16,
+                "text": "Solo Blank Mode — Practice under active shipyard freeze."
+              },
+              {
+                "kind": "label",
+                "px": 12,
+                "min": 14,
+                "text": "VERIFIED"
+              },
+              {
+                "kind": "instruction",
+                "px": 14,
+                "min": 16,
+                "text": "Fresh numbers. Work at your pace. Your book, notes and calcu"
+              }
+            ],
+            "taps": [],
+            "hscroll": null,
+            "errors": []
+          }
+        }
+      ]
+    }
+  ],
+  "pass": false
+}

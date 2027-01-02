@@ -49,7 +49,7 @@ npm run proof      # regenerate proof/ + docs/proof-cockpit-v4.md from demo/
 
 ## One source truth (P03)
 
-- The app source truth is `src/` on `main` in this repo. Make changes on a task branch, then merge to `main` only with the required checks and Will's merge word.
+- The app source truth is `src/` on `main` in this repo. Make changes on a task branch, then merge to `main` with a merge commit once every required check is green and the work is play-verified (Will's authority 2026-12-30 and 2027-01-02, see AGENTS.md; Will judges only the finished demo).
 - `demo/` and `preview-slice2/` are matching build outputs. `npm run build` writes `dist/`; copy `dist/` to both. Never edit them by hand.
 - `preview-slice1/` is frozen history. `proof/` and `docs/proof-cockpit-v4.md` are generated evidence. `THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/` is layout reference only.
 - AI Studio is retired as a source. No AI Studio project is in this repo. The app has no AI, no API key and no network call.
