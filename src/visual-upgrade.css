@@ -1078,3 +1078,12 @@ body {
 #root .notebook .nb-work caption {
   font-size: 14px;
 }
+
+/* Math navigation and lesson labels share the phone reading-size floor. */
+#root :is(.p05-kicker,.p05-door-meta,.notebook article>small,.hc-console-kicker,
+.hc-tile-label,.hc-tile-meta,.hc-search label,.hc-door-note,.hc-quicklabs-label,
+.tl-kicker,.sf-kicker,.ad-verified) { font-size:14px !important; }
+#root :is(.p05-foot,.p05-note,.p05-sec-note,.p05-source,.p05-door-title,
+.hc-sec-note,.hc-wait,.hc-wait b,.hc-data-note,.hc-foot,.tl-group-head h2,
+.tl-row-note,.ad-subtitle,.ad-feedback .ck-coach strong,.ad-feedback .ck-coach span,
+.ad-checklist li span:not(.ad-n),.ad-solo-note) { font-size:16px !important; line-height:1.4; }

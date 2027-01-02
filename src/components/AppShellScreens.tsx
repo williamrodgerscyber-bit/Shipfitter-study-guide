@@ -1,3 +1,4 @@
+import {TeacherDoors} from './PaperTeacher';
 import {hasPaperRecovery,readPaper} from '../engine/paperRecord';
 import {titles} from '../engine/paperCourse';
 import {PaperCourse} from './PaperCourse';
@@ -151,10 +152,11 @@ export function ShellHome({ save, resumeText, onContinue, onGo, onOpenDoor, onOp
     <div className="p05-screen" data-testid="p05-home">
       <section className="p05-hero" aria-labelledby="p05-home-title">
         <span className="p05-kicker">Shipfitter Trainer · Open book</span>
-        <h1 id="p05-home-title">Learn the math. Drill the procedure.</h1>
+        <h1 id="p05-home-title">Learn on paper.</h1>
+        <TeacherDoors />
         <PaperCourse />
         <p className="p05-lede">
-          Start with math: recognize the problem, learn the procedure, follow along, then repeat with new numbers. Blueprint practice applies these skills.
+          Use the notebook for saved notes and all 22 skills.
         </p>
         <div className="p05-hero-row">
           <span className="p05-pill p05-pill-open">{fresh ? 'Classic · Fresh start' : 'Classic · in progress'}</span>
