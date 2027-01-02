@@ -39,5 +39,19 @@
   "done_record_schema": "docs/agent/APPROVAL.md: task evidence.done_record {mode:'automated', task, version, commit (40-char main sha), pr, recorded_at (ISO), recorded_by, evidence_path -> auto-done/v1 JSON}",
   "checker_timeout_hours": 24,
   "claim_expiry_hours": 48,
-  "next_step_rule": "node scripts/agent-next.mjs: RESUME own unexpired claim (AGENT_NAME), else lowest-ID ready F-* fix (or TAKEOVER expired claim), else CHECK a verify task this session may check (separate session now, anyone after 24h), else lowest-ID ready todo; end gates P15/P59/P63 are never work (WAIT_WILL only when the finished demo is ready for Will)"
+  "next_step_rule": "node scripts/agent-next.mjs: RESUME own unexpired claim (AGENT_NAME), else lowest-ID ready F-* fix (or TAKEOVER expired claim), else CHECK a verify task this session may check (separate session now, anyone after 24h), else lowest-ID ready todo; end gates P15/P59/P63 are never work (WAIT_WILL only when the finished demo is ready for Will)",
+  "math_first": {
+    "authority": "math-only-build-first-locks-2027-01-02.md",
+    "path": [
+      "F-MATH-05",
+      "F-MATH-06",
+      "F-MATH-07",
+      "F-MATH-08",
+      "F-MATH-09",
+      "F-MATH-10",
+      "F-MATH-11",
+      "P58"
+    ],
+    "scope": "Phone demo only. Preserve deferred acceptance, content and saves. No end gate changes."
+  }
 }
