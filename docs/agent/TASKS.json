@@ -1824,5 +1824,46 @@
     "acceptance": "Resume Paper Math from Home, preserve separate classic access, validate versioned backups with recovery and absent-record protection, distinguish self-reported readiness, and mix trade and no-trade tenths without changing saved questions.",
     "prompt": "prompts/F-MATH-04.md",
     "acceptance_sha256": "b5379d09598341ba"
+  },
+  {
+    "id": "F-HANDOFF-01",
+    "title": "AI handoff doc for autonomous building",
+    "phase": "demo",
+    "depends": [
+      "P14A"
+    ],
+    "status": "verify",
+    "claim": {
+      "agent": "Hark",
+      "branch": "agent/F-HANDOFF-01-ai-handoff",
+      "claimed_at": "2027-01-02T15:45:00.000Z",
+      "expires_at": "2027-01-04T15:45:00.000Z",
+      "pr": 53
+    },
+    "evidence": {
+      "commands": [
+        "node scripts/agent-check.mjs",
+        "node scripts/agent-next.mjs",
+        "npm run typecheck",
+        "npm test",
+        "npm run build",
+        "npm run check:p14a"
+      ],
+      "results": [
+        "Local on ce29f92: agent-check OK (72 tasks); agent-next NEXT P18; typecheck clean; 17 test files / 166 tests passed; validate:coverage and validate:packs OK; build OK; check:p14a PASS.",
+        "Docs only: no app code, data, tests, acceptance, version or VERIFIED status changed.",
+        "Exact-head CI recorded in PR 53 before merge."
+      ],
+      "commit": "See PR 53 final head",
+      "pr": 53,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/53",
+      "version": "docs only; app version unchanged",
+      "screenshots": [],
+      "unverified_count": null,
+      "checker": "GitHub Actions CI + Agent Check + P14A on the exact PR head"
+    },
+    "acceptance": "docs/AI-HANDOFF.md exists, is linked from the top of AGENTS.md, states Will gates exactly as TASKS.json does, and contains no secrets, private page images or Will's answers; docs only",
+    "prompt": "prompts/F-HANDOFF-01.md",
+    "acceptance_sha256": "57e7d43c20e0206e"
   }
 ]
