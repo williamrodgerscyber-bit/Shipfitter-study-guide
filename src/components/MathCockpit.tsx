@@ -894,7 +894,9 @@ export function MathCockpit(props: MathCockpitProps) {
                 ? 'Dissect the decimal with the matching key fractions, combine, reduce if needed, and verify.'
                 : door.id === 'fab-location'
                   ? 'Frame = fore/aft · Axis = AMA/BMA height · Buttock = off-centerline. Check any named existing-structure reference too. FAB is a memory aid; follow the numbered cell sequence.'
-                  : 'Common bottom, rename, tops, reduce, check. UNVERIFIED generic practice.'
+                  : door.id === 'add-ft-in' || door.id === 'sub-ft-in'
+                    ? '10 tenths = 1 inch. 12 inches = 1 foot.'
+                    : 'Common bottom, rename, tops, reduce, check. UNVERIFIED generic practice.'
         }
         leadText={leadText}
         panel={mode === 'jump' ? <><div className="ck-jump" data-testid="jump-banner"><span>{props.jumpLabel} Practice numbers only.</span><button type="button" className="sf-btn sf-btn-accent" onClick={props.onReturn}>Return to saved job</button></div>{panel}</> : panel}

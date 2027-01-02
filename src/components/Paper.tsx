@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react';
+import { Fragment, type ReactElement } from 'react';
 import type { BlankInst, Cell, Entries, PaperRow, ProblemInst } from '../engine/types';
 
 /** How each blank shows: live input, his written value, an empty spotlit box (Twin before), or hidden (future). */
@@ -90,20 +90,29 @@ export function Paper({ inst, entries, upToStep, blankView, frozenBlank, spot = 
       if (view === 'hidden') return <span key={key} className="pp-g" />;
       const on = entries[bl.id] === '1';
       const live = view === 'active' && !!onChange;
+      const trade = bl.id === 'borrowTenths' || bl.id === 'borrowFoot';
+      const tradeNote = live
+        ? 'Tap to trade. Leave off to keep. Then Check.'
+        : !on ? 'No trade'
+        : bl.id === 'borrowFoot' ? '−1 ft → +12 in'
+        : inst.params.topInches === 0 ? 'Trade 1 ft for 12 in first. Use 1 in for 10 tenths. Mark the foot trade next.'
+        : '−1 in → +10 tenths';
       return (
-        <button
-          key={key}
-          type="button"
-          className={`pp-mark${on ? ' is-on' : ''}${frozen ? ' is-frozen' : ''}${live || view === 'empty' ? ' is-spot' : ''}`}
-          aria-pressed={on}
-          aria-label={bl.label}
-          data-blank={bl.id}
-          data-blank-view={view}
-          disabled={!live || frozen}
-          onClick={() => live && !frozen && onChange!(bl.id, on ? '' : '1')}
-        >
-          {on ? `✓ ${bl.label.replace('Cross out', 'Crossed out')}` : bl.label}
-        </button>
+        <Fragment key={key}>
+          <button
+            type="button"
+            className={`pp-mark${on ? ' is-on' : ''}${frozen ? ' is-frozen' : ''}${live || view === 'empty' ? ' is-spot' : ''}`}
+            aria-pressed={on}
+            aria-label={bl.label}
+            data-blank={bl.id}
+            data-blank-view={view}
+            disabled={!live || frozen}
+            onClick={() => live && !frozen && onChange!(bl.id, on ? '' : '1')}
+          >
+            {on ? `✓ ${bl.label.replace('Cross out', 'Crossed out')}` : bl.label}
+          </button>
+          {trade && (live || view === 'filled') && <small>{tradeNote}</small>}
+        </Fragment>
       );
     }
     if (bl.kind === 'choice') {
