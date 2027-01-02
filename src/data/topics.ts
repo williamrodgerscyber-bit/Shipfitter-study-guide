@@ -45,9 +45,9 @@ export function getDoorForTopic(topic: Topic): ReturnType<typeof getDoor> {
 export type TopicTone = 'ver' | 'unv' | 'lock';
 
 export function topicTag(topic: Topic): { text: string; tone: TopicTone } {
-  if (isTopicBuilt(topic)) return { text: 'VERIFIED · scored', tone: 'ver' };
+  if (isTopicBuilt(topic)) return { text: 'VERIFIED', tone: 'ver' };
   if (isTopicLocked(topic)) return { text: 'LOCKED · reference only', tone: 'lock' };
-  return { text: 'TITLE ONLY · not scored', tone: 'unv' };
+  return { text: 'TITLE ONLY', tone: 'unv' };
 }
 
 export function topicNote(topic: Topic): string {
@@ -55,8 +55,8 @@ export function topicNote(topic: Topic): string {
     const door = getDoor(topic.registry_id!);
     return `Built and verified. Opens the ${door?.title ?? 'lesson'} lesson.`;
   }
-  if (isTopicLocked(topic)) return 'Title only. Do not teach or score as fact until the book or blueprint confirms it.';
-  return 'Title only for now. The lesson is not built yet. Not scored.';
+  if (isTopicLocked(topic)) return 'Title only. Do not teach until the book or blueprint confirms it.';
+  return 'Title only for now. The lesson is not built yet.';
 }
 
 export function normTopic(s: string): string {

@@ -69,7 +69,7 @@ export interface MathCockpitShellProps {
   note: string;
   feedback?: ReactNode;
   tabs: SheetTab[];
-  activeTab: SheetTab;
+  activeTab: SheetTab | null;
   onTab: (tab: SheetTab) => void;
   sheetContent: ReactNode;
   /** Hide the sheet body and keep only the tab bar (e.g. Solo Time-Freeze, Blueprint drawer). */
@@ -328,7 +328,7 @@ export function MathCockpitShell({
       <section
         className={`ad-sheet${sheetCollapsed ? ' is-collapsed' : ''}${drawer ? ' is-drawer' : ''}`}
         aria-label="Help and tools"
-        data-tab={activeTab}
+        data-tab={activeTab ?? 'paper'}
       >
         <div className="ad-sheet-handle" aria-hidden="true" />
         <div className="ad-tabbar" role="tablist" aria-label="Help tabs">
@@ -346,7 +346,7 @@ export function MathCockpitShell({
             </button>
           ))}
         </div>
-        <div className="ad-sheet-body" role="region" aria-label={`${TAB_LABEL[activeTab]} panel`} tabIndex={0}>{sheetContent}</div>
+        {activeTab && <div className="ad-sheet-body" role="region" aria-label={`${TAB_LABEL[activeTab]} panel`} tabIndex={0}>{sheetContent}</div>}
       </section>
 
       <nav className="ad-bottom-nav" aria-label="Step navigation">

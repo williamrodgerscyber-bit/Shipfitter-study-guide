@@ -20,7 +20,7 @@ export function StatusTag({ door }: { door: DoorEntry }) {
   const scored = isScored(door);
   return (
     <span className={`ck-status ${scored ? 'is-ver' : 'is-unv'}`} data-scored={String(scored)}>
-      {scored ? 'VERIFIED · scored' : 'UNVERIFIED · unscored'}
+      {scored ? 'VERIFIED' : 'Practice only'}
       {!scored && <span className="ck-status-note"> — {door.status_note}</span>}
     </span>
   );
@@ -173,7 +173,7 @@ interface BpContent {
 }
 
 const BP_FLAGS = [
-  'Frame-web exception: waiting on instructor — not taught, not scored.',
+  'Frame-web exception: waiting on instructor — title only.',
   'J0039 J/E (Sheet 19) vs K/F (JSI): paired conflict — stop and ask; no chosen pair is drilled.',
   'Bevel 6-3 inference; C1V.2 root / angle UNVERIFIED.',
   'EB procedure, tolerances, and page ranges await the book, blueprint, or instructor.',
@@ -314,7 +314,7 @@ export function BlueprintDrawer({ initial = 'epl', onClose }: { initial?: BpCate
           </ol>
         </div>
         <div className="ad-bp-flags" data-testid="bp-flags">
-          <b>FLAGGED UNSCORED — CONFIRM WITH BOOK / BLUEPRINT / INSTRUCTOR</b>
+          <b>NEEDS CONFIRMATION — CONFIRM WITH BOOK / BLUEPRINT / INSTRUCTOR</b>
           <ul>
             {BP_FLAGS.map((flag) => (
               <li key={flag}>{flag}</li>

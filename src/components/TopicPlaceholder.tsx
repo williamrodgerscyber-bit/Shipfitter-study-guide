@@ -94,12 +94,12 @@ export function TopicPlaceholder({ topicId, onTopics, onHome, onOpenDoor }: Topi
         <h2 id="tph-card-title">This page has the title only.</h2>
         {locked ? (
           <p>
-            Do not teach or score this as fact until the book or blueprint confirms it. No method, values, or answers
+            Keep this as a title only until the book or blueprint confirms it. No method, values, or answers
             are shown here yet.
           </p>
         ) : (
           <p>
-            The lesson is not built yet. Nothing here is taught as fact, and nothing here is scored. The title stays in
+            The lesson is not built yet. This is a reference title only. The title stays in
             the list so this topic is easy to find.
           </p>
         )}

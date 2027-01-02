@@ -447,8 +447,8 @@ export function MathCockpit(props: MathCockpitProps) {
   if (door.engine === 'math') {
     const isDecAdd = door.id === 'dec-add';
     const decTabs: SheetTab[] = mode === 'test' ? ['cheat', 'calc', 'blueprint'] : ['teach', 'cheat', 'calc', 'blueprint'];
-    const fallbackTab: SheetTab = mode === 'test' ? 'cheat' : 'teach';
-    const activeDecTab: SheetTab = sheet && decTabs.includes(sheet) ? sheet : fallbackTab;
+    const fallbackTab = mode === 'test' ? null : 'teach';
+    const activeDecTab: SheetTab | null = sheet && decTabs.includes(sheet) ? sheet : fallbackTab;
 
     const currentTplForSheet: StepTemplate | null =
       stage === 'twin' ? tplOf(twinInst.steps[twinStep].tpl) : stage === 'guided' ? tplOf(gStep.tpl) : null;
@@ -749,11 +749,10 @@ export function MathCockpit(props: MathCockpitProps) {
         );
       }
       if (s.solved) {
-        const clean = s.freezes === 0 && !s.skipped && !s.helped;
         const weak = weakest();
         const weakStepTitle = weak ? door.steps.find((x) => x.mistake_ledger_key === weak)?.title : null;
         fb.push(
-          <Coach key="solo-done" kind="good" title={clean ? 'Clean rep ✓' : 'Rep done'}>
+          <Coach key="solo-done" kind="good" title="Work checked">
             {`Answer: ${soloInst.answer}. ${s.freezes ? `Freezes: ${s.freezes}. ` : ''}${s.helped ? 'Help was opened. ' : ''}${
               weakStepTitle ? `Weak step on record: ${weakStepTitle}. New numbers bring it back more often.` : ''
             }`}
@@ -904,9 +903,9 @@ export function MathCockpit(props: MathCockpitProps) {
         feedback={feedback}
         tabs={decTabs}
         activeTab={activeDecTab}
-        onTab={(t) => openSheet(t)}
+        onTab={(t) => openSheet(mode === 'test' && sheet === t ? null : t)}
         sheetContent={sheetContent}
-        sheetCollapsed={stage === 'solo' && !!solo.frozen}
+        sheetCollapsed={!activeDecTab || (stage === 'solo' && !!solo.frozen)}
         drawer={sheet === 'blueprint'}
         onBack={onBack}
         backDisabled={backDisabled}
@@ -1008,7 +1007,7 @@ export function MathCockpit(props: MathCockpitProps) {
     const viewAfter = (id: string): BlankView => ((tmap.get(id) ?? 0) <= twinStep ? 'filled' : 'hidden');
     body = (
       <div data-testid="twin" data-twin-id={door.twin_id ?? ''}>
-        <div className="ck-kicker">Watch Twin — a worked example with different numbers. Nothing is scored here.</div>
+        <div className="ck-kicker">Watch Twin — a worked example with different numbers.</div>
         {reading(twinInst.prompt, s.spot.includes('prompt'), s.spot[0] ?? '')}
         <StepBar index={twinStep} total={twinInst.steps.length} title={s.title} done={twinInst.steps.map((_, i) => i < twinStep)} />
         <Paper inst={twinInst} entries={before} upToStep={twinStep} blankView={viewBefore} spot={s.spot} label="BEFORE" />
@@ -1122,8 +1121,7 @@ export function MathCockpit(props: MathCockpitProps) {
     body = (
       <div data-testid="solo" data-solved={String(s.solved)}>
         <div className="ck-kicker">
-          Solo blank — fresh numbers, no checklist. {isScored(door) ? (mode === 'test' ? 'Scored test rep.' : 'Scored rep.') : 'Practice rep (unscored).'}
-          {props.mastery && mode === 'study' && <span className="ck-reps"> Clean reps: {props.mastery.cleanReps} of {props.mastery.reps}</span>}
+          Solo blank — fresh numbers, no checklist. {isScored(door) ? 'VERIFIED' : 'Practice only'}
         </div>
         {reading(soloInst.prompt, false, soloInst.steps[solo.step]?.spot[0] ?? '')}
         <Paper inst={soloInst} entries={s.entries} upToStep={Infinity} blankView={viewSolo} frozenBlank={s.frozen?.blank} onChange={setEntry} label="Your paper" testId="paper-solo" />
@@ -1141,7 +1139,7 @@ export function MathCockpit(props: MathCockpitProps) {
         {!s.solved && frozenButton(checkSolo, 'Check')}
         {s.solved && (
           <div className="ck-done">
-            <Coach kind="good" title={s.freezes === 0 && !s.skipped && !s.helped ? 'Clean rep ✓' : 'Rep done'}>
+            <Coach kind="good" title="Work checked">
               {`Answer: ${soloInst.answer}. ${s.freezes ? `Freezes: ${s.freezes}. ` : ''}${s.helped ? 'Help was opened. ' : ''}${
                 weakTitle ? `Weak step on record: ${weakTitle}. New numbers bring it back more often.` : ''
               }`}

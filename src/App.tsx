@@ -146,8 +146,8 @@ function resumeText(save: SaveData): string {
     const d = ds.stage === 'guided' ? ds.guided : ds.solo;
     if (!d) return ds.stage === 'guided' ? 'Guided · Step 1' : 'Solo blank';
     if (ds.stage === 'guided') return `Guided · Step ${d.step + 1} of ${d.done.length}${d.solved ? ' · done' : ''}`;
-    const left = d.done.filter((x) => !x).length;
-    return `Solo blank · ${d.solved ? 'rep done — new numbers next' : `${d.done.length - left} of ${d.done.length} steps checked`}`;
+    const next = Math.max(0, d.done.indexOf(false));
+    return `Solo blank · ${d.solved ? 'rep done — new numbers next' : `Step ${next + 1} of ${d.done.length}`}`;
   }
   if (door.engine === 'job' || door.engine === 'placeholder') {
     const j = save.jobs[door.id];
