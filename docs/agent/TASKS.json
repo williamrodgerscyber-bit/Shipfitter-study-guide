@@ -1983,7 +1983,7 @@
       "P16",
       "P17"
     ],
-    "status": "in_progress",
+    "status": "verify",
     "claim": {
       "agent": "Codex-Paper-3",
       "branch": "agent/F-P15-01-paper-first",
@@ -1991,7 +1991,31 @@
       "expires_at": "2027-01-04T16:49:28+00:00",
       "pr": 56
     },
-    "evidence": null,
+    "evidence": {
+      "commands": [
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npm run check:p14a",
+        "node scripts/agent-check.mjs",
+        "node scripts/play-check.mjs --task F-P15-01 --out docs/agent/evidence/F-P15-01/play-check.json"
+      ],
+      "results": [
+        "170 tests passed. PR CI 53327912270, privacy 53327912254 and Agent Check 53327912243 passed.",
+        "Home to mixed practice, choose operation and toggle method on 360, 390, 412 and laptop passed. Reviewed both play-check screenshot grids."
+      ],
+      "commit": "de84356d0d3ecbabc7405d2f4dd24af210976775",
+      "pr": 56,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/56",
+      "version": "app-shell-p17-teacher-v2",
+      "checker": "Pending separate session or timeout per APPROVAL.md",
+      "verify_started_at": "2027-01-02T16:58:48.976209+00:00",
+      "screenshots": [],
+      "play_check": "docs/agent/evidence/F-P15-01/play-check.json",
+      "unverified_count": 1
+    },
     "acceptance": "No score, scored, clean-reps or 'N of M checked' wording in learner-facing text (internal scored flag kept); badges read VERIFIED or practice only; progress reads 'step N of M'; Test reps open on the paper with the method tab closed; play-check clean at 412x915 and 360x800 on touched screens.",
     "prompt": "prompts/F-P15-01.md",
     "acceptance_sha256": "bd82b1c20441658e",
