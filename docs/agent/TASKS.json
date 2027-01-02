@@ -1838,7 +1838,7 @@
       "branch": "agent/F-HANDOFF-01-ai-handoff",
       "claimed_at": "2027-01-02T15:45:00.000Z",
       "expires_at": "2027-01-04T15:45:00.000Z",
-      "pr": null
+      "pr": 53
     },
     "evidence": {
       "commands": [
@@ -1850,11 +1850,13 @@
         "npm run check:p14a"
       ],
       "results": [
-        "Pending exact-head CI; local results recorded in the PR."
+        "Local on ce29f92: agent-check OK (72 tasks); agent-next NEXT P18; typecheck clean; 17 test files / 166 tests passed; validate:coverage and validate:packs OK; build OK; check:p14a PASS.",
+        "Docs only: no app code, data, tests, acceptance, version or VERIFIED status changed.",
+        "Exact-head CI recorded in PR 53 before merge."
       ],
-      "commit": null,
-      "pr": null,
-      "url": null,
+      "commit": "See PR 53 final head",
+      "pr": 53,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/53",
       "version": "docs only; app version unchanged",
       "screenshots": [],
       "unverified_count": null,
