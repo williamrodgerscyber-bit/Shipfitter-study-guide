@@ -6,6 +6,10 @@ Repos: this one (`williamrodgerscyber-bit/Shipfitter-study-guide`) is **public**
 
 ---
 
+## Math-first queue update · F-MATH-05
+
+The owner’s math-only build-first locks supersede the legacy full-course order and snapshots below. Follow STATE.math_first and the computed queue. F-MATH-05 introduces a shared teaching screen on decimal-inch tenths. F-MATH-06 through F-MATH-11 cover the remaining math sequence and release checks. P58 retains its original acceptance and points to that math evidence. Excluded chapters and their composite audits are parked, with original acceptance unchanged. The personal end gates remain pending. Do not turn a verified slice into a completed demo claim.
+
 ## 1. Goal and definition of done
 
 **Goal:** Will becomes proficient, on his own, at shipfitting math and blueprint reading as taught in his *Shipfitting Fundamentals* book (Electric Boat training) and the training blueprint packet.

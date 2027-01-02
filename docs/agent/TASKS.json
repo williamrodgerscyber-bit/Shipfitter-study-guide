@@ -2256,7 +2256,7 @@
       "P16",
       "P17"
     ],
-    "status": "in_progress",
+    "status": "verify",
     "claim": {
       "agent": "Codex-Paper-3",
       "branch": "agent/F-MATH-05-shared-teacher",
@@ -2264,7 +2264,33 @@
       "expires_at": "2027-01-04T16:33:51Z",
       "pr": 55
     },
-    "evidence": null,
+    "evidence": {
+      "commands": [
+        "node scripts/agent-check.mjs",
+        "node scripts/check-autonomy.mjs",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npm run check:p14a",
+        "node scripts/play-check.mjs --task F-MATH-05 --out docs/agent/evidence/F-MATH-05/play-check.json --shots /tmp/shots3"
+      ],
+      "results": [
+        "168 tests passed. Candidate CI 53326357932, privacy 53326358011, agent 53326357963 passed.",
+        "36 screens per size passed. Reviewed both screenshot grids plus dedicated learner traces at 360, 390, 412 and 1366.",
+        "Typed errors and correct inputs, no automatic personal answers, no session storage of personal inputs, tab resume, worksheet PDF and voice-unavailable fallback verified. Local voice callbacks simulated."
+      ],
+      "commit": "c3e4986d9f8484945b0b0c7ae1393ee4916b0baf",
+      "pr": 55,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/55",
+      "version": "app-shell-p17-teacher-v1",
+      "checker": "Pending separate session or timeout per APPROVAL.md",
+      "verify_started_at": "2027-01-02T16:43:48.742779+00:00",
+      "screenshots": [],
+      "play_check": "docs/agent/evidence/F-MATH-05/play-check.json",
+      "unverified_count": 2
+    },
     "acceptance": "Use the existing Paper Math app. Demonstrate both tenths operations through rectangular Home doors, a toggled skill menu, pinned problem with active part, local read and replay, watch/together/blank flow, six-part step context, aligned locked-format notebook with step checks and hints, stacked equal order and procedure, blank print, explicit random and private own-number entry. Preserve existing records and classic practice.",
     "prompt": "prompts/F-MATH-05.md",
     "acceptance_sha256": "5336c266c63979f4",
