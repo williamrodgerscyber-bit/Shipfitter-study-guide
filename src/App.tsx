@@ -346,7 +346,7 @@ export default function App() {
   const doReset = () => {
     if (window.confirm('Reset classic practice only? Paper Math stays unchanged. A classic backup is kept.')) {
       setSave(resetSave());
-      setDataMsg('Classic practice reset.');
+      setDataMsg('Progress reset. Only classic practice changed. Paper Math is unchanged.');
     }
   };
 
