@@ -13,3 +13,6 @@ Do not batch past a judgment gate. Each slice: branch from main, small PR, tests
 Visible/findable from Home door; sidebar toggle + Home; problem locked visible; context changes; placeholders mirror paper; Order/Procedure equal stacked swap bright/dark; voice+highlight sync; replay exact step slow; blank random twin; exact-step check; no score gate blocking learning; works phone + laptop fullscreen; offline after load; no private material in build.
 ## Report format
 Verified live state / Slice built / Preview link / Tap path / Checklist / UNVERIFIED / Next slice / One decision needed or none. Claim finished only with live evidence + Will judgment.
+
+## Approval order — Will 2027-01-02
+P15/P59/P63 do not block building. Nothing needs Will's exact words until phone demo completely done and judged. No approval before complete demo. Desktop/laptop only if he likes finished demo.

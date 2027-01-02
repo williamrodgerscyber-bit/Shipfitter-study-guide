@@ -10,3 +10,6 @@ Weld symbols Ch2G pp114-122,133-134 + Exercise9: symbol+real joint, arrow near/f
 Mixed Numbers, Adding Decimals, Fabrication Math, Weld Symbols, Home, Fractions, Feet/Inches, Conversion. Pictures are look/flow base; exact symbols/wording from book, not mockup text.
 ## Build gates
 One Trainer only, no rebuild/new prototype. ChatGPT builds, Scout checks vs this spec/book, Will phone/laptop judgment, Hark final audit after demo complete. PR50 slice gate before batching.
+
+## Approval order — Will 2027-01-02
+Nothing needs Will's exact approval words until the phone demo is completely done. Everything must be done on the demo before he approves anything. He will not approve anything until it is completely done. If he likes the finished demo, then it goes on his desktop/laptop. P15/P59/P63 are end gates after demo judgment, not blockers to building the demo.
