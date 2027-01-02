@@ -3,57 +3,36 @@ import { groups, titles, lesson, feedback } from '../engine/paperCourse';
 import { checkPracticeNumber } from '../engine/topicDrills';
 import './PaperCourse.css';
 
-const key = 'sf-paper:' + location.pathname + ':1';
-const fresh = () => ({
-  seed: Math.floor(Math.random() * 2 ** 32),
-  answer: '',
-  scratch: '',
-  attempt: '',
-  step: 0,
-  hints: 0,
-  mid: '',
-  checked: false,
-  independent: false,
-  helped: false,
-  done: false,
-});
-type Page = ReturnType<typeof fresh>;
-type Book = { id: number; mode: string; pages: Record<number, Page> };
-function read(): Book {
+import {
+  paperKey,
+  fresh,
+  readPaper,
+  type Page,
+  type Book,
+} from '../engine/paperRecord';
+const empty: Book = { id: 0, mode: '', pages: {} };
+function read() {
   try {
-    const b = JSON.parse(localStorage.getItem(key) ?? 'null');
-    if (
-      b &&
-      Object.values<Page>(b.pages).every(
-        (p) =>
-          Number.isSafeInteger(p.seed) &&
-          typeof p.answer === 'string' &&
-          typeof p.attempt === 'string' &&
-          Number.isInteger(p.step) &&
-          p.step >= 0,
-      ) &&
-      Number.isInteger(b.id) &&
-      titles[b.id] &&
-      b.pages &&
-      typeof b.pages === 'object' &&
-      typeof b.mode === 'string'
-    )
-      return b;
-  } catch {}
-  return { id: 0, mode: '', pages: {} };
+    return { book: readPaper() ?? empty, blocked: false };
+  } catch {
+    return { book: empty, blocked: true };
+  }
 }
 
 export function PaperCourse() {
-  const [book, set] = useState(read);
+  const [initialRecord] = useState(read);
+  const [book, set] = useState(initialRecord.book);
+  const [failed, fail] = useState(false);
   const [detail, expand] = useState(false);
   const ref = useRef<HTMLDialogElement>(null);
   const { id, pages, mode } = book;
   const [initial] = useState(fresh);
   const page = pages[id] ?? initial;
-  const p = lesson(id, page.seed);
+  const p = lesson(id, page.seed, page.contrast === true);
   let offset = 1;
-  let example = lesson(id, page.seed + offset);
-  while (example.ask === p.ask) example = lesson(id, page.seed + 104729 * ++offset);
+  let example = lesson(id, page.seed + offset, page.contrast === true);
+  while (example.ask === p.ask)
+    example = lesson(id, page.seed + 104729 * ++offset, page.contrast === true);
   const teach = mode === 'Teach Me',
     help = mode === 'Help Me';
   const card = teach ? example : p;
@@ -82,16 +61,20 @@ export function PaperCourse() {
     const old = pages[next];
     const q = { ...fresh(), independent, done: !!old?.done };
     while (
-      lesson(next, q.seed).ask === p.ask ||
-      lesson(next, q.seed).ask === example.ask
+      lesson(next, q.seed, true).ask === p.ask ||
+      lesson(next, q.seed, true).ask === example.ask
     )
       q.seed += 104729;
     set({ mode: 'Practice', id: next, pages: { ...pages, [next]: q } });
   }
   useEffect(() => {
     try {
-      localStorage.setItem(key, JSON.stringify(book));
-    } catch {}
+      if (initialRecord.blocked || book === initialRecord.book) return;
+      localStorage.setItem(paperKey, JSON.stringify(book));
+      fail(false);
+    } catch {
+      fail(true);
+    }
   }, [book]);
   useEffect(() => {
     if (mode) {
@@ -102,25 +85,57 @@ export function PaperCourse() {
   const cp = p.checkpoint;
   const match = cp && checkPracticeNumber(page.mid, cp.expected) === 'match';
   let n = 0;
+  const leave = (next: string) =>
+    set({
+      ...book,
+      mode: next,
+      resume: mode && mode !== 'Choose' ? mode : book.resume,
+    });
+  const resume = () =>
+    go(
+      book.resume ??
+        (page.answer || page.scratch || page.independent
+          ? 'Practice'
+          : 'Teach Me'),
+    );
+  if (initialRecord.blocked)
+    return (
+      <p>
+        Paper Math storage is unavailable or damaged. Your record has not been
+        replaced.
+      </p>
+    );
   return (
     <>
-      <button
-        className="p05-btn p05-btn-primary"
-        onClick={() => set({ ...book, mode: 'Choose' })}
-      >
+      {failed && (
+        <p role="alert">
+          Changes could not be saved. Copy your notes before leaving.
+        </p>
+      )}
+      <button className="p05-btn p05-btn-primary" onClick={resume}>
+        {pages[id]
+          ? 'Continue Paper Math · ' + titles[id]
+          : 'Start Adding Decimals'}
+      </button>
+      <button className="p05-btn" onClick={() => leave('Choose')}>
         Open paper math · {titles.length} skills
       </button>
       <dialog
         className="pcourse"
         ref={ref}
-        onCancel={() => go('')}
+        onCancel={() => leave('')}
         aria-label="Paper math"
       >
         <div className="pcwrap">
+          {failed && (
+            <p role="alert">
+              Changes are unsaved. Copy your notes before leaving.
+            </p>
+          )}
           <header>
-            <button onClick={() => go('Choose')}>All skills</button>
+            <button onClick={() => leave('Choose')}>All skills</button>
             <small>Paper math</small>
-            <button onClick={() => set({ ...book, mode: '' })}>Home</button>
+            <button onClick={() => leave('')}>Home</button>
           </header>
           {mode === 'Choose' ? (
             <>
@@ -129,10 +144,7 @@ export function PaperCourse() {
                 Use paper and a calculator. Choose any skill. A ✓ means you
                 marked it ready after independent work.
               </p>
-              <button
-                className="primary"
-                onClick={() => go(pages[id]?.answer ? 'Practice' : 'Teach Me')}
-              >
+              <button className="primary" onClick={resume}>
                 Continue · {titles[id]}
               </button>
               {groups.map(([group, ...items]) => (
@@ -212,9 +224,11 @@ export function PaperCourse() {
                 )}
                 {teach && index >= 2 && id < 2 && (
                   <pre>
-                    {id === 0
-                      ? '+1 whole ← 10 tenths'
-                      : '−1 whole → +10 tenths'}
+                    {example.trade === false
+                      ? 'No trade needed'
+                      : id === 0
+                        ? '+1 whole ← 10 tenths'
+                        : '−1 whole → +10 tenths'}
                   </pre>
                 )}
                 {id >= 13 && <small>Practice sketch · not to scale</small>}

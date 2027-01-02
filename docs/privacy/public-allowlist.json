@@ -83,6 +83,16 @@
     ".png",
     ".woff2"
   ],
+  "reviewedUiReferencesSha256": {
+    "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/media-generation-create-tall-laptop-fullscreen-0-1d14de0f-8467-4fed-8e9c-7850302bbcaf.webp": "3fd55aa934baf174e30144b9be7678af2860b394564bcd190da2b1a5bc69a0ca",
+    "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/media-generation-edit-exact-adding-decimals-scr-0-75520a4f-0e3b-4d52-8ca9-41b22effe3df.webp": "407a18fd18d972893d5e1ffce47b9183d672f19b4e4a4912463da21eae0e0344",
+    "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/media-generation-edit-exact-screen-labels-only-0-83ac04cf-9065-4af4-a452-204a8dd4c636.webp": "6721b438a720404b19502adc0445a93e0d557e7a8600efbd62edb723608a7b77",
+    "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/media-generation-edit-this-exact-mixed-numbers-0-fa5c06e6-7828-4e12-a2a9-ff21505b11e4.webp": "4fef38129b91d0ca4b6e666fc8e94677d5f2457adff08a90bd9f98c216855f27",
+    "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/media-generation-tall-laptop-fullscreen-fractio-0-7ae5be98-fc99-4b9e-a02b-3e250fe68a94.webp": "4c785ce85204ed42673923ecfe5bd1048cc21bf8dd03b1e2e0e0a31ec2262ad8",
+    "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/media-generation-tall-laptop-fullscreen-fractio-0-a02b9aa3-646f-4ae1-b987-3bc6cd464e64.webp": "05fd4743bca898decf9ee57536e470c2a3e4f90ec63fb3140f6bb0f86080841c",
+    "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/media-generation-tall-laptop-fullscreen-shipfit-0-dfe0d46b-b2f8-4ea8-8915-6d5cdc768d94.webp": "aba926865e0b301ca23748c7baae0756e2959f3cce2bcab22724e7e607ad6081",
+    "THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/media-generation-tall-laptop-fullscreen-subtrac-0-f1ba4abc-aaab-43fa-a252-19ecadab94c6.webp": "91d90ef1e4d4d26a9451e6f3cd711b0be0793ecac94e33196a4c9823a2cb86c5"
+  },
   "unknownBinaryPolicy": "deny",
   "historyBundleExceptions": [
     {

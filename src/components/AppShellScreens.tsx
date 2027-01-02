@@ -1,3 +1,5 @@
+import {hasPaperRecovery,readPaper} from '../engine/paperRecord';
+import {titles} from '../engine/paperCourse';
 import {PaperCourse} from './PaperCourse';
 import {isFrame} from '../engine/frameDistance';
 import {isInput} from '../engine/heatInput';
@@ -101,10 +103,10 @@ function ContinueCard({
   const resumeDoor = getDoor(save.last);
   return (
     <section className="p05-card p05-continue" aria-labelledby="p05-continue-title">
-      <h2 id="p05-continue-title">Continue</h2>
+      <h2 id="p05-continue-title">Classic practice</h2>
       {fresh ? (
         <p>
-          Fresh start. Nothing is opened on this device yet. Pick any track below, or start the built lesson
+          Choose a classic track or open
           <strong> Adding Decimals</strong>.
         </p>
       ) : (
@@ -115,12 +117,12 @@ function ContinueCard({
       )}
       <div className="p05-btn-row">
         {fresh ? (
-          <button type="button" className="p05-btn p05-btn-primary" onClick={() => onOpenDoor('dec-add')}>
-            Start Adding Decimals
+          <button type="button" className="p05-btn" onClick={() => onOpenDoor('dec-add')}>
+            Classic · Adding Decimals
           </button>
         ) : (
-          <button type="button" className="p05-btn p05-btn-primary" onClick={onContinue}>
-            Continue lesson
+          <button type="button" className="p05-btn" onClick={onContinue}>
+            Continue classic lesson
           </button>
         )}
         <button type="button" className="p05-btn" onClick={() => onGo('tracks')}>
@@ -155,7 +157,7 @@ export function ShellHome({ save, resumeText, onContinue, onGo, onOpenDoor, onOp
           Start with math: recognize the problem, learn the procedure, follow along, then repeat with new numbers. Blueprint practice applies these skills.
         </p>
         <div className="p05-hero-row">
-          <span className="p05-pill p05-pill-open">{fresh ? 'Fresh start' : 'In progress'}</span>
+          <span className="p05-pill p05-pill-open">{fresh ? 'Classic · Fresh start' : 'Classic · in progress'}</span>
           <span className="p05-pill">{counts.openTracks} tracks open</span>
           <span className="p05-pill">{counts.builtLessons} built lessons</span>
         </div>
@@ -319,7 +321,7 @@ export function TodayScreen({ save, resumeText, onContinue, onGo, onOpenDoor, on
       <section className="p05-card" aria-labelledby="p05-today-practice">
         <h2 id="p05-today-practice">Built lessons you can open now</h2>
         <div className="p05-btn-row">
-          <button type="button" className="p05-btn p05-btn-primary" onClick={() => onOpenDoor('dec-add')}>
+          <button type="button" className="p05-btn" onClick={() => onOpenDoor('dec-add')}>
             Adding Decimals
           </button>
           <button type="button" className="p05-btn p05-btn-primary" onClick={() => onOpenDoor('dec-to-frac')}>
@@ -675,6 +677,14 @@ export interface ProgressProps {
   onOpenDoor: (id: string) => void;
 }
 
+function PaperProgress(){
+ try{
+  const book=readPaper();
+  return <section className="p05-card"><h2>Paper Math</h2><p>Ready is your own reminder. It does not certify mastery.</p>
+   {book?.pages[book.id]?<><p>Last skill · {titles[book.id]} · teaching step {book.pages[book.id].step+1}</p>
+   {Object.entries(book.pages).map(([i,p])=><p key={i}>{titles[Number(i)]} · {p.done?'Ready (self-marked)':'Opened'}{p.scratch?' · notes saved':''}</p>)}</>:<p>No paper skills opened yet.</p>}</section>
+ }catch{return <p>Paper Math record unavailable. Saved data has been left intact.</p>}
+}
 export function ProgressScreen({ save, onGo, onOpenDoor }: ProgressProps) {
   const rows = listPractice(save);
   const counts = shellCounts(save);
@@ -685,14 +695,15 @@ export function ProgressScreen({ save, onGo, onOpenDoor }: ProgressProps) {
         <span className="p05-kicker">Progress</span>
         <h1>Your practice record.</h1>
         <p className="p05-lede">
-          This is your own record on this device. It shows what you opened and tried. It stays in this browser only.
+          This is your own record on this device. It shows what you opened and tried. Settings lets you export a copy.
         </p>
       </header>
 
+      <PaperProgress />
       <section className="p05-card" aria-labelledby="p05-progress-practice">
-        <h2 id="p05-progress-practice">Practice so far</h2>
+        <h2 id="p05-progress-practice">Classic practice so far</h2>
         {fresh || rows.length === 0 ? (
-          <p>Fresh start. Nothing is opened on this device yet. Every track is ready when you are.</p>
+          <p>No classic lessons opened yet.</p>
         ) : (
           <ul className="p05-door-list">
             {rows.map((row) => (
@@ -749,6 +760,7 @@ export function ProgressScreen({ save, onGo, onOpenDoor }: ProgressProps) {
 /* ---------------- Settings ---------------- */
 
 export interface SettingsProps {
+  onRecover: () => void;
   dataMsg: string | null;
   hasBackup: boolean;
   onExport: () => void;
@@ -758,7 +770,7 @@ export interface SettingsProps {
   onGo: (target: ShellTarget) => void;
 }
 
-export function SettingsScreen({ dataMsg, hasBackup, onExport, onImport, onRestore, onReset, onGo }: SettingsProps) {
+export function SettingsScreen({ onRecover,dataMsg, hasBackup, onExport, onImport, onRestore, onReset, onGo }: SettingsProps) {
   const fileRef = useRef<HTMLInputElement>(null);
   return (
     <div className="p05-screen" data-testid="p05-settings">
@@ -770,7 +782,7 @@ export function SettingsScreen({ dataMsg, hasBackup, onExport, onImport, onResto
 
       <section className="p05-card" aria-labelledby="p05-settings-data">
         <h2 id="p05-settings-data">Saved on this device</h2>
-        <p>Export creates a SHA-256 checked file. Import verifies it and backs up this device's current record before restoring. Reset also keeps a backup in this app folder's single save key.</p>
+        <p>Export saves Paper Math (including personal notes and Ready marks) and classic practice when present. Keep the file private. Import checks the file and replaces only included records. Older files restore classic practice only. Cancel in the file picker to keep your current work.</p>
         <div className="p05-btn-row">
           <button type="button" className="p05-btn p05-btn-primary" onClick={onExport}>
             Export
@@ -778,6 +790,8 @@ export function SettingsScreen({ dataMsg, hasBackup, onExport, onImport, onResto
           <button type="button" className="p05-btn" onClick={() => fileRef.current?.click()}>
             Import
           </button>
+          {hasPaperRecovery()&&<button className="p05-btn" onClick={onRecover}>Undo portable import</button>}
+          </div><p>Classic practice only · Restore backup and Reset leave Paper Math unchanged.</p><div className="p05-btn-row">
           <button type="button" className="p05-btn" data-testid="restore-backup" onClick={onRestore} disabled={!hasBackup}>
             Restore backup
           </button>

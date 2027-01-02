@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, statSync, existsSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { join, relative, extname, sep } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -93,7 +94,12 @@ function scanBytes(path, buf, context = 'working-tree', options = {}) {
   }
   const isText = !MANIFEST.allowedBinaryExtensions.includes(ext) && !buf.subarray(0, Math.min(buf.length, 4096)).includes(0);
   const allowedHistoricalBundle = ext === '.bundle' && historyException(MANIFEST.historyBundleExceptions, normalized, context);
-  if (!isText && MANIFEST.unknownBinaryPolicy === 'deny' && !MANIFEST.allowedBinaryExtensions.includes(ext) && !allowedHistoricalBundle) {
+  // Repository-only UI references. Never authorize a WebP in generated or published output.
+  // Path, bytes and context must all match. All metadata and content rules still apply.
+  const reviewedReference = ext === '.webp' && normalized.startsWith('THIS-IS-WHAT-I-WANT-MY-DEMO-TO-LOOK-LIKE/') &&
+    (context === 'working-tree' || context.startsWith('git-history:')) &&
+    MANIFEST.reviewedUiReferencesSha256?.[normalized] === createHash('sha256').update(buf).digest('hex');
+  if (!isText && !reviewedReference && MANIFEST.unknownBinaryPolicy === 'deny' && !MANIFEST.allowedBinaryExtensions.includes(ext) && !allowedHistoricalBundle) {
     findings.push({ path: normalized, rule: 'unallowlisted-binary', context });
   }
   if (ext !== '.woff2') {

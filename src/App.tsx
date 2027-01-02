@@ -1,3 +1,4 @@
+import {portableImport,portableExport,restorePaperImport} from './engine/paperRecord';
 import {frameTopics,isFrame} from './engine/frameDistance';
 import {isInput} from './engine/heatInput';
 import {AppliedMath} from './components/Preheat';
@@ -16,7 +17,7 @@ import { MixedRunner, PrintScreen, TestScreen } from './components/TestScreen';
 import { buildJobProblem } from './engine/jobDoors';
 import { jobPracticeParams, jobPracticeMatches } from './engine/mathDoors';
 import { getDoor } from './engine/registry';
-import { exportSave, hasBackup, importSave, loadSave, resetSave, restoreBackup, writeSave, type DoorSave, type Draft, type SaveData, type Stage } from './engine/storage';
+import { hasBackup, loadSave, resetSave, restoreBackup, writeSave, type DoorSave, type Draft, type SaveData, type Stage } from './engine/storage';
 import { APP_VERSION } from './version';
 
 type View =
@@ -304,7 +305,7 @@ export default function App() {
 
   const doExport = async () => {
     try {
-      const text = await exportSave(save);
+      const text = await portableExport();
       const blob = new Blob([text], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -321,10 +322,11 @@ export default function App() {
   const doImport = async (file: File) => {
     try {
       const text = await file.text();
-      const result = await importSave(text);
+      const result = await portableImport(text);
+      if(!result){setDataMsg('Cancelled. Nothing changed.');return;}
       if (result.ok) {
         setSave(result.data);
-        setDataMsg(result.legacy
+        setDataMsg('portable' in result ? 'Imported after SHA-256 verification. Use Undo portable import to recover the previous records.' : result.legacy
           ? 'Imported an older schema-v2 file. Its structure was validated, but it did not include a SHA-256 checksum. Your previous record was backed up first.'
           : 'Imported after SHA-256 verification. Your previous record was backed up first.');
       } else setDataMsg(`Import refused: ${result.reason}`);
@@ -342,9 +344,9 @@ export default function App() {
   };
 
   const doReset = () => {
-    if (window.confirm('Reset all progress on this phone? A backup copy is kept.')) {
+    if (window.confirm('Reset classic practice only? Paper Math stays unchanged. A classic backup is kept.')) {
       setSave(resetSave());
-      setDataMsg('Progress reset.');
+      setDataMsg('Progress reset. Only classic practice changed. Paper Math is unchanged.');
     }
   };
 
@@ -493,7 +495,10 @@ export default function App() {
   } else if (view.kind === 'progress') {
     main = <ProgressScreen save={save} onGo={go} onOpenDoor={(id) => open(id)} />;
   } else if (view.kind === 'settings') {
-    main = <SettingsScreen dataMsg={dataMsg} hasBackup={hasBackup()} onExport={doExport} onImport={doImport} onRestore={doRestore} onReset={doReset} onGo={go} />;
+    main = <SettingsScreen onRecover={()=>{
+      try{const prior=restorePaperImport();if(prior){setSave(prior);setDataMsg('Restored portable records. Undo again to switch back.')}else setDataMsg('Cancelled. Nothing changed.')}
+      catch{setDataMsg('Recovery failed. Check storage and the recovery record.')}
+    }} dataMsg={dataMsg} hasBackup={hasBackup()} onExport={doExport} onImport={doImport} onRestore={doRestore} onReset={doReset} onGo={go} />;
   } else if (view.kind === 'lessons') {
     main = (
       <HomeScreen

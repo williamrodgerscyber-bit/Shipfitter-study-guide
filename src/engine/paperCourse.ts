@@ -5,7 +5,7 @@ import { checkNotebookAnswer, parsePracticeNumber } from './topicDrills';
 import { decimalColumns } from './mathCheckpoints';
 
 export const groups = [
-  ['Tenths', 'Add decimals', 'Subtract · borrow a whole'],
+  ['Tenths', 'Add decimals', 'Subtract decimals'],
   [
     'Fractions',
     'Add fractions',
@@ -41,6 +41,7 @@ export const groups = [
 ];
 export const titles = groups.flatMap((g) => g.slice(1));
 type Lesson = {
+  trade?: boolean;
   ask: string;
   diagram: string;
   why: string;
@@ -54,7 +55,7 @@ type Lesson = {
   trap?: [string, string];
 };
 const fmt = (n: number) => Math.floor(n / 10) + '.' + (n % 10);
-export function lesson(id: number, seed: number): Lesson {
+export function lesson(id: number, seed: number, contrast = true): Lesson {
   const rnd = mulberry32(seed),
     pick = (n: number) => Math.floor(rnd() * n);
   const add = id % 2 === 0,
@@ -64,13 +65,15 @@ export function lesson(id: number, seed: number): Lesson {
   if (id < 2) {
     const a = 11 + pick(9),
       b = 1 + pick(8),
-      x = add ? 5 + pick(5) : pick(5),
-      y = 5 + pick(5);
+      trade = !contrast || pick(2) === 1,
+      x = trade ? (add ? 5 + pick(5) : pick(5)) : pick(10),
+      y = trade ? 5 + pick(5) : pick(add ? 10 - x : x + 1);
     const A = fmt(a * 10 + x),
       B = fmt(b * 10 + y),
       answer = fmt(a * 10 + x + (add ? 1 : -1) * (b * 10 + y));
     return {
       ...base,
+      trade,
       ask: A + ' ' + op + ' ' + B + ' inches',
       diagram: '  ' + A + '\n' + op + '  ' + B + '\n──────',
       why: 'The point separates whole inches from tenths. Ten tenths make one inch.',
@@ -81,45 +84,69 @@ export function lesson(id: number, seed: number): Lesson {
           : 'If the top tenth is smaller, trade one whole for ten tenths.',
         'Work left. Drop the point straight down.',
       ],
-      actions: [
-        'Copy the two rows. Circle both points.',
-        add
-          ? 'Tenths: ' +
-            x +
-            ' + ' +
-            y +
-            ' = ' +
-            (x + y) +
-            '. Write ' +
-            (x + y - 10) +
-            ' and carry 1.'
-          : 'Cross out ' +
-            a +
-            '. Write ' +
-            (a - 1) +
-            ' | ' +
-            (x + 10) +
-            ' tenths instead.',
-        add
-          ? 'Whole inches: ' + a + ' + ' + b + ' + 1 = ' + (a + b + 1)
-          : 'Tenths: ' + (x + 10) + ' − ' + y + ' = ' + (x + 10 - y),
-        add
-          ? 'Drop the point under the other two.'
-          : 'Whole inches: ' +
-            (a - 1) +
-            ' − ' +
-            b +
-            ' = ' +
-            (a - 1 - b) +
-            '. Drop the point.',
-      ],
+      actions: !trade
+        ? [
+            'Copy the rows. Circle both points.',
+            add
+              ? x +
+                ' + ' +
+                y +
+                ' = ' +
+                (x + y) +
+                '. Under ten, so carry nothing.'
+              : x + ' is at least ' + y + '. No borrowing needed.',
+            'Write ' + (add ? x + y : x - y) + ' in the tenths column.',
+            'Whole inches: ' +
+              a +
+              ' ' +
+              op +
+              ' ' +
+              b +
+              ' = ' +
+              (add ? a + b : a - b) +
+              '. Drop the point.',
+          ]
+        : [
+            'Copy the two rows. Circle both points.',
+            add
+              ? 'Tenths: ' +
+                x +
+                ' + ' +
+                y +
+                ' = ' +
+                (x + y) +
+                '. Write ' +
+                (x + y - 10) +
+                ' and carry 1.'
+              : 'Cross out ' +
+                a +
+                '. Write ' +
+                (a - 1) +
+                ' | ' +
+                (x + 10) +
+                ' tenths instead.',
+            add
+              ? 'Whole inches: ' + a + ' + ' + b + ' + 1 = ' + (a + b + 1)
+              : 'Tenths: ' + (x + 10) + ' − ' + y + ' = ' + (x + 10 - y),
+            add
+              ? 'Drop the point under the other two.'
+              : 'Whole inches: ' +
+                (a - 1) +
+                ' − ' +
+                b +
+                ' = ' +
+                (a - 1 - b) +
+                '. Drop the point.',
+          ],
       checkpoint: decimalColumns(A, B, add)[0],
       keys: [A + ' ' + op + ' ' + B + ' ='],
       answer,
       check: answer + ' ' + undo + ' ' + B + ' = ' + A,
       trap: [
-        fmt(Number(answer.replace('.', '')) + (add ? -10 : 10)),
-        'One whole inch off. Check the trade above the ones column.',
+        fmt(Number(answer.replace('.', '')) + (add === trade ? -10 : 10)),
+        trade
+          ? 'One whole inch off. Check the trade above the ones column.'
+          : 'One whole inch off. Check whether you needed to trade.',
       ],
     };
   }

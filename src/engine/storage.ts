@@ -350,7 +350,7 @@ export function writeSave(data: SaveData, backupRaw?: string | null): boolean {
   }
 }
 
-function stableStringify(value: unknown): string {
+export function stableStringify(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map((item) => stableStringify(item)).join(',')}]`;
   if (isObj(value)) {
     return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(',')}}`;
@@ -358,7 +358,7 @@ function stableStringify(value: unknown): string {
   return JSON.stringify(value) ?? 'null';
 }
 
-async function sha256Hex(value: string): Promise<string> {
+export async function sha256Hex(value: string): Promise<string> {
   const subtle = globalThis.crypto?.subtle;
   if (!subtle) throw new Error('SHA-256 verification is unavailable in this browser.');
   const digest = await subtle.digest('SHA-256', new TextEncoder().encode(value));
