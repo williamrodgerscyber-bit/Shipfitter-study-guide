@@ -115,7 +115,7 @@ export function PaperCourse() {
       <button className="p05-btn p05-btn-primary" onClick={resume}>
         {pages[id]
           ? 'Continue Paper Math · ' + titles[id]
-          : 'Start Adding Decimals'}
+          : 'Paper notebook · Adding decimals'}
       </button>
       <button className="p05-btn" onClick={() => leave('Choose')}>
         Open paper math · {titles.length} skills

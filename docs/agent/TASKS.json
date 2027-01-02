@@ -789,13 +789,14 @@
     "depends": [
       "P14A"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Find print no hunting",
     "prompt": "prompts/P18.md",
     "acceptance_sha256": "c9c8fa2533d8a210",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P19",
@@ -804,13 +805,14 @@
     "depends": [
       "P14A"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Plain+source every term",
     "prompt": "prompts/P19.md",
     "acceptance_sha256": "7b4d6cb68afea61b",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P20",
@@ -853,13 +855,14 @@
       "P18",
       "P19"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Random blank procedure",
     "prompt": "prompts/P21.md",
     "acceptance_sha256": "9826f57d40ec41a0",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P22",
@@ -871,13 +874,14 @@
       "P18",
       "P19"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "RFR placeholder not drilled",
     "prompt": "prompts/P22.md",
     "acceptance_sha256": "9ea2ee4388c5852e",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P23",
@@ -889,13 +893,14 @@
       "P18",
       "P19"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "NOT TO SCALE taught",
     "prompt": "prompts/P23.md",
     "acceptance_sha256": "8d17de5b8a792db5",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P24",
@@ -907,13 +912,14 @@
       "P18",
       "P19"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Derived/UNVERIFIED labelled",
     "prompt": "prompts/P24.md",
     "acceptance_sha256": "620fc15f9b32c34f",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P25",
@@ -925,13 +931,14 @@
       "P19",
       "P24"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Second check values",
     "prompt": "prompts/P25.md",
     "acceptance_sha256": "bc36e0e1f4fb9870",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P26",
@@ -944,13 +951,14 @@
       "P24",
       "P25"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Mismatch flagged",
     "prompt": "prompts/P26.md",
     "acceptance_sha256": "4d6542bc97e91c51",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P27",
@@ -962,13 +970,14 @@
       "P18",
       "P19"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Verify chain",
     "prompt": "prompts/P27.md",
     "acceptance_sha256": "65f60ee7bc0d26ac",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P28",
@@ -980,13 +989,14 @@
       "P18",
       "P19"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Letters verified/placeholder",
     "prompt": "prompts/P28.md",
     "acceptance_sha256": "a3309fefd1db3fee",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P29",
@@ -997,13 +1007,14 @@
       "P18",
       "P19"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "No work authorization",
     "prompt": "prompts/P29.md",
     "acceptance_sha256": "01e8ff5e26afd894",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P30",
@@ -1015,13 +1026,14 @@
       "P18",
       "P19"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Thickest bands",
     "prompt": "prompts/P30.md",
     "acceptance_sha256": "e4f68f18a4221edb",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P31",
@@ -1032,13 +1044,14 @@
       "P18",
       "P19"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Source trace",
     "prompt": "prompts/P31.md",
     "acceptance_sha256": "6b41c2918da83071",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P32",
@@ -1050,13 +1063,14 @@
       "P18",
       "P19"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Source trace",
     "prompt": "prompts/P32.md",
     "acceptance_sha256": "6b41c2918da83071",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P33",
@@ -1068,13 +1082,14 @@
       "P19",
       "P32"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Thinner heat limit",
     "prompt": "prompts/P33.md",
     "acceptance_sha256": "b1ba88cd51e36b96",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P34",
@@ -1086,13 +1101,14 @@
       "P18",
       "P19"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Blank document fields",
     "prompt": "prompts/P34.md",
     "acceptance_sha256": "33c3bda589fa706b",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P35",
@@ -1104,13 +1120,14 @@
       "P18",
       "P19"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Sequence hold points",
     "prompt": "prompts/P35.md",
     "acceptance_sha256": "14cc0e4cae069bc3",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P36",
@@ -1122,13 +1139,14 @@
       "P19",
       "P22"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Per-interval charts",
     "prompt": "prompts/P36.md",
     "acceptance_sha256": "0d02a05204e5bde0",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P37",
@@ -1140,13 +1158,14 @@
       "P18",
       "P19"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "No invented formulas",
     "prompt": "prompts/P37.md",
     "acceptance_sha256": "3638f445292a8f53",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P38",
@@ -1159,13 +1178,14 @@
       "P18",
       "P19"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Record form frame first",
     "prompt": "prompts/P38.md",
     "acceptance_sha256": "2eb2436c4c6e7171",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P39",
@@ -1177,13 +1197,14 @@
       "P19",
       "P27"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Second checker; repo1 evidence",
     "prompt": "prompts/P39.md",
     "acceptance_sha256": "c127565a07ff9af5",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P40",
@@ -1195,13 +1216,14 @@
       "P19",
       "P39"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "No assigned answers",
     "prompt": "prompts/P40.md",
     "acceptance_sha256": "c7baa1c21585e864",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P41",
@@ -1214,13 +1236,14 @@
       "P38",
       "P39"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "No invented EB numbers",
     "prompt": "prompts/P41.md",
     "acceptance_sha256": "c39f297cf23d10a4",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P42",
@@ -1233,13 +1256,14 @@
       "P38",
       "P39"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Intersection INST",
     "prompt": "prompts/P42.md",
     "acceptance_sha256": "4382fd9a0ac2471f",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P43",
@@ -1250,13 +1274,14 @@
       "P18",
       "P19"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "F=PxA only",
     "prompt": "prompts/P43.md",
     "acceptance_sha256": "0f70b89576359880",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P44",
@@ -1287,13 +1312,14 @@
       "P42",
       "P43"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Practice labelled",
     "prompt": "prompts/P44.md",
     "acceptance_sha256": "2a4e172e755b1385",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P45",
@@ -1303,13 +1329,14 @@
       "P10",
       "P22"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Keyboard fallback",
     "prompt": "prompts/P45.md",
     "acceptance_sha256": "f7184225063d707b",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P46",
@@ -1319,13 +1346,14 @@
       "P10",
       "P23"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Keyboard fallback",
     "prompt": "prompts/P46.md",
     "acceptance_sha256": "f7184225063d707b",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P47",
@@ -1335,13 +1363,14 @@
       "P10",
       "P36"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Keyboard fallback",
     "prompt": "prompts/P47.md",
     "acceptance_sha256": "f7184225063d707b",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P48",
@@ -1351,13 +1380,14 @@
       "P10",
       "P37"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Keyboard fallback",
     "prompt": "prompts/P48.md",
     "acceptance_sha256": "f7184225063d707b",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P49",
@@ -1367,13 +1397,14 @@
       "P10",
       "P38"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Tap/type frame first",
     "prompt": "prompts/P49.md",
     "acceptance_sha256": "d31931055471805d",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P50",
@@ -1383,13 +1414,14 @@
       "P10",
       "P41"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Extent absent side",
     "prompt": "prompts/P50.md",
     "acceptance_sha256": "1df7faa9025ced64",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P51",
@@ -1399,13 +1431,14 @@
       "P10",
       "P42"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Place by references",
     "prompt": "prompts/P51.md",
     "acceptance_sha256": "ca6c95536d83003e",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P52",
@@ -1420,13 +1453,14 @@
       "P50",
       "P51"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "No CDN",
     "prompt": "prompts/P52.md",
     "acceptance_sha256": "f3ee655e07c36b91",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P53",
@@ -1438,13 +1472,14 @@
       "P44",
       "P52"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Every pack findable printable",
     "prompt": "prompts/P53.md",
     "acceptance_sha256": "7fb9a29eae0df958",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P54",
@@ -1453,13 +1488,14 @@
     "depends": [
       "P53"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "UNVERIFIED count explicit",
     "prompt": "prompts/P54.md",
     "acceptance_sha256": "01c7659bdeba7ccf",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P55",
@@ -1468,13 +1504,14 @@
     "depends": [
       "P53"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Manual+axe",
     "prompt": "prompts/P55.md",
     "acceptance_sha256": "0cddce1923ecc594",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P56",
@@ -1483,13 +1520,14 @@
     "depends": [
       "P53"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Offline update safe",
     "prompt": "prompts/P56.md",
     "acceptance_sha256": "e0e4f898a4dccf18",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P57",
@@ -1498,22 +1536,22 @@
     "depends": [
       "P54"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Redrawn only if no permission",
     "prompt": "prompts/P57.md",
     "acceptance_sha256": "5cdd7f2c87549085",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "P58",
     "title": "Deploy finished demo live play print",
     "phase": "demo",
     "depends": [
-      "P55",
-      "P56",
-      "P57"
+      "F-MATH-11",
+      "P14A"
     ],
     "status": "todo",
     "claim": null,
@@ -1521,7 +1559,12 @@
     "acceptance": "Desktop phone live verified",
     "prompt": "prompts/P58.md",
     "acceptance_sha256": "97adec895d611162",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "deferred_full_curriculum_depends": [
+      "P55",
+      "P56",
+      "P57"
+    ]
   },
   {
     "id": "P59",
@@ -1957,13 +2000,14 @@
       "P16",
       "P17"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Job-door options shuffled per rep with a stored seed that survives resume; no spotlight or highlight marks the correct option before the learner chooses; a unit test shows the correct option is not always first across 50 seeded reps.",
     "prompt": "prompts/F-P15-02.md",
     "acceptance_sha256": "b9ca77daace0a138",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "F-P15-04",
@@ -1974,13 +2018,14 @@
       "P16",
       "P17"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "Home fits about one screen at 412x915 (hero, Continue, the math lessons, More; track list only under Tracks) and an in-app Install button uses beforeinstallprompt and hides when unavailable or installed; play-check clean at 412x915 and 360x800.",
     "prompt": "prompts/F-P15-04.md",
     "acceptance_sha256": "d1f0b30b4b734833",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "F-P16-01",
@@ -2110,13 +2155,14 @@
       "P16",
       "P17"
     ],
-    "status": "todo",
+    "status": "blocked",
     "claim": null,
     "evidence": null,
     "acceptance": "The FAB door shows no answer or sample address beside its inputs, puts the question above the model (or collapses the model), and has at least one signed-distance step with fresh numbers, unscored generic practice until the Ch2 2a-2b wording is verified.",
     "prompt": "prompts/F-P16-08.md",
     "acceptance_sha256": "232d66a8460c52f3",
-    "evidence_rule": "docs/agent/APPROVAL.md"
+    "evidence_rule": "docs/agent/APPROVAL.md",
+    "safe_default": "Deferred under the 2027-01-02 math-only scope. Preserve existing work. Use F-MATH-05 through F-MATH-11 only for the approved math subset."
   },
   {
     "id": "F-P17-01",
@@ -2200,5 +2246,144 @@
     "acceptance_sha256": "0d3b8ba658084478",
     "evidence_rule": "docs/agent/APPROVAL.md",
     "ui": false
+  },
+  {
+    "id": "F-MATH-05",
+    "title": "Shared math teaching shell",
+    "phase": "demo",
+    "depends": [
+      "P14A",
+      "P16",
+      "P17"
+    ],
+    "status": "verify",
+    "claim": {
+      "agent": "Codex-Paper-3",
+      "branch": "agent/F-MATH-05-shared-teacher",
+      "claimed_at": "2027-01-02T16:33:51Z",
+      "expires_at": "2027-01-04T16:33:51Z",
+      "pr": 55
+    },
+    "evidence": {
+      "commands": [
+        "node scripts/agent-check.mjs",
+        "node scripts/check-autonomy.mjs",
+        "npm run typecheck",
+        "npm test",
+        "npm run validate:coverage",
+        "npm run validate:packs",
+        "npm run build",
+        "npm run check:p14a",
+        "node scripts/play-check.mjs --task F-MATH-05 --out docs/agent/evidence/F-MATH-05/play-check.json --shots /tmp/shots3"
+      ],
+      "results": [
+        "168 tests passed. Candidate CI 53326357932, privacy 53326358011, agent 53326357963 passed.",
+        "36 screens per size passed. Reviewed both screenshot grids plus dedicated learner traces at 360, 390, 412 and 1366.",
+        "Typed errors and correct inputs, no automatic personal answers, no session storage of personal inputs, tab resume, worksheet PDF and voice-unavailable fallback verified. Local voice callbacks simulated."
+      ],
+      "commit": "c3e4986d9f8484945b0b0c7ae1393ee4916b0baf",
+      "pr": 55,
+      "url": "https://github.com/williamrodgerscyber-bit/Shipfitter-study-guide/pull/55",
+      "version": "app-shell-p17-teacher-v1",
+      "checker": "Pending separate session or timeout per APPROVAL.md",
+      "verify_started_at": "2027-01-02T16:43:48.742779+00:00",
+      "screenshots": [],
+      "play_check": "docs/agent/evidence/F-MATH-05/play-check.json",
+      "unverified_count": 2
+    },
+    "acceptance": "Use the existing Paper Math app. Demonstrate both tenths operations through rectangular Home doors, a toggled skill menu, pinned problem with active part, local read and replay, watch/together/blank flow, six-part step context, aligned locked-format notebook with step checks and hints, stacked equal order and procedure, blank print, explicit random and private own-number entry. Preserve existing records and classic practice.",
+    "prompt": "prompts/F-MATH-05.md",
+    "acceptance_sha256": "5336c266c63979f4",
+    "evidence_rule": "docs/agent/APPROVAL.md"
+  },
+  {
+    "id": "F-MATH-06",
+    "title": "Decimals and ruler",
+    "phase": "demo",
+    "depends": [
+      "F-MATH-05"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Apply the shared teacher to decimal and decimal-inch addition and subtraction, carry and borrow contrasts and measuring tenths on a ruler. Verify alignment, accepted forms and reversible integer arithmetic.",
+    "prompt": "prompts/F-MATH-06.md",
+    "acceptance_sha256": "2834cfe7595dabf4",
+    "evidence_rule": "docs/agent/APPROVAL.md"
+  },
+  {
+    "id": "F-MATH-07",
+    "title": "Feet and inches",
+    "phase": "demo",
+    "depends": [
+      "F-MATH-06"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Use the shared teacher for feet/inches addition and subtraction, including carry, single and double trades. Verify with total inches.",
+    "prompt": "prompts/F-MATH-07.md",
+    "acceptance_sha256": "6d897fcdf6b03fc1",
+    "evidence_rule": "docs/agent/APPROVAL.md"
+  },
+  {
+    "id": "F-MATH-08",
+    "title": "Fractions and conversions",
+    "phase": "demo",
+    "depends": [
+      "F-MATH-07"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Use the shared teacher for verified fractions and mixed numbers, equivalent forms, both decimal conversions and feet/inches conversion. Keep uncertain material practice-only.",
+    "prompt": "prompts/F-MATH-08.md",
+    "acceptance_sha256": "a33ada7e867610d8",
+    "evidence_rule": "docs/agent/APPROVAL.md"
+  },
+  {
+    "id": "F-MATH-09",
+    "title": "Reference distance and web arithmetic",
+    "phase": "demo",
+    "depends": [
+      "F-MATH-08"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Teach generic common-axis separation, signed offsets, towards/away and explicit near/far face diagrams with original examples only. Never infer missing geometry or ship-specific exceptions.",
+    "prompt": "prompts/F-MATH-09.md",
+    "acceptance_sha256": "cdaa3f4ed587f18b",
+    "evidence_rule": "docs/agent/APPROVAL.md"
+  },
+  {
+    "id": "F-MATH-10",
+    "title": "Mixed math recognition",
+    "phase": "demo",
+    "depends": [
+      "F-MATH-09"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Practice recognizing the operation across the approved math families with fresh questions, optional review and no scores or forced gates.",
+    "prompt": "prompts/F-MATH-10.md",
+    "acceptance_sha256": "66b429176e809cbd",
+    "evidence_rule": "docs/agent/APPROVAL.md"
+  },
+  {
+    "id": "F-MATH-11",
+    "title": "Complete math-only demo evidence",
+    "phase": "demo",
+    "depends": [
+      "F-MATH-10"
+    ],
+    "status": "todo",
+    "claim": null,
+    "evidence": null,
+    "acceptance": "Verify all thirteen approved topic groups in the shared flow on phones, review screenshots and blank print, audit accessibility, privacy, offline and saved work. No unrelated chapters or packaging.",
+    "prompt": "prompts/F-MATH-11.md",
+    "acceptance_sha256": "bca76bedf4c94ab0",
+    "evidence_rule": "docs/agent/APPROVAL.md"
   }
 ]

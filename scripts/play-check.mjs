@@ -61,6 +61,8 @@ const UA =
 const DOORS = ['dec-to-frac', 'frac-to-dec', 'frac-add', 'dec-add', 'add-ft-in', 'sub-ft-in'];
 const SCREENS = [
   { id: 'home', url: '/' },
+  { id: 'teacher-add', url: '/', teacher: 0 },
+  { id: 'teacher-subtract', url: '/', teacher: 1 },
   { id: 'today', url: '/?view=today' },
   { id: 'tracks', url: '/?view=tracks' },
   { id: 'track-ch1-math', url: '/?view=track&track=ch1-math' },
@@ -195,6 +197,12 @@ async function main() {
         await page.waitForLoadState('networkidle', { timeout: 1500 }).catch(() => {});
         await page.waitForTimeout(100);
         if (!record.version) record.version = await page.evaluate(() => document.querySelector('meta[name="shipfitter-build"]')?.content || null);
+        if (s.teacher !== undefined) {
+          await page.locator('.math-doors > button').nth(s.teacher).tap();
+          const teacher = page.locator('dialog.paper-teacher[open]');
+          await teacher.getByRole('button', { name: 'Next', exact: true }).tap();
+          await teacher.locator('.teach-stack section.lit').filter({ hasText: 'Procedure' }).waitFor();
+        }
         const m = await page.evaluate(measure, THRESHOLDS);
         let tapped = null;
         if (s.tap) {
