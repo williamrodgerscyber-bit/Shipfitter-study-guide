@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "phase": "demo",
+  "paper_math_follow_up": "F-MATH-04",
   "demo_approved_version": null,
   "demo_approved_commit": null,
   "approval_record": null,

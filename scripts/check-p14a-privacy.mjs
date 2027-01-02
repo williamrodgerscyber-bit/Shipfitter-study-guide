@@ -10,7 +10,10 @@ const temp = mkdtempSync(join(tmpdir(), 'shipfitter-privacy-canary-'));
 try {
   const marker = ['SHIPFITTER', 'PRIVATE_SOURCE_CANARY', '7D9C4E2A'].join('_');
   writeFileSync(join(temp, 'ordinary-note.txt'), 'This planted test marker must never pass: ' + marker);
+  writeFileSync(join(temp, 'unreviewed.webp'), Buffer.from([0, 1, 2, 3]));
   const planted = scanDirectory(temp);
+  assert.ok(planted.findings.some(f => f.path === 'unreviewed.webp' && f.rule === 'unallowlisted-binary'),
+    'Unknown WebP bytes must never enter the generated site.');
   assert.ok(
     planted.findings.some((finding) => finding.rule === 'private-canary'),
     'The scanner must reject a planted private-source canary file.'

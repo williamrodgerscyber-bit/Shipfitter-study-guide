@@ -35,3 +35,24 @@ it('uses the marked datum, direction and face', () => {
     expect(+p.answer).toBe(p.ask.includes('far face') ? a - b : a);
   }
 });
+
+it('mixes decisions without changing the original tenths generator', () => {
+  for (const id of [0, 1]) {
+    const trades = new Set<boolean>();
+    for (let seed = 0; seed < 250; seed++) {
+      const q = lesson(id, seed);
+      const [a, b] = q.ask
+        .match(/\d+\.\d/g)!
+        .map((x) => Number(x.replace('.', '')));
+      const trade = id ? a % 10 < b % 10 : (a % 10) + (b % 10) >= 10;
+      trades.add(trade);
+      expect(q.trade).toBe(trade);
+      expect(Number(q.answer.replace('.', ''))).toBe(id ? a - b : a + b);
+      expect(feedback(q, q.trap![0], id)).not.toBe('Correct');
+      expect(lesson(id, seed, false).trade).toBe(true);
+    }
+    expect(trades.size).toBe(2);
+  }
+  expect(lesson(0, 7, false).ask).toBe('11.9 + 1.8 inches');
+  expect(lesson(1, 7, false).ask).toBe('11.4 − 1.8 inches');
+});
